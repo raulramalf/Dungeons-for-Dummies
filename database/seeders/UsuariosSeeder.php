@@ -2,32 +2,33 @@
 
 namespace Database\Seeders;
 
+use App\Models\Usuario;
 use Illuminate\Database\Seeder;
-use App\Models\Usuario; // 👈 esta línea es la que falta
 
 class UsuariosSeeder extends Seeder
 {
+    /**
+     * Cuentas de demostración (contraseña "password"). Se pueden repetir sin error y NO
+     * pisan la contraseña de una cuenta que ya exista. En producción no se crean salvo
+     * que se defina SEED_USUARIOS_DEMO=1: una web pública no debe tener admin/password.
+     */
     public function run(): void
     {
-        Usuario::create([
-            'nombre'   => 'Admin',
-            'email'    => 'admin@dnd.com',
-            'password' => bcrypt('password'),
-            'rol'      => 'admin',
-        ]);
+        if (app()->environment('production') && ! env('SEED_USUARIOS_DEMO')) {
+            $this->command?->warn('UsuariosSeeder omitido en producción (usa SEED_USUARIOS_DEMO=1 para forzarlo).');
 
-        Usuario::create([
-            'nombre'   => 'Dungeon Master',
-            'email'    => 'dm@dnd.com',
-            'password' => bcrypt('password'),
-            'rol'      => 'dungeon_master',
-        ]);
+            return;
+        }
 
-        Usuario::create([
-            'nombre'   => 'Jugador 1',
-            'email'    => 'jugador@dnd.com',
-            'password' => bcrypt('password'),
-            'rol'      => 'jugador',
-        ]);
+        foreach ([
+            ['Admin', 'admin@dnd.com', 'admin'],
+            ['Dungeon Master', 'dm@dnd.com', 'dungeon_master'],
+            ['Jugador 1', 'jugador@dnd.com', 'jugador'],
+        ] as [$nombre, $email, $rol]) {
+            Usuario::firstOrCreate(
+                ['email' => $email],
+                ['nombre' => $nombre, 'password' => bcrypt('password'), 'rol' => $rol],
+            );
+        }
     }
 }

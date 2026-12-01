@@ -16,7 +16,7 @@ class ClasesSeeder extends Seeder
     {   
         foreach ($dnd->getClases() as $item) {
             $detalle = $dnd->getClase($item['index']);
-            Clase::create([
+            Clase::updateOrCreate(['nombre' => $detalle['name']], [
                 'nombre'                  => $detalle['name'],
                 'dado_golpe'              => 'd' . $detalle['hit_die'],
                 'competencias_armadura'   => $detalle['proficiencies'] ?? null,

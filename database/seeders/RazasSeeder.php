@@ -16,7 +16,7 @@ class RazasSeeder extends Seeder
     {
         foreach ($dnd->getRazas() as $item) {
             $detalle = $dnd->getRaza($item['index']);
-            Raza::create([
+            Raza::updateOrCreate(['nombre' => $detalle['name']], [
                 'nombre'                      => $detalle['name'],
                 'velocidad'                   => $detalle['speed'],
                 'tamaño'                      => $detalle['size'],
