@@ -25,7 +25,8 @@ class UsuariosSeeder extends Seeder
             ['Dungeon Master', 'dm@dnd.com', 'dungeon_master'],
             ['Jugador 1', 'jugador@dnd.com', 'jugador'],
         ] as [$nombre, $email, $rol]) {
-            Usuario::firstOrCreate(
+            // withTrashed: una cuenta borrada (borrado lógico) sigue ocupando su correo único
+            Usuario::withTrashed()->firstOrCreate(
                 ['email' => $email],
                 ['nombre' => $nombre, 'password' => bcrypt('password'), 'rol' => $rol],
             );
