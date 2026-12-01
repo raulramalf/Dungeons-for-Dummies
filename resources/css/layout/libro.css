@@ -204,3 +204,74 @@
 /* Taberna en móvil: franja de salas en pergamino, no en cuero */
 .libro-cara-frente .salas-nav { background: rgba(110, 78, 22, 0.12); border-bottom: 1px solid var(--oro-linea); backdrop-filter: none; }
 .libro-cara-frente .sala-tab[aria-current="page"] { background: rgba(140, 31, 22, 0.18); border-color: var(--c-rojo); }
+
+/* ============================================================================
+   REALISMO DE LIBRO: grosor de tapa y hojas, hendidura del lomo, cinta de seda,
+   esquina doblada, cuero piel de grano y emblema grabado.
+   ============================================================================ */
+:root {
+    --cuero-piel: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 -.12'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+    --emblema: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 100 100' fill='none' stroke='%236e4e16' stroke-width='1.2' stroke-linejoin='round'><polygon points='50,6 90,28 90,72 50,94 10,72 10,28'/><polygon points='50,6 90,72 10,72'/><polygon points='50,94 10,28 90,28'/><circle cx='50' cy='50' r='14'/><circle cx='50' cy='50' r='44' stroke-dasharray='1.5 3'/></svg>");
+}
+
+/* Tapa: cuero con piel, grosor de cartón por debajo y esquinas con latón */
+.libro {
+    background: var(--cuero-piel), var(--grano), var(--cuero);
+    box-shadow:
+        0 1px 0 #6b4423,
+        0 5px 0 -1px #2b180a, 0 8px 0 -2px #1c0f06, 0 11px 0 -3px #120a04,
+        0 38px 70px rgba(0, 0, 0, 0.8),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.6),
+        inset 0 0 70px rgba(0, 0, 0, 0.55),
+        inset 0 2px 0 rgba(255, 210, 140, 0.18);
+}
+.libro::before { border: 1px dashed rgba(227, 194, 90, 0.5); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
+
+/* Canto de las hojas también por el lado izquierdo y por abajo */
+.sidebar, .libro-base--izq {
+    box-shadow: inset -30px 0 34px -26px rgba(60, 35, 10, 0.55), -2px 0 0 -0px #d6c496, -4px 0 0 0 #b9a577, -6px 0 0 0 #9c8860, 0 3px 0 -1px #cdb888, 0 6px 0 -2px #a89066;
+}
+
+/* Hendidura central: pliegue oscuro con un reflejo a cada lado */
+.libro-pagina, .libro-base--izq { --pliegue: 1; }
+.libro::after {
+    content: ""; position: absolute; z-index: 4; pointer-events: none;
+    top: var(--libro-pad); bottom: var(--libro-pad); left: calc(var(--libro-pad) + 300px - 1px); width: 3px;
+    background: linear-gradient(90deg, rgba(40, 20, 5, 0.0), rgba(40, 20, 5, 0.55) 45%, rgba(40, 20, 5, 0.55) 55%, rgba(255, 240, 200, 0.18));
+}
+
+/* Cinta marcapáginas de seda que cuelga del lomo */
+.libro .cinta {
+    position: absolute; z-index: 5; pointer-events: none; top: -6px; left: calc(var(--libro-pad) + 300px - 8px);
+    width: 16px; height: 170px;
+    background: linear-gradient(90deg, #6a140e, #b8261b 45%, #8c1f16 60%, #5e120c);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 90%, 0 100%);
+    filter: drop-shadow(2px 4px 3px rgba(0, 0, 0, 0.5));
+}
+
+/* Esquina doblada abajo a la derecha */
+.libro-cara-frente::after {
+    content: ""; position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; pointer-events: none;
+    background: linear-gradient(135deg, transparent 50%, #bba473 50%, #e6d7ab 100%);
+    filter: drop-shadow(-2px -2px 3px rgba(50, 28, 8, 0.4)); border-radius: 0 0 4px 0;
+}
+
+/* Emblema grabado (d20) en el hueco de la página del índice */
+.sidebar::before {
+    content: ""; position: absolute; left: 50%; bottom: 96px; width: 200px; height: 200px; transform: translateX(-50%);
+    background: var(--emblema) center / contain no-repeat; opacity: 0.32; pointer-events: none;
+}
+
+@media (max-width: 1280px) and (min-width: 1025px) {
+    .libro::after { left: calc(var(--libro-pad) + 260px - 1px); }
+    .libro .cinta { left: calc(var(--libro-pad) + 260px - 8px); }
+}
+@media (max-width: 1024px) {
+    .libro::after, .libro .cinta, .sidebar::before { display: none; }
+    .libro { box-shadow: 0 4px 0 -1px #2b180a, 0 7px 0 -2px #1c0f06, 0 20px 40px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(0, 0, 0, 0.5); }
+    .libro-cara-frente::after { width: 30px; height: 30px; }
+}
+.sidebar::before { width: 150px; height: 150px; bottom: 84px; }
+.pj-media::after { inset: 55% 0 0; background: linear-gradient(to top, rgba(50, 8, 4, 0.55), transparent); }
+.sidebar::before { width: 128px; height: 128px; bottom: 76px; opacity: 0.28; }
+@media (max-height: 800px) { .sidebar::before { display: none; } }

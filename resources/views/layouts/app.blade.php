@@ -14,6 +14,7 @@
 
     <div class="mesa">
     <div class="libro">
+    <span class="cinta" aria-hidden="true"></span>
     @include('layouts.navigation')
 
     <div class="libro-base libro-base--izq" aria-hidden="true"></div>
