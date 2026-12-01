@@ -10,6 +10,10 @@ class EquipoController extends Controller
 {
     public function store(Request $request, Personaje $personaje)
     {
+        if ($personaje->usuario_id !== auth()->id()) {
+            abort(403);
+        }
+
         $request->validate([
             'nombre' => 'required|string|max:255',
             'tipo' => 'required|string|max:255',
@@ -42,6 +46,10 @@ class EquipoController extends Controller
 
     public function destroy(Personaje $personaje, Equipo $equipo)
     {
+        if ($personaje->usuario_id !== auth()->id() || (int) $equipo->personaje_id !== (int) $personaje->id) {
+            abort(403);
+        }
+
         $equipo->delete();
         return redirect()->route('personajes.show', $personaje)
             ->with('success', 'Equipo eliminado.');

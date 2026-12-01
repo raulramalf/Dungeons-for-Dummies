@@ -7,6 +7,7 @@ use App\Models\Enemigo;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class CampanaController extends Controller
 {
@@ -72,7 +73,12 @@ class CampanaController extends Controller
             ])
             ->firstOrFail();
 
-        $esDM = $campana->dungeon_master_id === Auth::id();
+        // Solo el DM o un miembro de la campaña pueden verla (evita IDOR).
+        if (!$campana->tieneAcceso(Auth::id())) {
+            abort(403, 'No tienes acceso a esta campaña.');
+        }
+
+        $esDM = $campana->esDM(Auth::id());
         $enemigos = $esDM ? Enemigo::where('usuario_id', Auth::id())->get() : collect();
         
         // Personajes agrupados por usuario
@@ -123,7 +129,7 @@ class CampanaController extends Controller
     {
         $request->validate([
             'codigo_invitacion' => ['required', 'string', 'max:6'],
-            'personaje_id'      => ['nullable', 'exists:personajes,id'],
+            'personaje_id'      => ['nullable', 'integer', Rule::exists('personajes', 'id')->where('usuario_id', Auth::id())],
         ]);
 
         $campana = Campana::where('codigo_invitacion', strtoupper(trim($request->codigo_invitacion)))
@@ -159,7 +165,7 @@ class CampanaController extends Controller
                           ->firstOrFail();
 
         $request->validate([
-            'enemigo_id' => ['required', 'exists:enemigos,id'],
+            'enemigo_id' => ['required', Rule::exists('enemigos', 'id')->where('usuario_id', Auth::id())],
         ]);
 
         $campana->enemigos()->syncWithoutDetaching([
@@ -255,8 +261,13 @@ class CampanaController extends Controller
     {
         $campana = Campana::findOrFail($id);
 
+        if (!$campana->tieneAcceso(Auth::id())) {
+            abort(403);
+        }
+
+        // Solo se pueden añadir personajes propios
         $request->validate([
-            'personaje_id' => ['required', 'exists:personajes,id'],
+            'personaje_id' => ['required', Rule::exists('personajes', 'id')->where('usuario_id', Auth::id())],
         ]);
 
         $campana->personajes()->syncWithoutDetaching([
@@ -331,7 +342,11 @@ class CampanaController extends Controller
     public function toggleHistoriaVisible(Request $request, $id)
     {
         $campana = Campana::findOrFail($id);
-        
+
+        if (!$campana->tieneAcceso(Auth::id())) {
+            abort(403);
+        }
+
         $misPersonajesIds = \App\Models\Personaje::where('usuario_id', auth()->id())
             ->pluck('id');
 

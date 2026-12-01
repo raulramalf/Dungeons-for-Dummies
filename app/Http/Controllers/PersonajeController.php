@@ -582,20 +582,30 @@ class PersonajeController extends Controller
 
         $ataques = json_decode($personaje->ataques ?? "[]", true) ?? [];
 
-        // Determinar si la historia es visible
-        $campanaId = request("campana_id");
-        $historiaVisible = true; // por defecto visible (vista propia o sin contexto de campaña)
+        // Autorización: el dueño, o el DM / un miembro de una campaña en la
+        // que participa el personaje. Cualquier otro caso → 403.
+        $usuarioId = auth()->id();
+        $esDueno = (int) $personaje->usuario_id === (int) $usuarioId;
+        $historiaVisible = true;
 
-        if ($campanaId && $personaje->usuario_id !== auth()->id()) {
-            // Comprobar si el usuario actual es DM de la campaña
-            $campana = \App\Models\Campana::find($campanaId);
-            $esDM = $campana && $campana->dungeon_master_id === auth()->id();
+        if (!$esDueno) {
+            $campanaId = request("campana_id");
 
-            if (!$esDM) {
-                $pivot = $personaje->campanas->where("id", $campanaId)->first()
-                    ?->pivot;
-                $historiaVisible = $pivot?->historia_visible ?? false;
+            // Campañas del personaje a las que el usuario tiene acceso
+            $compartidas = $personaje->campanas->filter(
+                fn($c) => (!$campanaId || (int) $c->id === (int) $campanaId)
+                    && $c->tieneAcceso($usuarioId),
+            );
+
+            if ($compartidas->isEmpty()) {
+                abort(403, "No tienes permiso para ver este personaje.");
             }
+
+            // El DM ve siempre la historia; el resto, solo si el dueño la
+            // ha hecho visible (historia_visible del pivote).
+            $historiaVisible = $compartidas->contains(
+                fn($c) => $c->esDM($usuarioId) || (bool) $c->pivot->historia_visible,
+            );
         }
 
         return response()->json([

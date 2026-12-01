@@ -32,6 +32,23 @@ class Campana extends Model
         return $this->belongsToMany(Personaje::class, 'personaje_campana');
     }
 
+    /** ¿Es este usuario el Dungeon Master de la campaña? */
+    public function esDM(?int $usuarioId): bool
+    {
+        return $usuarioId !== null && (int) $this->dungeon_master_id === $usuarioId;
+    }
+
+    /** ¿Es DM o jugador miembro (tabla campana_usuario) de la campaña? */
+    public function tieneAcceso(?int $usuarioId): bool
+    {
+        if ($usuarioId === null) {
+            return false;
+        }
+
+        return $this->esDM($usuarioId)
+            || $this->usuarios()->where('usuarios.id', $usuarioId)->exists();
+    }
+
     public function sesiones()
     {
         return $this->hasMany(Sesion::class);

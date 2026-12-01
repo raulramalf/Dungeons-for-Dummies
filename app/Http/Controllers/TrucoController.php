@@ -39,7 +39,7 @@ class TrucoController extends Controller
 
     public function destroy(Personaje $personaje, Truco $truco)
     {
-        if ($personaje->usuario_id !== auth()->id()) {
+        if ($personaje->usuario_id !== auth()->id() || (int) $truco->personaje_id !== (int) $personaje->id) {
             abort(403);
         }
 
