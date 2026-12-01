@@ -52,6 +52,7 @@
             "@php artisan test"
         ],
         "vercel": [
+            "@putenv SIN_HASH=1",
             "npm install --no-audit --no-fund",
             "npm run build"
         ],
