@@ -3,11 +3,33 @@
     // para que {{ }} lo escape una sola vez (si no, "D&D" saldría como "D&amp;amp;D")
     $tituloPagina = html_entity_decode(trim($__env->yieldContent('titulo')), ENT_QUOTES);
     $descripcion  = html_entity_decode(trim($__env->yieldContent('descripcion')), ENT_QUOTES) ?: null;
+
+    // Capítulo del libro: icono, frase y número romano de la sección actual
+    $capitulos = [
+        ['/',            0, 'home',   'Tu cuaderno de campaña, a un vistazo.'],
+        ['personajes*',  1, 'sword',  'Tus héroes, sus historias y sus fichas.'],
+        ['campanyas*',   2, 'scroll', 'Organiza sesiones, invita a tu grupo y lleva las notas.'],
+        ['feed*',        3, 'feed',   'Cuenta tus hazañas y charla con otros aventureros.'],
+        ['enemigos*',    4, 'skull',  'Criaturas y monstruos para tus mesas.'],
+        ['minijuego*',   5, 'dice',   'Un jefe nuevo cada día. ¿Cuánto sabes de D&D?'],
+        ['perfil*',      6, 'user',   'Tu cuenta, tu avatar y tu grimorio.'],
+        ['profile*',     6, 'user',   'Tu cuenta, tu avatar y tu grimorio.'],
+    ];
+    $romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+    $iconoPagina = trim($__env->yieldContent('icono')) ?: null;
+    $subPagina   = html_entity_decode(trim($__env->yieldContent('subtitulo')), ENT_QUOTES) ?: null;
+    $capitulo = null;
+    foreach ($capitulos as [$patron, $n, $ic, $sub]) {
+        if (request()->is($patron)) { $capitulo = $romanos[$n]; $iconoPagina ??= $ic; $subPagina ??= $sub; break; }
+    }
+    $folio = $capitulo ? '— '.$capitulo.' —' : null;
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @include('partials.grimorio-attrs')>
 <head>
     @include('partials.head', ['tituloPagina' => $tituloPagina] + ($descripcion ? ['descripcion' => $descripcion] : []))
+    {{-- Tapa cerrada hasta que js/libro.js la abra (evita el parpadeo del libro antes de la animación) --}}
+    <script>try{var d=document.documentElement;if(d.dataset.anim==='completas'&&!sessionStorage.getItem('grimorio-abierto')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('con-intro');setTimeout(function(){d.classList.remove('con-intro')},4000)}}catch(e){}</script>
 </head>
 <body>
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -15,35 +37,14 @@
     <div class="mesa">
     <div class="libro">
     <span class="cinta" aria-hidden="true"></span>
+    <span class="esquina esquina--si" aria-hidden="true"></span><span class="esquina esquina--sd" aria-hidden="true"></span>
+    <span class="esquina esquina--ii" aria-hidden="true"></span><span class="esquina esquina--id" aria-hidden="true"></span>
     @include('layouts.navigation')
 
     <div class="libro-base libro-base--izq" aria-hidden="true"></div>
     <div class="libro-base" aria-hidden="true"></div>
     <main class="main-content libro-pagina" id="contenido" tabindex="-1">
         <div class="libro-cara-frente">
-        @php
-            $metaPagina = [
-                'personajes*' => ['sword',  'Tus héroes, sus historias y sus fichas.'],
-                'campanyas*'  => ['scroll', 'Organiza sesiones, invita a tu grupo y lleva las notas.'],
-                'feed*'       => ['feed',   'Cuenta tus hazañas y charla con otros aventureros.'],
-                'enemigos*'   => ['skull',  'Criaturas y monstruos para tus mesas.'],
-                'minijuego*'  => ['dice',   'Un jefe nuevo cada día. ¿Cuánto sabes de D&D?'],
-                'perfil*'     => ['user',   'Tu cuenta, tu avatar y tu seguridad.'],
-                'profile*'    => ['user',   'Tu cuenta, tu avatar y tu seguridad.'],
-            ];
-            $iconoPagina = trim($__env->yieldContent('icono')) ?: null;
-            $subPagina   = html_entity_decode(trim($__env->yieldContent('subtitulo')), ENT_QUOTES) ?: null;
-            foreach ($metaPagina as $patron => [$ic, $sub]) {
-                if (request()->is($patron)) { $iconoPagina ??= $ic; $subPagina ??= $sub; break; }
-            }
-        @endphp
-        @php
-            $romanos = ['I','II','III','IV','V','VI','VII'];
-            $folio = null;
-            foreach (['/' => 0, 'personajes*' => 1, 'campanyas*' => 2, 'feed*' => 3, 'enemigos*' => 4, 'minijuego*' => 5, 'perfil*' => 6, 'profile*' => 6] as $pat => $i) {
-                if (request()->is($pat)) { $folio = '— '.$romanos[$i].' —'; break; }
-            }
-        @endphp
         <div class="page-header @hasSection('cabecera-oculta') page-header--oculta @endif">
             <div class="page-titulo">
                 @if ($iconoPagina)

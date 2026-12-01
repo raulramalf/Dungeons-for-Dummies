@@ -1,6 +1,6 @@
 @php($tituloPagina = $attributes->get('titulo', 'Acceso'))
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @include('partials.grimorio-attrs')>
 <head>
     @push('head')
         @vite('resources/css/pages/auth.css')

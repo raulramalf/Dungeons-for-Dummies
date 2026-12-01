@@ -4,9 +4,9 @@
    Marcapáginas en el canto. Al cambiar de sección la hoja se pasa (js/libro.js).
    ============================================================================ */
 :root {
-    --cuero: linear-gradient(160deg, #5a3519, #2e1a0c 70%);
-    --papel-der: var(--manchas), linear-gradient(90deg, #a98d56 0, #d4bf8c 26px, #e4d3a8 7%, #e2d0a2 93%, #c9b283 100%);
-    --papel-izq: var(--manchas), linear-gradient(270deg, #a98d56 0, #d4bf8c 26px, #e4d3a8 7%, #e2d0a2 93%, #c9b283 100%);
+    --cuero: linear-gradient(160deg, var(--cuero-a), var(--cuero-b) 70%);
+    --papel-der: var(--manchas), linear-gradient(90deg, var(--p-b) 0, var(--p-1) 26px, var(--p-2) 7%, var(--p-3) 93%, var(--p-4) 100%);
+    --papel-izq: var(--manchas), linear-gradient(270deg, var(--p-b) 0, var(--p-1) 26px, var(--p-2) 7%, var(--p-3) 93%, var(--p-4) 100%);
     --libro-pad: 16px;
     --mesa-pad: 22px;
 }
@@ -22,7 +22,7 @@
     min-height: calc(100dvh - var(--mesa-pad) * 2);
     padding: var(--libro-pad);
     background: var(--grano), var(--cuero);
-    border: 2px solid #b8923a;
+    border: 2px solid var(--metal);
     border-radius: 10px 16px 16px 10px;
     box-shadow:
         0 30px 80px rgba(0, 0, 0, 0.75),
@@ -52,15 +52,15 @@
 .sidebar-logo { border-bottom: 0; padding: 26px 22px 6px; margin-bottom: 4px; }
 .sidebar-logo::after { width: 80%; bottom: -6px; height: 1px; background: linear-gradient(90deg, transparent, var(--c-oro), transparent); }
 .indice-titulo {
-    margin: 22px 0 8px; text-align: center; font-family: var(--f-gotica); font-size: 1.6rem; color: #5b1a12;
+    margin: 22px 0 8px; text-align: center; font-family: var(--f-gotica); font-size: 1.6rem; color: var(--tinta-acento);
     text-shadow: 0 1px 0 rgba(255, 240, 210, 0.55);
 }
 .indice-titulo::after { content: ""; display: block; width: 90px; height: 12px; margin: 4px auto 0; background: var(--rombo) center / 12px 12px no-repeat, linear-gradient(90deg, transparent, var(--oro-linea) 35%, var(--oro-linea) 65%, transparent) center / 100% 1px no-repeat; }
 .sidebar-nav { padding: 0 22px; gap: 4px; }
 .nav-link { text-transform: none; letter-spacing: 0.6px; font-size: 0.98rem; padding: 0.55rem 0.4rem; border-radius: 3px; background: none; box-shadow: none; }
 .sidebar .nav-link .nav-puntos { flex: 1; align-self: end; margin-bottom: 0.45rem; border-bottom: 2px dotted rgba(90, 55, 20, 0.45); min-width: 10px; }
-.sidebar .nav-link .nav-num { font-family: var(--f-titulo); font-size: 0.8rem; color: #6e4e16; min-width: 2.2ch; text-align: right; }
-.sidebar .nav-link[aria-current="page"] { background: linear-gradient(90deg, rgba(140, 31, 22, 0.28), rgba(140, 31, 22, 0.03)); box-shadow: inset 0 0 0 1px var(--oro-linea); }
+.sidebar .nav-link .nav-num { font-family: var(--f-titulo); font-size: 0.8rem; color: var(--metal-osc2); min-width: 2.2ch; text-align: right; }
+.sidebar .nav-link[aria-current="page"] { background: linear-gradient(90deg, rgba(var(--ac-rgb), 0.28), rgba(var(--ac-rgb), 0.03)); box-shadow: inset 0 0 0 1px var(--oro-linea); }
 .sidebar .nav-link[aria-current="page"]::before { display: none; }
 .sidebar-footer { padding: 14px 22px 22px; border-top: 0; }
 
@@ -92,14 +92,14 @@
 .marcapaginas-lista { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 8px; padding-top: 70px; }
 .marcapagina {
     pointer-events: auto; display: grid; place-items: center; width: 48px; height: 52px; margin-left: -4px;
-    color: var(--c-oro-brillo); border-radius: 0 10px 10px 0; border: 1px solid #b8923a; border-left: 0;
-    background: var(--grano), linear-gradient(180deg, #9a2418, #5e120c);
+    color: var(--c-oro-brillo); border-radius: 0 10px 10px 0; border: 1px solid var(--metal); border-left: 0;
+    background: var(--grano), linear-gradient(180deg, var(--ac-2), var(--ac-3));
     box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     transition: transform var(--dur) var(--ease), width var(--dur) var(--ease), filter var(--dur);
 }
 .marcapagina .icon { width: 22px; height: 22px; }
 .marcapagina:hover { transform: translateX(6px); filter: brightness(1.2); }
-.marcapagina[aria-current="page"] { width: 58px; background: var(--grano), linear-gradient(180deg, #c42f20, #8c1f16); transform: translateX(4px); }
+.marcapagina[aria-current="page"] { width: 58px; background: var(--grano), linear-gradient(180deg, var(--ac-1), var(--ac-2)); transform: translateX(4px); }
 
 /* ---------- Pasar la hoja ---------- */
 .libro-pagina.pasando { animation: pasar-hoja 0.62s cubic-bezier(0.55, 0.06, 0.35, 1) forwards; z-index: 6; }
@@ -132,8 +132,8 @@
     .libro-cara-dorso { border-radius: 4px; }
     .marcapaginas { display: none; }
     .folio { margin-top: 1.6rem; }
-    .topbar { background: var(--grano), linear-gradient(180deg, #4a2b14, #2e1a0c); color: var(--t-sobre-oscuro); border-bottom: 2px solid #b8923a; }
-    .bottomnav { background: var(--grano), linear-gradient(0deg, #4a2b14, #2e1a0c); border-top: 2px solid #b8923a; }
+    .topbar { background: var(--grano), linear-gradient(180deg, var(--cuero-a), var(--cuero-b)); color: var(--t-sobre-oscuro); border-bottom: 2px solid var(--metal); }
+    .bottomnav { background: var(--grano), linear-gradient(0deg, var(--cuero-a), var(--cuero-b)); border-top: 2px solid var(--metal); }
     .tab[aria-current="page"]::before { background: var(--c-oro-brillo); box-shadow: 0 0 12px rgba(227, 194, 90, 0.6); }
     .tab { color: #cdb27c; }
     .tab[aria-current="page"] { color: var(--t-sobre-oscuro); }
@@ -149,7 +149,7 @@
 .auth-card.libro-pagina {
     background: var(--grano), var(--papel-der);
     color: var(--tinta); border: 1px solid var(--oro-linea); border-radius: 4px; backdrop-filter: none;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 10px #3c2411, 0 0 0 11px #b8923a, 0 0 0 14px rgba(0, 0, 0, 0.4), inset 0 0 0 4px #e0cd9f, inset 0 0 0 5px var(--oro-suave), inset 20px 0 30px -22px rgba(60, 35, 10, 0.55);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 10px var(--cuero-b), 0 0 0 11px var(--metal), 0 0 0 14px rgba(0, 0, 0, 0.4), inset 0 0 0 4px var(--card-marco), inset 0 0 0 5px var(--oro-suave), inset 20px 0 30px -22px rgba(60, 35, 10, 0.55);
     transform-origin: left center; backface-visibility: hidden;
 }
 
@@ -176,34 +176,34 @@
 .libro-cara-frente .ficha-wrapper {
     background: var(--grano), var(--pergamino);
     border: 1px solid var(--oro-linea); border-radius: 4px;
-    box-shadow: 0 8px 18px rgba(50, 28, 8, 0.3), inset 0 0 0 3px #e0cd9f, inset 0 0 0 4px var(--oro-suave);
+    box-shadow: 0 8px 18px rgba(50, 28, 8, 0.3), inset 0 0 0 3px var(--card-marco), inset 0 0 0 4px var(--oro-suave);
 }
 .libro-cara-frente .ficha-header { background: rgba(110, 78, 22, 0.12); border-bottom: 1px solid var(--oro-linea); }
 .ficha-avatar { border-color: var(--c-oro); box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.18), 0 0 32px rgba(179, 3, 3, 0.35); }
-.libro-cara-frente .edit-wrapper { background: var(--grano), var(--pergamino); border: 1px solid var(--oro-linea); border-radius: 4px; box-shadow: 0 8px 18px rgba(50, 28, 8, 0.3), inset 0 0 0 3px #e0cd9f, inset 0 0 0 4px var(--oro-suave); }
+.libro-cara-frente .edit-wrapper { background: var(--grano), var(--pergamino); border: 1px solid var(--oro-linea); border-radius: 4px; box-shadow: 0 8px 18px rgba(50, 28, 8, 0.3), inset 0 0 0 3px var(--card-marco), inset 0 0 0 4px var(--oro-suave); }
 .libro-cara-frente .edit-header { background: rgba(110, 78, 22, 0.12); border-bottom: 1px solid var(--oro-linea); }
 
 /* ---------- Ajustes de contraste sobre pergamino ---------- */
-.libro-cara-frente .hero-titulo { color: #3a1209; text-shadow: 0 2px 0 rgba(255, 240, 210, 0.6), 0 0 30px rgba(140, 31, 22, 0.18); }
+.libro-cara-frente .hero-titulo { color: var(--tinta-titulo); text-shadow: 0 2px 0 rgba(255, 240, 210, 0.6), 0 0 30px rgba(var(--ac-rgb), 0.18); }
 .libro-cara-frente .hero-sub { color: var(--t-secundario); text-shadow: none; }
-.libro-cara-frente .hero-eyebrow { color: #5b1a12; background: rgba(110, 78, 22, 0.12); border-color: var(--oro-linea); }
-.sidebar .nav-link[aria-current="page"], .sala-tab[aria-current="page"] { color: #4a0e08; }
+.libro-cara-frente .hero-eyebrow { color: var(--tinta-acento); background: rgba(110, 78, 22, 0.12); border-color: var(--oro-linea); }
+.sidebar .nav-link[aria-current="page"], .sala-tab[aria-current="page"] { color: var(--tinta-acento); }
 .sidebar .nav-link[aria-current="page"] .icon, .sala-tab[aria-current="page"] .icon { color: var(--c-rojo); }
 .libro-cara-frente .proxima-sesion { background: var(--grano), var(--manchas), var(--pergamino); backdrop-filter: none; border-left: 4px solid var(--c-rojo); }
 .libro-cara-frente .proxima-sesion h3, .libro-cara-frente .proxima-sesion p { color: var(--t-fuerte); }
-.libro-cara-frente .proxima-sesion-eyebrow { color: #5b1a12; }
+.libro-cara-frente .proxima-sesion-eyebrow { color: var(--tinta-acento); }
 
 /* Reto diario: la escena del jefe es una lámina oscura con texto crema */
 .rd-wrap .rd-hero, .rd-wrap .rd-hero h2 { color: var(--t-sobre-oscuro); }
 .rd-wrap .rd-hero .rd-enemigo p.desc, .rd-wrap .rd-hero .rd-vida-label { color: #d9c79b; }
 .rd-wrap .rd-hero .rd-enemigo .rd-tipo { color: #ec9c8a; }
 .rd-wrap .rd-panel { background: var(--grano), var(--pergamino); border: 1px solid var(--oro-linea); }
-.rd-wrap .rd-aciertos-n { color: #5b1a12; }
+.rd-wrap .rd-aciertos-n { color: var(--tinta-acento); }
 .rd-wrap .rd-ronda-pregunta { color: var(--t-fuerte); }
 
 /* Taberna en móvil: franja de salas en pergamino, no en cuero */
 .libro-cara-frente .salas-nav { background: rgba(110, 78, 22, 0.12); border-bottom: 1px solid var(--oro-linea); backdrop-filter: none; }
-.libro-cara-frente .sala-tab[aria-current="page"] { background: rgba(140, 31, 22, 0.18); border-color: var(--c-rojo); }
+.libro-cara-frente .sala-tab[aria-current="page"] { background: rgba(var(--ac-rgb), 0.18); border-color: var(--c-rojo); }
 
 /* ============================================================================
    REALISMO DE LIBRO: grosor de tapa y hojas, hendidura del lomo, cinta de seda,
@@ -244,7 +244,7 @@
 .libro .cinta {
     position: absolute; z-index: 5; pointer-events: none; top: -6px; left: calc(var(--libro-pad) + 300px - 8px);
     width: 16px; height: 170px;
-    background: linear-gradient(90deg, #6a140e, #b8261b 45%, #8c1f16 60%, #5e120c);
+    background: linear-gradient(90deg, var(--ac-3), var(--ac-1) 45%, var(--ac-2) 60%, var(--ac-3));
     clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 90%, 0 100%);
     filter: drop-shadow(2px 4px 3px rgba(0, 0, 0, 0.5));
 }

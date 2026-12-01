@@ -123,3 +123,36 @@
         justify-content: center;
     }
 }
+
+/* ---- Mi grimorio ---- */
+.grim-intro { margin: 0 0 1.2rem; color: var(--t-secundario); font-size: 0.92rem; }
+.grim-form { display: grid; gap: 1.2rem; }
+.grim-grupo { border: 0; padding: 0; margin: 0; min-width: 0; }
+.grim-grupo legend { padding: 0; margin-bottom: 0.5rem; font-family: var(--f-titulo); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--tinta-acento); }
+.grim-opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.grim-opcion { position: relative; cursor: pointer; }
+.grim-opcion input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.grim-caja { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0.35rem 0.8rem; border: 1px solid var(--oro-linea); border-radius: 3px; background: rgba(255, 245, 215, 0.45); font-family: var(--f-titulo); font-size: 0.82rem; color: var(--t-principal); transition: border-color var(--dur), box-shadow var(--dur), background var(--dur); }
+.grim-opcion:hover .grim-caja { background: rgba(255, 245, 215, 0.8); }
+.grim-opcion input:checked + .grim-caja { border-color: var(--c-rojo); box-shadow: 0 0 0 2px rgba(var(--ac-rgb), 0.4); background: rgba(var(--ac-rgb), 0.1); font-weight: 700; }
+.grim-opcion input:focus-visible + .grim-caja { box-shadow: var(--foco); }
+.grim-muestra { width: 20px; height: 20px; flex: none; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.35); box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4); }
+.grim-botones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+@media (max-width: 600px) { .grim-botones .btn { flex: 1 1 100%; } }
+.grim-muestra[data-muestra="cuero-marron"] { background: #5a3519; }
+.grim-muestra[data-muestra="cuero-burdeos"] { background: #5e1520; }
+.grim-muestra[data-muestra="cuero-bosque"] { background: #22402a; }
+.grim-muestra[data-muestra="cuero-noche"] { background: #1f2f52; }
+.grim-muestra[data-muestra="cuero-negro"] { background: #2a2a2d; }
+.grim-muestra[data-muestra="papel-pergamino"] { background: #e4d3a8; }
+.grim-muestra[data-muestra="papel-envejecido"] { background: #cfb479; }
+.grim-muestra[data-muestra="papel-marfil"] { background: #f1e6c6; }
+.grim-muestra[data-muestra="papel-ceniza"] { background: #d4cdb5; }
+.grim-muestra[data-muestra="metal-laton"] { background: #b8923a; }
+.grim-muestra[data-muestra="metal-oro"] { background: #d4a82a; }
+.grim-muestra[data-muestra="metal-plata"] { background: #a9aeb6; }
+.grim-muestra[data-muestra="metal-cobre"] { background: #c07a4a; }
+.grim-muestra[data-muestra="cinta-carmesi"] { background: #8c1f16; }
+.grim-muestra[data-muestra="cinta-esmeralda"] { background: #1f6b3a; }
+.grim-muestra[data-muestra="cinta-azul"] { background: #1f3f7a; }
+.grim-muestra[data-muestra="cinta-violeta"] { background: #5a2a7a; }

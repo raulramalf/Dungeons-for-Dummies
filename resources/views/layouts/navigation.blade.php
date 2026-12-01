@@ -30,6 +30,15 @@
         </a>
     </div>
 
+    @if ($capitulo ?? null)
+        <section class="capitulo" aria-hidden="true">
+            <p class="capitulo-num">Capítulo {{ $capitulo }}</p>
+            @if ($iconoPagina ?? null)<span class="capitulo-sello">@include('partials.icon', ['name' => $iconoPagina])</span>@endif
+            <p class="capitulo-titulo"><span class="capitular">{{ \Illuminate\Support\Str::substr($tituloPagina, 0, 1) }}</span>{{ \Illuminate\Support\Str::substr($tituloPagina, 1) }}</p>
+            @if ($subPagina ?? null)<p class="capitulo-sub">{{ $subPagina }}</p>@endif
+            <span class="capitulo-orn"></span>
+        </section>
+    @endif
     <p class="indice-titulo">Índice</p>
     <nav class="sidebar-nav" aria-label="Principal">
         @foreach ($nav as $i => $item)

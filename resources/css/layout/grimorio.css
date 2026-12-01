@@ -1,0 +1,270 @@
+/* ============================================================================
+   GRIMORIO PERSONALIZABLE + capítulo, esquinas, desgaste, apertura y sonido.
+   El usuario elige en Perfil → «Mi grimorio». Las elecciones llegan como atributos
+   data-* del <html> (cuero, papel, metal, cinta, titulos, anim, sonido, emblema).
+   ============================================================================ */
+:root {
+    --cuero-a: #5a3519;
+    --cuero-b: #2e1a0c;
+    --p-b: #a98d56;
+    --p-1: #d4bf8c;
+    --p-2: #e4d3a8;
+    --p-3: #e2d0a2;
+    --p-4: #c9b283;
+    --card-1: #e8d8ae;
+    --card-2: #dfcb9a;
+    --card-3: #d6c08a;
+    --card-marco: #e0cd9f;
+    --metal: #b8923a;
+    --metal-osc: #8a6a1f;
+    --metal-osc2: #6e4e16;
+    --c-oro-brillo: #e3c25a;
+    --oro-linea: rgba(110, 78, 22, 0.5);
+    --oro-suave: rgba(110, 78, 22, 0.22);
+    --rombo: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M7 0l7 7-7 7-7-7z' fill='%238a6a1f'/><path d='M7 3.5L10.5 7 7 10.5 3.5 7z' fill='%23e3d2a6'/></svg>");
+    --ac-1: #b8261b;
+    --ac-2: #8c1f16;
+    --ac-3: #5e120c;
+    --ac-rgb: 140, 31, 22;
+    --tinta-acento: #5b1a12;
+    --tinta-titulo: #3a1209;
+    --c-rojo: #8c1f16;
+    --c-rojo-osc: #5e120c;
+    --c-rojo-claro: #8c1f16;
+    --cuero: linear-gradient(160deg, var(--cuero-a), var(--cuero-b) 70%);
+}
+html[data-cuero="marron"] {
+    --cuero-a: #5a3519;
+    --cuero-b: #2e1a0c;
+}
+html[data-cuero="burdeos"] {
+    --cuero-a: #5e1520;
+    --cuero-b: #2c0a10;
+}
+html[data-cuero="bosque"] {
+    --cuero-a: #22402a;
+    --cuero-b: #0f2016;
+}
+html[data-cuero="noche"] {
+    --cuero-a: #1f2f52;
+    --cuero-b: #0d1528;
+}
+html[data-cuero="negro"] {
+    --cuero-a: #2a2a2d;
+    --cuero-b: #0c0c0e;
+}
+html[data-papel="pergamino"] {
+    --p-b: #a98d56;
+    --p-1: #d4bf8c;
+    --p-2: #e4d3a8;
+    --p-3: #e2d0a2;
+    --p-4: #c9b283;
+    --card-1: #e8d8ae;
+    --card-2: #dfcb9a;
+    --card-3: #d6c08a;
+    --card-marco: #e0cd9f;
+    --c-superficie: #dfcb9a;
+    --c-superficie-2: #d6c08a;
+}
+html[data-papel="envejecido"] {
+    --p-b: #8f7340;
+    --p-1: #c3a870;
+    --p-2: #d3b97f;
+    --p-3: #cfb479;
+    --p-4: #b69a62;
+    --card-1: #dcc78f;
+    --card-2: #d1ba7e;
+    --card-3: #c6ad6f;
+    --card-marco: #d0b97d;
+    --c-superficie: #d1ba7e;
+    --c-superficie-2: #c6ad6f;
+}
+html[data-papel="marfil"] {
+    --p-b: #bda877;
+    --p-1: #e6d7ae;
+    --p-2: #f1e6c6;
+    --p-3: #efe3bd;
+    --p-4: #d9c997;
+    --card-1: #f4ead0;
+    --card-2: #ecdfb8;
+    --card-3: #e3d4a5;
+    --card-marco: #ece0bd;
+    --c-superficie: #ecdfb8;
+    --c-superficie-2: #e3d4a5;
+}
+html[data-papel="ceniza"] {
+    --p-b: #9a9078;
+    --p-1: #c9c1a9;
+    --p-2: #d8d2bd;
+    --p-3: #d4cdb5;
+    --p-4: #b9b19a;
+    --card-1: #dfd9c4;
+    --card-2: #d4cdb5;
+    --card-3: #c9c1a8;
+    --card-marco: #d3ccb6;
+    --c-superficie: #d4cdb5;
+    --c-superficie-2: #c9c1a8;
+}
+html[data-metal="laton"] {
+    --metal: #b8923a;
+    --metal-osc: #8a6a1f;
+    --metal-osc2: #6e4e16;
+    --c-oro-brillo: #e3c25a;
+    --oro-linea: rgba(110, 78, 22, 0.5);
+    --oro-suave: rgba(110, 78, 22, 0.22);
+    --rombo: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M7 0l7 7-7 7-7-7z' fill='%238a6a1f'/><path d='M7 3.5L10.5 7 7 10.5 3.5 7z' fill='%23e3d2a6'/></svg>");
+}
+html[data-metal="oro"] {
+    --metal: #d4a82a;
+    --metal-osc: #a47a10;
+    --metal-osc2: #7d5c08;
+    --c-oro-brillo: #f5d36b;
+    --oro-linea: rgba(150, 110, 15, 0.5);
+    --oro-suave: rgba(150, 110, 15, 0.22);
+    --rombo: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M7 0l7 7-7 7-7-7z' fill='%23a47a10'/><path d='M7 3.5L10.5 7 7 10.5 3.5 7z' fill='%23e3d2a6'/></svg>");
+}
+html[data-metal="plata"] {
+    --metal: #a9aeb6;
+    --metal-osc: #6f757f;
+    --metal-osc2: #50555e;
+    --c-oro-brillo: #e4e8ee;
+    --oro-linea: rgba(90, 96, 108, 0.5);
+    --oro-suave: rgba(90, 96, 108, 0.22);
+    --rombo: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M7 0l7 7-7 7-7-7z' fill='%236f757f'/><path d='M7 3.5L10.5 7 7 10.5 3.5 7z' fill='%23e3d2a6'/></svg>");
+}
+html[data-metal="cobre"] {
+    --metal: #c07a4a;
+    --metal-osc: #8f4f27;
+    --metal-osc2: #6a3718;
+    --c-oro-brillo: #f0a878;
+    --oro-linea: rgba(130, 70, 35, 0.5);
+    --oro-suave: rgba(130, 70, 35, 0.22);
+    --rombo: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M7 0l7 7-7 7-7-7z' fill='%238f4f27'/><path d='M7 3.5L10.5 7 7 10.5 3.5 7z' fill='%23e3d2a6'/></svg>");
+}
+html[data-cinta="carmesi"] {
+    --ac-1: #b8261b;
+    --ac-2: #8c1f16;
+    --ac-3: #5e120c;
+    --ac-rgb: 140, 31, 22;
+    --tinta-acento: #5b1a12;
+    --tinta-titulo: #3a1209;
+    --c-rojo: #8c1f16;
+    --c-rojo-osc: #5e120c;
+    --c-rojo-claro: #8c1f16;
+}
+html[data-cinta="esmeralda"] {
+    --ac-1: #2f8a52;
+    --ac-2: #1f6b3a;
+    --ac-3: #123f22;
+    --ac-rgb: 31, 107, 58;
+    --tinta-acento: #12401f;
+    --tinta-titulo: #0d2a15;
+    --c-rojo: #1f6b3a;
+    --c-rojo-osc: #123f22;
+    --c-rojo-claro: #1f6b3a;
+}
+html[data-cinta="azul"] {
+    --ac-1: #2f5fb8;
+    --ac-2: #1f3f7a;
+    --ac-3: #122550;
+    --ac-rgb: 31, 63, 122;
+    --tinta-acento: #12285a;
+    --tinta-titulo: #0b1a3a;
+    --c-rojo: #1f3f7a;
+    --c-rojo-osc: #122550;
+    --c-rojo-claro: #1f3f7a;
+}
+html[data-cinta="violeta"] {
+    --ac-1: #8a3fb8;
+    --ac-2: #5a2a7a;
+    --ac-3: #351548;
+    --ac-rgb: 90, 42, 122;
+    --tinta-acento: #3a1a52;
+    --tinta-titulo: #260f38;
+    --c-rojo: #5a2a7a;
+    --c-rojo-osc: #351548;
+    --c-rojo-claro: #5a2a7a;
+}
+html[data-titulos="clasica"] { --f-gotica: var(--f-titulo); }
+html[data-titulos="clasica"] .page-header h1, html[data-titulos="clasica"] .capitulo-titulo { letter-spacing: 1.5px; }
+
+/* ---------- Capítulo: la página izquierda es la portada de cada sección ---------- */
+@media (min-width: 1025px) {
+    /* el título visible vive en el capítulo; el <h1> se conserva para lectores de pantalla */
+    .page-header { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+}
+.sidebar-logo { padding: 18px 22px 4px; margin-bottom: 0; }
+.sidebar-logo .logo-mark { width: 34px; height: 34px; }
+.sidebar-logo .marca { font-size: 1.35rem; }
+.capitulo { text-align: center; padding: 8px 26px 2px; }
+.capitulo-num { font-family: var(--f-titulo); font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--metal-osc); }
+.capitulo-sello {
+    width: 62px; height: 62px; margin: 10px auto 8px; display: grid; place-items: center; border-radius: 50%;
+    color: var(--c-oro-brillo); background: var(--lacre); border: 2px solid var(--metal);
+    box-shadow: 0 0 0 3px var(--oro-suave), 0 6px 12px rgba(40, 20, 5, 0.45), inset 0 2px 3px rgba(255, 235, 200, 0.35), inset 0 -4px 7px rgba(0, 0, 0, 0.35);
+}
+.capitulo-sello .icon { display: block; margin: 0; width: 28px; height: 28px; vertical-align: 0; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6)); }
+.capitulo-titulo { font-family: var(--f-gotica); font-size: 1.85rem; line-height: 1.05; color: var(--tinta-titulo); text-shadow: 0 1px 0 rgba(255, 240, 210, 0.5); overflow-wrap: anywhere; }
+.capitular { font-size: 1.45em; line-height: 0.8; color: var(--tinta-acento); }
+.capitulo-sub { margin-top: 0.45rem; font-family: var(--f-titulo); font-style: italic; font-size: 0.8rem; line-height: 1.4; color: var(--t-secundario); }
+.capitulo-orn { display: block; width: 100px; height: 12px; margin: 10px auto 0; background: var(--rombo) center / 12px 12px no-repeat, linear-gradient(90deg, transparent, var(--oro-linea) 35%, var(--oro-linea) 65%, transparent) center / 100% 1px no-repeat; }
+.indice-titulo { margin: 12px 0 2px; font-size: 1.15rem; }
+.indice-titulo::after { display: none; }
+.sidebar-nav { padding: 0 22px; gap: 1px; }
+.sidebar .nav-link { min-height: 34px; padding: 0.3rem 0.4rem; font-size: 0.86rem; }
+.sidebar .nav-link .icon { width: 1em; height: 1em; }
+.sidebar-footer { padding: 8px 22px 18px; }
+@media (max-height: 820px) { .capitulo-sub { display: none; } .capitulo-sello { width: 50px; height: 50px; margin: 6px auto 4px; } .capitulo-titulo { font-size: 1.55rem; } }
+@media (max-height: 700px) { .capitulo-sello, .indice-titulo { display: none; } }
+html[data-emblema="no"] .sidebar::before { display: none; }
+
+/* ---------- Esquinas de latón de la tapa ---------- */
+.esquina { position: absolute; z-index: 3; width: 54px; height: 54px; pointer-events: none; filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.5)); }
+.esquina::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, var(--c-oro-brillo), var(--metal) 40%, var(--metal-osc)); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.esquina::after { content: ""; position: absolute; left: 9px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6d0, var(--metal-osc)); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.esquina--si { top: -3px; left: -3px; }
+.esquina--sd { top: -3px; right: -3px; transform: scaleX(-1); }
+.esquina--ii { bottom: -3px; left: -3px; transform: scaleY(-1); }
+.esquina--id { bottom: -3px; right: -3px; transform: scale(-1, -1); }
+
+/* ---------- Desgaste: bordes quemados, manchas de humedad y puntos de moho ---------- */
+:root {
+    --moho: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .2  0 0 0 0 .06  0 0 0 .9 -.46'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+}
+.libro-cara-frente, .sidebar, .libro-base, .libro-base--izq { background-blend-mode: normal; }
+.libro-cara-frente {
+    background: var(--moho), var(--grano), var(--papel-der);
+    box-shadow: inset 30px 0 34px -26px rgba(60, 35, 10, 0.55), inset 0 0 90px rgba(110, 70, 20, 0.38), 3px 0 0 -1px #cdb888, 6px 0 0 -2px #a89066, 9px 0 0 -3px #7c6540;
+}
+.sidebar { background: var(--moho), var(--grano), var(--papel-izq); box-shadow: inset -30px 0 34px -26px rgba(60, 35, 10, 0.55), inset 0 0 90px rgba(110, 70, 20, 0.38), -2px 0 0 0 #d6c496, -4px 0 0 0 #b9a577, -6px 0 0 0 #9c8860, 0 3px 0 -1px #cdb888, 0 6px 0 -2px #a89066; }
+
+/* ---------- Apertura del libro (primera visita de la sesión) ---------- */
+html.con-intro body::before { content: ""; position: fixed; inset: 0; z-index: 2999; background: radial-gradient(900px 600px at 50% 45%, #3a2112, #130a04); }
+.libro-intro { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; background: radial-gradient(900px 600px at 50% 45%, #3a2112, #130a04); perspective: 2200px; animation: intro-fondo 2.5s ease forwards; cursor: pointer; }
+.intro-tapa {
+    position: relative; width: min(78vw, 560px); height: min(72vh, 700px); transform-origin: left center; border-radius: 10px 16px 16px 10px;
+    background: var(--cuero-piel), var(--grano), linear-gradient(160deg, var(--cuero-a), var(--cuero-b) 70%);
+    border: 3px solid var(--metal); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), inset 0 0 70px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(0, 0, 0, 0.35);
+    display: grid; place-items: center; text-align: center; animation: intro-abrir 1.5s cubic-bezier(0.55, 0.06, 0.3, 1) 0.9s forwards;
+    backface-visibility: hidden;
+}
+.intro-tapa::before { content: ""; position: absolute; inset: 14px; border: 2px double var(--metal); border-radius: 6px 12px 12px 6px; opacity: 0.8; }
+.intro-marco { position: relative; padding: 0 1.5rem; }
+.intro-emblema { display: block; width: 120px; height: 120px; margin: 0 auto 18px; background: var(--emblema) center / contain no-repeat; filter: sepia(1) saturate(3) brightness(1.5); opacity: 0.9; }
+.intro-titulo { font-family: var(--f-gotica); font-size: clamp(2.2rem, 7vw, 3.4rem); color: var(--c-oro-brillo); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 0 0 22px rgba(227, 194, 90, 0.35); line-height: 1; }
+.intro-sub { margin-top: 0.4rem; font-family: var(--f-titulo); letter-spacing: 6px; text-transform: uppercase; font-size: 0.8rem; color: var(--metal); }
+@keyframes intro-abrir { from { transform: rotateY(0); } to { transform: rotateY(-172deg); } }
+@keyframes intro-fondo { 0%, 55% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+
+/* ---------- Animaciones según preferencia ---------- */
+html[data-anim="ninguna"] .libro-pagina.pasando { animation: none; }
+html[data-anim="ninguna"] .libro-pagina.entrando .libro-cara-frente > * { animation: none; }
+html[data-anim="suaves"] .libro-pagina.pasando { animation: pasar-suave 0.28s ease forwards; }
+html[data-anim="suaves"] .libro-pagina.pasando::after { display: none; }
+@keyframes pasar-suave { to { opacity: 0; transform: translateX(-14px); } }
+
+/* Hoja al girar: reverso con textura y borde de página, y brillo en el pliegue */
+.libro-cara-dorso { background: var(--moho), var(--grano), var(--papel-izq); box-shadow: inset 0 0 90px rgba(110, 70, 20, 0.4); }
+
+@media (max-width: 1024px) { .esquina { width: 34px; height: 34px; } .esquina::after { left: 6px; top: 6px; width: 4px; height: 4px; } .libro-intro .intro-tapa { width: 84vw; } }
+@media (prefers-reduced-motion: reduce) { .libro-intro { display: none; } html.con-intro body::before { display: none; } }

@@ -75,4 +75,38 @@ class PerfilTest extends TestCase
             ])
             ->assertSessionHasErrors('current_password');
     }
+
+    public function test_se_guarda_la_personalizacion_del_grimorio(): void
+    {
+        $usuario = Usuario::factory()->create();
+
+        $this->actingAs($usuario)->patch('/perfil/grimorio', [
+            'cuero' => 'burdeos', 'papel' => 'envejecido', 'metal' => 'plata', 'cinta' => 'azul',
+            'titulos' => 'clasica', 'anim' => 'suaves', 'sonido' => 'si', 'emblema' => 'no',
+        ])->assertRedirect('/perfil#mi-grimorio');
+
+        $this->assertSame('burdeos', $usuario->fresh()->grimorio['cuero']);
+        $this->actingAs($usuario)->get('/perfil')->assertSee('data-cuero="burdeos"', false);
+    }
+
+    public function test_el_grimorio_rechaza_valores_que_no_estan_en_la_lista(): void
+    {
+        $usuario = Usuario::factory()->create();
+
+        $this->actingAs($usuario)->patch('/perfil/grimorio', [
+            'cuero' => '"><script>alert(1)</script>', 'papel' => 'pergamino', 'metal' => 'laton', 'cinta' => 'carmesi',
+            'titulos' => 'gotica', 'anim' => 'completas', 'sonido' => 'no', 'emblema' => 'si',
+        ])->assertSessionHasErrors('cuero');
+
+        $this->assertNull($usuario->fresh()->grimorio);
+    }
+
+    public function test_sin_personalizar_se_usan_los_valores_por_defecto(): void
+    {
+        $usuario = Usuario::factory()->create();
+
+        $this->actingAs($usuario)->get('/perfil')
+            ->assertSee('data-cuero="marron"', false)
+            ->assertSee('data-papel="pergamino"', false);
+    }
 }
