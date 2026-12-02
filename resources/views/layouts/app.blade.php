@@ -62,8 +62,10 @@
 
         @yield('contenido')
 
-        <footer class="folio" aria-hidden="true"><span>{{ $folio ?? '' }}</span></footer>
         </div>
+        <span class="hoja-marco" aria-hidden="true"></span>
+        <span class="hoja-esquina" aria-hidden="true"></span>
+        <footer class="folio" aria-hidden="true">{{ $folio ?? '' }}</footer>
         <div class="libro-cara-dorso" aria-hidden="true"></div>
     </main>
     </div>
