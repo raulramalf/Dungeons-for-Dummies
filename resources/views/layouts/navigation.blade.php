@@ -4,7 +4,7 @@
      * (escritorio), la barra inferior y la hoja "Más" (móvil).
      */
     $nav = [
-        ['url' => url('/'),           'icono' => 'home',   'texto' => 'Inicio',      'activo' => request()->is('/')],
+        ['url' => url('/inicio'),     'icono' => 'home',   'texto' => 'Inicio',      'activo' => request()->is('inicio*')],
         ['url' => url('/personajes'), 'icono' => 'sword',  'texto' => 'Personajes',  'activo' => request()->is('personajes*')],
         ['url' => url('/campanyas'),  'icono' => 'scroll', 'texto' => 'Campañas',    'activo' => request()->is('campanyas*')],
         ['url' => url('/feed'),       'icono' => 'feed',   'texto' => 'Taberna',     'activo' => request()->is('feed*')],
@@ -52,6 +52,7 @@
     </nav>
 
     <div class="sidebar-footer">
+        <a href="{{ url('/') }}" class="cerrar-libro">@include('partials.icon', ['name' => 'book']) Cerrar el grimorio</a>
         @auth
             <div class="sidebar-usuario">
                 <a href="{{ url('/perfil') }}" class="sidebar-usuario-info" aria-label="Mi perfil">
@@ -115,7 +116,7 @@
             <span>Más</span>
         </button>
     @else
-        <a href="{{ $nav[0]['url'] }}" class="tab" @if ($nav[0]['activo']) aria-current="page" @endif>
+        <a href="{{ url('/') }}" class="tab">
             @include('partials.icon', ['name' => 'home'])
             <span>Inicio</span>
         </a>

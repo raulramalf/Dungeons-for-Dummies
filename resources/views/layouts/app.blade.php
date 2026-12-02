@@ -6,7 +6,7 @@
 
     // Capítulo del libro: icono, frase y número romano de la sección actual
     $capitulos = [
-        ['/',            0, 'home',   'Tu cuaderno de campaña, a un vistazo.'],
+        ['inicio*',      0, 'home',   'Tu cuaderno de campaña, a un vistazo.'],
         ['personajes*',  1, 'sword',  'Tus héroes, sus historias y sus fichas.'],
         ['campanyas*',   2, 'scroll', 'Organiza sesiones, invita a tu grupo y lleva las notas.'],
         ['feed*',        3, 'feed',   'Cuenta tus hazañas y charla con otros aventureros.'],
@@ -19,19 +19,25 @@
     $iconoPagina = trim($__env->yieldContent('icono')) ?: null;
     $subPagina   = html_entity_decode(trim($__env->yieldContent('subtitulo')), ENT_QUOTES) ?: null;
     $capitulo = null;
+    $capN = null;
     foreach ($capitulos as [$patron, $n, $ic, $sub]) {
-        if (request()->is($patron)) { $capitulo = $romanos[$n]; $iconoPagina ??= $ic; $subPagina ??= $sub; break; }
+        if (request()->is($patron)) { $capN = $n; $capitulo = $romanos[$n]; $iconoPagina ??= $ic; $subPagina ??= $sub; break; }
     }
     $folio = $capitulo ? '— '.$capitulo.' —' : null;
+
+    // Esquinas de la hoja: capítulo anterior (o cerrar el libro) y siguiente
+    $urlsCap = ['/inicio', '/personajes', '/campanyas', '/feed', '/enemigos', '/minijuego', '/perfil'];
+    $nomCap  = ['Inicio', 'Personajes', 'Campañas', 'Taberna', 'Bestiario', 'Reto Diario', 'Perfil'];
+    $cAtras  = $capN === null ? null : ($capN === 0 ? ['url' => url('/'), 'txt' => 'Cerrar el grimorio'] : ['url' => url($urlsCap[$capN - 1]), 'txt' => 'Capítulo anterior: '.$nomCap[$capN - 1]]);
+    $cSig    = ($capN === null || $capN >= 6) ? null : ['url' => url($urlsCap[$capN + 1]), 'txt' => 'Capítulo siguiente: '.$nomCap[$capN + 1]];
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @include('partials.grimorio-attrs')>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-capitulo="{{ $capN ?? '' }}" @include('partials.grimorio-attrs')>
 <head>
     @include('partials.head', ['tituloPagina' => $tituloPagina] + ($descripcion ? ['descripcion' => $descripcion] : []))
-    {{-- Tapa cerrada hasta que js/libro.js la abra (evita el parpadeo del libro antes de la animación) --}}
-    <script>try{var d=document.documentElement;if(d.dataset.anim==='completas'&&(!sessionStorage.getItem('grimorio-abierto')||/[?&]apertura/.test(location.search))){d.classList.add('con-intro');setTimeout(function(){d.classList.remove('con-intro')},4000)}}catch(e){}</script>
 </head>
 <body>
+    @include('partials.defs')
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
     <div class="mesa">
@@ -40,6 +46,9 @@
     <span class="esquina esquina--si" aria-hidden="true"></span><span class="esquina esquina--sd" aria-hidden="true"></span>
     <span class="esquina esquina--ii" aria-hidden="true"></span><span class="esquina esquina--id" aria-hidden="true"></span>
     @include('layouts.navigation')
+    @if ($cAtras)
+        <a href="{{ $cAtras['url'] }}" class="hoja-esquina hoja-esquina--atras" title="{{ $cAtras['txt'] }}" aria-label="{{ $cAtras['txt'] }}" data-giro-atras></a>
+    @endif
 
     <div class="libro-base libro-base--izq" aria-hidden="true"></div>
     <div class="libro-base" aria-hidden="true"></div>
@@ -64,7 +73,7 @@
 
         </div>
         <span class="hoja-marco" aria-hidden="true"></span>
-        <span class="hoja-esquina" aria-hidden="true"></span>
+        @if ($cSig)<a href="{{ $cSig['url'] }}" class="hoja-esquina" title="{{ $cSig['txt'] }}" aria-label="{{ $cSig['txt'] }}"></a>@endif
         <footer class="folio" aria-hidden="true">{{ $folio ?? '' }}</footer>
         <div class="libro-cara-dorso" aria-hidden="true"></div>
     </main>

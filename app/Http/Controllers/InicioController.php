@@ -9,6 +9,12 @@ use App\Models\Sesion;
 
 class InicioController extends Controller
 {
+    /** Cubierta cerrada del grimorio: lleva al capítulo I (o al acceso si no hay sesión). */
+    public function portada()
+    {
+        return view('portada');
+    }
+
    public function index()
     {
         // Tu próxima sesión (como DM o como jugador) — una sola, destacada aparte

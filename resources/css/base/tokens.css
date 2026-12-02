@@ -51,9 +51,7 @@
     /* Tipografía */
     --f-titulo: "Cinzel Variable", "Cinzel", Georgia, serif;
     --f-gotica: "UnifrakturCook", "Cinzel Variable", Georgia, serif;
-    --f-cuerpo:
-        "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI",
-        Roboto, sans-serif;
+    --f-cuerpo: "EB Garamond Variable", "EB Garamond", Georgia, "Times New Roman", serif;
 
     /* Sombras */
     --sombra-sm: 0 2px 8px rgba(40, 20, 5, 0.3);

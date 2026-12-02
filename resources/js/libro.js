@@ -90,42 +90,19 @@ addEventListener("pageshow", (e) => {
     }
 });
 
-/* ---------- Apertura de la tapa (una vez por sesión, solo con animaciones completas) ---------- */
-function abrirLibro() {
-    raiz.classList.remove("con-intro");
-    // Solo cuenta como «abierto» si hay libro en pantalla (el login no lo tiene)
-    if (modo() !== "completas" || !document.querySelector(".libro")) return;
-    try { sessionStorage.setItem("grimorio-abierto", "1"); } catch { /* modo privado */ }
+/* ---------- Portada ↔ libro abierto ---------- */
+// La dirección del giro (data-giro: "atras" | "cierra") la fija el guion en línea de partials/head.blade.php
+const giro = raiz.dataset.giro || "";
 
-    const intro = document.createElement("div");
-    intro.className = "libro-intro";
-    intro.setAttribute("aria-hidden", "true");
-    intro.innerHTML =
-        '<div class="intro-tapa"><div class="intro-marco"><span class="intro-emblema"></span>' +
-        '<p class="intro-titulo">Dungeons</p><p class="intro-sub">for Dummies</p></div></div>';
-    const quitar = () => intro.remove();
-    intro.addEventListener("click", quitar);
-    intro.addEventListener("animationend", (e) => { if (e.animationName === "intro-fondo") quitar(); });
-    document.body.append(intro);
-    setTimeout(sonidoPapel, 1000);
-    setTimeout(quitar, 3200); // red de seguridad
-}
-
-// ?apertura=1 (botón del Perfil) repite la animación aunque ya se haya visto en esta sesión
-const forzar = new URLSearchParams(location.search).has("apertura");
-let yaAbierto = false;
-try { yaAbierto = !forzar && !!sessionStorage.getItem("grimorio-abierto"); } catch { /* sin sessionStorage */ }
-
-if (raiz.classList.contains("con-intro") || (!yaAbierto && modo() === "completas")) {
-    if (yaAbierto) raiz.classList.remove("con-intro");
-    else abrirLibro();
-}
-
-// Si la transición de hoja se aborta (p. ej. al redimensionar a mitad), no es un error: se ignora
-for (const evento of ["pagereveal", "pageswap"]) {
-    addEventListener(evento, (e) => {
-        const t = e.viewTransition;
-        if (!t) return;
-        for (const promesa of [t.ready, t.finished, t.updateCallbackDone]) promesa?.catch(() => {});
-    });
-}
+// Sin View Transitions: la tapa se abre/cierra con una animación de clases
+document.addEventListener("click", (e) => {
+    const abre = e.target.closest?.("[data-abre]");
+    if (!abre || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    sonidoPapel();
+    const tapa = document.querySelector(".tapa");
+    if (nativo || !tapa || modo() === "ninguna") return;
+    e.preventDefault();
+    tapa.classList.add("abriendo");
+    setTimeout(() => { location.href = abre.href; }, 950);
+});
+if (!nativo && giro === "cierra" && modo() !== "ninguna") document.querySelector(".tapa")?.classList.add("cerrando");
