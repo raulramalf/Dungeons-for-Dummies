@@ -6,8 +6,10 @@
    ============================================================================ */
 const raiz = document.documentElement;
 const pagina = () => document.querySelector(".libro-pagina");
-const reducir = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const modo = () => (reducir() ? "ninguna" : raiz.dataset.anim || "completas");
+// Manda la opción «Animaciones» del grimorio del usuario (en Perfil puede dejarlas en «ninguna»)
+const modo = () => raiz.dataset.anim || "completas";
+// Chrome/Edge/Safari recientes pasan la hoja solos (View Transitions entre páginas): ahí no hay que interceptar
+const nativo = "PageSwapEvent" in window && CSS.supports("view-transition-name: hoja");
 const DURACION = { completas: 560, suaves: 260, ninguna: 0 };
 
 /* ---------- Sonido: un «frufrú» de papel sintetizado (sin archivos de audio) ---------- */
@@ -60,6 +62,8 @@ document.addEventListener("click", (e) => {
     const m = modo();
     if (!a || !hoja || pasando || m === "ninguna" || !esEnlaceInterno(a, e)) return;
 
+    if (nativo) { sonidoPapel(); return; } // la transición de hoja la hace el navegador
+
     e.preventDefault();
     pasando = true;
     sonidoPapel();
@@ -80,7 +84,7 @@ addEventListener("pageshow", (e) => {
     pasando = false;
     hoja.classList.remove("pasando");
     hoja.style.transformOrigin = "";
-    if (!e.persisted && modo() !== "ninguna") {
+    if (!nativo && !e.persisted && modo() !== "ninguna") {
         hoja.classList.add("entrando");
         setTimeout(() => hoja.classList.remove("entrando"), 700);
     }
@@ -107,10 +111,21 @@ function abrirLibro() {
     setTimeout(quitar, 3200); // red de seguridad
 }
 
+// ?apertura=1 (botón del Perfil) repite la animación aunque ya se haya visto en esta sesión
+const forzar = new URLSearchParams(location.search).has("apertura");
 let yaAbierto = false;
-try { yaAbierto = !!sessionStorage.getItem("grimorio-abierto"); } catch { /* sin sessionStorage */ }
+try { yaAbierto = !forzar && !!sessionStorage.getItem("grimorio-abierto"); } catch { /* sin sessionStorage */ }
 
 if (raiz.classList.contains("con-intro") || (!yaAbierto && modo() === "completas")) {
-    if (yaAbierto || reducir()) raiz.classList.remove("con-intro");
+    if (yaAbierto) raiz.classList.remove("con-intro");
     else abrirLibro();
+}
+
+// Si la transición de hoja se aborta (p. ej. al redimensionar a mitad), no es un error: se ignora
+for (const evento of ["pagereveal", "pageswap"]) {
+    addEventListener(evento, (e) => {
+        const t = e.viewTransition;
+        if (!t) return;
+        for (const promesa of [t.ready, t.finished, t.updateCallbackDone]) promesa?.catch(() => {});
+    });
 }

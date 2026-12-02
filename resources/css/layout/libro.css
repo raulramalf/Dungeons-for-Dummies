@@ -153,10 +153,6 @@
     transform-origin: left center; backface-visibility: hidden;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .libro-pagina.pasando { animation: none; opacity: 0; transition: opacity 0.15s; }
-    .libro-pagina.entrando .libro-cara-frente > * { animation: none; }
-}
 
 .libro-base--izq { grid-column: 1; border-radius: 4px 0 0 4px; z-index: 0; box-shadow: inset -30px 0 34px -26px rgba(60, 35, 10, 0.55), 0 3px 0 -1px #cdb888, 0 6px 0 -2px #a89066; }
 @media (max-width: 1024px) { .libro-base--izq { display: none; } }

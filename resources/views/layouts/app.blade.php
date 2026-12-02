@@ -29,7 +29,7 @@
 <head>
     @include('partials.head', ['tituloPagina' => $tituloPagina] + ($descripcion ? ['descripcion' => $descripcion] : []))
     {{-- Tapa cerrada hasta que js/libro.js la abra (evita el parpadeo del libro antes de la animación) --}}
-    <script>try{var d=document.documentElement;if(d.dataset.anim==='completas'&&!sessionStorage.getItem('grimorio-abierto')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('con-intro');setTimeout(function(){d.classList.remove('con-intro')},4000)}}catch(e){}</script>
+    <script>try{var d=document.documentElement;if(d.dataset.anim==='completas'&&(!sessionStorage.getItem('grimorio-abierto')||/[?&]apertura/.test(location.search))){d.classList.add('con-intro');setTimeout(function(){d.classList.remove('con-intro')},4000)}}catch(e){}</script>
 </head>
 <body>
     <a href="#contenido" class="skip-link">Saltar al contenido</a>

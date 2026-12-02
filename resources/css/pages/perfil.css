@@ -156,3 +156,4 @@
 .grim-muestra[data-muestra="cinta-esmeralda"] { background: #1f6b3a; }
 .grim-muestra[data-muestra="cinta-azul"] { background: #1f3f7a; }
 .grim-muestra[data-muestra="cinta-violeta"] { background: #5a2a7a; }
+.grim-aviso { margin: 0; padding: 0.6rem 0.8rem; font-size: 0.85rem; color: var(--t-secundario); border: 1px dashed var(--oro-linea); border-radius: 3px; }

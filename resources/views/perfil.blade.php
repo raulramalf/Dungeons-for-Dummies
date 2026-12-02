@@ -90,9 +90,12 @@
                 </fieldset>
             @endforeach
 
+            <p class="grim-aviso" data-aviso-movimiento hidden>Tu sistema tiene activado «reducir movimiento». Aun así, las animaciones del libro se muestran según lo que elijas aquí; ponlas en «Ninguna» o «Suaves» si te marean.</p>
+
             <div class="grim-botones">
                 <button type="submit" class="btn btn-primario">Guardar mi grimorio</button>
                 <button type="button" class="btn btn-secundario" data-grimorio-restablecer>Restablecer</button>
+                <a href="{{ url('/?apertura=1') }}" class="btn btn-secundario" data-sin-hoja>Ver la apertura del libro</a>
             </div>
         </form>
     </section>

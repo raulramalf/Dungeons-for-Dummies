@@ -267,4 +267,3 @@ html[data-anim="suaves"] .libro-pagina.pasando::after { display: none; }
 .libro-cara-dorso { background: var(--moho), var(--grano), var(--papel-izq); box-shadow: inset 0 0 90px rgba(110, 70, 20, 0.4); }
 
 @media (max-width: 1024px) { .esquina { width: 34px; height: 34px; } .esquina::after { left: 6px; top: 6px; width: 4px; height: 4px; } .libro-intro .intro-tapa { width: 84vw; } }
-@media (prefers-reduced-motion: reduce) { .libro-intro { display: none; } html.con-intro body::before { display: none; } }

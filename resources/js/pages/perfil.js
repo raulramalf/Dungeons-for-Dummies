@@ -18,3 +18,8 @@ if (form) {
         });
     });
 }
+
+// Aviso si el sistema pide reducir movimiento (el libro anima igualmente según la opción elegida)
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelector("[data-aviso-movimiento]")?.removeAttribute("hidden");
+}
