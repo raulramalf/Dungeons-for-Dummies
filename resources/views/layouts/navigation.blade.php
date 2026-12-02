@@ -20,6 +20,7 @@
 
 {{-- ======================= BARRA LATERAL (escritorio) ======================= --}}
 <aside class="sidebar" id="sidebar">
+    <i class="fl fl--si" aria-hidden="true"></i><i class="fl fl--sd" aria-hidden="true"></i><i class="fl fl--ii" aria-hidden="true"></i><i class="fl fl--id" aria-hidden="true"></i>
     <div class="sidebar-logo">
         <a href="{{ url('/') }}" class="marca-logo" aria-label="Dungeons for Dummies, ir al inicio">
             <x-logo-mark />

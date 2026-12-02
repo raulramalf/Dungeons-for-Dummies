@@ -112,43 +112,10 @@ body:has(.mesa) { overflow: hidden; }
 @media (max-width: 600px) { .libro { --libro-pad: 6px; } }
 .folio { bottom: 0; padding: 22px 0 14px; background: linear-gradient(transparent, var(--p-2) 55%); }
 
-/* ============================================================================
-   PASAR LA HOJA (navegadores con View Transitions entre páginas): la hoja actual
-   se levanta y gira sobre el lomo mientras debajo ya está la página siguiente.
-   Sin soporte, js/libro.js hace una versión equivalente con clases.
-   ============================================================================ */
-@view-transition { navigation: auto; }
-.libro-pagina { view-transition-name: hoja; }
-.sidebar { view-transition-name: capitulo; }
-.libro { view-transition-name: none; }
-
-::view-transition-group(root) { animation: none; }
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-
-::view-transition-group(hoja) { animation-duration: 0.9s; animation-timing-function: linear; }
-::view-transition-image-pair(hoja) { isolation: auto; }
-::view-transition-old(hoja) { z-index: 3; mix-blend-mode: normal; transform-origin: left center; animation: hoja-levanta 0.9s cubic-bezier(0.5, 0.05, 0.3, 1) both; }
-::view-transition-new(hoja) { z-index: 1; mix-blend-mode: normal; animation: hoja-aparece 0.9s ease both; }
-::view-transition-old(capitulo) { mix-blend-mode: normal; animation: capitulo-sale 0.35s ease both; }
-::view-transition-new(capitulo) { mix-blend-mode: normal; animation: capitulo-entra 0.5s ease 0.4s both; }
-
-@keyframes hoja-levanta {
-    0%   { transform: perspective(2400px) rotateY(0deg); filter: brightness(1); opacity: 1; }
-    45%  { transform: perspective(2400px) rotateY(-84deg) skewY(-1.5deg); filter: brightness(0.55); opacity: 1; }
-    55%  { transform: perspective(2400px) rotateY(-96deg) skewY(-1.5deg); filter: brightness(0.5); opacity: 0; }
-    100% { transform: perspective(2400px) rotateY(-179deg); opacity: 0; }
-}
-@keyframes hoja-aparece { 0% { filter: brightness(0.55); } 60% { filter: brightness(0.85); } 100% { filter: brightness(1); } }
-@keyframes capitulo-sale { to { opacity: 0; } }
-@keyframes capitulo-entra { from { opacity: 0; } }
-
-/* Preferencias del grimorio */
-html[data-anim="suaves"] ::view-transition-old(hoja) { animation: capitulo-sale 0.25s ease both; }
-html[data-anim="suaves"] ::view-transition-new(hoja) { animation: capitulo-entra 0.3s ease both; }
-html[data-anim="ninguna"] ::view-transition-group(*), html[data-anim="ninguna"] ::view-transition-old(*), html[data-anim="ninguna"] ::view-transition-new(*) { animation-duration: 0s; animation-delay: 0s; }
 
 /* Iconos metálicos: trazo con degradado de pan de oro (def. en partials/defs) */
-.page-icono .icon, .capitulo-sello .icon, .marcapagina .icon, .dato-icono .icon { stroke: url(#grad-oro); stroke-width: 2; }
+.page-icono .icon .f, .capitulo-sello .icon .f, .marcapagina .icon .f, .dato-icono .icon .f { fill: url(#grad-oro); }
+.page-icono .icon .t, .capitulo-sello .icon .t, .marcapagina .icon .t, .dato-icono .icon .t { stroke: url(#grad-oro); }
 
 /* ---------- Esquinas de hoja que pasan de capítulo ---------- */
 a.hoja-esquina { pointer-events: auto; cursor: pointer; transition: width 0.28s var(--ease), height 0.28s var(--ease), filter 0.28s; }
@@ -158,18 +125,6 @@ a.hoja-esquina--atras { position: absolute; left: var(--libro-pad); bottom: var(
 .cerrar-libro:hover { background: rgba(110, 78, 22, 0.18); }
 @media (max-width: 1024px) { a.hoja-esquina:hover { width: 46px; height: 46px; } a.hoja-esquina--atras { display: none; } }
 
-/* Hacia atrás: la hoja izquierda vuelve sobre el lomo y descubre el capítulo anterior */
-html[data-giro="atras"] ::view-transition-old(hoja) { z-index: 1; animation: capitulo-sale 0.6s both; }
-html[data-giro="atras"] ::view-transition-new(hoja) { z-index: 1; animation: capitulo-entra 0.5s ease 0.45s both; }
-html[data-giro="atras"] ::view-transition-old(capitulo) { z-index: 1; animation: none; }
-html[data-giro="atras"] ::view-transition-new(capitulo) { z-index: 3; mix-blend-mode: normal; transform-origin: right center; animation: hoja-vuelve 0.95s cubic-bezier(0.5, 0.05, 0.3, 1) both; }
-@keyframes hoja-vuelve {
-    0%   { transform: perspective(2400px) rotateY(178deg); opacity: 0; }
-    46%  { transform: perspective(2400px) rotateY(96deg); opacity: 0; }
-    52%  { transform: perspective(2400px) rotateY(84deg); filter: brightness(0.55); opacity: 1; }
-    100% { transform: perspective(2400px) rotateY(0deg); filter: brightness(1); opacity: 1; }
-}
-html[data-anim="suaves"][data-giro="atras"] ::view-transition-new(capitulo) { animation: capitulo-entra 0.3s both; }
 
 /* ---------- Apertura / cierre de la tapa ---------- */
 ::view-transition-old(tapa) { transform-origin: left center; z-index: 9; mix-blend-mode: normal; animation: tapa-abre 1.15s cubic-bezier(0.55, 0.05, 0.3, 1) both; }
@@ -206,3 +161,146 @@ html[data-giro="cierra"] ::view-transition-new(root) { animation: aparece-tarde 
 body, .control, .btn, button, input, select, textarea { font-variation-settings: "wght" 450; }
 h1, h2, h3, h4, .nav-link, .btn { font-variation-settings: normal; }
 ::view-transition-group(tapa) { z-index: 20; animation-duration: 1.15s; }
+
+
+/* ============================================================================
+   PASAR LA HOJA, COMPLETO (View Transitions entre páginas)
+   Adelante: la hoja derecha se levanta, pasa por el canto, se ve su REVERSO de papel
+   aterrizando sobre la página izquierda y entonces se revela el capítulo nuevo.
+   Atrás: lo mismo en espejo (la hoja izquierda cruza hacia la derecha).
+   El reverso es un elemento real (.hoja-dorso / .hoja-dorso-izq) cuyo grupo de la
+   transición pinta el papel; así no es una animación encima, es la misma hoja.
+   Sin soporte, js/libro.js usa una versión con clases.
+   ============================================================================ */
+@view-transition { navigation: auto; }
+.libro-pagina { view-transition-name: hoja; }
+.sidebar { view-transition-name: capitulo; }
+.libro { view-transition-name: none; }
+.hoja-dorso, .hoja-dorso-izq { position: relative; z-index: 0; opacity: 0; pointer-events: none; }
+.hoja-dorso { grid-column: 2; grid-row: 1; view-transition-name: dorso; }
+.hoja-dorso-izq { grid-column: 1; grid-row: 1; view-transition-name: dorsoi; }
+@media (max-width: 1024px) { .hoja-dorso-izq { display: none; } .hoja-dorso { position: absolute; inset: var(--libro-pad); } }
+
+::view-transition-group(root) { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+::view-transition-group(hoja) { z-index: 10; animation-duration: 1.35s; animation-timing-function: linear; }
+::view-transition-group(capitulo) { z-index: 4; animation-duration: 1.35s; animation-timing-function: linear; }
+::view-transition-group(dorso), ::view-transition-group(dorsoi) { z-index: 15; animation-duration: 1.35s; animation-timing-function: linear; }
+::view-transition-image-pair(hoja), ::view-transition-image-pair(capitulo) { isolation: auto; }
+
+/* Cara delantera de la hoja que se levanta */
+::view-transition-old(hoja)     { mix-blend-mode: normal; z-index: 3; transform-origin: left center; animation: hoja-sube 1.35s linear both; }
+::view-transition-new(hoja)     { mix-blend-mode: normal; z-index: 1; animation: pagina-revelada 1.35s ease both; }
+/* Página izquierda: queda debajo, se oscurece al pasar la hoja y se cambia al final */
+::view-transition-old(capitulo) { mix-blend-mode: normal; animation: izq-sale 1.35s ease both; }
+::view-transition-new(capitulo) { mix-blend-mode: normal; animation: izq-entra 1.35s ease both; }
+/* Reverso de papel */
+::view-transition-image-pair(dorso) {
+    transform-origin: left center; border-radius: 0 3px 3px 0; animation: dorso-aterriza 1.35s linear both;
+    background: linear-gradient(90deg, rgba(20, 10, 2, 0.45), rgba(20, 10, 2, 0) 40%), repeating-linear-gradient(180deg, transparent 0 25px, rgba(70, 45, 15, 0.07) 25px 26px), var(--tex-papel);
+    box-shadow: inset 0 0 70px rgba(110, 70, 20, 0.35), 0 0 30px rgba(0, 0, 0, 0.55);
+}
+::view-transition-old(dorso), ::view-transition-new(dorso), ::view-transition-old(dorsoi), ::view-transition-new(dorsoi) { animation: none; opacity: 0; }
+
+@keyframes hoja-sube {
+    0%   { transform: perspective(2200px) rotateY(0deg); filter: brightness(1); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.65); }
+    37%  { transform: perspective(2200px) rotateY(-84deg) skewY(-1.2deg); filter: brightness(0.5); opacity: 1; }
+    38%  { transform: perspective(2200px) rotateY(-90deg); opacity: 0; }
+    100% { transform: perspective(2200px) rotateY(-90deg); opacity: 0; }
+}
+@keyframes dorso-aterriza {
+    0%, 37%  { transform: perspective(2200px) rotateY(-90deg); opacity: 0; filter: brightness(0.5); }
+    38%      { transform: perspective(2200px) rotateY(-90deg); opacity: 1; filter: brightness(0.5); animation-timing-function: cubic-bezier(0.1, 0.55, 0.3, 1); }
+    82%      { transform: perspective(2200px) rotateY(-179deg); opacity: 1; filter: brightness(0.96); }
+    90%      { transform: perspective(2200px) rotateY(-180deg); opacity: 1; filter: brightness(1); }
+    100%     { transform: perspective(2200px) rotateY(-180deg); opacity: 0; }
+}
+@keyframes pagina-revelada { 0% { filter: brightness(0.5); } 45% { filter: brightness(0.72); } 100% { filter: brightness(1); } }
+@keyframes izq-sale  { 0%, 78% { opacity: 1; filter: brightness(1); } 40% { filter: brightness(0.7); } 100% { opacity: 0; } }
+@keyframes izq-entra { 0%, 78% { opacity: 0; } 100% { opacity: 1; } }
+
+/* ---- Hacia atrás: en espejo ---- */
+html[data-giro="atras"] ::view-transition-old(hoja) { animation: pagina-sale 1.35s ease both; z-index: 1; }
+html[data-giro="atras"] ::view-transition-new(hoja) { animation: izq-entra 1.35s ease both; z-index: 1; }
+html[data-giro="atras"] ::view-transition-group(capitulo) { z-index: 12; }
+html[data-giro="atras"] ::view-transition-old(capitulo) { z-index: 3; transform-origin: right center; animation: hoja-sube-izq 1.35s linear both; }
+html[data-giro="atras"] ::view-transition-new(capitulo) { z-index: 1; animation: pagina-revelada 1.35s ease both; }
+html[data-giro="atras"] ::view-transition-image-pair(dorsoi) {
+    transform-origin: right center; border-radius: 3px 0 0 3px; animation: dorso-aterriza-izq 1.35s linear both;
+    background: linear-gradient(270deg, rgba(20, 10, 2, 0.45), rgba(20, 10, 2, 0) 40%), repeating-linear-gradient(180deg, transparent 0 25px, rgba(70, 45, 15, 0.07) 25px 26px), var(--tex-papel);
+    box-shadow: inset 0 0 70px rgba(110, 70, 20, 0.35), 0 0 30px rgba(0, 0, 0, 0.55);
+}
+@keyframes pagina-sale { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hoja-sube-izq {
+    0%   { transform: perspective(2200px) rotateY(0deg); filter: brightness(1); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.65); }
+    37%  { transform: perspective(2200px) rotateY(84deg) skewY(1.2deg); filter: brightness(0.5); opacity: 1; }
+    38%  { transform: perspective(2200px) rotateY(90deg); opacity: 0; }
+    100% { transform: perspective(2200px) rotateY(90deg); opacity: 0; }
+}
+@keyframes dorso-aterriza-izq {
+    0%, 37%  { transform: perspective(2200px) rotateY(90deg); opacity: 0; filter: brightness(0.5); }
+    38%      { transform: perspective(2200px) rotateY(90deg); opacity: 1; filter: brightness(0.5); animation-timing-function: cubic-bezier(0.1, 0.55, 0.3, 1); }
+    82%      { transform: perspective(2200px) rotateY(179deg); opacity: 1; filter: brightness(0.96); }
+    90%      { transform: perspective(2200px) rotateY(180deg); opacity: 1; filter: brightness(1); }
+    100%     { transform: perspective(2200px) rotateY(180deg); opacity: 0; }
+}
+
+/* Preferencias del grimorio */
+html[data-anim="suaves"] ::view-transition-old(hoja) { animation: pagina-sale 0.3s ease both; }
+html[data-anim="suaves"] ::view-transition-new(hoja) { animation: izq-entra 0.35s ease both; }
+html[data-anim="suaves"] ::view-transition-old(capitulo) { animation: pagina-sale 0.3s ease both; transform: none; }
+html[data-anim="suaves"] ::view-transition-new(capitulo) { animation: izq-entra 0.35s ease both; }
+html[data-anim="suaves"] ::view-transition-image-pair(dorso), html[data-anim="suaves"] ::view-transition-image-pair(dorsoi) { animation: none; opacity: 0; box-shadow: none; background: none; }
+html[data-anim="ninguna"] ::view-transition-group(*), html[data-anim="ninguna"] ::view-transition-old(*), html[data-anim="ninguna"] ::view-transition-new(*), html[data-anim="ninguna"] ::view-transition-image-pair(*) { animation: none !important; }
+html[data-anim="ninguna"] ::view-transition-image-pair(dorso), html[data-anim="ninguna"] ::view-transition-image-pair(dorsoi) { opacity: 0; }
+@keyframes capitulo-sale { to { opacity: 0; } }
+@keyframes capitulo-entra { from { opacity: 0; } }
+
+
+/* ============================================================================
+   ORNAMENTO: florituras de esquina en cada hoja, divisores con volutas, capitulares.
+   Son máscaras SVG: toman el color del metal elegido en «Mi grimorio».
+   ============================================================================ */
+:root {
+    --m-flor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='black' stroke-linecap='round'><path d='M3 57V24Q3 3 24 3H57' stroke-width='2.6'/><path d='M10 57V28Q10 10 28 10H57' stroke-width='1.1'/><path d='M17 17Q31 15 35 4Q25 6 21 12' stroke-width='1.5'/><path d='M17 17Q15 31 4 35Q6 25 12 21' stroke-width='1.5'/><circle cx='18' cy='18' r='3.4' fill='black' stroke='none'/><path d='M26 26Q38 24 44 14Q34 16 26 26Z' fill='black' stroke='none'/><path d='M26 26Q24 38 14 44Q16 34 26 26Z' fill='black' stroke='none'/><circle cx='50' cy='6' r='1.6' fill='black' stroke='none'/><circle cx='6' cy='50' r='1.6' fill='black' stroke='none'/></svg>");
+    --m-div: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' fill='none' stroke='black' stroke-linecap='round'><path d='M2 12H92 M148 12H238' stroke-width='1'/><path d='M96 12Q104 2 112 8 M96 12Q104 22 112 16 M144 12Q136 2 128 8 M144 12Q136 22 128 16' stroke-width='1.4'/><path d='M120 3 127 12 120 21 113 12Z' fill='black' stroke='none'/><circle cx='86' cy='12' r='2' fill='black' stroke='none'/><circle cx='154' cy='12' r='2' fill='black' stroke='none'/></svg>");
+}
+.hoja-marco { inset: 12px 14px 12px 20px; border: 1px solid var(--oro-linea); outline: 1px solid var(--oro-suave); outline-offset: 4px; }
+.hoja-marco::before, .hoja-marco::after { content: ""; position: absolute; width: 56px; height: 56px; background: var(--metal-osc); -webkit-mask: var(--m-flor) center / contain no-repeat; mask: var(--m-flor) center / contain no-repeat; opacity: 0.8; }
+.hoja-marco::before { top: -5px; left: -5px; }
+.hoja-marco::after { top: -5px; right: -5px; transform: scaleX(-1); }
+.hoja-marco .fl-ii, .hoja-marco .fl-id { position: absolute; width: 56px; height: 56px; bottom: -5px; background: var(--metal-osc); -webkit-mask: var(--m-flor) center / contain no-repeat; mask: var(--m-flor) center / contain no-repeat; opacity: 0.8; }
+.hoja-marco .fl-ii { left: -5px; transform: scaleY(-1); }
+.hoja-marco .fl-id { right: -5px; transform: scale(-1, -1); }
+.sidebar::after { content: ""; display: block; position: absolute; inset: 12px 20px 12px 14px; border: 1px solid var(--oro-linea); outline: 1px solid var(--oro-suave); outline-offset: 4px; pointer-events: none; }
+.sidebar .fl { position: absolute; width: 52px; height: 52px; background: var(--metal-osc); -webkit-mask: var(--m-flor) center / contain no-repeat; mask: var(--m-flor) center / contain no-repeat; opacity: 0.8; pointer-events: none; }
+.sidebar .fl--si { top: 7px; left: 9px; } .sidebar .fl--sd { top: 7px; right: 15px; transform: scaleX(-1); }
+.sidebar .fl--ii { bottom: 7px; left: 9px; transform: scaleY(-1); } .sidebar .fl--id { bottom: 7px; right: 15px; transform: scale(-1, -1); }
+
+/* divisores con volutas */
+.page-header::after { height: 22px; background: var(--metal-osc); -webkit-mask: var(--m-div) center / 260px 22px no-repeat; mask: var(--m-div) center / 260px 22px no-repeat; opacity: 0.85; }
+.capitulo-orn { width: 190px; height: 18px; background: var(--metal-osc); -webkit-mask: var(--m-div) center / contain no-repeat; mask: var(--m-div) center / contain no-repeat; opacity: 0.9; }
+/* título de sección: línea fina + voluta a la izquierda */
+.seccion-titulo::before { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: linear-gradient(90deg, var(--oro-linea), var(--oro-suave) 70%, transparent); }
+.seccion-titulo::after { height: 14px; background: var(--metal-osc); -webkit-mask: var(--m-div) left center / 150px 14px no-repeat; mask: var(--m-div) left center / 150px 14px no-repeat; opacity: 0.9; }
+.seccion-titulo { padding-bottom: 1.2rem; }
+.indice-titulo::after { display: block; content: ""; width: 120px; height: 14px; margin: 2px auto 0; background: var(--metal-osc); -webkit-mask: var(--m-div) center / contain no-repeat; mask: var(--m-div) center / contain no-repeat; opacity: 0.8; }
+
+/* capitular: la inicial del primer párrafo de cada tarjeta de texto */
+.camp-desc::first-letter { font-family: var(--f-gotica); font-size: 1.5em; color: var(--tinta-acento); line-height: 1; }
+
+/* tarjetas: marco doble con esquinas que se curvan hacia dentro */
+.tarjeta, .camp-card, .funcion, .dato { border-width: 1px; outline: 1px solid var(--oro-suave); outline-offset: -7px; }
+.tarjeta h2, .tarjeta h3 { text-wrap: balance; }
+
+/* botones con ribete de latón y reflejo */
+.btn-primario { position: relative; overflow: hidden; }
+.btn-primario::after { content: ""; position: absolute; inset: 0 0 55% 0; background: linear-gradient(180deg, rgba(255, 235, 200, 0.28), transparent); pointer-events: none; }
+.btn-primario:hover { filter: brightness(1.1); }
+.btn:active { transform: translateY(1px); }
+
+/* los iconos de los marcapáginas laterales: pestaña con lengüeta y costura */
+.marcapagina { box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 3px rgba(0, 0, 0, 0.12), inset 0 0 0 4px rgba(227, 194, 90, 0.35); }
+.marcapagina .icon { width: 24px; height: 24px; }
+@media (max-width: 1024px) { .hoja-marco::before, .hoja-marco::after, .hoja-marco .fl-ii, .hoja-marco .fl-id { width: 34px; height: 34px; } }

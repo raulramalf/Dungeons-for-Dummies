@@ -50,8 +50,10 @@
         <a href="{{ $cAtras['url'] }}" class="hoja-esquina hoja-esquina--atras" title="{{ $cAtras['txt'] }}" aria-label="{{ $cAtras['txt'] }}" data-giro-atras></a>
     @endif
 
+    <div class="hoja-dorso-izq" aria-hidden="true"></div>
     <div class="libro-base libro-base--izq" aria-hidden="true"></div>
     <div class="libro-base" aria-hidden="true"></div>
+    <div class="hoja-dorso" aria-hidden="true"></div>
     <main class="main-content libro-pagina" id="contenido" tabindex="-1">
         <div class="libro-cara-frente">
         <div class="page-header @hasSection('cabecera-oculta') page-header--oculta @endif">
@@ -72,7 +74,7 @@
         @yield('contenido')
 
         </div>
-        <span class="hoja-marco" aria-hidden="true"></span>
+        <span class="hoja-marco" aria-hidden="true"><i class="fl-ii"></i><i class="fl-id"></i></span>
         @if ($cSig)<a href="{{ $cSig['url'] }}" class="hoja-esquina" title="{{ $cSig['txt'] }}" aria-label="{{ $cSig['txt'] }}"></a>@endif
         <footer class="folio" aria-hidden="true">{{ $folio ?? '' }}</footer>
         <div class="libro-cara-dorso" aria-hidden="true"></div>

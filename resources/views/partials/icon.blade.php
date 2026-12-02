@@ -1,6 +1,7 @@
 {{--
     LIBRERÍA DE ICONOS SVG — Dungeons for Dummies
-    Los iconos son de Lucide (https://lucide.dev, licencia ISC); dragon, helmet, bow y mouth son propios.
+    Iconos PROPIOS en estilo grabado (viewBox 32): siluetas macizas (.f) con detalles en hueco (.d, .c) y trazos (.t).
+    Los pocos que no se usan en ninguna vista (search, info, alert…) conservan el trazo de Lucide (ISC).
     Uso:  @include('partials.icon', ['name' => 'sword'])
           @include('partials.icon', ['name' => 'sword', 'class' => 'icon-lg'])
 
@@ -18,76 +19,76 @@
 
 @switch($name)
     @case('home')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M16 3 2.5 14.5H6V28h20V14.5h3.5z"/><path class="f" d="M22 6V3.5h3.2v5.4z"/><path class="c" d="M12.5 28v-8a3.5 3.5 0 0 1 7 0v8z"/><path class="d" d="M6 14.5l10-8.5 10 8.5"/><path class="d" d="M8.8 18.5h2.4 M20.8 18.5h2.4"/></svg>
         @break
     @case('sword')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /><line x1="13" x2="19" y1="19" y2="13" /><line x1="16" x2="20" y1="16" y2="20" /><line x1="19" x2="21" y1="21" y2="19" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(45 16 16) translate(16 16) scale(.94) translate(-16 -16)"><path class="f" d="M16 1.5 19.2 6.5V20.5H12.8V6.5z"/><path class="d" d="M16 5v14.5"/><rect class="f" x="7" y="20.5" width="18" height="3" rx="1.5"/><rect class="f" x="14.4" y="23.5" width="3.2" height="5.2" rx="0.6"/><circle class="f" cx="16" cy="30" r="1.9"/><path class="d" d="M14.7 25.3h2.6 M14.7 27.2h2.6"/></g></svg>
         @break
     @case('swords')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /><line x1="13" x2="19" y1="19" y2="13" /><line x1="16" x2="20" y1="16" y2="20" /><line x1="19" x2="21" y1="21" y2="19" /><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" /><line x1="5" x2="9" y1="14" y2="18" /><line x1="7" x2="4" y1="17" y2="20" /><line x1="3" x2="5" y1="19" y2="21" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(42 16 16) translate(16 16) scale(.9) translate(-16 -16)"><path class="f" d="M16 1.2 19.6 6.4V21H12.4V6.4z"/><rect class="f" x="6.5" y="21" width="19" height="3.4" rx="1.7"/><rect class="f" x="14.3" y="24" width="3.4" height="5" rx="0.6"/><circle class="f" cx="16" cy="30.4" r="1.8"/></g><g transform="rotate(-42 16 16) translate(16 16) scale(.9) translate(-16 -16)"><path class="f" d="M16 1.2 19.6 6.4V21H12.4V6.4z"/><rect class="f" x="6.5" y="21" width="19" height="3.4" rx="1.7"/><rect class="f" x="14.3" y="24" width="3.4" height="5" rx="0.6"/><circle class="f" cx="16" cy="30.4" r="1.8"/></g></svg>
         @break
     @case('scroll')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><rect class="f" x="8" y="6.5" width="16" height="19" rx="0"/><rect class="f" x="4.5" y="3" width="23" height="5" rx="2.5"/><rect class="f" x="4.5" y="24" width="23" height="5" rx="2.5"/><path class="d" d="M11.5 12h9 M11.5 15.5h9 M11.5 19h5.5"/><path class="d" d="M7.5 5.5h17 M7.5 26.5h17"/></svg>
         @break
     @case('skull')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.5 17-.5-1-.5 1h1z" /><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="12" r="1" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M16 2.5C9.3 2.5 4.8 7 4.8 13c0 3.8 1.8 6.3 4.2 7.8V25a2.2 2.2 0 0 0 2.2 2.2h9.6A2.2 2.2 0 0 0 23 25v-4.2c2.4-1.5 4.2-4 4.2-7.8 0-6-4.5-10.5-11.2-10.5z"/><circle class="c" cx="11.4" cy="14" r="3.1"/><circle class="c" cx="20.6" cy="14" r="3.1"/><path class="c" d="M16 17.3l-1.9 3.7h3.8z"/><path class="d" d="M12.2 23.5v3.6 M16 23.5v3.6 M19.8 23.5v3.6"/></svg>
         @break
     @case('user')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M16 2.8c-5.2 0-8.2 3.6-8.2 8 0 2 .8 3.7 2 5.1L7.3 19.5C5.8 21.7 5 24 5 28.6h22c0-4.6-.8-6.9-2.3-9.1l-2.5-3.6c1.2-1.4 2-3.1 2-5.1 0-4.4-3-8-8.2-8z"/><path class="c" d="M16 8c-2.7 0-4.4 1.8-4.4 4.2 0 2.8 1.7 5.2 4.4 6.2 2.7-1 4.4-3.4 4.4-6.2C20.4 9.8 18.7 8 16 8z"/><path class="d" d="M9 24.5c2.2-1 4.4-1.5 7-1.5s4.8.5 7 1.5"/></svg>
         @break
     @case('feed')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" /><path d="M18 14h-8" /><path d="M15 18h-5" /><path d="M10 6h8v4h-8V6Z" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M7.5 11h14.5v13.5a3.3 3.3 0 0 1-3.3 3.3H10.8a3.3 3.3 0 0 1-3.3-3.3z"/><path class="f" d="M6 11a3.4 3.4 0 0 1 3.5-3.6 3.8 3.8 0 0 1 6.3-1 3.4 3.4 0 0 1 5.4 1.2A3 3 0 0 1 23 11z"/><path class="t" d="M22 14.5h2.4a3.6 3.6 0 0 1 0 7.2H22" stroke-width="2.6"/><path class="d" d="M11.5 15v9.5 M14.7 15v9.5 M17.9 15v9.5"/></svg>
         @break
     @case('logout')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="t" d="M13 5H7.5A2.5 2.5 0 0 0 5 7.5v17A2.5 2.5 0 0 0 7.5 27H13" stroke-width="2.6"/><path class="t" d="M12 16h16 M22.5 10.5 28 16l-5.5 5.5" stroke-width="2.6"/></svg>
         @break
     @case('eye')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M1.8 16C6 9.6 10.6 6.8 16 6.8S26 9.6 30.2 16C26 22.4 21.4 25.2 16 25.2S6 22.4 1.8 16z"/><circle class="c" cx="16" cy="16" r="6.2"/><circle class="f" cx="16" cy="16" r="3.3"/><circle class="c" cx="17.3" cy="14.7" r="1.1"/></svg>
         @break
     @case('edit')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(40 16 16) translate(16 16) scale(.98) translate(-16 -16)"><path class="f" d="M16 1.5c5.6 4.2 7.6 9.6 6 16-1 3.8-3.2 7-6 10-2.8-3-5-6.2-6-10-1.6-6.4.4-11.8 6-16z"/><path class="d" d="M16 4v25"/><path class="d" d="M16 9l3.6-2.4 M16 13.5l5-3 M16 18l4.8-2.8 M16 9l-3.6-2.4 M16 13.5l-5-3 M16 18l-4.8-2.8"/><path class="t" d="M16 27.5v3.2" stroke-width="2"/></g></svg>
         @break
     @case('trash')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="t" d="M12.4 6.2V4.6A1.6 1.6 0 0 1 14 3h4a1.6 1.6 0 0 1 1.6 1.6v1.6" stroke-width="2.4"/><rect class="f" x="4.5" y="6" width="23" height="3.4" rx="1.7"/><path class="f" d="M7.5 11h17l-1.3 15.9a2.2 2.2 0 0 1-2.2 2H11a2.2 2.2 0 0 1-2.2-2z"/><path class="d" d="M13 14.5v11 M16 14.5v11 M19 14.5v11"/></svg>
         @break
     @case('plus')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M13.6 4h4.8v9.6H28v4.8h-9.6V28h-4.8v-9.6H4v-4.8h9.6z"/></svg>
         @break
     @case('heart')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M16 28.5C6.2 21.6 2.5 16.2 2.5 11.4a6.6 6.6 0 0 1 13.5-1.9 6.6 6.6 0 0 1 13.5 1.9c0 4.8-3.7 10.2-13.5 17.1z"/><path class="d" d="M7 10.4a3.7 3.7 0 0 1 3.1-2.5"/></svg>
         @break
     @case('comment')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M5 4.5h22a2.5 2.5 0 0 1 2.5 2.5v14a2.5 2.5 0 0 1-2.5 2.5H15.5L9 29.2v-5.7H5A2.5 2.5 0 0 1 2.5 21V7A2.5 2.5 0 0 1 5 4.5z"/><path class="d" d="M8 11h16 M8 15.5h10"/></svg>
         @break
     @case('shield')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M16 2.2 4.5 6.4v8.4c0 7.6 4.9 12.7 11.5 15 6.6-2.3 11.5-7.4 11.5-15V6.4z"/><path class="d" d="M8.2 8.4 16 5.6l7.8 2.8v6.4c0 5.3-3.3 9.2-7.8 11.2-4.5-2-7.8-5.9-7.8-11.2z"/><path class="d" d="M16 5.6v20.4 M8.2 13.5h15.6"/></svg>
         @break
     @case('dice')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><rect width="12" height="12" x="2" y="10" rx="2" ry="2" /><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" /><path d="M6 18h.01" /><path d="M10 14h.01" /><path d="M15 6h.01" /><path d="M18 9h.01" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M16 1.8 28.5 9v14.2L16 30.2 3.5 23.2V9z"/><path class="d" d="M16 8.5 9 21h14z M16 8.5V1.8 M9 21 3.5 23.2 M23 21l5.5 2.2 M16 30.2V21 M3.5 9 9 21 M28.5 9 23 21 M3.5 9 16 8.5 28.5 9"/></svg>
         @break
     @case('dragon')
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24"><path d="M16 3l4 2-2 3 3 2-4 2 1 4-4-2-2 4-2-4-4 2 1-4-4-2 3-2-2-3 4-2 3 3z"/><circle cx="12" cy="11" r="1.5"/></svg>
         @break
     @case('coins')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M4.5 21.4v3.2c0 2.4 5 4.2 11.5 4.2s11.5-1.8 11.5-4.2v-3.2c0 2.4-5 4.2-11.5 4.2S4.5 23.8 4.5 21.4z"/><path class="f" d="M4.5 15.6v3.2c0 2.4 5 4.2 11.5 4.2s11.5-1.8 11.5-4.2v-3.2c0 2.4-5 4.2-11.5 4.2S4.5 18 4.5 15.6z"/><path class="f" d="M4.5 10.8v4.2c0 2.4 5 4.2 11.5 4.2s11.5-1.8 11.5-4.2v-4.2z"/><ellipse class="f" cx="16" cy="10.8" rx="11.5" ry="4.8"/><ellipse class="c" cx="16" cy="10.8" rx="7.6" ry="2.7"/><path class="d" d="M13.4 10.6h5.2 M16 8.4v4.4"/></svg>
         @break
     @case('chevron-left')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="t" d="M20.5 5.5 10 16l10.5 10.5" stroke-width="3.4"/></svg>
         @break
     @case('chevron-right')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="t" d="M11.5 5.5 22 16 11.5 26.5" stroke-width="3.4"/></svg>
         @break
     @case('book')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M15.2 7.2C12 5 8 4.4 3 5.4V25c5-1 9-.4 12.2 1.8z"/><path class="f" d="M16.8 7.2C20 5 24 4.4 29 5.4V25c-5-1-9-.4-12.2 1.8z"/><path class="d" d="M16 7.4V27 M6 10c2.5-.3 5 0 7 1 M6 14c2.5-.3 5 0 7 1 M6 18c2.5-.3 5 0 7 1 M19 11c2-1 4.5-1.3 7-1 M19 15c2-1 4.5-1.3 7-1 M19 19c2-1 4.5-1.3 7-1"/></svg>
         @break
     @case('flame')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M16 2.2c.8 5.2 8.2 8.2 8.2 16.2A8.2 8.2 0 0 1 16 27a8.2 8.2 0 0 1-8.2-8.6c0-3.4 1.6-5.2 3.2-6.8.2 2 1.2 3 2.4 3.6C12.8 11 13.4 6.4 16 2.2z"/><path class="c" d="M16 27a4 4 0 0 1-4-4.2c0-2.6 2.2-3.8 4-6.4 1.8 2.6 4 3.8 4 6.4a4 4 0 0 1-4 4.2z"/></svg>
         @break
     @case('star')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M16 2l4.1 8.6 9.4 1.2-6.9 6.5 1.8 9.3L16 22.9 7.6 27.6l1.8-9.3L2.5 11.8l9.4-1.2z"/><path class="d" d="M16 2v14.5 M2.5 11.8l13.5 4.7 13.5-4.7 M7.6 27.6l8.4-11.1 8.4 11.1"/></svg>
         @break
     @case('helmet')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24"><path d="M4 14a8 8 0 0 1 16 0v3a2 2 0 0 1-2 2h-3v-4H9v4H6a2 2 0 0 1-2-2z"/><path d="M12 6v8"/></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M16 2.8C9.6 2.8 5.5 7.8 5.5 14.4V19l3.2 3.2V28h14.6v-5.8l3.2-3.2v-4.6c0-6.6-4.1-11.6-10.5-11.6z"/><rect class="c" x="7.6" y="12.2" width="16.8" height="3.4" rx="1.7"/><path class="d" d="M16 2.8V11.6 M16 17.6V28 M10.4 21.5h2.2 M19.4 21.5h2.2 M10.4 24.4h2.2 M19.4 24.4h2.2"/></svg>
         @break
     @case('potion')
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></svg>
@@ -96,40 +97,40 @@
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>
         @break
     @case('lock')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="t" d="M10.4 14V10a5.6 5.6 0 0 1 11.2 0v4" stroke-width="3.2"/><rect class="f" x="6" y="13.5" width="20" height="14.5" rx="3"/><circle class="c" cx="16" cy="19.8" r="2.7"/><path class="c" d="M14.6 21.6h2.8l.9 4.4h-4.6z"/></svg>
         @break
     @case('arrow-left')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="t" d="M27 16H5 M13 7.5 4.5 16l8.5 8.5" stroke-width="2.8"/></svg>
         @break
     @case('x')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(45 16 16) translate(16 16) scale(.92) translate(-16 -16)"><path class="f" d="M13.6 4h4.8v9.6H28v4.8h-9.6V28h-4.8v-9.6H4v-4.8h9.6z"/></g></svg>
         @break
     @case('check')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M3.8 16.6l3.5-3.3 5.6 5.4L24.6 5.2l3.7 3L13 26.8z"/></svg>
         @break
     @case('image')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><rect class="f" x="3" y="5" width="26" height="22" rx="3"/><circle class="c" cx="22.2" cy="12" r="3"/><path class="c" d="M5 26l8-10 5.5 6.5 3.5-4 6.5 7.5z"/></svg>
         @break
     @case('map')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M2.5 7.5 11 4.5l10 3 8.5-3v20.5l-8.5 3-10-3-8.5 3z"/><path class="d" d="M11 4.5v20 M21 7.5v20"/><circle class="c" cx="16" cy="13" r="2.6"/></svg>
         @break
     @case('more')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><circle class="f" cx="5.5" cy="16" r="3"/><circle class="f" cx="16" cy="16" r="3"/><circle class="f" cx="26.5" cy="16" r="3"/></svg>
         @break
     @case('login')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" x2="3" y1="12" y2="12" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="t" d="M19 5h5.5A2.5 2.5 0 0 1 27 7.5v17a2.5 2.5 0 0 1-2.5 2.5H19" stroke-width="2.6"/><path class="t" d="M4 16h16 M14.5 10.5 20 16l-5.5 5.5" stroke-width="2.6"/></svg>
         @break
     @case('timer')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="t" d="M16 9.5a10.5 10.5 0 1 0 .01 0z" stroke-width="2.6"/><path class="t" d="M16 18v-6.5" stroke-width="2.8"/><path class="t" d="M12 3.5h8 M16 3.5v3.5 M26 8l2-2" stroke-width="2.6"/><circle class="f" cx="16" cy="18" r="2.2"/></svg>
         @break
     @case('trophy')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M8.5 3.5h15v8.5a7.5 7.5 0 0 1-15 0z"/><path class="t" d="M8.5 6.5H4.5v2.5a5 5 0 0 0 5 5 M23.5 6.5h4v2.5a5 5 0 0 1-5 5" stroke-width="2.4"/><rect class="f" x="13.8" y="19" width="4.4" height="5.2" rx="0"/><rect class="f" x="9" y="24.2" width="14" height="4.2" rx="1.6"/><path class="c" d="M16 6.6l1.4 3 3.2.4-2.4 2.2.7 3.1-2.9-1.6-2.9 1.6.7-3.1-2.4-2.2 3.2-.4z"/></svg>
         @break
     @case('share')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="t" d="M11.3 14.2 20.7 8.8 M11.3 17.8l9.4 5.4" stroke-width="2.2"/><circle class="f" cx="24.5" cy="7" r="3.7"/><circle class="f" cx="7.5" cy="16" r="3.7"/><circle class="f" cx="24.5" cy="25" r="3.7"/></svg>
         @break
     @case('sparkles')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M13 2.5c.9 6.6 3.4 9.1 10 10-6.6.9-9.1 3.4-10 10-.9-6.6-3.4-9.1-10-10 6.6-.9 9.1-3.4 10-10z"/><path class="f" d="M26 19.6c.5 3.6 1.9 5 5.4 5.4-3.5.4-4.9 1.8-5.4 5.4-.5-3.6-1.9-5-5.4-5.4 3.5-.4 4.9-1.8 5.4-5.4z"/><circle class="f" cx="6" cy="27" r="1.5"/></svg>
         @break
     @case('wand')
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /><path d="m14 7 3 3" /><path d="M5 6v4" /><path d="M19 14v4" /><path d="M10 2v2" /><path d="M7 8H3" /><path d="M21 16h-4" /><path d="M11 3H9" /></svg>
@@ -150,10 +151,10 @@
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></svg>
         @break
     @case('target')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="t" d="M15 7a10 10 0 1 0 10 10" stroke-width="2.4"/><path class="t" d="M15 11.8a5.2 5.2 0 1 0 5.2 5.2" stroke-width="2.4"/><circle class="f" cx="15" cy="17" r="2.1"/><path class="t" d="M16.5 15.5 27.5 4.5" stroke-width="2.4"/><path class="f" d="M23.6 3.6l4.7-1.2 1.2 4.7-2.3-1.7-2.1 2.1-1.5-1.5 2.1-2.1z"/></svg>
         @break
     @case('bolt')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M18.8 1.8 5.5 18.4h8.4l-2 11.8 14.6-18.2h-8.9z"/></svg>
         @break
     @case('backpack')
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" /><path d="M8 10h8" /><path d="M8 18h8" /><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" /><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></svg>
@@ -162,13 +163,13 @@
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
         @break
     @case('calendar')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M5 6h22a2.5 2.5 0 0 1 2.5 2.5v17A2.5 2.5 0 0 1 27 28H5a2.5 2.5 0 0 1-2.5-2.5v-17A2.5 2.5 0 0 1 5 6z"/><rect class="f" x="9" y="2.5" width="3" height="6.5" rx="1.5"/><rect class="f" x="20" y="2.5" width="3" height="6.5" rx="1.5"/><rect class="c" x="2.5" y="11.5" width="27" height="1.4" rx="0"/><rect class="c" x="7.5" y="15.5" width="4.2" height="3.6" rx="0.6"/><rect class="c" x="13.9" y="15.5" width="4.2" height="3.6" rx="0.6"/><rect class="c" x="20.3" y="15.5" width="4.2" height="3.6" rx="0.6"/><rect class="c" x="7.5" y="21.4" width="4.2" height="3.6" rx="0.6"/><rect class="c" x="13.9" y="21.4" width="4.2" height="3.6" rx="0.6"/></svg>
         @break
     @case('clock')
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
         @break
     @case('arrow-right')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="t" d="M5 16h22 M19 7.5l8.5 8.5-8.5 8.5" stroke-width="2.8"/></svg>
         @break
     @case('refresh')
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg>
@@ -180,7 +181,7 @@
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg>
         @break
     @case('lightbulb')
-        <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg>
+        <svg class="icon {{ $cls }}" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M16 2.5a9.5 9.5 0 0 0-5.7 17.1c.9.7 1.4 1.5 1.4 2.5V23h8.6v-.9c0-1 .5-1.8 1.4-2.5A9.5 9.5 0 0 0 16 2.5z"/><rect class="f" x="11.7" y="24.5" width="8.6" height="2.4" rx="1.2"/><rect class="f" x="13.2" y="28" width="5.6" height="2" rx="1"/><path class="d" d="M13.4 15l2.6 3 2.6-3 M16 18v4.5"/></svg>
         @break
     @case('download')
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>
