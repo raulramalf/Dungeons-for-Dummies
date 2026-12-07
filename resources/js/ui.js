@@ -24,9 +24,9 @@ function programarToast(toast) {
 }
 
 const ICONO_ERROR =
-    '<svg class="icon toast-icono" viewBox="0 0 32 32"><path class="f" d="M13.6 4h4.8v9.6H28v4.8h-9.6V28h-4.8v-9.6H4v-4.8h9.6z" transform="rotate(45 16 16) translate(16 16) scale(.92) translate(-16 -16)"/></svg>';
+    '<svg class="icon toast-icono" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>';
 const ICONO_OK =
-    '<svg class="icon toast-icono" viewBox="0 0 32 32"><path class="f" d="M3.8 16.6l3.5-3.3 5.6 5.4L24.6 5.2l3.7 3L13 26.8z"/></svg>';
+    '<svg class="icon toast-icono" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
 
 /** Muestra un toast desde JS. El texto se inserta con textContent (sin XSS). */
 export function toast(mensaje, tipo = "exito") {
@@ -49,7 +49,7 @@ export function toast(mensaje, tipo = "exito") {
     cerrar.setAttribute("aria-label", "Cerrar");
     cerrar.dataset.toastCerrar = "";
     cerrar.innerHTML =
-        '<svg class="icon icon-sm" viewBox="0 0 32 32"><path class="f" d="M13.6 4h4.8v9.6H28v4.8h-9.6V28h-4.8v-9.6H4v-4.8h9.6z" transform="rotate(45 16 16) translate(16 16) scale(.92) translate(-16 -16)"/></svg>';
+        '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>';
     el.append(cerrar);
 
     contenedor.append(el);

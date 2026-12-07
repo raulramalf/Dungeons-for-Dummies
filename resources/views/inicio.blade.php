@@ -7,9 +7,6 @@
     @vite(['resources/css/pages/inicio.css', 'resources/js/pages/inicio.js'])
 @endpush
 
-{{-- El hero hace de cabecera: el <h1> de la página queda solo para lectores de pantalla --}}
-@section('cabecera-oculta', '1')
-
 @section('contenido')
 @include('partials.d20-button')
 
@@ -19,9 +16,6 @@
 
     {{-- HERO --}}
     <section class="hero">
-        <p class="hero-eyebrow">
-            @auth Bienvenido de nuevo, {{ auth()->user()->nombre }} @else D&amp;D 5.5e · en español @endauth
-        </p>
         <h2 class="hero-titulo">Forja tu Leyenda</h2>
         <p class="hero-sub">
             Lleva tus personajes, organiza tus campañas y cuenta lo que pasó en partida.
@@ -29,7 +23,7 @@
         <div class="hero-acciones">
             @auth
                 <a href="{{ route('personajes.create') }}" class="btn btn-primario">
-                    @include('partials.icon', ['name' => 'plus', 'class' => 'icon-sm']) Crear personaje
+                    Crear personaje
                 </a>
                 <a href="{{ route('feed.index') }}" class="btn btn-secundario">Entrar a la Taberna</a>
             @else
@@ -64,26 +58,6 @@
     @endguest
 
     @auth
-        {{-- PANEL DE DATOS --}}
-        <section class="panel-datos" aria-label="Resumen">
-            <a class="dato" href="{{ route('personajes.index') }}">
-                <span class="dato-icono">@include('partials.icon', ['name' => 'sword'])</span>
-                <span><span class="dato-num">{{ $datos['personajes'] }}</span><span class="dato-txt">Héroes</span></span>
-            </a>
-            <a class="dato" href="{{ url('/campanyas') }}">
-                <span class="dato-icono">@include('partials.icon', ['name' => 'scroll'])</span>
-                <span><span class="dato-num">{{ $datos['campanas'] }}</span><span class="dato-txt">Campañas</span></span>
-            </a>
-            <a class="dato" href="{{ url('/campanyas') }}">
-                <span class="dato-icono">@include('partials.icon', ['name' => 'calendar'])</span>
-                <span><span class="dato-num">{{ $datos['sesiones'] }}</span><span class="dato-txt">Sesiones próximas</span></span>
-            </a>
-            <a class="dato" href="{{ url('/minijuego') }}">
-                <span class="dato-icono">@include('partials.icon', ['name' => 'trophy'])</span>
-                <span><span class="dato-num">Jugar</span><span class="dato-txt">Reto diario</span></span>
-            </a>
-        </section>
-
         {{-- TU PRÓXIMA SESIÓN --}}
         @if ($proximaSesion)
             <section class="bloque" aria-label="Tu próxima sesión">
@@ -107,6 +81,7 @@
         {{-- CALENDARIO DE SESIONES --}}
         <section class="bloque" aria-labelledby="titulo-calendario">
             <h2 class="seccion-titulo" id="titulo-calendario">Tu calendario</h2>
+            <p class="seccion-subtitulo">Sesiones de tus campañas, pasadas y futuras</p>
 
             <div class="calendario-wrap" data-calendario
                  data-sesiones="{{ json_encode($sesionesCalendario->groupBy('fecha'), JSON_UNESCAPED_UNICODE) }}">

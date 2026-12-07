@@ -8,7 +8,7 @@
     vertical-align: -0.15em;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.75;
+    stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
     flex-shrink: 0;
@@ -30,15 +30,3 @@
 
 /* Iconos SVG dentro de etiquetas y textos de las fichas */
 .combat-label .icon, label .icon, .equipo-det .icon { vertical-align: -0.2em; margin-right: 4px; color: var(--c-oro); }
-
-
-/* ----- Iconos propios (estilo grabado): silueta .f, trazo .t, detalle en hueco .d y .c ----- */
-.icon { --hueco: #e8d9b0; }
-.icon .f { fill: currentColor; stroke: none; }
-.icon .t { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.icon .d { fill: none; stroke: var(--hueco); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
-.icon .c { fill: var(--hueco); stroke: none; }
-.icon-sm .d, .tab .icon .d, .nav-link .icon .d { stroke-width: 1.6; }
-/* sobre lacre rojo, cuero o latón el hueco es oscuro */
-.page-icono, .capitulo-sello, .dato-icono, .marcapagina, .btn-primario, .cierre-placa, .pj-nivel { --hueco: var(--ac-3, #5e120c); }
-.tab[aria-current="page"] .icon, .topbar .icon { --hueco: #2e1a0c; }

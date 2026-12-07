@@ -27,8 +27,8 @@ body {
     background-attachment: fixed;
     color: var(--t-principal);
     font-family: var(--f-cuerpo);
-    font-size: 1.12rem;
-    line-height: 1.55;
+    font-size: 1.05rem;
+    line-height: 1.65;
     display: flex;
     min-height: 100vh;
     min-height: 100dvh;

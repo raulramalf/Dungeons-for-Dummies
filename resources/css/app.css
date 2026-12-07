@@ -30,8 +30,5 @@
 @import "./components/modal.css";
 @import "./components/tabs.css";
 
-/* Capa de tema: siempre la última */
-@import "./layout/tema.css";
-@import "./layout/libro.css";
-@import "./layout/grimorio.css";
-@import "./layout/real.css";
+/* Aspecto clásico (la interfaz original) */
+@import "./layout/clasico.css";

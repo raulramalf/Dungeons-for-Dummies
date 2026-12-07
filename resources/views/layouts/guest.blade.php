@@ -1,6 +1,6 @@
 @php($tituloPagina = $attributes->get('titulo', 'Acceso'))
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @include('partials.grimorio-attrs')>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     @push('head')
         @vite('resources/css/pages/auth.css')
@@ -10,7 +10,7 @@
 <body class="auth-page">
     <x-bg-media nombre="castillo-fondo" :video="false" velo="0.78" />
 
-    <main class="auth-card libro-pagina">
+    <main class="auth-card">
         <a href="{{ url('/') }}" class="marca-logo auth-logo" aria-label="Dungeons for Dummies, ir al inicio">
             <x-logo-mark />
             <span class="marca-texto">

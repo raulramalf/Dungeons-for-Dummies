@@ -1,0 +1,24 @@
+/* ============================================================================
+   ASPECTO CLÁSICO — la interfaz original: barra lateral oscura con logotipo de texto,
+   menú con iconos rojos, cabecera de página con subrayado rojo y pie «Cerrar sesión».
+   ============================================================================ */
+.sidebar-logo { text-align: center; }
+.sidebar-logo .marca-logo { display: block; }
+.sidebar-logo .logo-mark { display: none; }
+.sidebar-logo .marca-texto { display: block; text-align: center; }
+
+.sidebar-nav .nav-link { border-left: 3px solid transparent; border-radius: var(--r-md); }
+.sidebar-nav .nav-link .icon { color: var(--c-rojo-claro); }
+.sidebar-nav .nav-link[aria-current="page"] { border-left-color: var(--c-rojo); box-shadow: none; }
+.sidebar-nav .nav-link[aria-current="page"]::before { display: none; }
+.sidebar-nav .nav-link[aria-current="page"] .icon { color: var(--c-rojo); }
+
+.sidebar-salir { display: flex; align-items: center; gap: 13px; width: 100%; padding: 8px 6px; background: none; border: 0; border-radius: var(--r-sm); color: var(--t-secundario); font-family: var(--f-titulo); font-size: 0.88rem; letter-spacing: 0.5px; text-align: left; cursor: pointer; transition: all 0.2s; }
+.sidebar-salir:hover { color: var(--c-rojo-claro); background: rgba(179, 3, 3, 0.08); }
+.sidebar-salir .icon { color: var(--t-secundario); }
+
+.seccion-subtitulo { margin: -0.9rem 0 1.4rem; color: var(--t-secundario); }
+.hero-sub { font-style: italic; color: var(--t-secundario); }
+.sidebar-logo .marca-logo { display: block; width: 100%; }
+.sidebar-logo .marca-texto { display: flex; flex-direction: column; align-items: center; }
+.sidebar-logo .marca-texto .marca, .sidebar-logo .marca-texto .sub { display: block; }

@@ -15,13 +15,9 @@ use App\Http\Controllers\CampanaController;
 // ==========================================
 // RUTA DE INICIO (pública — muestra personajes y campañas)
 // ==========================================
-// La portada es la cubierta cerrada del grimorio; el capítulo I (panel de Inicio) está en /inicio
-Route::get("/", [InicioController::class, "portada"])->name("inicio");
-Route::get("/inicio", [InicioController::class, "index"])
-    ->middleware("auth")
-    ->name("panel");
+Route::get("/", [InicioController::class, "index"])->name("inicio");
 
-// Redirección dashboard → portada
+// Redirección dashboard → inicio
 Route::get("/dashboard", function () {
     return redirect("/");
 })
@@ -162,10 +158,6 @@ Route::middleware("auth")->group(function () {
         PerfilController::class,
         "password",
     ])->name("perfil.password");
-    Route::patch("/perfil/grimorio", [
-        PerfilController::class,
-        "grimorio",
-    ])->name("perfil.grimorio");
     Route::post("/perfil/avatar", [
         PerfilController::class,
         "actualizarAvatar",

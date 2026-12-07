@@ -4,7 +4,7 @@
 @section('descripcion', 'Tu perfil: foto, datos de la cuenta y contraseña.')
 
 @push('head')
-    @vite(['resources/css/pages/perfil.css', 'resources/js/pages/perfil.js'])
+    @vite('resources/css/pages/perfil.css')
 @endpush
 
 @section('contenido')
@@ -57,46 +57,6 @@
             </div>
 
             <button type="submit" class="btn btn-primario perfil-boton">Guardar cambios</button>
-        </form>
-    </section>
-
-    {{-- MI GRIMORIO --}}
-    @php $miGrimorio = \App\Support\Grimorio::de($usuario); @endphp
-    <section class="tarjeta" aria-labelledby="mi-grimorio" id="mi-grimorio-seccion">
-        <h2 class="seccion-titulo" id="mi-grimorio">@include('partials.icon', ['name' => 'sparkles']) Mi grimorio</h2>
-        <p class="grim-intro">Reencuaderna el libro a tu gusto. Los cambios se ven al instante; pulsa «Guardar» para conservarlos en todos tus dispositivos.</p>
-
-        <form method="POST" action="{{ route('perfil.grimorio') }}" class="grim-form" data-grimorio-form>
-            @csrf
-            @method('PATCH')
-
-            @foreach (\App\Support\Grimorio::OPCIONES as $clave => $opcion)
-                <fieldset class="grim-grupo">
-                    <legend>{{ $opcion['titulo'] }}</legend>
-                    <div class="grim-opciones">
-                        @foreach ($opcion['valores'] as $valor => $etiqueta)
-                            <label class="grim-opcion">
-                                <input type="radio" name="{{ $clave }}" value="{{ $valor }}" data-defecto="{{ $opcion['defecto'] }}" @checked($miGrimorio[$clave] === $valor)>
-                                <span class="grim-caja">
-                                    @if (in_array($clave, ['cuero', 'papel', 'metal', 'cinta'], true))
-                                        <span class="grim-muestra" data-muestra="{{ $clave }}-{{ $valor }}"></span>
-                                    @endif
-                                    <span class="grim-etiqueta">{{ $etiqueta }}</span>
-                                </span>
-                            </label>
-                        @endforeach
-                    </div>
-                    @error($clave) <span class="campo-error">{{ $message }}</span> @enderror
-                </fieldset>
-            @endforeach
-
-            <p class="grim-aviso" data-aviso-movimiento hidden>Tu sistema tiene activado «reducir movimiento». Aun así, las animaciones del libro se muestran según lo que elijas aquí; ponlas en «Ninguna» o «Suaves» si te marean.</p>
-
-            <div class="grim-botones">
-                <button type="submit" class="btn btn-primario">Guardar mi grimorio</button>
-                <button type="button" class="btn btn-secundario" data-grimorio-restablecer>Restablecer</button>
-                <a href="{{ url('/?apertura=1') }}" class="btn btn-secundario" data-sin-hoja>Ver la apertura del libro</a>
-            </div>
         </form>
     </section>
 

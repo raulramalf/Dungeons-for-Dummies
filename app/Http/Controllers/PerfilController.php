@@ -40,15 +40,6 @@ class PerfilController extends Controller
         return redirect('/perfil')->with('success', 'Perfil actualizado correctamente.');
     }
 
-    public function grimorio(Request $request)
-    {
-        $datos = $request->validate(\App\Support\Grimorio::reglas());
-
-        Auth::user()->update(['grimorio' => \App\Support\Grimorio::limpiar($datos)]);
-
-        return redirect('/perfil#mi-grimorio')->with('success', 'Tu grimorio se ha reencuadernado a tu gusto.');
-    }
-
     public function password(Request $request)
     {
         $request->validate([

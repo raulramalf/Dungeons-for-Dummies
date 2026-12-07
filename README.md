@@ -109,18 +109,6 @@ Hasta 1024 px la navegación pasa a una barra superior compacta + **barra de pes
 Personajes, Campañas, Taberna, Más). Respeta las zonas seguras (`env(safe-area-inset-*)`), usa objetivos
 táctiles de 44 px y la app es instalable (manifiesto PWA + iconos en `public/icons/`).
 
-## El libro y «Mi grimorio»
-
-La app entera es un grimorio abierto: cada sección es un **capítulo** (página izquierda con título, frase e índice;
-página derecha con el contenido), con marcapáginas en el canto, cinta de seda y esquinas de latón. Al cambiar de
-sección la hoja se pasa (`js/libro.js`) y, en la primera visita de la sesión, la tapa se abre.
-
-Cada usuario lo reencuaderna en **Perfil → Mi grimorio** (tapa de cuero, papel, metal, cinta/lacre, letra de los títulos,
-animaciones, sonido de papel y emblema). Se guarda en `usuarios.grimorio` (JSON; migración
-`2026_12_02_100000`) y llega al `<html>` como atributos `data-*` (`App\Support\Grimorio` lista los valores válidos: nunca
-se acepta texto libre). Los colores viven en `css/layout/grimorio.css` como variables por atributo.
-Tras desplegar hay que ejecutar `php artisan migrate --force` contra la base de producción.
-
 ## Rendimiento
 
 - Vídeos de fondo recomprimidos (H.264 720p, sin audio): de 35 MB a ~3 MB. Para regenerarlos:

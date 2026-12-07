@@ -9,29 +9,16 @@ use App\Models\Sesion;
 
 class InicioController extends Controller
 {
-    /** Cubierta cerrada del grimorio: lleva al capítulo I (o al acceso si no hay sesión). */
-    public function portada()
-    {
-        return view('portada');
-    }
-
    public function index()
     {
         // Tu próxima sesión (como DM o como jugador) — una sola, destacada aparte
         $proximaSesion = null;
         $sesionesCalendario = collect();
-        $datos = null;
 
         if (auth()->check()) {
             $campanaIds = Campana::where('dungeon_master_id', auth()->id())
                 ->orWhereHas('usuarios', fn ($q) => $q->where('usuarios.id', auth()->id()))
                 ->pluck('id');
-
-            $datos = [
-                'personajes' => \App\Models\Personaje::where('usuario_id', auth()->id())->count(),
-                'campanas'   => $campanaIds->count(),
-                'sesiones'   => Sesion::whereIn('campana_id', $campanaIds)->where('estado', 'planificada')->where('fecha_sesion', '>=', now())->count(),
-            ];
 
             $proximaSesion = Sesion::with('campana.dungeonMaster')
                 ->whereIn('campana_id', $campanaIds)
@@ -56,6 +43,6 @@ class InicioController extends Controller
                 ]);
         }
 
-        return view('inicio', compact('proximaSesion', 'sesionesCalendario', 'datos'));
+        return view('inicio', compact('proximaSesion', 'sesionesCalendario'));
     }
 }
