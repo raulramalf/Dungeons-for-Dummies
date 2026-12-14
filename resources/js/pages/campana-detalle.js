@@ -115,16 +115,11 @@ async function verPersonaje(id) {
         })
         .join("");
 
-    const combate = [
-        ["PG", `${p.pg_actuales ?? "?"}/${p.pg_maximos ?? "?"}`],
-        ["CA", p.clase_de_armadura ?? "—"],
-        ["Velocidad", `${p.velocidad ?? 30} ft`],
-        ["Competencia", `+${p.bonus_competencia ?? 2}`],
-        ["Iniciativa", p.iniciativa !== null && p.iniciativa !== undefined ? signo(p.iniciativa) : "—"],
-    ];
-    $("modal-p-combate").innerHTML = combate
-        .map(([et, val]) => `<div class="pjm-dato"><span class="pjm-dato-et">${esc(et)}</span><span class="pjm-dato-val">${esc(val)}</span></div>`)
-        .join("");
+    $("modal-p-pg").textContent = `${p.pg_actuales ?? "?"}/${p.pg_maximos ?? "?"}`;
+    $("modal-p-ca").textContent = p.clase_de_armadura ?? "—";
+    $("modal-p-vel").textContent = `${p.velocidad ?? 30} ft`;
+    $("modal-p-pb").textContent = `+${p.bonus_competencia ?? 2}`;
+    $("modal-p-ini").textContent = p.iniciativa !== null && p.iniciativa !== undefined ? signo(p.iniciativa) : "—";
 
     $("modal-p-historia-sec").hidden = !p.historia;
     if (p.historia) $("modal-p-historia").textContent = p.historia;
