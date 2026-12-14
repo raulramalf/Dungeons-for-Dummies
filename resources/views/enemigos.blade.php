@@ -23,6 +23,9 @@
     <div class="barra-acciones">
         <p class="barra-acciones-info">{{ $enemigos->count() }} {{ $enemigos->count() === 1 ? 'enemigo creado' : 'enemigos creados' }}</p>
         <div class="barra-acciones-botones">
+            <a class="btn btn-secundario" href="{{ route('combate') }}">
+                @include('partials.icon', ['name' => 'swords', 'class' => 'icon-sm']) Combate
+            </a>
             <button type="button" class="btn btn-secundario" data-modal-abrir="modal-carpeta">
                 @include('partials.icon', ['name' => 'folder', 'class' => 'icon-sm']) Nueva carpeta
             </button>
@@ -41,62 +44,98 @@
                 <button type="button" class="btn btn-secundario btn-sm" data-orden="cr" aria-pressed="false">CR <span data-flecha>↕</span></button>
                 <button type="button" class="btn btn-secundario btn-sm" data-orden="nombre" aria-pressed="false">Nombre <span data-flecha>↕</span></button>
                 <button type="button" class="btn btn-secundario btn-sm" data-solo-boss aria-pressed="false">Solo boss</button>
+                <button type="button" class="btn btn-secundario btn-sm" data-seleccionar aria-pressed="false">Seleccionar</button>
             </div>
         </div>
 
         <p class="en-sin-resultados" id="en-sin-resultados" role="status" hidden>Ningún enemigo coincide con la búsqueda.</p>
 
-        {{-- LISTA, AGRUPADA EN CARPETAS --}}
-        @php $sinCarpeta = $enemigos->whereNull('carpeta_id'); @endphp
+        {{-- VISTA RAÍZ: las carpetas y, debajo, lo que no está en ninguna --}}
+        <ul class="en-carpetas" id="en-carpetas" role="list" @if ($carpetas->isEmpty()) hidden @endif>
+            @foreach ($carpetas as $carpeta)
+                <li class="en-fol" data-soltar="{{ $carpeta->id }}">
+                    <a class="en-fol-enlace" href="#carpeta-{{ $carpeta->id }}" draggable="false">
+                        <span class="en-fol-papeles" data-miniaturas="{{ $carpeta->id }}" aria-hidden="true"></span>
+                        <span class="en-fol-tapa">
+                            <span class="en-fol-nombre">{{ $carpeta->nombre }}</span>
+                            @if ($carpeta->boss)
+                                <span class="en-fol-boss">Boss: {{ $carpeta->boss->nombre }}</span>
+                            @endif
+                            <span class="en-fol-n"><span data-n="{{ $carpeta->id }}">{{ $enemigos->where('carpeta_id', $carpeta->id)->count() }}</span> dentro</span>
+                        </span>
+                    </a>
+                </li>
+            @endforeach
+        </ul>
 
+        <section class="en-vista en-vista--libre" data-vista="" data-soltar="">
+            @if ($carpetas->isNotEmpty())
+                <h2 class="en-vista-titulo">Sin carpeta</h2>
+                <p class="en-carpeta-vacia" data-vacia hidden>Todo está guardado en carpetas. Arrastra aquí un enemigo para sacarlo.</p>
+            @endif
+            <ul class="en-grid" role="list">
+                @foreach ($enemigos->whereNull('carpeta_id') as $enemigo)
+                    @include('partials.enemigo-card', ['enemigo' => $enemigo])
+                @endforeach
+            </ul>
+        </section>
+
+        {{-- VISTA DE CADA CARPETA (js/pages/enemigos.js muestra la del #carpeta-ID) --}}
         @foreach ($carpetas as $carpeta)
-            @php $dentro = $enemigos->where('carpeta_id', $carpeta->id); @endphp
-            <details class="en-carpeta" data-carpeta open>
-                <summary class="en-carpeta-cab">
-                    @include('partials.icon', ['name' => 'folder', 'class' => 'icon-sm'])
-                    <span class="en-carpeta-nombre">{{ $carpeta->nombre }}</span>
+            <section class="en-vista" data-vista="{{ $carpeta->id }}" data-soltar="{{ $carpeta->id }}" hidden>
+                <nav class="en-destinos" aria-label="Volver o mover a otra carpeta">
+                    <a class="btn btn-secundario btn-sm" href="#" data-soltar="" draggable="false">
+                        @include('partials.icon', ['name' => 'arrow-left', 'class' => 'icon-sm']) Bestiario
+                    </a>
+                    @foreach ($carpetas->where('id', '!=', $carpeta->id) as $otra)
+                        <a class="en-chip" href="#carpeta-{{ $otra->id }}" data-soltar="{{ $otra->id }}" draggable="false">
+                            @include('partials.icon', ['name' => 'folder', 'class' => 'icon-sm']) {{ $otra->nombre }}
+                        </a>
+                    @endforeach
+                </nav>
+                <header class="en-vista-cab">
+                    <h2 class="en-vista-titulo">{{ $carpeta->nombre }}</h2>
                     @if ($carpeta->boss)
                         <span class="en-boss en-boss--inline">Boss: {{ $carpeta->boss->nombre }}</span>
                     @endif
-                    <span class="en-carpeta-n">{{ $dentro->count() }}</span>
-                </summary>
-                <div class="en-carpeta-acciones">
-                    <button type="button" class="btn-icono" data-editar-carpeta
-                            data-id="{{ $carpeta->id }}" data-nombre="{{ $carpeta->nombre }}" data-boss="{{ $carpeta->boss_id }}"
-                            aria-label="Editar la carpeta {{ $carpeta->nombre }}" title="Editar carpeta">@include('partials.icon', ['name' => 'edit'])</button>
-                    <form method="POST" action="/enemigos/carpetas/{{ $carpeta->id }}"
-                          data-confirm="¿Eliminar la carpeta «{{ $carpeta->nombre }}»? Sus enemigos no se borran: pasan a «Sin carpeta».">
-                        @csrf @method('DELETE')
-                        <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar la carpeta {{ $carpeta->nombre }}" title="Eliminar carpeta">@include('partials.icon', ['name' => 'trash'])</button>
-                    </form>
+                    <div class="en-vista-acciones">
+                        <button type="button" class="btn-icono" data-editar-carpeta
+                                data-id="{{ $carpeta->id }}" data-nombre="{{ $carpeta->nombre }}" data-boss="{{ $carpeta->boss_id }}"
+                                aria-label="Editar la carpeta {{ $carpeta->nombre }}" title="Editar carpeta">@include('partials.icon', ['name' => 'edit'])</button>
+                        <form method="POST" action="/enemigos/carpetas/{{ $carpeta->id }}"
+                              data-confirm="¿Eliminar la carpeta «{{ $carpeta->nombre }}»? Sus enemigos no se borran: pasan a «Sin carpeta».">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar la carpeta {{ $carpeta->nombre }}" title="Eliminar carpeta">@include('partials.icon', ['name' => 'trash'])</button>
+                        </form>
+                    </div>
+                </header>
+                <div class="en-carpeta-usar">
+                    <a class="btn btn-primario btn-sm" href="{{ route('combate', ['carpeta' => $carpeta->id]) }}">
+                        @include('partials.icon', ['name' => 'swords', 'class' => 'icon-sm']) Empezar combate
+                    </a>
+                    @if ($campanas->isNotEmpty())
+                        <form method="POST" action="{{ route('carpetas.campana') }}">
+                            @csrf
+                            <input type="hidden" name="carpeta_id" value="{{ $carpeta->id }}">
+                            <label class="sr-only" for="campana-{{ $carpeta->id }}">Campaña</label>
+                            <select name="campana_id" id="campana-{{ $carpeta->id }}" class="control">
+                                @foreach ($campanas as $cid => $cnombre)
+                                    <option value="{{ $cid }}">{{ $cnombre }}</option>
+                                @endforeach
+                            </select>
+                            <label class="check-inline"><input type="checkbox" name="visible_jugadores"> Visibles</label>
+                            <button type="submit" class="btn btn-secundario btn-sm">Añadir a la campaña</button>
+                        </form>
+                    @endif
                 </div>
-                @if ($dentro->isEmpty())
-                    <p class="en-carpeta-vacia">Carpeta vacía. Abre un enemigo y elige esta carpeta para guardarlo aquí.</p>
-                @endif
+                <p class="en-carpeta-vacia" data-vacia hidden>Carpeta vacía. Añade un enemigo aquí, o vuelve al bestiario y arrástralo encima de la carpeta.</p>
                 <ul class="en-grid" role="list">
-                    @foreach ($dentro as $enemigo)
+                    @foreach ($enemigos->where('carpeta_id', $carpeta->id) as $enemigo)
                         @include('partials.enemigo-card', ['enemigo' => $enemigo])
                     @endforeach
                 </ul>
-            </details>
+            </section>
         @endforeach
-
-        @if ($sinCarpeta->isNotEmpty())
-            <details class="en-carpeta en-carpeta--libre" data-carpeta open>
-                @if ($carpetas->isNotEmpty())
-                    <summary class="en-carpeta-cab">
-                        @include('partials.icon', ['name' => 'skull', 'class' => 'icon-sm'])
-                        <span class="en-carpeta-nombre">Sin carpeta</span>
-                        <span class="en-carpeta-n">{{ $sinCarpeta->count() }}</span>
-                    </summary>
-                @endif
-                <ul class="en-grid" role="list">
-                    @foreach ($sinCarpeta as $enemigo)
-                        @include('partials.enemigo-card', ['enemigo' => $enemigo])
-                    @endforeach
-                </ul>
-            </details>
-        @endif
     @else
         <div class="vacio">
             @include('partials.icon', ['name' => 'skull', 'class' => 'icon-xl'])
@@ -123,7 +162,12 @@
         <div class="modal-cuerpo">
             <div class="campo">
                 <label for="{{ $pc }}-nombre">Nombre <span class="req">*</span></label>
-                <input type="text" name="nombre" id="{{ $pc }}-nombre" class="control" required maxlength="255" placeholder="Guarida de Strahd…">
+                <input type="text" name="nombre" id="{{ $pc }}-nombre" class="control" required maxlength="255" list="{{ $pc }}-campanas" placeholder="Nombre de la campaña, guarida de Strahd…">
+                <datalist id="{{ $pc }}-campanas">
+                    @foreach ($campanas as $campana)
+                        <option value="{{ $campana }}"></option>
+                    @endforeach
+                </datalist>
             </div>
             <div class="campo">
                 <label for="{{ $pc }}-boss">Boss de la carpeta <small>(opcional)</small></label>
@@ -146,6 +190,33 @@
 </dialog>
 @endforeach
 
+{{-- MODAL: MOVER (alternativa a arrastrar, para táctil y teclado) --}}
+<dialog class="modal" id="modal-mover" aria-labelledby="mover-t">
+    <div class="modal-form">
+        <header class="modal-cab">
+            <h2 id="mover-t">Mover enemigo</h2>
+            <button type="button" class="btn-icono" data-modal-cerrar aria-label="Cerrar">@include('partials.icon', ['name' => 'x'])</button>
+        </header>
+        <div class="modal-cuerpo en-mover-lista">
+            <button type="button" class="btn btn-secundario" data-destino="">Sin carpeta</button>
+            @foreach ($carpetas as $carpeta)
+                <button type="button" class="btn btn-secundario" data-destino="{{ $carpeta->id }}">
+                    @include('partials.icon', ['name' => 'folder', 'class' => 'icon-sm']) {{ $carpeta->nombre }}
+                </button>
+            @endforeach
+        </div>
+    </div>
+</dialog>
+
+{{-- BARRA DE SELECCIÓN MÚLTIPLE --}}
+<div class="en-barra-seleccion" id="en-barra-seleccion" role="region" aria-label="Enemigos seleccionados" hidden>
+    <span id="en-n-seleccion" role="status">0 seleccionados</span>
+    <button type="button" class="btn btn-primario btn-sm" data-mover-seleccion>Mover a…</button>
+    <button type="button" class="btn btn-secundario btn-sm" data-seleccionar>Cancelar</button>
+</div>
+
+<script type="application/json" id="plantillas">{!! json_encode(config('plantillas_monstruos'), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) !!}</script>
+
 {{-- MODAL: NUEVO ENEMIGO --}}
 <dialog class="modal modal--ancho" id="modal-enemigo" aria-labelledby="titulo-nuevo-enemigo" @if (old('_modal') === 'nuevo') data-abrir-al-cargar @endif>
     <form class="modal-form" method="POST" action="/enemigos" enctype="multipart/form-data">
@@ -156,6 +227,16 @@
             <button type="button" class="btn-icono" data-modal-cerrar aria-label="Cerrar">@include('partials.icon', ['name' => 'x'])</button>
         </header>
         <div class="modal-cuerpo">
+            <div class="campo">
+                <label for="plantilla">Partir de una plantilla <small>(opcional)</small></label>
+                <select id="plantilla" class="control">
+                    <option value="">Formulario en blanco</option>
+                    @foreach (config('plantillas_monstruos') as $i => $plantilla)
+                        <option value="{{ $i }}">{{ $plantilla['nombre'] }}</option>
+                    @endforeach
+                </select>
+                <p class="campo-ayuda">Rellena el formulario; revisa y cambia lo que quieras antes de crear.</p>
+            </div>
             @include('partials.enemigo-form', ['p' => 'nuevo', 'nuevo' => true])
         </div>
         <footer class="modal-pie">

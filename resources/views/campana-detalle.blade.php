@@ -156,6 +156,22 @@
                 <p class="cd-vacio">No hay enemigos asignados.</p>
             @endforelse
 
+            @php $misCarpetas = $esDM ? \App\Models\CarpetaEnemigo::where('usuario_id', auth()->id())->withCount('enemigos')->orderBy('nombre')->get() : collect(); @endphp
+            @if ($misCarpetas->isNotEmpty())
+                <form class="cd-form-enemigo" data-solo-editar method="POST" action="{{ route('carpetas.campana') }}">
+                    @csrf
+                    <input type="hidden" name="campana_id" value="{{ $campana->id }}">
+                    <label class="sr-only" for="carpeta_id">Carpeta del bestiario</label>
+                    <select id="carpeta_id" name="carpeta_id" class="control">
+                        @foreach ($misCarpetas as $c)
+                            <option value="{{ $c->id }}">{{ $c->nombre }} ({{ $c->enemigos_count }})</option>
+                        @endforeach
+                    </select>
+                    <label class="check-inline"><input type="checkbox" name="visible_jugadores"> Visibles</label>
+                    <button type="submit" class="btn btn-secundario btn-sm">@include('partials.icon', ['name' => 'folder', 'class' => 'icon-sm']) Añadir carpeta</button>
+                </form>
+            @endif
+
             @php $disponibles = $enemigos->whereNotIn('id', $campana->enemigos->pluck('id')); @endphp
             @if ($disponibles->isNotEmpty())
                 <form class="cd-form-enemigo" data-solo-editar method="POST" action="/campanyas/{{ $campana->id }}/enemigos">

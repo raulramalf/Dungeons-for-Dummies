@@ -134,6 +134,10 @@ Route::middleware("auth")->group(function () {
     Route::patch("/enemigos/carpetas/{id}", [CarpetaEnemigoController::class, "update"])->name("carpetas.update");
     Route::delete("/enemigos/carpetas/{id}", [CarpetaEnemigoController::class, "destroy"])->name("carpetas.destroy");
     Route::patch("/enemigos/{id}/carpeta", [CarpetaEnemigoController::class, "mover"])->name("enemigos.mover");
+    Route::patch("/enemigos/mover", [CarpetaEnemigoController::class, "moverVarios"])->name("enemigos.mover-varios");
+    Route::post("/enemigos/carpetas/anadir-a-campana", [CarpetaEnemigoController::class, "anadirACampana"])->name("carpetas.campana");
+    Route::post("/enemigos/{id}/duplicar", [EnemigoController::class, "duplicar"])->name("enemigos.duplicar");
+    Route::get("/combate", [\App\Http\Controllers\CombateController::class, "index"])->name("combate");
     Route::delete("/enemigos/{id}", [
         EnemigoController::class,
         "destroy",

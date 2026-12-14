@@ -1,10 +1,10 @@
 {{-- Tarjeta de un enemigo del bestiario. Parámetro: $enemigo --}}
-<li class="en-card" data-cr="{{ $enemigo->clase_de_desafio }}" data-boss="{{ $enemigo->es_boss ? '1' : '0' }}" data-nombre="{{ $enemigo->nombre }}">
+<li class="en-card" draggable="true" data-id="{{ $enemigo->id }}" data-cr="{{ $enemigo->clase_de_desafio }}" data-boss="{{ $enemigo->es_boss ? '1' : '0' }}" data-nombre="{{ $enemigo->nombre }}">
     <button type="button" class="en-abrir" data-enemigo="{{ $enemigo->id }}" aria-label="Ver y editar a {{ $enemigo->nombre }}"></button>
 
     <div class="en-media">
         @if ($enemigo->imagen)
-            <img src="{{ Storage::disk('public')->url($enemigo->imagen) }}" alt="" loading="lazy" decoding="async" width="400" height="260">
+            <img src="{{ Storage::disk('public')->url($enemigo->imagen) }}" alt="" draggable="false" loading="lazy" decoding="async" width="400" height="260">
         @else
             @include('partials.icon', ['name' => 'skull', 'class' => 'en-media-icono'])
         @endif
@@ -32,7 +32,17 @@
             <div><dt>CA</dt><dd>{{ $enemigo->clase_de_armadura }}</dd></div>
             <div><dt>Iniciativa</dt><dd>{{ $enemigo->iniciativa }}</dd></div>
         </dl>
-        <form class="en-acciones" method="POST" action="/enemigos/{{ $enemigo->id }}"
+        <div class="en-acciones">
+        <button type="button" class="btn-icono" data-mover="{{ $enemigo->id }}" aria-label="Mover a {{ $enemigo->nombre }} a otra carpeta" title="Mover a carpeta">
+            @include('partials.icon', ['name' => 'folder'])
+        </button>
+        <form method="POST" action="/enemigos/{{ $enemigo->id }}/duplicar">
+            @csrf
+            <button type="submit" class="btn-icono" aria-label="Duplicar a {{ $enemigo->nombre }}" title="Duplicar">
+                @include('partials.icon', ['name' => 'copy'])
+            </button>
+        </form>
+        <form method="POST" action="/enemigos/{{ $enemigo->id }}"
               data-confirm="¿Eliminar a {{ $enemigo->nombre }}? Esta acción no se puede deshacer.">
             @csrf
             @method('DELETE')
@@ -40,5 +50,6 @@
                 @include('partials.icon', ['name' => 'trash'])
             </button>
         </form>
+        </div>
     </div>
 </li>
