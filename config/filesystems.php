@@ -50,7 +50,7 @@ return [
             'url' => env('AWS_URL') ?: '/archivos', // sin AWS_URL, la app sirve los archivos (bucket privado)
             'endpoint' => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
-            'throw' => false,
+            'throw' => true, // un fallo de subida debe verse, no ignorarse
             'report' => false,
         ] : [
             'driver' => 'local',
