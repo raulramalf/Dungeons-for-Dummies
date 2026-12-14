@@ -20,7 +20,12 @@ class Avatar
             return self::marcador($nombre, $fondo);
         }
 
-        return str_starts_with($ruta, 'http') ? $ruta : Storage::url($ruta);
+        if (str_starts_with($ruta, 'http')) {
+            return $ruta;
+        }
+
+        // En hosting efímero (Vercel) los archivos subidos desaparecen: sin archivo, marcador con la inicial.
+        return Storage::disk('public')->exists($ruta) ? Storage::url($ruta) : self::marcador($nombre, $fondo);
     }
 
     /** SVG (data URI) con la inicial del nombre en dorado sobre un degradado del color indicado. */
