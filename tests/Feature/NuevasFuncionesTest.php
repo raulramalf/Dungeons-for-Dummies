@@ -249,7 +249,8 @@ class NuevasFuncionesTest extends TestCase
         \Illuminate\Support\Facades\Storage::disk('public')->put('avatares/a.png', 'contenido');
 
         $this->get('/archivos/avatares/a.png')->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
-        $this->get('/archivos/avatares/no-existe.png')->assertNotFound();
+        $this->get('/archivos/avatares/no-existe.png')->assertOk()->assertHeader('X-Archivo-Perdido', '1')
+            ->assertHeader('Content-Type', 'image/svg+xml');
         $this->get('/archivos/..%2F.env')->assertNotFound();
     }
 }
