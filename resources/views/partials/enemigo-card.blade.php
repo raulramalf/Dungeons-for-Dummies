@@ -4,7 +4,7 @@
 
     <div class="en-media">
         @if ($enemigo->imagen)
-            <img src="{{ Storage::url($enemigo->imagen) }}" alt="" loading="lazy" decoding="async" width="400" height="260">
+            <img src="{{ Storage::disk('public')->url($enemigo->imagen) }}" alt="" loading="lazy" decoding="async" width="400" height="260">
         @else
             @include('partials.icon', ['name' => 'skull', 'class' => 'en-media-icono'])
         @endif

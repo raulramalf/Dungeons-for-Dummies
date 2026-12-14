@@ -306,7 +306,7 @@
             <div class="seccion-titulo">@include('partials.icon', ['name' => 'image']) Imágenes del Personaje</div>
             <div class="galeria">
                 @foreach($imgsPersonaje as $img)
-                    <img src="{{ Storage::url($img) }}"
+                    <img src="{{ Storage::disk('public')->url($img) }}"
                          alt="Imagen del personaje"
                          data-lightbox>
                 @endforeach
@@ -320,7 +320,7 @@
             <div class="seccion-titulo">@include('partials.icon', ['name' => 'swords']) Imágenes de Armas</div>
             <div class="galeria">
                 @foreach($imgsArmas as $img)
-                    <img src="{{ Storage::url($img) }}"
+                    <img src="{{ Storage::disk('public')->url($img) }}"
                          alt="Imagen de arma"
                          data-lightbox>
                 @endforeach

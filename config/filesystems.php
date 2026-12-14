@@ -38,7 +38,21 @@ return [
             'report' => false,
         ],
 
-        'public' => [
+        // Archivos subidos (avatares, imágenes de enemigos y de personajes).
+        // Con AWS_BUCKET definido se guardan en un bucket compatible con S3 (Cloudflare R2, Railway,
+        // AWS S3...), que es lo que hace falta en Vercel, donde el disco se borra. Sin él, disco local.
+        'public' => env('AWS_BUCKET') ? [
+            'driver' => 's3',
+            'key' => env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('AWS_SECRET_ACCESS_KEY'),
+            'region' => env('AWS_DEFAULT_REGION', 'auto'),
+            'bucket' => env('AWS_BUCKET'),
+            'url' => env('AWS_URL'), // URL pública del bucket, sin barra final
+            'endpoint' => env('AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'throw' => false,
+            'report' => false,
+        ] : [
             'driver' => 'local',
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',

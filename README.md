@@ -147,3 +147,20 @@ táctiles de 44 px y la app es instalable (manifiesto PWA + iconos en `public/ic
   sea DM/miembro/dueño, y `EquipoController::store` no comprueba que el personaje sea suyo.
 - Las plantillas de ficha PDF (`views/personajes/ficha_pdf_*.blade.php`) mantienen su CSS en línea a
   propósito: las renderiza DomPDF en servidor, que no ejecuta Vite.
+
+## Fotos subidas (avatares, enemigos, personajes)
+
+Vercel tiene el disco efímero: los archivos subidos se pierden. Para que persistan, usa un bucket
+compatible con S3 (Cloudflare R2, Railway Bucket, AWS S3...) y define estas variables en Vercel:
+
+| Variable | Valor |
+|---|---|
+| `AWS_BUCKET` | nombre del bucket (con él definido, se activa el bucket) |
+| `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | credenciales del bucket |
+| `AWS_DEFAULT_REGION` | `auto` en R2; la región en S3 |
+| `AWS_ENDPOINT` | endpoint S3 del proveedor (no hace falta en AWS S3) |
+| `AWS_URL` | URL pública del bucket, sin barra final |
+| `AWS_USE_PATH_STYLE_ENDPOINT` | `true` si el proveedor lo pide (Railway, MinIO) |
+
+Sin `AWS_BUCKET` se usa el disco local (`storage/app/public`, con `php artisan storage:link`).
+Los archivos que ya se perdieron no se recuperan: hay que volver a subirlos.

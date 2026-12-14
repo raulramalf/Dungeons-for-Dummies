@@ -130,7 +130,7 @@
                 <article class="cd-item">
                     <div class="cd-item-cuerpo cd-item-cuerpo--fila">
                         @if ($enemigo->imagen)
-                            <img class="cd-miniatura" src="{{ Storage::url($enemigo->imagen) }}" alt="{{ $enemigo->nombre }}" width="48" height="48" loading="lazy" data-lightbox>
+                            <img class="cd-miniatura" src="{{ Storage::disk('public')->url($enemigo->imagen) }}" alt="{{ $enemigo->nombre }}" width="48" height="48" loading="lazy" data-lightbox>
                         @else
                             <span class="cd-miniatura cd-miniatura--vacia">@include('partials.icon', ['name' => 'skull'])</span>
                         @endif
@@ -400,7 +400,7 @@
                 @foreach ($enemigosVisibles as $enemigo)
                     <li class="tarjeta cd-amenaza">
                         @if ($enemigo->imagen)
-                            <img src="{{ Storage::url($enemigo->imagen) }}" alt="{{ $enemigo->nombre }}" width="300" height="115" loading="lazy" data-lightbox>
+                            <img src="{{ Storage::disk('public')->url($enemigo->imagen) }}" alt="{{ $enemigo->nombre }}" width="300" height="115" loading="lazy" data-lightbox>
                         @else
                             <span class="cd-amenaza-vacia">@include('partials.icon', ['name' => 'skull', 'class' => 'icon-lg'])</span>
                         @endif

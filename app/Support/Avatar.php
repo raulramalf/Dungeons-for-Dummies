@@ -24,8 +24,15 @@ class Avatar
             return $ruta;
         }
 
-        // En hosting efímero (Vercel) los archivos subidos desaparecen: sin archivo, marcador con la inicial.
-        return Storage::disk('public')->exists($ruta) ? Storage::url($ruta) : self::marcador($nombre, $fondo);
+        $disco = Storage::disk('public');
+
+        // Con disco local en hosting efímero (Vercel) el archivo puede haber desaparecido: marcador con la inicial.
+        // En un bucket remoto no se comprueba (sería una petición de red por avatar).
+        if (config('filesystems.disks.public.driver') === 'local' && ! $disco->exists($ruta)) {
+            return self::marcador($nombre, $fondo);
+        }
+
+        return $disco->url($ruta);
     }
 
     /** SVG (data URI) con la inicial del nombre en dorado sobre un degradado del color indicado. */
