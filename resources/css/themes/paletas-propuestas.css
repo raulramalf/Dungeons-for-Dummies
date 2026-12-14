@@ -160,19 +160,6 @@
     --k-capa: 1;
 }
 
-/* Fondo de vídeo/imagen (chimenea, castillo): en las paletas violeta y verde se tiñe con el tono del tema,
-   para que no asome el rojo/naranja de la imagen original. */
-:root[data-theme="arcano"] .bg-media::before,
-:root[data-theme="esmeralda"] .bg-media::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: var(--c-rojo);
-    mix-blend-mode: color;
-    opacity: 0.85;
-}
-
 /* Sin naranja/rojo en las paletas violeta y verde: el acento secundario pasa a oro. */
 :root[data-theme="arcano"] {
     --c-naranja: #e3c06a;
