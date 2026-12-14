@@ -8,7 +8,7 @@
 @endpush
 
 @section('contenido')
-<x-bg-media nombre="personajes-fondo" velo="0.66" />
+<x-bg-media nombre="personajes-fondo" velo="0.66" :video="false" />
 
 <div class="contenedor">
 
