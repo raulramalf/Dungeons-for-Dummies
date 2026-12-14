@@ -72,7 +72,7 @@
 
 .funcion {
     padding: 1.5rem;
-    background: rgba(37, 9, 15, 0.82);
+    background: color-mix(in srgb, var(--c-superficie) 82%, transparent);
     backdrop-filter: blur(6px);
     border: 1px solid var(--b-sutil);
     border-radius: var(--r-lg);
@@ -108,7 +108,7 @@
     align-items: center;
     gap: 1.1rem;
     padding: 1.15rem 1.3rem;
-    background: linear-gradient(90deg, color-mix(in srgb, var(--c-rojo) 20%, transparent), rgba(37, 9, 15, 0.85));
+    background: linear-gradient(90deg, color-mix(in srgb, var(--c-rojo) 20%, transparent), color-mix(in srgb, var(--c-superficie) 85%, transparent));
     backdrop-filter: blur(6px);
     border: 1px solid var(--b-medio);
     border-left: 3px solid var(--c-rojo);
@@ -170,7 +170,7 @@
     max-width: 920px;
     margin: 0 auto;
     padding: clamp(0.8rem, 3vw, 1.8rem);
-    background: rgba(37, 9, 15, 0.86);
+    background: color-mix(in srgb, var(--c-superficie) 86%, transparent);
     backdrop-filter: blur(6px);
     border: 1px solid var(--b-sutil);
     border-radius: var(--r-lg);
@@ -352,7 +352,7 @@
     gap: 0.2rem 0.7rem;
     margin-bottom: 0.5rem;
     padding: 0.8rem 1rem;
-    background: rgba(37, 9, 15, 0.9);
+    background: color-mix(in srgb, var(--c-superficie) 90%, transparent);
     border-left: 3px solid var(--c-rojo);
     border-radius: 0 var(--r-md) var(--r-md) 0;
     font-size: 0.94rem;
@@ -396,7 +396,7 @@
 .cal-dia-vacio a { color: var(--c-rojo-claro); }
 
 /* Asignar un día a una campaña */
-.cal-asignar { margin-top: 1rem; padding: 1rem; background: rgba(37, 9, 15, 0.9); border: 1px dashed var(--b-medio); border-radius: var(--r-md); }
+.cal-asignar { margin-top: 1rem; padding: 1rem; background: color-mix(in srgb, var(--c-superficie) 90%, transparent); border: 1px dashed var(--b-medio); border-radius: var(--r-md); }
 .cal-asignar-titulo { margin-bottom: 0.8rem; font-family: var(--f-titulo); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--t-secundario); }
 .cal-asignar-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 1rem; }
 

@@ -608,7 +608,7 @@
 
     .tab[aria-current="page"] .icon {
         color: var(--c-rojo-claro);
-        filter: drop-shadow(0 0 8px rgba(224, 90, 90, 0.55));
+        filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c-rojo-claro) 55%, transparent));
     }
 
     .tab[aria-current="page"]::before {

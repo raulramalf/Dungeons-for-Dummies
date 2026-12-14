@@ -34,9 +34,26 @@ class Tema
     /** Tema de la cookie si es válido; si no, el de por defecto. */
     public static function actual(?Request $request = null): string
     {
-        $valor = ($request ?? request())->cookie(self::COOKIE);
+        $request ??= \Illuminate\Container\Container::getInstance()->bound('request') ? request() : null;
+        $valor = $request?->cookie(self::COOKIE);
 
         return is_string($valor) && isset(self::TEMAS[$valor]) ? $valor : self::DEFECTO;
+    }
+
+    /**
+     * Colores del marcador de avatar (SVG generado en el servidor, sin acceso a variables CSS):
+     * [centro del degradado = acento, borde = acento muy oscurecido, figura = oro de la paleta].
+     */
+    public static function colorMarcador(?string $tema = null): array
+    {
+        [, , [, , $acento, $oro]] = self::TEMAS[$tema ?? self::actual()];
+
+        $oscuro = sprintf('#%02x%02x%02x', ...array_map(
+            fn (string $canal) => (int) round(hexdec($canal) * 0.22),
+            str_split(ltrim($acento, '#'), 2),
+        ));
+
+        return [$acento, $oscuro, $oro];
     }
 
     public static function esClaro(string $tema): bool

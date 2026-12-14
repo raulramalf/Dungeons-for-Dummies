@@ -83,7 +83,7 @@
     display: grid;
     place-items: center;
     height: 190px;
-    background: linear-gradient(160deg, #3a0d1c, #1a0509);
+    background: linear-gradient(160deg, var(--c-superficie-3), var(--c-fondo));
 }
 
 .en-media img {
@@ -98,7 +98,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(18, 3, 9, 0.95) 0%, rgba(18, 3, 9, 0.3) 45%, transparent 75%);
+    background: linear-gradient(to top, color-mix(in srgb, var(--c-fondo-alt) 95%, transparent) 0%, color-mix(in srgb, var(--c-fondo-alt) 30%, transparent) 45%, transparent 75%);
 }
 
 /* Rótulos decorativos: el clic debe llegar al botón que cubre la tarjeta */

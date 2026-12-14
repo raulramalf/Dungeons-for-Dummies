@@ -303,7 +303,7 @@
 .pj-slide-velo {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(5, 2, 2, 0.96) 0%, rgba(5, 2, 2, 0.5) 42%, transparent 72%);
+    background: linear-gradient(to top, color-mix(in srgb, var(--c-superficie) 96%, transparent) 0%, color-mix(in srgb, var(--c-superficie) 50%, transparent) 42%, transparent 72%);
     pointer-events: none;
 }
 
@@ -367,7 +367,7 @@
     display: grid;
     place-items: center;
     color: #fff;
-    background: rgba(13, 5, 5, 0.85);
+    background: color-mix(in srgb, var(--c-superficie) 85%, transparent);
     border: 1px solid var(--b-fuerte);
     border-radius: 50%;
     cursor: pointer;

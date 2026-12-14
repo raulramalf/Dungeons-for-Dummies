@@ -22,7 +22,7 @@
     flex-direction: column;
     gap: 0.3rem;
     padding: 0.6rem;
-    background: rgba(37, 9, 15, 0.88);
+    background: color-mix(in srgb, var(--c-superficie) 88%, transparent);
     backdrop-filter: blur(6px);
     border: 1px solid var(--b-sutil);
     border-radius: var(--r-lg);
@@ -104,7 +104,7 @@
 .feed-card {
     margin-bottom: 1rem;
     padding: 1.15rem 1.25rem;
-    background: rgba(37, 9, 15, 0.9);
+    background: color-mix(in srgb, var(--c-superficie) 90%, transparent);
     backdrop-filter: blur(6px);
     border: 1px solid var(--b-sutil);
     border-radius: var(--r-lg);
@@ -176,15 +176,15 @@ textarea.feed-input {
     font: inherit;
     font-size: 0.82rem;
     color: var(--c-naranja);
-    background: rgba(212, 96, 67, 0.12);
-    border: 1px solid rgba(212, 96, 67, 0.3);
+    background: color-mix(in srgb, var(--c-naranja) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c-naranja) 30%, transparent);
     border-radius: 999px;
     cursor: pointer;
     transition: background var(--dur);
 }
 
 .tag:hover {
-    background: rgba(212, 96, 67, 0.24);
+    background: color-mix(in srgb, var(--c-naranja) 24%, transparent);
 }
 
 .form-footer {
@@ -198,7 +198,7 @@ textarea.feed-input {
     padding: 1rem 1.2rem;
     text-align: center;
     color: var(--t-secundario);
-    background: rgba(37, 9, 15, 0.9);
+    background: color-mix(in srgb, var(--c-superficie) 90%, transparent);
     border: 1px dashed var(--b-medio);
     border-radius: var(--r-lg);
 }
@@ -411,7 +411,7 @@ button.accion-comentario:hover {
     padding: 3rem 1rem;
     text-align: center;
     color: var(--t-secundario);
-    background: rgba(37, 9, 15, 0.7);
+    background: color-mix(in srgb, var(--c-superficie) 70%, transparent);
     border: 1px dashed var(--b-medio);
     border-radius: var(--r-lg);
 }

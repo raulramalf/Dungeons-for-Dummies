@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Tema;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -15,12 +16,17 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class ArchivoController extends Controller
 {
-    /** Silueta neutra (mismos colores que el marcador de avatares). */
-    private const MARCADOR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
-        . '<defs><radialGradient id="g" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="#b30303"/>'
-        . '<stop offset="1" stop-color="#2a0409"/></radialGradient></defs><rect width="100" height="100" fill="url(#g)"/>'
-        . '<circle cx="50" cy="38" r="16" fill="#e3c25a" fill-opacity=".85"/>'
-        . '<path d="M20 90c0-18 13-30 30-30s30 12 30 30z" fill="#e3c25a" fill-opacity=".85"/></svg>';
+    /** Silueta neutra, con los colores de la paleta elegida (mismos que el marcador de avatares). */
+    private static function marcador(): string
+    {
+        [$acento, $oscuro, $oro] = Tema::colorMarcador();
+
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
+            . '<defs><radialGradient id="g" cx="35%" cy="25%" r="90%"><stop offset="0" stop-color="' . $acento . '"/>'
+            . '<stop offset="1" stop-color="' . $oscuro . '"/></radialGradient></defs><rect width="100" height="100" fill="url(#g)"/>'
+            . '<circle cx="50" cy="38" r="16" fill="' . $oro . '" fill-opacity=".85"/>'
+            . '<path d="M20 90c0-18 13-30 30-30s30 12 30 30z" fill="' . $oro . '" fill-opacity=".85"/></svg>';
+    }
 
     public function mostrar(string $ruta): Response
     {
@@ -30,9 +36,9 @@ class ArchivoController extends Controller
         $disco = Storage::disk('public');
 
         if (! $disco->exists($ruta)) {
-            return response(self::MARCADOR, 200, [
+            return response(self::marcador(), 200, [
                 'Content-Type' => 'image/svg+xml',
-                'Cache-Control' => 'public, max-age=300',
+                'Cache-Control' => 'private, max-age=300', // depende de la paleta (cookie)
                 'X-Archivo-Perdido' => '1',
             ]);
         }

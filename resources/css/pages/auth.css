@@ -19,7 +19,7 @@
     width: 100%;
     max-width: 440px;
     padding: clamp(1.5rem, 6vw, 2.4rem);
-    background: rgba(18, 3, 9, 0.88);
+    background: color-mix(in srgb, var(--c-fondo-alt) 88%, transparent);
     backdrop-filter: blur(10px);
     border: 1px solid var(--b-medio);
     border-radius: var(--r-xl);
