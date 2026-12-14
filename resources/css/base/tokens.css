@@ -16,7 +16,7 @@
 
     --c-rojo: #b30303; /* acento principal */
     --c-rojo-osc: #8a0202; /* hover botones */
-    --c-rojo-claro: #d44141; /* texto de acento (AA sobre fondo oscuro) */
+    --c-rojo-claro: #f0686b; /* texto de acento (AA sobre fondo oscuro) */
 
     --c-naranja: #d46043; /* secundario / editar */
     --c-naranja-osc: #b84a30;
@@ -34,7 +34,7 @@
     /* Texto */
     --t-principal: #f2e9e4; /* texto principal, blanco hueso */
     --t-secundario: #b3a59d; /* texto secundario */
-    --t-tenue: #8a7e77; /* texto atenuado (≥ 4.5:1 sobre --c-fondo) */
+    --t-tenue: #a39489; /* texto atenuado (≥ 4.5:1 sobre --c-fondo) */
 
     /* Bordes */
     --b-sutil: rgba(179, 3, 3, 0.15);
