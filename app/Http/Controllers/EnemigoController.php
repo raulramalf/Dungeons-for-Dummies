@@ -4,14 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Enemigo;
 use Illuminate\Http\Request;
+use App\Models\CarpetaEnemigo;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class EnemigoController extends Controller
 {
     public function index()
     {
         $enemigos = Enemigo::where('usuario_id', Auth::id())->orderBy('nombre')->get();
-        return view('enemigos', compact('enemigos'));
+        $carpetas = CarpetaEnemigo::where('usuario_id', Auth::id())->with('boss:id,nombre')->orderBy('nombre')->get();
+        return view('enemigos', compact('enemigos', 'carpetas'));
     }
 
     public function store(Request $request)
@@ -31,6 +34,7 @@ class EnemigoController extends Controller
             'inteligencia'        => ['required', 'integer'],
             'sabiduria'           => ['required', 'integer'],
             'carisma'             => ['required', 'integer'],
+            'carpeta_id'          => ['nullable', Rule::exists('carpetas_enemigos', 'id')->where('usuario_id', Auth::id())],
             'imagen'              => ['nullable', 'file', 'mimes:jpg,jpeg,png,gif,webp', 'max:2048'],
         ]);
 
@@ -41,6 +45,7 @@ class EnemigoController extends Controller
 
         Enemigo::create([
             'usuario_id'            => Auth::id(),
+            'carpeta_id'            => $request->carpeta_id ?: null,
             'nombre'                => $request->nombre,
             'descripcion'           => $request->descripcion,
             'tipo'                  => $request->tipo,
@@ -112,6 +117,7 @@ class EnemigoController extends Controller
             'inteligencia'          => ['required', 'integer'],
             'sabiduria'             => ['required', 'integer'],
             'carisma'               => ['required', 'integer'],
+            'carpeta_id'            => ['nullable', Rule::exists('carpetas_enemigos', 'id')->where('usuario_id', Auth::id())],
             'imagen'                => ['nullable', 'file', 'mimes:jpg,jpeg,png,gif,webp', 'max:2048'],
         ]);
 
@@ -124,6 +130,7 @@ class EnemigoController extends Controller
         }
 
         $enemigo->update([
+            'carpeta_id'            => $request->carpeta_id ?: null,
             'nombre'                => $request->nombre,
             'descripcion'           => $request->descripcion,
             'tipo'                  => $request->tipo,

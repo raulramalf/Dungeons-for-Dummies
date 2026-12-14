@@ -14,6 +14,7 @@ class InicioController extends Controller
         // Tu próxima sesión (como DM o como jugador) — una sola, destacada aparte
         $proximaSesion = null;
         $sesionesCalendario = collect();
+        $campanasDM = collect();
 
         if (auth()->check()) {
             $campanaIds = Campana::where('dungeon_master_id', auth()->id())
@@ -22,8 +23,8 @@ class InicioController extends Controller
 
             $proximaSesion = Sesion::with('campana.dungeonMaster')
                 ->whereIn('campana_id', $campanaIds)
-                ->where('estado', 'planificada')
-                ->where('fecha_sesion', '>=', now())
+                ->where('estado', '!=', 'cancelada')
+                ->where('fecha_sesion', '>=', now()->startOfDay())
                 ->orderBy('fecha_sesion')
                 ->first();
 
@@ -40,9 +41,16 @@ class InicioController extends Controller
                     'campana'    => $s->campana->nombre,
                     'campana_id' => $s->campana_id,
                     'numero'     => $s->numero_sesion,
+                    'finalizada' => $s->finalizada,
                 ]);
+
+            // Campañas donde puedes asignar un día: solo el DM crea sesiones
+            $campanasDM = Campana::where('dungeon_master_id', auth()->id())
+                ->whereIn('estado', ['activa', 'pausada'])
+                ->orderBy('nombre')
+                ->get(['id', 'nombre']);
         }
 
-        return view('inicio', compact('proximaSesion', 'sesionesCalendario'));
+        return view('inicio', compact('proximaSesion', 'sesionesCalendario', 'campanasDM'));
     }
 }

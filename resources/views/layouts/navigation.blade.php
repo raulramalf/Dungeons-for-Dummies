@@ -9,9 +9,11 @@
         ['url' => url('/personajes'), 'icono' => 'sword',  'texto' => 'Personajes',  'activo' => request()->is('personajes*')],
         ['url' => url('/campanyas'),  'icono' => 'scroll', 'texto' => 'Campañas',    'activo' => request()->is('campanyas*')],
         ['url' => url('/enemigos'),   'icono' => 'skull',  'texto' => 'Bestiario',   'activo' => request()->is('enemigos*')],
-        ['url' => url('/minijuego'),  'icono' => 'dice',   'texto' => 'Reto Diario', 'activo' => request()->is('minijuego*')],
         ['url' => url('/perfil'),     'icono' => 'user',   'texto' => 'Perfil',      'activo' => request()->is('perfil*')],
     ];
+    if (auth()->user()?->esAdmin()) {
+        $nav[] = ['url' => url('/admin/clases'), 'icono' => 'settings', 'texto' => 'Clases', 'activo' => request()->is('admin/clases*')];
+    }
     $principales = array_slice($nav, 0, 4);   // barra inferior
     $secundarios = array_slice($nav, 4);      // hoja "Más"
     $masActivo   = collect($secundarios)->contains('activo', true);

@@ -25,6 +25,8 @@ function editarSesion(d) {
     $("edit-titulo").value = d.titulo;
     $("edit-numero").value = d.numero;
     $("edit-fecha").value = d.fecha || "";
+    $("edit-fecha").dispatchEvent(new Event("change")); // refresca el selector de fecha
+    $("edit-hora").value = d.hora || "";
     $("edit-resumen").value = d.resumen || "";
     $("edit-duracion").value = d.duracion || "";
     abrirModal("modal-editar-sesion");
@@ -36,6 +38,43 @@ function editarNota(d) {
     $("edit-nota-contenido").value = d.contenido;
     $("edit-nota-visible").checked = d.visible === "true";
     abrirModal("modal-editar-nota");
+}
+
+/* ----- Modo Ver / Editar (solo DM) -----
+   En «Ver» todo lo marcado con data-solo-editar se oculta por CSS, de modo que no hay
+   forma de modificar nada por error. El modo se recuerda por campaña durante la sesión. */
+const raiz = document.querySelector("[data-cd-raiz]");
+if (raiz) {
+    const clave = `cd-modo-${campanaId}`;
+    const poner = (modo) => {
+        raiz.dataset.modo = modo;
+        document.body.dataset.cdModo = modo; // los modales viven fuera de .cd
+        document.querySelectorAll("[data-modo-btn]").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.modoBtn === modo)),
+        );
+        try { sessionStorage.setItem(clave, modo); } catch {}
+    };
+    let inicial = "ver";
+    try { inicial = sessionStorage.getItem(clave) === "editar" ? "editar" : "ver"; } catch {}
+    poner(inicial);
+    document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-modo-btn]");
+        if (b) poner(b.dataset.modoBtn);
+    });
+}
+
+/* ----- Ver una sesión completa (solo lectura) ----- */
+let sesionVista = null;
+function verSesion(d) {
+    sesionVista = d;
+    $("vs-titulo").textContent = `Sesión ${d.numero}: ${d.titulo}`;
+    const fin = d.finalizada === "1";
+    const estado = $("vs-estado");
+    estado.textContent = fin ? "Finalizada" : "Planificada";
+    estado.className = `vs-estado ${fin ? "vs-estado--fin" : "vs-estado--plan"}`;
+    $("vs-meta").textContent = [d.fechaTexto, d.hora, d.duracion ? `${d.duracion} min` : ""].filter(Boolean).join(" · ");
+    $("vs-resumen").textContent = d.resumen || "Esta sesión aún no tiene resumen.";
+    abrirModal("modal-ver-sesion");
 }
 
 /* ----- Ficha resumida de un personaje ----- */
@@ -114,6 +153,14 @@ async function verPersonaje(id) {
 
 /* ----- Un único listener de clic ----- */
 document.addEventListener("click", (e) => {
+    const ver = e.target.closest("[data-ver-sesion]");
+    if (ver) return verSesion(ver.dataset);
+
+    if (e.target.closest("#vs-editar") && sesionVista) {
+        document.getElementById("modal-ver-sesion").close();
+        return editarSesion(sesionVista);
+    }
+
     const sesion = e.target.closest("[data-editar-sesion]");
     if (sesion) return editarSesion(sesion.dataset);
 

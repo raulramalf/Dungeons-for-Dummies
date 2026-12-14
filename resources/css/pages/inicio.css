@@ -379,6 +379,27 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* Sesiones ya celebradas */
+.cal-pasada .cal-numero { color: var(--t-tenue); }
+.cal-finalizada { background: rgba(138, 126, 119, 0.14); }
+.cal-finalizada:hover { background: rgba(138, 126, 119, 0.24); }
+.cal-finalizada .cal-campana-label { color: var(--t-tenue); text-decoration: line-through; }
+.cal-finalizada .cal-punto { background: var(--t-tenue); }
+.cal-fin-marca { position: absolute; top: 3px; left: 5px; font-size: 0.7rem; color: var(--c-verde-claro); }
+.cal-celda:not(.cal-vacia):not(.cal-con-sesion) { cursor: pointer; }
+.cal-celda:not(.cal-vacia):not(.cal-con-sesion):hover { background: rgba(255, 255, 255, 0.07); }
+.cal-celda:focus-visible { outline: none; box-shadow: var(--foco); }
+.cal-sesion-item--fin { border-left-color: var(--t-tenue); opacity: 0.8; }
+.cal-sesion-item--fin strong { color: var(--t-secundario); }
+.cal-fin-etiqueta { padding: 0.1rem 0.6rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--c-verde-claro); border: 1px solid var(--c-verde); border-radius: 999px; }
+.cal-dia-vacio { color: var(--t-secundario); font-style: italic; margin-bottom: 0.8rem; }
+.cal-dia-vacio a { color: var(--c-rojo-claro); }
+
+/* Asignar un día a una campaña */
+.cal-asignar { margin-top: 1rem; padding: 1rem; background: rgba(37, 9, 15, 0.9); border: 1px dashed var(--b-medio); border-radius: var(--r-md); }
+.cal-asignar-titulo { margin-bottom: 0.8rem; font-family: var(--f-titulo); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--t-secundario); }
+.cal-asignar-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 1rem; }
+
 /* Pantallas amplias: se muestra el nombre de la campaña en vez del punto */
 @media (min-width: 700px) {
     .cal-campana-label {

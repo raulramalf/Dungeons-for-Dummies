@@ -38,6 +38,11 @@ class Usuario extends Authenticatable
         ];
     }
 
+    public function esAdmin(): bool
+    {
+        return $this->rol === 'admin';
+    }
+
     // Relaciones
     public function personajes()
     {

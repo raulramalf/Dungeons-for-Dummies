@@ -6,7 +6,17 @@
     </div>
     <div class="campo">
         <label for="{{ $p }}-fecha">Fecha</label>
-        <input type="date" name="fecha_sesion" id="{{ $p }}-fecha" class="control">
+        <input type="date" name="fecha_sesion" id="{{ $p }}-fecha" class="control" data-datepicker>
+    </div>
+</div>
+<div class="campos-grid">
+    <div class="campo">
+        <label for="{{ $p }}-hora">Hora <small>(opcional)</small></label>
+        <input type="time" name="hora_sesion" id="{{ $p }}-hora" class="control">
+    </div>
+    <div class="campo">
+        <label for="{{ $p }}-duracion">Duración (minutos)</label>
+        <input type="number" name="duracion_minutos" id="{{ $p }}-duracion" class="control" min="0" inputmode="numeric">
     </div>
 </div>
 <div class="campo">
@@ -16,8 +26,4 @@
 <div class="campo">
     <label for="{{ $p }}-resumen">Resumen</label>
     <textarea name="resumen" id="{{ $p }}-resumen" class="control" rows="4" placeholder="¿Qué pasó en esta sesión?"></textarea>
-</div>
-<div class="campo">
-    <label for="{{ $p }}-duracion">Duración (minutos)</label>
-    <input type="number" name="duracion_minutos" id="{{ $p }}-duracion" class="control" min="0" inputmode="numeric">
 </div>

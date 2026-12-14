@@ -14,7 +14,7 @@ class PersonajeController extends Controller
 {
     public function index()
     {
-        $personajes = Personaje::with(["raza", "clase"])
+        $personajes = Personaje::with(["raza", "clase", "estadisticas"])
             ->where("usuario_id", auth()->id())
             ->latest()
             ->get();
@@ -44,10 +44,82 @@ class PersonajeController extends Controller
         ];
     }
 
+    /**
+     * Catálogo completo para el asistente de creación: aquí sí hace falta la información
+     * (descripciones, competencias, rasgos…) porque se muestra al elegir cada opción.
+     * Todo se normaliza a texto plano; el JS lo pinta siempre con textContent.
+     */
+    private function catalogoAsistente(): array
+    {
+        // Los datos importados de la API a veces son [{name: ...}] y los propios son ["..."]
+        $nombres = fn ($v) => collect($v ?? [])
+            ->map(fn ($i) => is_array($i) ? ($i["name"] ?? $i["nombre"] ?? "") : (string) $i)
+            ->filter()
+            ->values()
+            ->all();
+
+        return [
+            "razas" => Raza::orderBy("nombre")->get()->map(fn ($r) => [
+                "id" => $r->id,
+                "nombre" => $r->nombre,
+                "descripcion" => $r->descripcion,
+                "velocidad" => $r->velocidad,
+                "tamano" => $r->{"tamaño"},
+                "rasgos" => $nombres($r->rasgos),
+                "idiomas" => $nombres($r->idiomas),
+            ])->all(),
+            "clases" => Clase::orderBy("nombre")->get()->map(fn ($c) => [
+                "id" => $c->id,
+                "nombre" => $c->nombre,
+                "nombre_en" => $c->nombre_en,
+                "descripcion" => $c->descripcion,
+                "dado" => $c->dado_golpe,
+                "principal" => $c->habilidad_principal,
+                "salvaciones" => $nombres($c->tiradas_salvacion),
+                "armaduras" => $nombres($c->competencias_armadura),
+                "armas" => $nombres($c->competencias_armas),
+                "herramientas" => $nombres($c->competencias_herramientas),
+                "personalizada" => (bool) $c->personalizada,
+            ])->all(),
+            "subclases" => \App\Models\Subclase::orderBy("nombre")->get()->map(fn ($s) => [
+                "id" => $s->id,
+                "clase_id" => $s->clase_id,
+                "nombre" => $s->nombre,
+                "descripcion" => $s->descripcion,
+                "nivel" => $s->nivel_disponible,
+                "rasgos" => collect($s->rasgos ?? [])->pluck("nombre")->filter()->values()->all(),
+            ])->all(),
+            "trasfondos" => Trasfondo::orderBy("nombre")->get()->map(fn ($t) => [
+                "id" => $t->id,
+                "nombre" => $t->nombre,
+                "descripcion" => $t->descripcion,
+                "habilidades" => $nombres($t->competencias_habilidades),
+                "herramientas" => $nombres($t->competencias_herramientas),
+                "mejora" => $t->mejora_caracteristicas,
+                "dote" => $t->dote_origen,
+            ])->all(),
+        ];
+    }
+
     public function create()
     {
-        return view("personajes_crear", $this->catalogos());
+        return view("personajes_crear", [
+            "catalogo" => $this->catalogoAsistente(),
+            "alineamientos" => self::ALINEAMIENTOS,
+        ]);
     }
+
+    const ALINEAMIENTOS = [
+        "Legal bueno" => "Hace lo correcto según las reglas y la tradición. Un caballero honorable.",
+        "Neutral bueno" => "Hace el bien sin atarse a leyes ni a rebeldías. Un sanador generoso.",
+        "Caótico bueno" => "Sigue su corazón, desafía las normas injustas. Un bandido al estilo Robin Hood.",
+        "Legal neutral" => "Vive según un código o la ley, sin importar el bien o el mal. Un juez imparcial.",
+        "Neutral" => "No se inclina por ningún extremo. Evita los dilemas morales.",
+        "Caótico neutral" => "Libertad ante todo, sin preocuparse de bien o mal. Un espíritu libre e impredecible.",
+        "Legal malvado" => "Usa el orden y las jerarquías para su beneficio. Un tirano calculador.",
+        "Neutral malvado" => "Hace lo que le conviene sin escrúpulos. Un mercenario sin lealtades.",
+        "Caótico malvado" => "Destruye y toma lo que quiere por pura voluntad. Un saqueador implacable.",
+    ];
 
     public function store(Request $request)
     {
@@ -68,6 +140,16 @@ class PersonajeController extends Controller
             "sabiduria" => "required|integer|min:1|max:30",
             "carisma" => "required|integer|min:1|max:30",
         ]);
+
+        // Valores iniciales derivados de la clase, la especie y las características elegidas
+        $clase = Clase::find($validated["clase_id"]);
+        $raza = Raza::find($validated["raza_id"]);
+        $dado = (int) ltrim((string) ($clase->dado_golpe ?? "d8"), "dD") ?: 8;
+        $modCon = (int) floor(($validated["constitucion"] - 10) / 2);
+        $modDes = (int) floor(($validated["destreza"] - 10) / 2);
+        // Nivel 1: dado al máximo; niveles siguientes: media del dado (redondeada hacia arriba)
+        $pg = max(1, $dado + $modCon + ($validated["nivel"] - 1) * (intdiv($dado, 2) + 1 + $modCon));
+        $velocidad = (int) ($raza->velocidad ?? 30) ?: 30;
 
         $personaje = Personaje::create([
             "usuario_id" => auth()->id(),
@@ -90,10 +172,10 @@ class PersonajeController extends Controller
             "inteligencia" => $validated["inteligencia"],
             "sabiduria" => $validated["sabiduria"],
             "carisma" => $validated["carisma"],
-            "pg_maximos" => 10,
-            "pg_actuales" => 10,
-            "clase_de_armadura" => 10,
-            "velocidad" => 30,
+            "pg_maximos" => $pg,
+            "pg_actuales" => $pg,
+            "clase_de_armadura" => 10 + $modDes,
+            "velocidad" => $velocidad,
             "bonus_competencia" => $this->calcularBonusCompetencia(
                 $validated["nivel"],
             ),

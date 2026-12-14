@@ -9,7 +9,7 @@ class Enemigo extends Model
     protected $table = 'enemigos';
 
     protected $fillable = [
-        'usuario_id', 'nombre', 'descripcion', 'tipo', 'tamaño', 'alineamiento',
+        'usuario_id', 'carpeta_id', 'nombre', 'descripcion', 'tipo', 'tamaño', 'alineamiento',
         'clase_de_desafio', 'puntos_de_experiencia', 'clase_de_armadura', 'tipo_armadura',
         'puntos_de_golpe', 'velocidad', 'velocidades_especiales',
         'fuerza', 'destreza', 'constitucion', 'inteligencia', 'sabiduria', 'carisma',
@@ -56,6 +56,11 @@ class Enemigo extends Model
     public function usuario()
     {
         return $this->belongsTo(Usuario::class, 'usuario_id');
+    }
+
+    public function carpeta()
+    {
+        return $this->belongsTo(CarpetaEnemigo::class, 'carpeta_id');
     }
 
     public function campanas()

@@ -1,7 +1,7 @@
 # Dungeons for Dummies
 
 Compañero web para jugar a **D&D 5.5e en español**: fichas de personaje (con exportación a PDF),
-campañas con calendario de sesiones, bestiario del DM, una taberna social y un reto diario.
+campañas con calendario de sesiones, bestiario del DM y una taberna social.
 
 Laravel 13 · PHP 8.5 · MySQL/MariaDB · Vite · CSS propio con tokens (de Tailwind solo se usa su capa base/reset) · JS sin framework.
 
@@ -109,12 +109,31 @@ Hasta 1024 px la navegación pasa a una barra superior compacta + **barra de pes
 Personajes, Campañas, Taberna, Más). Respeta las zonas seguras (`env(safe-area-inset-*)`), usa objetivos
 táctiles de 44 px y la app es instalable (manifiesto PWA + iconos en `public/icons/`).
 
+## Funciones recientes
+
+- **Campañas (DM)**: interruptor **Ver / Editar**. En *Ver* todo es de solo lectura (las sesiones se abren en un
+  modal con el resumen completo); en *Editar* aparecen los controles. El modo se recuerda por campaña.
+- **Calendario**: selector de fecha propio (`js/datepicker.js`, para `<input type="date" data-datepicker>`);
+  las sesiones pasadas se marcan como *finalizadas* (estado derivado de la fecha, ver `Sesion::finalizada`);
+  al pulsar un día el DM puede **asignarlo a una campaña** suya (`POST /calendario/asignar-dia`).
+- **Bestiario**: carpetas (`carpetas_enemigos`, opcionalmente ligadas a un boss). Borrar una carpeta no borra enemigos.
+- **Clases personalizadas**: `/admin/clases`, solo rol `admin` (middleware `admin`). Las clases oficiales son de solo lectura.
+- **Crear personaje**: asistente por pasos con la información de cada especie/clase/trasfondo, reparto de
+  características (estándar, compra de puntos o 4d6), mejora del trasfondo y ficha en vivo. PG, CA y velocidad
+  iniciales se calculan en el servidor.
+- **Realidad aumentada** (`js/ar.js`, carga diferida): peana de sobremesa con retrato y hoja de héroe. WebXR con
+  anclaje a superficies donde exista (Chrome/Android); si no, cámara + superposición; sin cámara, visor 3D.
+  La cámara exige **HTTPS** (o `localhost`).
+- El **Reto Diario** se ha retirado (código y rutas). Sus tablas `minijuego_*` siguen en la base de datos; si no
+  las quieres, bórralas con una migración propia.
+- Propuesta de colores: `docs/paleta-sugerida.md` (solo sugerencia, no aplicada).
+
 ## Rendimiento
 
 - Vídeos de fondo recomprimidos (H.264 720p, sin audio): de 35 MB a ~3 MB. Para regenerarlos:
   `ffmpeg -i origen.mp4 -an -vf "scale=1280:-2,fps=24" -c:v libx264 -preset slow -crf 35 -profile:v main -movflags +faststart destino.mp4`
 - Fuentes autoalojadas solo en `latin` y `latin-ext` (sin Google Fonts, sin bloqueo de renderizado).
-- `three.js` (dado 3D) se descarga de forma diferida y solo en Inicio; Alpine solo en el Reto Diario.
+- `three.js` (dado 3D) se descarga de forma diferida y solo en Inicio.
 - La Taberna pagina de 10 en 10 con carga automática y resuelve «me gusta» y contadores en la propia
   consulta (de decenas de consultas por carga a 9, constantes).
 - `public/.htaccess` activa compresión y caché larga para `/build` (los ficheros llevan hash).

@@ -17,7 +17,6 @@
     ],
     "shortcuts": [
         { "name": "Mis personajes", "url": "/personajes", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-        { "name": "Campañas", "url": "/campanyas", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-        { "name": "Reto diario", "url": "/minijuego", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+        { "name": "Campañas", "url": "/campanyas", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
     ]
 }

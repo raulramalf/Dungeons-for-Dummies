@@ -35,11 +35,17 @@ export function iniciarCalendario(raiz) {
     fecha.setDate(1);
     let seleccionado = null;
 
+    const plantilla = (raiz.closest("section") ?? document).querySelector("[data-cal-plantilla-asignar]");
+    const hoyClave = () => {
+        const h = new Date();
+        return clave(h.getFullYear(), h.getMonth(), h.getDate());
+    };
+
     function mostrarDia(k) {
         seleccionado = k;
         detalle.replaceChildren();
         const lista = sesiones[k] || [];
-        if (!lista.length) return;
+        const pasado = k < hoyClave();
 
         const f = new Date(`${k}T00:00:00`);
         detalle.append(
@@ -50,15 +56,26 @@ export function iniciarCalendario(raiz) {
             ),
         );
         for (const s of lista) {
-            const fila = el("a", "cal-sesion-item");
+            const fila = el("a", "cal-sesion-item" + (s.finalizada ? " cal-sesion-item--fin" : ""));
             fila.href = `/campanyas/${encodeURIComponent(s.campana_id)}`;
             fila.append(
                 el("strong", null, s.campana),
                 el("span", "cal-sesion-txt", `Sesión ${s.numero}: ${s.titulo}`),
-                el("span", "cal-sesion-hora", s.hora || ""),
+                el("span", "cal-sesion-hora", s.hora && s.hora !== "00:00" ? s.hora : ""),
             );
+            if (s.finalizada) fila.append(el("span", "cal-fin-etiqueta", "Finalizada"));
             detalle.append(fila);
         }
+        if (!lista.length) detalle.append(el("p", "cal-dia-vacio", "No hay sesiones este día."));
+
+        // Asignar el día a una campaña existente (solo hoy y futuro)
+        if (plantilla && !pasado) {
+            const caja = plantilla.content.firstElementChild.cloneNode(true);
+            const campo = caja.querySelector('[name="fecha"]');
+            if (campo) campo.value = k;
+            detalle.append(caja);
+        }
+
         grid.querySelectorAll(".cal-celda").forEach((c) =>
             c.classList.toggle("cal-activa", c.dataset.fecha === k),
         );
@@ -82,19 +99,20 @@ export function iniciarCalendario(raiz) {
             const k = clave(year, month, dia);
             const delDia = sesiones[k];
             const esHoy = k === hoyK;
-            let celda;
-
-            if (delDia) {
-                celda = el("button", "cal-celda cal-con-sesion");
-                celda.type = "button";
-                celda.setAttribute(
-                    "aria-label",
-                    `${dia} de ${MESES[month]}: ${delDia.length} sesión(es). ${delDia.map((s) => s.campana).join(", ")}`,
-                );
-                celda.addEventListener("click", () => mostrarDia(k));
-            } else {
-                celda = el("div", "cal-celda");
-            }
+            const pasado = k < hoyK;
+            const hayPendiente = delDia?.some((x) => !x.finalizada);
+            const celda = el("button", "cal-celda");
+            celda.type = "button";
+            celda.setAttribute(
+                "aria-label",
+                delDia
+                    ? `${dia} de ${MESES[month]}: ${delDia.length} sesión(es). ${delDia.map((x) => x.campana).join(", ")}`
+                    : `${dia} de ${MESES[month]}${pasado ? "" : ": asignar a una campaña"}`,
+            );
+            celda.addEventListener("click", () => mostrarDia(k));
+            if (delDia) celda.classList.add("cal-con-sesion");
+            if (delDia && !hayPendiente) celda.classList.add("cal-finalizada");
+            if (pasado) celda.classList.add("cal-pasada");
             celda.dataset.fecha = k;
             if (esHoy) {
                 celda.classList.add("cal-hoy");
@@ -104,6 +122,7 @@ export function iniciarCalendario(raiz) {
 
             if (delDia) {
                 celda.append(el("span", "cal-campana-label", delDia[0].campana));
+                if (!hayPendiente) celda.append(el("span", "cal-fin-marca", "✓"));
                 celda.append(el("span", "cal-punto"));
                 if (delDia.length > 1) celda.append(el("span", "cal-mas", `+${delDia.length - 1}`));
             }

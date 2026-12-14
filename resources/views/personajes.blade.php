@@ -4,7 +4,7 @@
 @section('descripcion', 'Tus personajes de D&D 5.5e: consulta, edita y exporta sus fichas.')
 
 @push('head')
-    @vite('resources/css/pages/personajes.css')
+    @vite(['resources/css/pages/personajes.css', 'resources/css/pages/ar.css', 'resources/js/pages/personaje-ar.js'])
 @endpush
 
 @section('contenido')
@@ -43,6 +43,7 @@
                             <a href="{{ route('personajes.show', $p) }}" class="btn btn-primario btn-sm">
                                 @include('partials.icon', ['name' => 'eye', 'class' => 'icon-sm']) Ver ficha
                             </a>
+                            @include('partials.ar-boton', ['personaje' => $p, 'icono' => true])
                             <a href="{{ route('personajes.edit', $p) }}" class="btn-icono" aria-label="Editar a {{ $p->nombre }}" title="Editar">
                                 @include('partials.icon', ['name' => 'edit'])
                             </a>

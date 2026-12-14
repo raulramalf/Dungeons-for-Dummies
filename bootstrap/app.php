@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias(['admin' => \App\Http\Middleware\SoloAdmin::class]);
+
         // Detrás de un proxy/CDN (p. ej. Vercel) la petición llega a la app por HTTP
         // interno: sin esto asset()/url() generan http:// y el navegador bloquea el
         // CSS por contenido mixto. Se activa solo si TRUSTED_PROXIES está definido

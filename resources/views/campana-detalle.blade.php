@@ -17,7 +17,7 @@
 {{-- Dato que necesita campana-detalle.js --}}
 <div id="campana-datos" data-campana-id="{{ $campana->id }}" hidden></div>
 
-<div class="contenedor cd">
+<div class="contenedor cd" @if ($esDM) data-modo="ver" data-cd-raiz @endif>
 
     {{-- ================= CABECERA (DM y jugador) ================= --}}
     <header class="tarjeta cd-cab">
@@ -41,10 +41,18 @@
 
         <div class="cd-cab-acciones">
             @if ($esDM)
-                <button type="button" class="btn btn-secundario btn-sm" data-modal-abrir="modal-editar-campana">
+                <div class="cd-modo" role="group" aria-label="Modo de la página">
+                    <button type="button" class="cd-modo-btn" data-modo-btn="ver" aria-pressed="true">
+                        @include('partials.icon', ['name' => 'eye', 'class' => 'icon-sm']) Ver
+                    </button>
+                    <button type="button" class="cd-modo-btn" data-modo-btn="editar" aria-pressed="false">
+                        @include('partials.icon', ['name' => 'edit', 'class' => 'icon-sm']) Editar
+                    </button>
+                </div>
+                <button type="button" class="btn btn-secundario btn-sm" data-solo-editar data-modal-abrir="modal-editar-campana">
                     @include('partials.icon', ['name' => 'edit', 'class' => 'icon-sm']) Editar campaña
                 </button>
-                <form method="POST" action="/campanyas/{{ $campana->id }}" data-confirm="¿Eliminar la campaña «{{ $campana->nombre }}»? Se perderán sus sesiones y notas.">
+                <form method="POST" action="/campanyas/{{ $campana->id }}" data-solo-editar data-confirm="¿Eliminar la campaña «{{ $campana->nombre }}»? Se perderán sus sesiones y notas.">
                     @csrf @method('DELETE')
                     <button type="submit" class="btn btn-peligro btn-sm">
                         @include('partials.icon', ['name' => 'trash', 'class' => 'icon-sm']) Eliminar
@@ -66,34 +74,50 @@
             <h2 class="seccion-titulo" id="t-sesiones">@include('partials.icon', ['name' => 'scroll']) Sesiones ({{ $campana->sesiones->count() }})</h2>
 
             @forelse ($sesiones as $sesion)
-                <article class="cd-item">
+                @php $fin = $sesion->finalizada; @endphp
+                <article class="cd-item {{ $fin ? 'cd-item--fin' : '' }}">
                     <div class="cd-item-cuerpo">
-                        <button type="button" class="cd-titulo-boton" data-editar-sesion
+                        <button type="button" class="cd-titulo-boton" data-ver-sesion
                                 data-id="{{ $sesion->id }}"
                                 data-titulo="{{ $sesion->titulo }}"
                                 data-numero="{{ $sesion->numero_sesion }}"
-                                data-fecha="{{ $sesion->fecha_sesion ? \Carbon\Carbon::parse($sesion->fecha_sesion)->format('Y-m-d') : '' }}"
+                                data-fecha="{{ $sesion->fecha_sesion ? $sesion->fecha_sesion->format('Y-m-d') : '' }}"
+                                data-hora="{{ $sesion->fecha_sesion && $sesion->fecha_sesion->format('H:i') !== '00:00' ? $sesion->fecha_sesion->format('H:i') : '' }}"
+                                data-fecha-texto="{{ $sesion->fecha_sesion ? $sesion->fecha_sesion->translatedFormat('l d \d\e F \d\e Y') : 'Sin fecha' }}"
                                 data-resumen="{{ $sesion->resumen }}"
-                                data-duracion="{{ $sesion->duracion_minutos }}">
+                                data-duracion="{{ $sesion->duracion_minutos }}"
+                                data-finalizada="{{ $fin ? '1' : '0' }}">
                             Sesión {{ $sesion->numero_sesion }}: {{ $sesion->titulo }}
                         </button>
                         <p class="cd-meta">
                             {{ $fechaCorta($sesion) }}{{ $sesion->duracion_minutos ? ' · '.$sesion->duracion_minutos.' min' : '' }}
+                            <span class="cd-estado-ses {{ $fin ? 'cd-estado-ses--fin' : 'cd-estado-ses--plan' }}">{{ $fin ? 'Finalizada' : 'Planificada' }}</span>
                         </p>
                         @if ($sesion->resumen)
                             <p class="cd-texto-suave">{{ Str::limit($sesion->resumen, 80) }}</p>
                         @endif
                     </div>
-                    <form class="cd-item-acciones" method="POST" action="/campanyas/{{ $campana->id }}/sesiones/{{ $sesion->id }}" data-confirm="¿Eliminar la sesión {{ $sesion->numero_sesion }}?">
-                        @csrf @method('DELETE')
-                        <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar la sesión {{ $sesion->numero_sesion }}" title="Eliminar">@include('partials.icon', ['name' => 'trash'])</button>
-                    </form>
+                    <div class="cd-item-acciones" data-solo-editar>
+                        <button type="button" class="btn-icono" data-editar-sesion
+                                data-id="{{ $sesion->id }}"
+                                data-titulo="{{ $sesion->titulo }}"
+                                data-numero="{{ $sesion->numero_sesion }}"
+                                data-fecha="{{ $sesion->fecha_sesion ? $sesion->fecha_sesion->format('Y-m-d') : '' }}"
+                                data-hora="{{ $sesion->fecha_sesion && $sesion->fecha_sesion->format('H:i') !== '00:00' ? $sesion->fecha_sesion->format('H:i') : '' }}"
+                                data-resumen="{{ $sesion->resumen }}"
+                                data-duracion="{{ $sesion->duracion_minutos }}"
+                                aria-label="Editar la sesión {{ $sesion->numero_sesion }}" title="Editar">@include('partials.icon', ['name' => 'edit'])</button>
+                        <form method="POST" action="/campanyas/{{ $campana->id }}/sesiones/{{ $sesion->id }}" data-confirm="¿Eliminar la sesión {{ $sesion->numero_sesion }}?">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar la sesión {{ $sesion->numero_sesion }}" title="Eliminar">@include('partials.icon', ['name' => 'trash'])</button>
+                        </form>
+                    </div>
                 </article>
             @empty
                 <p class="cd-vacio">No hay sesiones registradas aún.</p>
             @endforelse
 
-            <button type="button" class="btn btn-secundario btn-sm cd-anadir" data-modal-abrir="modal-sesion">
+            <button type="button" class="btn btn-secundario btn-sm cd-anadir" data-solo-editar data-modal-abrir="modal-sesion">
                 @include('partials.icon', ['name' => 'plus', 'class' => 'icon-sm']) Añadir sesión
             </button>
         </section>
@@ -123,7 +147,7 @@
                             @endif
                         </div>
                     </div>
-                    <form class="cd-item-acciones" method="POST" action="/campanyas/{{ $campana->id }}/enemigos/{{ $enemigo->id }}" data-confirm="¿Quitar a {{ $enemigo->nombre }} de la campaña?">
+                    <form class="cd-item-acciones" data-solo-editar method="POST" action="/campanyas/{{ $campana->id }}/enemigos/{{ $enemigo->id }}" data-confirm="¿Quitar a {{ $enemigo->nombre }} de la campaña?">
                         @csrf @method('DELETE')
                         <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Quitar a {{ $enemigo->nombre }}" title="Quitar">@include('partials.icon', ['name' => 'x'])</button>
                     </form>
@@ -134,7 +158,7 @@
 
             @php $disponibles = $enemigos->whereNotIn('id', $campana->enemigos->pluck('id')); @endphp
             @if ($disponibles->isNotEmpty())
-                <form class="cd-form-enemigo" method="POST" action="/campanyas/{{ $campana->id }}/enemigos">
+                <form class="cd-form-enemigo" data-solo-editar method="POST" action="/campanyas/{{ $campana->id }}/enemigos">
                     @csrf
                     <label class="sr-only" for="enemigo_id">Enemigo a añadir</label>
                     <select id="enemigo_id" name="enemigo_id" class="control">
@@ -174,7 +198,7 @@
                             <p class="cd-nombre">{{ $usuario->nombre }}</p>
                             <p class="cd-rol">Jugador</p>
                         </div>
-                        <form method="POST" action="/campanyas/{{ $campana->id }}/usuarios/{{ $usuario->id }}" data-confirm="¿Expulsar a {{ $usuario->nombre }} de la campaña?">
+                        <form method="POST" data-solo-editar action="/campanyas/{{ $campana->id }}/usuarios/{{ $usuario->id }}" data-confirm="¿Expulsar a {{ $usuario->nombre }} de la campaña?">
                             @csrf @method('DELETE')
                             <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Expulsar a {{ $usuario->nombre }}" title="Expulsar">@include('partials.icon', ['name' => 'x'])</button>
                         </form>
@@ -203,7 +227,7 @@
     <section class="cd-seccion" aria-labelledby="t-notas">
         <div class="cd-seccion-cab">
             <h2 class="seccion-titulo" id="t-notas">@include('partials.icon', ['name' => 'book']) Notas de la campaña ({{ $campana->notas->count() }})</h2>
-            <button type="button" class="btn btn-secundario btn-sm" data-modal-abrir="modal-nota">
+            <button type="button" class="btn btn-secundario btn-sm" data-solo-editar data-modal-abrir="modal-nota">
                 @include('partials.icon', ['name' => 'plus', 'class' => 'icon-sm']) Añadir nota
             </button>
         </div>
@@ -212,11 +236,7 @@
             <article class="cd-item cd-item--nota">
                 <div class="cd-item-cuerpo">
                     <div class="cd-nota-cab">
-                        <button type="button" class="cd-titulo-boton" data-editar-nota
-                                data-id="{{ $nota->id }}"
-                                data-titulo="{{ $nota->titulo }}"
-                                data-contenido="{{ $nota->contenido }}"
-                                data-visible="{{ $nota->visible_jugadores ? 'true' : 'false' }}">{{ $nota->titulo }}</button>
+                        <h3 class="cd-nota-titulo">{{ $nota->titulo }}</h3>
                         @if ($nota->visible_jugadores)
                             <span class="cd-visibilidad cd-visibilidad--si">@include('partials.icon', ['name' => 'eye', 'class' => 'icon-sm']) Visible</span>
                         @else
@@ -226,10 +246,18 @@
                     <p class="cd-nota-texto">{{ $nota->contenido }}</p>
                     <p class="cd-texto-suave">{{ $nota->created_at->format('d/m/Y H:i') }}</p>
                 </div>
-                <form class="cd-item-acciones" method="POST" action="/campanyas/{{ $campana->id }}/notas/{{ $nota->id }}" data-confirm="¿Eliminar la nota «{{ $nota->titulo }}»?">
-                    @csrf @method('DELETE')
-                    <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar la nota {{ $nota->titulo }}" title="Eliminar">@include('partials.icon', ['name' => 'trash'])</button>
-                </form>
+                <div class="cd-item-acciones" data-solo-editar>
+                    <button type="button" class="btn-icono" data-editar-nota
+                            data-id="{{ $nota->id }}"
+                            data-titulo="{{ $nota->titulo }}"
+                            data-contenido="{{ $nota->contenido }}"
+                            data-visible="{{ $nota->visible_jugadores ? 'true' : 'false' }}"
+                            aria-label="Editar la nota {{ $nota->titulo }}" title="Editar">@include('partials.icon', ['name' => 'edit'])</button>
+                    <form method="POST" action="/campanyas/{{ $campana->id }}/notas/{{ $nota->id }}" data-confirm="¿Eliminar la nota «{{ $nota->titulo }}»?">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar la nota {{ $nota->titulo }}" title="Eliminar">@include('partials.icon', ['name' => 'trash'])</button>
+                    </form>
+                </div>
             </article>
         @empty
             <p class="cd-vacio">No hay notas aún.</p>
@@ -435,6 +463,27 @@
             <button type="submit" class="btn btn-primario">Guardar cambios</button>
         </footer>
     </form>
+</dialog>
+
+<dialog class="modal" id="modal-ver-sesion" aria-labelledby="vs-titulo">
+    <div class="modal-form">
+        <header class="modal-cab">
+            <h2 id="vs-titulo">Sesión</h2>
+            <button type="button" class="btn-icono" data-modal-cerrar aria-label="Cerrar">@include('partials.icon', ['name' => 'x'])</button>
+        </header>
+        <div class="modal-cuerpo">
+            <p class="vs-estado" id="vs-estado"></p>
+            <p class="cd-meta" id="vs-meta"></p>
+            <h3 class="form-subtitulo">Resumen</h3>
+            <p class="cd-nota-texto" id="vs-resumen"></p>
+        </div>
+        <footer class="modal-pie">
+            <button type="button" class="btn btn-secundario" data-modal-cerrar>Cerrar</button>
+            <button type="button" class="btn btn-primario" id="vs-editar" data-solo-editar>
+                @include('partials.icon', ['name' => 'edit', 'class' => 'icon-sm']) Editar sesión
+            </button>
+        </footer>
+    </div>
 </dialog>
 
 <dialog class="modal" id="modal-sesion" aria-labelledby="t-nueva-sesion">

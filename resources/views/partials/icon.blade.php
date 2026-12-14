@@ -11,11 +11,17 @@
     timer, trophy, share, sparkles, wand, alert, info, copy, crown, hourglass, target,
     bolt, backpack, search, calendar, clock, arrow-right, refresh, check-circle,
     x-circle, lightbulb, download, camera, moon, chevron-down, filter, sort, users,
-    tag, gem, speed, brain, mouth
+    tag, gem, speed, brain, mouth, folder, cube
 --}}
 @php $cls = $class ?? ''; @endphp
 
 @switch($name)
+    @case('folder')
+        <svg class="icon {{ $cls }}" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        @break
+    @case('cube')
+        <svg class="icon {{ $cls }}" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+        @break
     @case('home')
         <svg class="icon {{ $cls }}" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/><path d="M9 21v-6h6v6"/></svg>
         @break
