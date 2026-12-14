@@ -4,7 +4,7 @@
 @section('descripcion', 'Tus personajes de D&D 5.5e: consulta, edita y exporta sus fichas.')
 
 @push('head')
-    @vite('resources/css/pages/personajes.css')
+    @vite(['resources/css/pages/personajes.css', 'resources/js/pages/personajes.js'])
 @endpush
 
 @section('contenido')
@@ -18,13 +18,67 @@
                 Tu gremio está vacío
             @endif
         </p>
+        @if ($personajes->count() > 1)
+            <div class="pj-vistas" role="group" aria-label="Vista de personajes" data-pj-vistas hidden>
+                <button type="button" class="pj-vista-btn" data-pj-vista="carrusel" aria-pressed="true">Carrusel</button>
+                <button type="button" class="pj-vista-btn" data-pj-vista="cuadricula" aria-pressed="false">Cuadrícula</button>
+            </div>
+        @endif
         <a href="{{ route('personajes.create') }}" class="btn btn-primario">
             @include('partials.icon', ['name' => 'plus', 'class' => 'icon-sm']) Crear personaje
         </a>
     </div>
 
     @if ($personajes->isNotEmpty())
-        <ul class="pj-grid" role="list">
+        {{-- Carrusel: se muestra solo con JS y con 2+ personajes; sin JS queda la cuadrícula. --}}
+        @if ($personajes->count() > 1)
+            <section class="pj-carrusel" data-pj-carrusel hidden role="region" aria-roledescription="carrusel" aria-label="Tus personajes" tabindex="0">
+                <div class="pj-escena">
+                    @foreach ($personajes->values() as $i => $p)
+                        <article class="pj-slide" data-pj-slide role="group" aria-roledescription="diapositiva" aria-label="{{ $i + 1 }} de {{ $personajes->count() }}: {{ $p->nombre }}">
+                            <img src="{{ $p->avatar_url }}" alt="" width="400" height="500" decoding="async" draggable="false"
+                                 @if ($i > 2) loading="lazy" @endif>
+                            <div class="pj-slide-velo"></div>
+                            <p class="pj-slide-lateral">{{ $p->nombre }}</p>
+                            <div class="pj-slide-info">
+                                <span class="pj-slide-nivel">Nivel {{ $p->nivel }}</span>
+                                <h3 class="pj-slide-nombre">{{ $p->nombre }}</h3>
+                                <p class="pj-slide-meta">{{ $p->raza->nombre ?? 'Especie' }} · {{ $p->clase->nombre ?? 'Clase' }}</p>
+                                <div class="pj-acciones">
+                                    <a href="{{ route('personajes.show', $p) }}" class="btn btn-primario btn-sm">
+                                        @include('partials.icon', ['name' => 'eye', 'class' => 'icon-sm']) Ver ficha
+                                    </a>
+                                    <a href="{{ route('personajes.edit', $p) }}" class="btn-icono" aria-label="Editar a {{ $p->nombre }}" title="Editar">
+                                        @include('partials.icon', ['name' => 'edit'])
+                                    </a>
+                                    <form action="{{ route('personajes.destroy', $p) }}" method="POST"
+                                          data-confirm="¿Eliminar a {{ $p->nombre }}? Esta acción no se puede deshacer.">
+                                        @csrf @method('DELETE')
+                                        <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar a {{ $p->nombre }}" title="Eliminar">
+                                            @include('partials.icon', ['name' => 'trash'])
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+                <button type="button" class="pj-nav pj-nav-prev" data-pj-nav="-1" aria-label="Personaje anterior">
+                    @include('partials.icon', ['name' => 'chevron-left'])
+                </button>
+                <button type="button" class="pj-nav pj-nav-next" data-pj-nav="1" aria-label="Personaje siguiente">
+                    @include('partials.icon', ['name' => 'chevron-right'])
+                </button>
+                <div class="pj-puntos" role="group" aria-label="Elegir personaje">
+                    @foreach ($personajes->values() as $i => $p)
+                        <button type="button" class="pj-punto" data-pj-punto="{{ $i }}" aria-label="{{ $p->nombre }}"></button>
+                    @endforeach
+                </div>
+                <p class="sr-only" aria-live="polite" data-pj-anuncio></p>
+            </section>
+        @endif
+
+        <ul class="pj-grid" role="list" data-pj-grid>
             @foreach ($personajes as $p)
                 <li class="pj-card">
                     <a class="pj-media" href="{{ route('personajes.show', $p) }}" tabindex="-1" aria-hidden="true">

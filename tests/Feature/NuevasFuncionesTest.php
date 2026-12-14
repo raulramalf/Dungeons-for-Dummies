@@ -272,4 +272,20 @@ class NuevasFuncionesTest extends TestCase
         rmdir($dir . '/avatares');
         rmdir($dir);
     }
+
+    public function test_personajes_ofrece_el_carrusel_solo_con_dos_o_mas_heroes(): void
+    {
+        $usuario = Usuario::factory()->create();
+        $raza = Raza::create(['nombre' => 'Enano', 'velocidad' => 25, 'tamaño' => 'Mediano']);
+        $clase = Clase::create(['nombre' => 'Guerrero', 'dado_golpe' => 'd10', 'puntos_golpe_nivel_1' => 10]);
+        $nuevo = fn (string $n) => Personaje::create([
+            'usuario_id' => $usuario->id, 'nombre' => $n, 'raza_id' => $raza->id, 'clase_id' => $clase->id, 'nivel' => 1,
+        ]);
+
+        $nuevo('Uno');
+        $this->actingAs($usuario)->get('/personajes')->assertOk()->assertDontSee('data-pj-carrusel', false);
+
+        $nuevo('Dos');
+        $this->actingAs($usuario)->get('/personajes')->assertOk()->assertSee('data-pj-carrusel', false)->assertSee('data-pj-vistas', false);
+    }
 }

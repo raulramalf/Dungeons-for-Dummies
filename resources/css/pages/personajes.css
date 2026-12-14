@@ -189,3 +189,227 @@
         flex: 1;
     }
 }
+
+/* ============================================================================
+   VISTA CARRUSEL (js/pages/personajes.js)
+   Tres cartas visibles en escritorio (la central destacada, las laterales
+   atenuadas) y una en móvil. La posición sale de --d (distancia a la central),
+   así que no hay medidas en píxeles en JS.
+   ============================================================================ */
+
+.pj-vistas {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    background: var(--c-superficie);
+    border: 1px solid var(--b-sutil);
+    border-radius: var(--r-md);
+}
+
+.pj-vistas[hidden] { display: none; }
+
+.pj-vista-btn {
+    padding: 0.4rem 0.9rem;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--t-tenue);
+    background: none;
+    border: 0;
+    border-radius: calc(var(--r-md) - 2px);
+    cursor: pointer;
+}
+
+.pj-vista-btn[aria-pressed="true"] {
+    color: var(--t-primario, #fff);
+    background: var(--c-superficie-2);
+}
+
+.pj-carrusel {
+    position: relative;
+    margin-bottom: 1.5rem;
+    outline-offset: 4px;
+}
+
+.pj-carrusel[hidden] { display: none; }
+
+.pj-escena {
+    position: relative;
+    height: clamp(380px, 62vw, 560px);
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.pj-slide {
+    --d: 0;
+    --w: 31%;
+    position: absolute;
+    top: 3%;
+    bottom: 3%;
+    left: calc(50% - var(--w) / 2);
+    width: var(--w);
+    overflow: hidden;
+    background: var(--c-superficie-2);
+    border: 2px solid var(--b-sutil);
+    border-radius: var(--r-lg);
+    transform: translateX(calc(var(--d) * 106%));
+    filter: brightness(0.5) grayscale(0.9);
+    z-index: calc(10 - (var(--d) * var(--d)));
+    transition:
+        transform 0.5s var(--ease),
+        filter 0.5s,
+        opacity 0.4s,
+        border-color 0.5s,
+        box-shadow 0.5s;
+    cursor: pointer;
+}
+
+.pj-slide[data-pos="0"] {
+    filter: none;
+    border-color: var(--b-fuerte);
+    box-shadow: var(--sombra-md), var(--brillo-rojo);
+    cursor: default;
+}
+
+.pj-slide[data-pos="1"],
+.pj-slide[data-pos="-1"] { filter: brightness(0.6) grayscale(0.7); }
+
+.pj-slide[data-pos="1"]:hover,
+.pj-slide[data-pos="-1"]:hover { filter: brightness(0.95) grayscale(0.1); }
+
+/* Fuera de las tres cartas visibles */
+.pj-slide[data-pos="far"] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(calc(var(--d) * 106%)) scale(0.9);
+}
+
+.pj-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pj-slide-velo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(5, 2, 2, 0.96) 0%, rgba(5, 2, 2, 0.5) 42%, transparent 72%);
+    pointer-events: none;
+}
+
+.pj-slide-lateral {
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    margin: 0;
+    font-family: "Cinzel", Georgia, serif;
+    color: rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pj-slide[data-pos="0"] .pj-slide-lateral { display: none; }
+
+.pj-slide-info {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 1.2rem;
+    display: none;
+}
+
+.pj-slide[data-pos="0"] .pj-slide-info { display: block; }
+
+.pj-slide-nivel {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--c-rojo);
+    border-radius: 999px;
+}
+
+.pj-slide-nombre {
+    margin: 0 0 0.15rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.pj-slide-meta {
+    margin: 0 0 0.8rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--t-tenue);
+}
+
+.pj-slide .pj-acciones { margin-top: 0; }
+
+.pj-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 30;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: rgba(13, 5, 5, 0.85);
+    border: 1px solid var(--b-fuerte);
+    border-radius: 50%;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background var(--dur), transform var(--dur);
+}
+
+.pj-nav:hover { background: var(--c-rojo); transform: translateY(-50%) scale(1.08); }
+.pj-nav-prev { left: 4px; }
+.pj-nav-next { right: 4px; }
+
+.pj-puntos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.pj-punto {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.25);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: width var(--dur), background var(--dur);
+    /* Zona táctil mayor sin cambiar el aspecto */
+    box-shadow: 0 0 0 8px transparent;
+}
+
+.pj-punto[aria-current="true"] { width: 24px; background: var(--c-rojo); }
+
+/* Móvil: una carta central y un asomo de las laterales */
+@media (max-width: 700px) {
+    .pj-slide { --w: 72%; }
+    .pj-escena { height: clamp(420px, 120vw, 520px); }
+    .pj-nav { width: 40px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pj-slide { transition: none; }
+}
+
+/* Con JS activo y vista carrusel, la cuadrícula se oculta */
+[data-pj-vista-activa="carrusel"] .pj-grid { display: none; }
+
+/* En el carrusel «Ver ficha» siempre se ve (la cuadrícula lo oculta en móvil porque su tarjeta entera es un enlace) */
+.pj-slide .pj-acciones .btn { display: inline-flex; flex: 1; white-space: nowrap; }
+.pj-slide .pj-acciones .btn-icono,
+.pj-slide .pj-acciones form { flex: none; width: auto; }
+.pj-slide .pj-acciones .btn-icono { width: 44px; height: 44px; }
