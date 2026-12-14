@@ -159,7 +159,7 @@ compatible con S3 (Cloudflare R2, Railway Bucket, AWS S3...) y define estas vari
 | `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | credenciales del bucket |
 | `AWS_DEFAULT_REGION` | `auto` en R2; la región en S3 |
 | `AWS_ENDPOINT` | endpoint S3 del proveedor (no hace falta en AWS S3) |
-| `AWS_URL` | URL pública del bucket, sin barra final |
+| `AWS_URL` | solo si el bucket es público: su URL, sin barra final. Si no se define, la app sirve los archivos en `/archivos/...` (necesario con Railway, que es privado) |
 | `AWS_USE_PATH_STYLE_ENDPOINT` | `true` si el proveedor lo pide (Railway, MinIO) |
 
 Sin `AWS_BUCKET` se usa el disco local (`storage/app/public`, con `php artisan storage:link`).

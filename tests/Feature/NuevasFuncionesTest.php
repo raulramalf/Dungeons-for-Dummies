@@ -242,4 +242,14 @@ class NuevasFuncionesTest extends TestCase
         $this->assertStringContainsString('avatares/existe.png', \App\Support\Avatar::url('avatares/existe.png', 'Ana'));
         $this->assertSame('https://x.test/a.png', \App\Support\Avatar::url('https://x.test/a.png', 'Ana'));
     }
+
+    public function test_la_ruta_de_archivos_sirve_subidas_y_rechaza_rutas_raras(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        \Illuminate\Support\Facades\Storage::disk('public')->put('avatares/a.png', 'contenido');
+
+        $this->get('/archivos/avatares/a.png')->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+        $this->get('/archivos/avatares/no-existe.png')->assertNotFound();
+        $this->get('/archivos/..%2F.env')->assertNotFound();
+    }
 }
