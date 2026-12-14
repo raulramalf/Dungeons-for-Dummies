@@ -164,3 +164,15 @@ compatible con S3 (Cloudflare R2, Railway Bucket, AWS S3...) y define estas vari
 
 Sin `AWS_BUCKET` se usa el disco local (`storage/app/public`, con `php artisan storage:link`).
 Los archivos que ya se perdieron no se recuperan: hay que volver a subirlos.
+
+### Recuperar fotos de un servidor anterior
+
+Si conservas la carpeta `storage/app/public` del servidor antiguo (con `avatares/`, `enemigos/`, `personajes/`...),
+súbela al bucket manteniendo las rutas, que son las que guarda la base de datos:
+
+```bash
+php artisan archivos:subir RUTA/A/LA/CARPETA --simular   # solo lista lo que subiría
+php artisan archivos:subir RUTA/A/LA/CARPETA             # sube lo que falte
+```
+
+Necesita las variables `AWS_*` del bucket en tu `.env` local. `--forzar` sobrescribe lo que ya exista.

@@ -253,4 +253,23 @@ class NuevasFuncionesTest extends TestCase
             ->assertHeader('Content-Type', 'image/svg+xml');
         $this->get('/archivos/..%2F.env')->assertNotFound();
     }
+
+    public function test_el_comando_sube_las_imagenes_conservando_las_rutas(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $dir = sys_get_temp_dir() . '/subida-' . uniqid();
+        mkdir($dir . '/avatares', 0777, true);
+        file_put_contents($dir . '/avatares/a.png', 'x');
+        file_put_contents($dir . '/avatares/notas.txt', 'x');
+
+        $this->artisan('archivos:subir', ['carpeta' => $dir])->assertSuccessful();
+
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists('avatares/a.png');
+        \Illuminate\Support\Facades\Storage::disk('public')->assertMissing('avatares/notas.txt');
+
+        unlink($dir . '/avatares/a.png');
+        unlink($dir . '/avatares/notas.txt');
+        rmdir($dir . '/avatares');
+        rmdir($dir);
+    }
 }
