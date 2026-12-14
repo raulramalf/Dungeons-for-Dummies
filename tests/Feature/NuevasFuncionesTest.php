@@ -288,4 +288,13 @@ class NuevasFuncionesTest extends TestCase
         $nuevo('Dos');
         $this->actingAs($usuario)->get('/personajes')->assertOk()->assertSee('data-pj-carrusel', false)->assertSee('data-pj-vistas', false);
     }
+
+    public function test_los_recursos_de_vite_llevan_version_para_evitar_cache_antigua(): void
+    {
+        $this->actingAs(Usuario::factory()->create());
+
+        $html = $this->get('/personajes')->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression('#/build/assets/[^"\']+\.css\?v=\d+#', $html);
+    }
 }
