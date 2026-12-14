@@ -1,0 +1,118 @@
+/* ============================================================================
+   PALETAS PROPUESTAS PARA EL REDISEÑO — INACTIVO
+   No está importado desde app.css. Usa los mismos nombres de token que
+   resources/css/base/tokens.css; para activar un tema: importar este fichero
+   y poner data-theme="arcano|taberna|pergamino|esmeralda" en <html>.
+   ("burdeos" es el tema por defecto en :root.)
+   ============================================================================ */
+
+:root {
+    --c-fondo: #14040a;
+    --c-fondo-alt: #0e0206;
+    --c-superficie: #220a11;
+    --c-superficie-2: #2c0f18;
+    --c-superficie-3: #3a1520;
+    --c-rojo: #c8202a;
+    --c-rojo-osc: #a21820;
+    --c-rojo-claro: #f2767b;
+    --c-oro: #c9a227;
+    --c-oro-claro: #ecca62;
+    --t-principal: #f4ebe5;
+    --t-secundario: #bcaea6;
+    --t-tenue: #9d8e85;
+    --c-verde-claro: #7fb069;
+    --c-arcano-claro: #7a95cc;
+    --t-sobre-acento: #fff;
+    --c-peligro: #ea5a5f;
+    --t-sidebar: #b9a9a0;
+    --brillo-ambiente: rgba(200,32,42,.22);
+    --r-base: 12px;
+}
+:root[data-theme="arcano"] {
+    --c-fondo: #0a0919;
+    --c-fondo-alt: #07061a;
+    --c-superficie: #141233;
+    --c-superficie-2: #1c1945;
+    --c-superficie-3: #28235c;
+    --c-rojo: #7c5cff;
+    --c-rojo-osc: #6444e6;
+    --c-rojo-claro: #b3a0ff;
+    --c-oro: #d4b04c;
+    --c-oro-claro: #f0d27a;
+    --t-principal: #eeeafb;
+    --t-secundario: #b0a9d6;
+    --t-tenue: #9189c0;
+    --c-verde-claro: #7fb069;
+    --c-arcano-claro: #8fb4ff;
+    --t-sobre-acento: #fff;
+    --c-peligro: #ea5a5f;
+    --t-sidebar: #aaa3cf;
+    --brillo-ambiente: rgba(124,92,255,.28);
+    --r-base: 12px;
+}
+:root[data-theme="taberna"] {
+    --c-fondo: #150d08;
+    --c-fondo-alt: #0f0905;
+    --c-superficie: #251912;
+    --c-superficie-2: #30211a;
+    --c-superficie-3: #402e22;
+    --c-rojo: #d9822b;
+    --c-rojo-osc: #b96a1b;
+    --c-rojo-claro: #f0b061;
+    --c-oro: #c9a227;
+    --c-oro-claro: #f0cf72;
+    --t-principal: #f7ecdd;
+    --t-secundario: #c9b49c;
+    --t-tenue: #a8937c;
+    --c-verde-claro: #9bbf4a;
+    --c-arcano-claro: #7a95cc;
+    --t-sobre-acento: #1a0f08;
+    --c-peligro: #ea5a5f;
+    --t-sidebar: #c2ac96;
+    --brillo-ambiente: rgba(217,130,43,.25);
+    --r-base: 16px;
+}
+:root[data-theme="pergamino"] {
+    --c-fondo: #ede0c3;
+    --c-fondo-alt: #2e0b10;
+    --c-superficie: #f8f0dc;
+    --c-superficie-2: #f1e5c8;
+    --c-superficie-3: #e5d3ab;
+    --c-rojo: #7d1f24;
+    --c-rojo-osc: #621519;
+    --c-rojo-claro: #8c2227;
+    --c-oro: #a67c1a;
+    --c-oro-claro: #8a6410;
+    --t-principal: #2a1b12;
+    --t-secundario: #5e4836;
+    --t-tenue: #6f5a46;
+    --c-verde-claro: #46703a;
+    --c-arcano-claro: #2e4a86;
+    --t-sobre-acento: #fff;
+    --c-peligro: #a52a2e;
+    --t-sidebar: #d6c1b3;
+    --brillo-ambiente: rgba(166,124,26,.2);
+    --r-base: 8px;
+}
+:root[data-theme="esmeralda"] {
+    --c-fondo: #06130f;
+    --c-fondo-alt: #040d0a;
+    --c-superficie: #0e231c;
+    --c-superficie-2: #143128;
+    --c-superficie-3: #1c4235;
+    --c-rojo: #2fa97c;
+    --c-rojo-osc: #238863;
+    --c-rojo-claro: #6fdcae;
+    --c-oro: #d4a64a;
+    --c-oro-claro: #efca7a;
+    --t-principal: #e8f3ed;
+    --t-secundario: #a2c1b2;
+    --t-tenue: #86a798;
+    --c-verde-claro: #6fdcae;
+    --c-arcano-claro: #7a95cc;
+    --t-sobre-acento: #04130e;
+    --c-peligro: #ea5a5f;
+    --t-sidebar: #9dbcae;
+    --brillo-ambiente: rgba(47,169,124,.24);
+    --r-base: 12px;
+}
