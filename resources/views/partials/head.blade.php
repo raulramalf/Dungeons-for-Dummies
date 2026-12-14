@@ -13,8 +13,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="description" content="{{ $descripcion }}">
-<meta name="theme-color" content="#120309">
-<meta name="color-scheme" content="dark">
+@php $temaActual = \App\Support\Tema::actual(); @endphp
+<meta name="theme-color" content="{{ \App\Support\Tema::TEMAS[$temaActual][3] }}">
+<meta name="color-scheme" content="{{ \App\Support\Tema::esClaro($temaActual) ? 'light' : 'dark' }}">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">

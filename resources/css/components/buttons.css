@@ -19,15 +19,15 @@
 
 .btn-primario {
     background: var(--c-rojo);
-    color: #fff;
+    color: var(--t-sobre-acento);
     box-shadow:
-        0 4px 14px rgba(179, 3, 3, 0.3),
+        0 4px 14px color-mix(in srgb, var(--c-rojo) 30%, transparent),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 .btn-primario:hover {
     background: var(--c-rojo-osc);
     transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(179, 3, 3, 0.4);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--c-rojo) 40%, transparent);
 }
 
 .btn-secundario {
@@ -42,7 +42,7 @@
 
 .btn-naranja {
     background: var(--c-naranja);
-    color: #fff;
+    color: var(--t-sobre-acento);
 }
 .btn-naranja:hover {
     background: var(--c-naranja-osc);
@@ -51,7 +51,7 @@
 
 .btn-peligro {
     background: #6b1a1a;
-    color: #fff;
+    color: var(--t-sobre-acento);
 }
 .btn-peligro:hover {
     background: #8a2222;

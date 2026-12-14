@@ -19,7 +19,7 @@
     width: 100%;
     max-width: 440px;
     padding: clamp(1.5rem, 6vw, 2.4rem);
-    background: rgba(18, 3, 9, 0.88);
+    background: color-mix(in srgb, var(--c-fondo-alt) 88%, transparent);
     backdrop-filter: blur(10px);
     border: 1px solid var(--b-medio);
     border-radius: var(--r-xl);
@@ -71,7 +71,7 @@
     color: var(--t-principal);
     font-family: var(--f-cuerpo);
     font-size: 1rem;
-    background: rgba(0, 0, 0, 0.35);
+    background: color-mix(in srgb, var(--c-capa) calc(35% * var(--k-capa)), transparent);
     border: 1px solid var(--b-neutro);
     border-radius: var(--r-md);
     transition:
@@ -107,7 +107,7 @@
     width: 100%;
     min-height: 50px;
     margin-top: 1.2rem;
-    color: #fff;
+    color: var(--t-sobre-acento);
     font-family: var(--f-titulo);
     font-size: 0.95rem;
     font-weight: 700;
@@ -115,7 +115,7 @@
     background: var(--c-rojo);
     border: none;
     border-radius: var(--r-md);
-    box-shadow: 0 4px 14px rgba(179, 3, 3, 0.35);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--c-rojo) 35%, transparent);
     cursor: pointer;
     transition:
         background var(--dur),

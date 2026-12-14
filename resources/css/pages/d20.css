@@ -28,7 +28,7 @@
     inset: 8px;
     width: calc(100% - 16px);
     height: calc(100% - 16px);
-    filter: drop-shadow(0 6px 14px rgba(179, 3, 3, 0.45));
+    filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--c-rojo) 45%, transparent));
     animation: d20-flota 4s ease-in-out infinite;
 }
 

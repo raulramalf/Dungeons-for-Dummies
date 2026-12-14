@@ -22,7 +22,7 @@
     flex-direction: column;
     gap: 0.3rem;
     padding: 0.6rem;
-    background: rgba(37, 9, 15, 0.88);
+    background: color-mix(in srgb, var(--c-superficie) 88%, transparent);
     backdrop-filter: blur(6px);
     border: 1px solid var(--b-sutil);
     border-radius: var(--r-lg);
@@ -50,8 +50,8 @@
 }
 
 .sala-tab[aria-current="page"] {
-    color: #fff;
-    background: linear-gradient(90deg, rgba(179, 3, 3, 0.32), rgba(179, 3, 3, 0.06));
+    color: var(--t-sobre-acento);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--c-rojo) 32%, transparent), color-mix(in srgb, var(--c-rojo) 6%, transparent));
     box-shadow: inset 0 0 0 1px var(--b-medio);
 }
 
@@ -104,7 +104,7 @@
 .feed-card {
     margin-bottom: 1rem;
     padding: 1.15rem 1.25rem;
-    background: rgba(37, 9, 15, 0.9);
+    background: color-mix(in srgb, var(--c-superficie) 90%, transparent);
     backdrop-filter: blur(6px);
     border: 1px solid var(--b-sutil);
     border-radius: var(--r-lg);
@@ -121,7 +121,7 @@
     padding: 0.7rem 0.9rem;
     color: var(--t-principal);
     font-family: var(--f-cuerpo);
-    background: rgba(0, 0, 0, 0.3);
+    background: color-mix(in srgb, var(--c-capa) calc(30% * var(--k-capa)), transparent);
     border: 1px solid var(--b-neutro);
     border-radius: var(--r-md);
     transition:
@@ -176,15 +176,15 @@ textarea.feed-input {
     font: inherit;
     font-size: 0.82rem;
     color: var(--c-naranja);
-    background: rgba(212, 96, 67, 0.12);
-    border: 1px solid rgba(212, 96, 67, 0.3);
+    background: color-mix(in srgb, var(--c-naranja) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c-naranja) 30%, transparent);
     border-radius: 999px;
     cursor: pointer;
     transition: background var(--dur);
 }
 
 .tag:hover {
-    background: rgba(212, 96, 67, 0.24);
+    background: color-mix(in srgb, var(--c-naranja) 24%, transparent);
 }
 
 .form-footer {
@@ -198,7 +198,7 @@ textarea.feed-input {
     padding: 1rem 1.2rem;
     text-align: center;
     color: var(--t-secundario);
-    background: rgba(37, 9, 15, 0.9);
+    background: color-mix(in srgb, var(--c-superficie) 90%, transparent);
     border: 1px dashed var(--b-medio);
     border-radius: var(--r-lg);
 }
@@ -318,7 +318,7 @@ button.accion-comentario:hover {
 
 .accion-borrar:hover {
     color: var(--c-rojo-claro);
-    background: rgba(179, 3, 3, 0.14);
+    background: color-mix(in srgb, var(--c-rojo) 14%, transparent);
 }
 
 /* ----- Comentarios ----- */
@@ -331,7 +331,7 @@ button.accion-comentario:hover {
 .comment-item {
     margin-bottom: 0.8rem;
     padding: 0.8rem 0.9rem;
-    background: rgba(0, 0, 0, 0.22);
+    background: color-mix(in srgb, var(--c-capa) calc(22% * var(--k-capa)), transparent);
     border-left: 2px solid var(--b-medio);
     border-radius: 0 var(--r-md) var(--r-md) 0;
 }
@@ -411,7 +411,7 @@ button.accion-comentario:hover {
     padding: 3rem 1rem;
     text-align: center;
     color: var(--t-secundario);
-    background: rgba(37, 9, 15, 0.7);
+    background: color-mix(in srgb, var(--c-superficie) 70%, transparent);
     border: 1px dashed var(--b-medio);
     border-radius: var(--r-lg);
 }
@@ -476,7 +476,7 @@ button.accion-comentario:hover {
 
     .sala-tab[aria-current="page"] {
         border-color: var(--b-fuerte);
-        background: rgba(179, 3, 3, 0.35);
+        background: color-mix(in srgb, var(--c-rojo) 35%, transparent);
         box-shadow: none;
     }
 

@@ -23,7 +23,7 @@
 
 .tipo-ficha-opcion:has(input:checked) {
     border-color: var(--c-rojo);
-    background: rgba(179,3,3,0.08);
+    background: color-mix(in srgb, var(--c-rojo) 8%, transparent);
 }
 
 .tipo-ficha-opcion input { accent-color: var(--c-rojo); margin-right: 0.4rem; }
@@ -54,7 +54,7 @@
 .plantilla-opcion input { position: absolute; opacity: 0; pointer-events: none; }
 .plantilla-opcion:has(input:checked) {
     border-color: var(--c-rojo);
-    background: rgba(179,3,3,0.08);
+    background: color-mix(in srgb, var(--c-rojo) 8%, transparent);
 }
 
 .plantilla-opcion-info h3 {

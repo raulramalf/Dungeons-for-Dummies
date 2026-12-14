@@ -3,7 +3,7 @@
     border: 1px solid var(--b-sutil);
     border-radius: var(--r-md);
     padding: 1rem;
-    background: rgba(0, 0, 0, 0.15);
+    background: color-mix(in srgb, var(--c-capa) calc(15% * var(--k-capa)), transparent);
 }
 
 .conjuro-picker-cab {
@@ -35,7 +35,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(179, 3, 3, 0.18);
+    background: color-mix(in srgb, var(--c-rojo) 18%, transparent);
     border: 1px solid var(--c-rojo);
     color: var(--t-principal);
     padding: 0.25rem 0.5rem 0.25rem 0.7rem;
@@ -87,7 +87,7 @@
 }
 
 .conjuro-row.seleccionado {
-    background: rgba(179, 3, 3, 0.12);
+    background: color-mix(in srgb, var(--c-rojo) 12%, transparent);
     border-color: var(--c-rojo);
 }
 

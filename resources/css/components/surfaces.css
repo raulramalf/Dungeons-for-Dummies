@@ -34,7 +34,7 @@
 
 .badge-rojo {
     background: var(--c-rojo);
-    color: #fff;
+    color: var(--t-sobre-acento);
 }
 .badge-verde {
     background: rgba(90, 107, 63, 0.5);
@@ -147,7 +147,7 @@
 .estado--activa,
 .estado--planificada {
     color: var(--c-rojo-claro);
-    background: rgba(179, 3, 3, 0.1);
+    background: color-mix(in srgb, var(--c-rojo) 10%, transparent);
     border-color: var(--b-medio);
 }
 

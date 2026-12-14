@@ -55,7 +55,7 @@
     place-items: center;
     width: 30px;
     height: 30px;
-    color: #fff;
+    color: var(--t-sobre-acento);
     background: var(--c-naranja);
     border: 2px solid var(--c-superficie);
     border-radius: 50%;
@@ -122,4 +122,113 @@
     .perfil-stats {
         justify-content: center;
     }
+}
+
+/* ----- Selector de paleta ----- */
+.temas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+}
+
+.tema-opcion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.7rem;
+    cursor: pointer;
+    background: var(--c-superficie-2);
+    border: 2px solid var(--b-neutro);
+    border-radius: var(--r-lg);
+    transition: border-color var(--dur), transform var(--dur);
+}
+
+.tema-opcion:hover {
+    transform: translateY(-2px);
+    border-color: var(--b-fuerte);
+}
+
+.tema-opcion:has(input:checked) {
+    border-color: var(--c-rojo);
+    box-shadow: var(--brillo-rojo);
+}
+
+.tema-opcion:has(input:focus-visible) {
+    outline: 2px solid var(--c-rojo-claro);
+    outline-offset: 2px;
+}
+
+.tema-muestra {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+    height: 74px;
+    padding: 0.55rem;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: var(--r-md);
+}
+
+.tema-tarjeta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
+    height: 100%;
+    padding: 0 0.6rem;
+    border-radius: 6px;
+}
+
+.tema-tarjeta i {
+    display: block;
+    height: 5px;
+    border-radius: 3px;
+    opacity: 0.85;
+}
+
+.tema-tarjeta i:last-child {
+    width: 60%;
+    opacity: 0.5;
+}
+
+.tema-puntos {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tema-puntos i {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+}
+
+.tema-nombre {
+    margin-top: 0.3rem;
+    font-family: var(--f-titulo);
+    font-size: 0.9rem;
+    color: var(--t-principal);
+}
+
+.tema-nombre small {
+    font-family: var(--f-cuerpo);
+    font-size: 0.72rem;
+    color: var(--t-secundario);
+}
+
+.tema-desc {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--t-secundario);
+}
+
+.tema-ayuda {
+    margin-bottom: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--t-secundario);
 }

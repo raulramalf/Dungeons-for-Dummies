@@ -1,9 +1,9 @@
 /* ============================================================================
-   PALETAS PROPUESTAS PARA EL REDISEÑO — INACTIVO
-   No está importado desde app.css. Usa los mismos nombres de token que
-   resources/css/base/tokens.css; para activar un tema: importar este fichero
-   y poner data-theme="arcano|taberna|pergamino|esmeralda" en <html>.
-   ("burdeos" es el tema por defecto en :root.)
+   PALETAS SELECCIONABLES DESDE EL PERFIL
+   Importado desde app.css tras tokens.css. Usa los mismos nombres de token que
+   resources/css/base/tokens.css. El tema se elige en el perfil y se aplica con
+   data-theme="arcano|taberna|pergamino|esmeralda" en <html>.
+   ("burdeos" es el tema por defecto, definido en :root.)
    ============================================================================ */
 
 :root {
@@ -115,4 +115,70 @@
     --t-sidebar: #9dbcae;
     --brillo-ambiente: rgba(47,169,124,.24);
     --r-base: 12px;
+}
+
+/* ----------------------------------------------------------------------------
+   Ajustes de integración (no forman parte de las paletas originales)
+   ---------------------------------------------------------------------------- */
+:root[data-theme="pergamino"] {
+    color-scheme: light;
+    --t-realce: #1a0f08;
+    --c-naranja: #9c3f1c;
+    --c-naranja-osc: #7e3016;
+    --c-verde: #46703a;
+    --c-oro-claro: #8a6410;
+    --c-arcano: #2e4a86;
+    --c-capa: #3a2412;
+    --k-capa: 0.16;
+}
+
+/* «Islas oscuras»: zonas con fondo oscuro fijo (vídeo de fondo, hoja del personaje) dentro del tema claro.
+   Se vuelve a declarar localmente la paleta oscura para que su texto se siga leyendo. */
+:root[data-theme="pergamino"] body:has(.bg-media) .main-content,
+:root[data-theme="pergamino"] .ficha-wrapper,
+:root[data-theme="pergamino"] .edit-wrapper {
+    color-scheme: dark;
+    color: #f4ebe5;
+    --c-fondo: #14040a;
+    --c-superficie: #220a11;
+    --c-superficie-2: #2c0f18;
+    --c-superficie-3: #3a1520;
+    --c-rojo: #c8202a;
+    --c-rojo-osc: #a21820;
+    --c-rojo-claro: #f2767b;
+    --c-oro: #c9a227;
+    --c-oro-claro: #ecca62;
+    --c-naranja: #d46043;
+    --c-naranja-osc: #b84a30;
+    --c-verde-claro: #7fb069;
+    --c-arcano-claro: #7a95cc;
+    --t-principal: #f4ebe5;
+    --t-secundario: #bcaea6;
+    --t-tenue: #9d8e85;
+    --t-realce: #fff;
+    --c-capa: #000;
+    --k-capa: 1;
+}
+
+/* Fondo de vídeo/imagen (chimenea, castillo): en las paletas violeta y verde se tiñe con el tono del tema,
+   para que no asome el rojo/naranja de la imagen original. */
+:root[data-theme="arcano"] .bg-media::before,
+:root[data-theme="esmeralda"] .bg-media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--c-rojo);
+    mix-blend-mode: color;
+    opacity: 0.85;
+}
+
+/* Sin naranja/rojo en las paletas violeta y verde: el acento secundario pasa a oro. */
+:root[data-theme="arcano"] {
+    --c-naranja: #e3c06a;
+    --c-naranja-osc: #b8923a;
+}
+:root[data-theme="esmeralda"] {
+    --c-naranja: #e0b85c;
+    --c-naranja-osc: #b8923a;
 }
