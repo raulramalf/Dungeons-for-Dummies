@@ -66,7 +66,17 @@ class PerfilController extends Controller
             \Illuminate\Support\Facades\Storage::disk('public')->delete($usuario->avatar);
         }
 
-        $path = $request->file('avatar')->store('avatares', 'public');
+        try {
+            $path = $request->file('avatar')->store('avatares', 'public');
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect('/perfil')->with('error', 'No se pudo guardar la foto: ' . class_basename($e) . ' — ' . \Illuminate\Support\Str::limit($e->getMessage(), 300));
+        }
+
+        if (! $path) {
+            return redirect('/perfil')->with('error', 'No se pudo guardar la foto en el almacenamiento.');
+        }
 
         $usuario->update(['avatar' => $path]);
 
