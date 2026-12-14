@@ -259,7 +259,7 @@
     filter: brightness(0.5) grayscale(0.9);
     z-index: calc(10 - (var(--d) * var(--d)));
     transition:
-        transform 0.5s var(--ease),
+        transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
         filter 0.5s,
         opacity 0.4s,
         border-color 0.5s,
@@ -280,11 +280,17 @@
 .pj-slide[data-pos="1"]:hover,
 .pj-slide[data-pos="-1"]:hover { filter: brightness(0.95) grayscale(0.1); }
 
-/* Fuera de las tres cartas visibles */
+/* Cartas fuera de la escena (±2): esperan a los lados y entran deslizándose, más oscuras */
+.pj-slide[data-pos="2"],
+.pj-slide[data-pos="-2"] {
+    filter: brightness(0.35) grayscale(1);
+    border-color: transparent;
+}
+
+/* Más lejos: ocultas */
 .pj-slide[data-pos="far"] {
     opacity: 0;
     pointer-events: none;
-    transform: translateX(calc(var(--d) * 106%)) scale(0.9);
 }
 
 .pj-slide img {
