@@ -236,8 +236,7 @@
 
 .pj-escena {
     position: relative;
-    aspect-ratio: 2.25 / 1;
-    max-height: 640px;
+    aspect-ratio: 2.3 / 1;
     overflow: hidden;
     touch-action: pan-y;
     user-select: none;
@@ -405,6 +404,7 @@
 /* Móvil: una carta central y un asomo de las laterales */
 @media (max-width: 700px) {
     .pj-slide { --w: 72%; }
+    .contenedor[data-pj-vista-activa="carrusel"] .pj-carrusel { width: 100%; min-width: 0; }
     .pj-escena { aspect-ratio: auto; height: clamp(420px, 120vw, 520px); }
     .pj-nav { width: 40px; height: 40px; }
     .pj-nav-prev { left: 2px; }
@@ -415,8 +415,10 @@
     .pj-slide-info { padding: 1rem; }
 }
 
+/* El deslizamiento lo provoca el usuario al pulsar (no es automático): se mantiene aunque el sistema pida
+   «reducir movimiento», porque la regla global lo dejaría en 0,01 ms y el carrusel parecería no animarse. */
 @media (prefers-reduced-motion: reduce) {
-    .pj-slide { transition: none; }
+    .pj-slide { transition-duration: 0.5s !important; }
 }
 
 /* Con JS activo y vista carrusel, la cuadrícula se oculta */
@@ -473,3 +475,13 @@
 }
 
 .pj-slide img { transition: transform 0.6s var(--ease); }
+
+/* Con el carrusel activo la página usa todo el ancho (como el original), con un tope para pantallas enormes */
+.contenedor[data-pj-vista-activa="carrusel"] { max-width: none; }
+
+/* Tamaño según el alto de la ventana (la escena mide ancho/2,3): se ve entera, con los puntos, sin hacer scroll */
+.contenedor[data-pj-vista-activa="carrusel"] .pj-carrusel {
+    width: min(100%, 1610px, calc((100vh - 212px) * 2.3));
+    min-width: min(100%, 760px);
+    margin-inline: auto;
+}
