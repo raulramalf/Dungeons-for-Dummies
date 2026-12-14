@@ -246,15 +246,16 @@
     --d: 0;
     --w: 31%;
     position: absolute;
-    top: 3%;
-    bottom: 3%;
+    top: 2%;
+    bottom: 2%;
     left: calc(50% - var(--w) / 2);
     width: var(--w);
     overflow: hidden;
     background: var(--c-superficie-2);
     border: 2px solid var(--b-sutil);
     border-radius: var(--r-lg);
-    transform: translateX(calc(var(--d) * 106%));
+    /* La central a tamaño completo y las laterales más pequeñas (escala 1 → .84 según |d|), como en el original */
+    transform: translateX(calc(var(--d) * 102%)) scale(calc(1 - 0.16 * min(var(--d) * var(--d), 1)));
     filter: brightness(0.5) grayscale(0.9);
     z-index: calc(10 - (var(--d) * var(--d)));
     transition:
