@@ -1,6 +1,6 @@
 /* ============================================================================
    PÁGINA: BESTIARIO
-   · Búsqueda, ordenación (CR / nombre) y filtro "solo boss" sobre las tarjetas.
+   · Carpetas (vista interior y arrastrar), búsqueda, orden y filtro "solo boss".
    · Abrir un enemigo: pide /enemigos/{id} (JSON) y rellena el modal de edición.
    · Vista previa de la imagen elegida.
    Todo con delegación de eventos y sin handlers inline.
@@ -10,74 +10,210 @@ import { toast } from "../ui.js";
 
 const $ = (id) => document.getElementById(id);
 
-/* ----- Búsqueda, orden y filtro ----- */
-const lista = document.querySelector(".en-grid");
-const listas = [...document.querySelectorAll(".en-grid")];
+/* ----- Carpetas: vista, búsqueda, orden y filtro ----- */
+const estado = { texto: "", soloBoss: false, orden: null, asc: true };
+const vistas = [...document.querySelectorAll(".en-vista")];
+const norm = (t) => t.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
-if (lista) {
-    const estado = { texto: "", soloBoss: false, orden: null, asc: true };
-    const sinResultados = $("en-sin-resultados");
-    const norm = (t) => t.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+// La carpeta abierta va en la URL (#carpeta-ID): funciona «atrás» y sobrevive a recargar
+function carpetaAbierta() {
+    const id = location.hash.match(/^#carpeta-(\d+)$/)?.[1] ?? "";
+    return vistas.some((v) => v.dataset.vista === id) ? id : "";
+}
 
-    function aplicar() {
-        const tarjetas = [...document.querySelectorAll(".en-card")];
-        const texto = norm(estado.texto.trim());
-        let visibles = 0;
+function aplicar() {
+    if (!vistas.length) return;
+    const abierta = carpetaAbierta();
+    const texto = norm(estado.texto.trim());
+    const filtrando = texto !== "" || estado.soloBoss;
+    let visibles = 0;
 
+    for (const vista of vistas) {
+        const ul = vista.querySelector(".en-grid");
+        const tarjetas = [...ul.children];
+        let aqui = 0;
         for (const t of tarjetas) {
-            const coincide = norm(t.dataset.nombre).includes(texto) && (!estado.soloBoss || t.dataset.boss === "1");
-            t.hidden = !coincide;
-            if (coincide) visibles++;
+            t.hidden = !(norm(t.dataset.nombre).includes(texto) && (!estado.soloBoss || t.dataset.boss === "1"));
+            if (!t.hidden) aqui++;
         }
-        sinResultados.hidden = visibles > 0;
-
         if (estado.orden) {
             const dir = estado.asc ? 1 : -1;
-            // Se ordena dentro de cada carpeta (las tarjetas no cambian de carpeta)
-            for (const ul of listas) {
-                [...ul.querySelectorAll(".en-card")]
-                    .sort((a, b) =>
-                        estado.orden === "cr"
-                            ? (parseFloat(a.dataset.cr) - parseFloat(b.dataset.cr)) * dir
-                            : a.dataset.nombre.localeCompare(b.dataset.nombre, "es") * dir,
-                    )
-                    .forEach((t) => ul.append(t));
-            }
+            tarjetas
+                .sort((a, b) =>
+                    estado.orden === "cr"
+                        ? (parseFloat(a.dataset.cr) - parseFloat(b.dataset.cr)) * dir
+                        : a.dataset.nombre.localeCompare(b.dataset.nombre, "es") * dir,
+                )
+                .forEach((t) => ul.append(t));
         }
 
-        // Con filtro activo se ocultan las carpetas que se quedan sin resultados
-        const filtrando = texto !== "" || estado.soloBoss;
-        document.querySelectorAll("[data-carpeta]").forEach((c) => {
-            c.hidden = filtrando && !c.querySelector(".en-card:not([hidden])");
-        });
+        // Buscando desde la raíz se muestran resultados de todas las carpetas
+        const esRaiz = vista.dataset.vista === "";
+        vista.hidden = abierta ? vista.dataset.vista !== abierta : filtrando ? aqui === 0 : !esRaiz;
+        if (!vista.hidden) visibles += aqui;
 
-        document.querySelectorAll("[data-orden]").forEach((b) => {
-            const activo = b.dataset.orden === estado.orden;
-            b.setAttribute("aria-pressed", String(activo));
-            b.querySelector("[data-flecha]").textContent = activo ? (estado.asc ? "↑" : "↓") : "↕";
-        });
-        document.querySelector("[data-solo-boss]")?.setAttribute("aria-pressed", String(estado.soloBoss));
+        const vacia = vista.querySelector("[data-vacia]");
+        if (vacia) vacia.hidden = filtrando || tarjetas.length > 0;
     }
 
-    $("buscador").addEventListener("input", (e) => {
-        estado.texto = e.target.value;
-        aplicar();
-    });
+    const carpetas = $("en-carpetas");
+    const total = carpetas.children.length;
+    carpetas.hidden = abierta !== "" || filtrando || total === 0;
+    $("en-sin-resultados").hidden = !filtrando || visibles > 0;
 
-    document.addEventListener("click", (e) => {
-        const orden = e.target.closest("[data-orden]");
-        if (orden) {
-            // Mismo botón: alterna sentido. Otro botón: empieza ascendente.
-            estado.asc = estado.orden === orden.dataset.orden ? !estado.asc : true;
-            estado.orden = orden.dataset.orden;
-            return aplicar();
-        }
-        if (e.target.closest("[data-solo-boss]")) {
-            estado.soloBoss = !estado.soloBoss;
-            aplicar();
-        }
+    document.querySelectorAll("[data-orden]").forEach((b) => {
+        const activo = b.dataset.orden === estado.orden;
+        b.setAttribute("aria-pressed", String(activo));
+        b.querySelector("[data-flecha]").textContent = activo ? (estado.asc ? "↑" : "↓") : "↕";
     });
+    document.querySelector("[data-solo-boss]")?.setAttribute("aria-pressed", String(estado.soloBoss));
 }
+
+// Contador y miniaturas de cada carpeta, a partir de las tarjetas que contiene
+function pintarCarpetas() {
+    for (const hueco of document.querySelectorAll("[data-miniaturas]")) {
+        const id = hueco.dataset.miniaturas;
+        const tarjetas = [...document.querySelectorAll(`.en-vista[data-vista="${id}"] .en-card`)];
+        document.querySelector(`[data-n="${id}"]`).textContent = tarjetas.length;
+        hueco.replaceChildren(
+            ...tarjetas.slice(0, 3).map((t) => {
+                const papel = document.createElement("span");
+                const img = t.querySelector(".en-media img");
+                if (img) papel.style.backgroundImage = `url("${img.getAttribute("src")}")`;
+                return papel;
+            }),
+        );
+    }
+}
+
+$("buscador")?.addEventListener("input", (e) => {
+    estado.texto = e.target.value;
+    aplicar();
+});
+window.addEventListener("hashchange", aplicar);
+pintarCarpetas();
+aplicar();
+
+/* ----- Mover enemigos (arrastrando, con el botón o varios a la vez) ----- */
+let seleccionando = false;
+let arrastrada = null;
+let porMover = [];
+const seleccionadas = () => [...document.querySelectorAll(".en-card.en-seleccionada")];
+const vistaDe = (t) => t.closest(".en-vista").dataset.vista;
+
+function contarSeleccion() {
+    const n = seleccionadas().length;
+    $("en-n-seleccion").textContent = `${n} ${n === 1 ? "seleccionado" : "seleccionados"}`;
+    document.querySelector("[data-mover-seleccion]").disabled = n === 0;
+}
+
+function modoSeleccion(activo) {
+    seleccionando = activo;
+    seleccionadas().forEach((t) => t.classList.remove("en-seleccionada"));
+    $("en-barra-seleccion").hidden = !activo;
+    document.querySelector(".en-filtros [data-seleccionar]")?.setAttribute("aria-pressed", String(activo));
+    contarSeleccion();
+}
+window.addEventListener("hashchange", () => seleccionando && modoSeleccion(false));
+
+function abrirMover(tarjetas) {
+    porMover = tarjetas;
+    const origenes = new Set(tarjetas.map(vistaDe));
+    $("mover-t").textContent = tarjetas.length === 1 ? `Mover a ${tarjetas[0].dataset.nombre}` : `Mover ${tarjetas.length} enemigos`;
+    document.querySelectorAll("[data-destino]").forEach((b) => (b.disabled = origenes.size === 1 && origenes.has(b.dataset.destino)));
+    abrirModal("modal-mover");
+}
+
+async function mover(tarjetas, destino) {
+    const pendientes = tarjetas.filter((t) => vistaDe(t) !== destino);
+    if (!pendientes.length) return;
+    try {
+        const res = await fetch("/enemigos/mover", {
+            method: "PATCH",
+            headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+            },
+            body: JSON.stringify({ ids: pendientes.map((t) => t.dataset.id), carpeta_id: destino || null }),
+        });
+        if (!res.ok) throw new Error();
+    } catch {
+        return toast("No se pudo mover. Recarga la página e inténtalo de nuevo.", "error");
+    }
+    const lista = document.querySelector(`.en-vista[data-vista="${destino}"] .en-grid`);
+    lista.append(...pendientes);
+    const que = pendientes.length === 1 ? pendientes[0].dataset.nombre : `${pendientes.length} enemigos`;
+    if (seleccionando) modoSeleccion(false);
+    pintarCarpetas();
+    aplicar();
+    toast(`${que} → ${document.querySelector(`[data-destino="${destino}"]`).textContent.trim()}`);
+}
+
+const limpiar = () => document.querySelectorAll(".en-soltar-aqui").forEach((z) => z.classList.remove("en-soltar-aqui"));
+
+// Solo es destino válido una carpeta distinta de la que ya contiene la tarjeta
+function zonaDe(e) {
+    const zona = arrastrada && e.target.closest?.("[data-soltar]");
+    return zona && zona.dataset.soltar !== arrastrada.closest(".en-vista").dataset.vista ? zona : null;
+}
+
+document.addEventListener("dragstart", (e) => {
+    arrastrada = e.target.closest?.(".en-card") ?? null;
+    if (!arrastrada) return;
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", arrastrada.dataset.nombre);
+    arrastrada.classList.add("en-arrastrando");
+});
+document.addEventListener("dragover", (e) => {
+    const zona = zonaDe(e);
+    if (!zona) return limpiar();
+    e.preventDefault();
+    if (zona.classList.contains("en-soltar-aqui")) return;
+    limpiar();
+    zona.classList.add("en-soltar-aqui");
+});
+document.addEventListener("drop", (e) => {
+    const zona = zonaDe(e);
+    if (!zona) return;
+    e.preventDefault();
+    mover(arrastrada.classList.contains("en-seleccionada") ? seleccionadas() : [arrastrada], zona.dataset.soltar);
+});
+document.addEventListener("dragend", () => {
+    arrastrada?.classList.remove("en-arrastrando");
+    arrastrada = null;
+    limpiar();
+});
+
+document.addEventListener("click", (e) => {
+    const orden = e.target.closest("[data-orden]");
+    if (orden) {
+        // Mismo botón: alterna sentido. Otro botón: empieza ascendente.
+        estado.asc = estado.orden === orden.dataset.orden ? !estado.asc : true;
+        estado.orden = orden.dataset.orden;
+        return aplicar();
+    }
+    if (e.target.closest("[data-solo-boss]")) {
+        estado.soloBoss = !estado.soloBoss;
+        return aplicar();
+    }
+    if (e.target.closest("[data-seleccionar]")) return modoSeleccion(!seleccionando);
+    if (e.target.closest("[data-mover-seleccion]")) return abrirMover(seleccionadas());
+    const boton = e.target.closest("[data-mover]");
+    if (boton) return abrirMover([boton.closest(".en-card")]);
+    const destino = e.target.closest("[data-destino]");
+    if (destino) {
+        destino.closest("dialog").close();
+        return mover(porMover, destino.dataset.destino);
+    }
+    // Un enemigo nuevo se crea, por defecto, en la carpeta que estás viendo
+    if (e.target.closest('[data-modal-abrir="modal-enemigo"]')) $("nuevo-carpeta").value = carpetaAbierta();
+});
+
+// Tras guardar o borrar, el servidor redirige: conservar el # deja abierta la misma carpeta
+document.addEventListener("submit", (e) => {
+    if (location.hash) e.target.action = e.target.action.split("#")[0] + location.hash;
+}, true);
 
 /* ----- Abrir un enemigo (modal de edición) ----- */
 // id del campo del formulario (sin el prefijo "ver-") → clave del JSON
@@ -127,6 +263,10 @@ document.addEventListener("click", (e) => {
         return abrirModal("modal-editar-carpeta");
     }
     const abrir = e.target.closest("[data-enemigo]");
+    if (abrir && seleccionando) {
+        abrir.closest(".en-card").classList.toggle("en-seleccionada");
+        return contarSeleccion();
+    }
     if (abrir) abrirEnemigo(abrir.dataset.enemigo);
 });
 
@@ -141,5 +281,16 @@ document.addEventListener("change", (e) => {
     if (archivo && preview) {
         preview.src = URL.createObjectURL(archivo);
         preview.hidden = false;
+    }
+});
+
+/* ----- Plantillas de monstruos (formulario de nuevo enemigo) ----- */
+$("plantilla")?.addEventListener("change", (e) => {
+    const plantilla = JSON.parse($("plantillas").textContent)[e.target.value];
+    const formulario = e.target.closest("form");
+    if (!plantilla) return formulario.reset();
+    for (const [sufijo, clave] of Object.entries(CAMPOS)) {
+        const campo = $(`nuevo-${sufijo}`);
+        if (campo && clave in plantilla) campo.value = plantilla[clave];
     }
 });
