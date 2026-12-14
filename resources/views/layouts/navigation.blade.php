@@ -9,6 +9,7 @@
         ['url' => url('/personajes'), 'icono' => 'sword',  'texto' => 'Personajes',  'activo' => request()->is('personajes*')],
         ['url' => url('/campanyas'),  'icono' => 'scroll', 'texto' => 'Campañas',    'activo' => request()->is('campanyas*')],
         ['url' => url('/enemigos'),   'icono' => 'skull',  'texto' => 'Bestiario',   'activo' => request()->is('enemigos*')],
+        ['url' => url('/homebrew'),   'icono' => 'wand',   'texto' => 'Homebrew',    'activo' => request()->is('homebrew*')],
         ['url' => url('/perfil'),     'icono' => 'user',   'texto' => 'Perfil',      'activo' => request()->is('perfil*')],
     ];
     if (auth()->user()?->esAdmin()) {

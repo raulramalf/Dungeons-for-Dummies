@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Raza extends Model
 {
+    use \App\Models\Concerns\EsHomebrew;
+
     protected $table = 'razas';
 
     protected $fillable = [

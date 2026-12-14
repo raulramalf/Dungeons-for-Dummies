@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Clase extends Model
 {
+    use \App\Models\Concerns\EsHomebrew;
+
     protected $table = 'clases';
 
     protected $fillable = [
@@ -13,7 +15,7 @@ class Clase extends Model
         'competencias_armadura', 'competencias_armas',
         'competencias_herramientas', 'tiradas_salvacion',
         'puntos_golpe_nivel_1', 'habilidad_principal',
-        'personalizada', 'creada_por',
+        'personalizada', 'creada_por', 'rasgos',
     ];
 
     protected $casts = [
@@ -22,6 +24,7 @@ class Clase extends Model
         'competencias_herramientas'=> 'array',
         'tiradas_salvacion'        => 'array',
         'personalizada'            => 'boolean',
+        'rasgos'                   => 'array',
     ];
 
     public function subclases()

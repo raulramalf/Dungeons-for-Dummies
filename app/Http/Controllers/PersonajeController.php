@@ -27,13 +27,19 @@ class PersonajeController extends Controller
      * Se piden solo las columnas que usan las vistas (id/nombre/…), no las
      * filas completas con sus descripciones largas.
      */
-    private function catalogos(): array
+    private function catalogos(?Personaje $personaje = null): array
     {
+        $yo = auth()->id();
+        $columnas = ["id", "nombre", "estado", "creada_por"];
+        $razas = Raza::visiblesPara($yo, [$personaje?->raza_id])->select($columnas)->orderBy("nombre")->get();
+        $clases = Clase::visiblesPara($yo, [$personaje?->clase_id])->select($columnas)->orderBy("nombre")->get();
+
         return [
-            "razas" => Raza::select("id", "nombre")->orderBy("nombre")->get(),
-            "clases" => Clase::select("id", "nombre")->orderBy("nombre")->get(),
+            "razas" => $razas,
+            "clases" => $clases,
             "trasfondos" => Trasfondo::select("id", "nombre")->orderBy("nombre")->get(),
             "subclases" => \App\Models\Subclase::select("id", "nombre", "clase_id")
+                ->whereIn("clase_id", $clases->pluck("id"))
                 ->with("clase:id,nombre")
                 ->orderBy("nombre")
                 ->get(),
@@ -58,17 +64,21 @@ class PersonajeController extends Controller
             ->values()
             ->all();
 
+        $yo = auth()->id();
+        $clases = Clase::visiblesPara($yo)->orderBy("nombre")->get();
+
         return [
-            "razas" => Raza::orderBy("nombre")->get()->map(fn ($r) => [
+            "razas" => Raza::visiblesPara($yo)->orderBy("nombre")->get()->map(fn ($r) => [
                 "id" => $r->id,
                 "nombre" => $r->nombre,
                 "descripcion" => $r->descripcion,
                 "velocidad" => $r->velocidad,
                 "tamano" => $r->{"tamaño"},
                 "rasgos" => $nombres($r->rasgos),
+                "origen" => $r->origenPara($yo),
                 "idiomas" => $nombres($r->idiomas),
             ])->all(),
-            "clases" => Clase::orderBy("nombre")->get()->map(fn ($c) => [
+            "clases" => $clases->map(fn ($c) => [
                 "id" => $c->id,
                 "nombre" => $c->nombre,
                 "nombre_en" => $c->nombre_en,
@@ -80,8 +90,10 @@ class PersonajeController extends Controller
                 "armas" => $nombres($c->competencias_armas),
                 "herramientas" => $nombres($c->competencias_herramientas),
                 "personalizada" => (bool) $c->personalizada,
+                "origen" => $c->origenPara($yo),
+                "rasgos" => collect($c->rasgos ?? [])->map(fn ($r) => "Nv. " . ($r["nivel"] ?? 1) . ": " . ($r["nombre"] ?? ""))->all(),
             ])->all(),
-            "subclases" => \App\Models\Subclase::orderBy("nombre")->get()->map(fn ($s) => [
+            "subclases" => \App\Models\Subclase::whereIn("clase_id", $clases->pluck("id"))->orderBy("nombre")->get()->map(fn ($s) => [
                 "id" => $s->id,
                 "clase_id" => $s->clase_id,
                 "nombre" => $s->nombre,
@@ -126,9 +138,7 @@ class PersonajeController extends Controller
         $validated = $request->validate([
             "nombre" => "required|string|max:255",
             "nivel" => "required|integer|min:1|max:20",
-            "raza_id" => "required|exists:razas,id",
-            "clase_id" => "required|exists:clases,id",
-            "subclase_id" => "nullable|exists:subclases,id",
+            ...$this->reglasEleccion(),
             "trasfondo_id" => "nullable|exists:trasfondos,id",
             "alineamiento" => "nullable|string|max:50",
             "avatar" => "nullable|url|max:500",
@@ -328,8 +338,21 @@ class PersonajeController extends Controller
 
         return view(
             "personajes_editar",
-            $this->catalogos() + compact("personaje", "conjurosCatalogo"),
+            $this->catalogos($personaje) + compact("personaje", "conjurosCatalogo"),
         );
+    }
+
+    /** Raza, clase y subclase: solo las que este usuario puede ver. */
+    private function reglasEleccion(?Personaje $personaje = null): array
+    {
+        $yo = auth()->id();
+        $clases = Clase::visiblesPara($yo, [$personaje?->clase_id])->pluck("id");
+
+        return [
+            "raza_id" => ["required", \Illuminate\Validation\Rule::in(Raza::visiblesPara($yo, [$personaje?->raza_id])->pluck("id"))],
+            "clase_id" => ["required", \Illuminate\Validation\Rule::in($clases)],
+            "subclase_id" => ["nullable", \Illuminate\Validation\Rule::in(\App\Models\Subclase::whereIn("clase_id", $clases)->pluck("id"))],
+        ];
     }
 
     /**
@@ -350,9 +373,7 @@ class PersonajeController extends Controller
             // Básicos
             "nombre" => "required|string|max:255",
             "nivel" => "required|integer|min:1|max:20",
-            "raza_id" => "required|exists:razas,id",
-            "clase_id" => "required|exists:clases,id",
-            "subclase_id" => "nullable|exists:subclases,id",
+            ...$this->reglasEleccion($personaje),
             "trasfondo_id" => "nullable|exists:trasfondos,id",
             "alineamiento" => "nullable|string|max:50",
             "avatar" => "nullable|url|max:500",

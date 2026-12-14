@@ -258,6 +258,24 @@ Route::middleware("auth")->group(function () {
     ])->name("campanyas.historia_visible");
 });
 
+// Razas y clases homebrew
+Route::middleware("auth")->prefix("homebrew")->name("homebrew.")->group(function () {
+    $c = \App\Http\Controllers\HomebrewController::class;
+    Route::get("/", [$c, "index"])->name("index");
+    Route::post("/clase/{id}/subclases", [$c, "guardarSubclase"])->name("subclase");
+    Route::delete("/clase/{id}/subclases/{subclase}", [$c, "borrarSubclase"])->name("subclase.borrar");
+    Route::prefix("{tipo}")->whereIn("tipo", ["raza", "clase"])->group(function () use ($c) {
+        Route::get("/crear", [$c, "create"])->name("create");
+        Route::post("/", [$c, "store"])->name("store");
+        Route::get("/{id}", [$c, "edit"])->name("edit");
+        Route::put("/{id}", [$c, "update"])->name("update");
+        Route::delete("/{id}", [$c, "destroy"])->name("destroy");
+        Route::post("/{id}/proponer", [$c, "proponer"])->name("proponer");
+        Route::post("/{id}/retirar", [$c, "retirar"])->name("retirar");
+        Route::post("/{id}/resolver", [$c, "resolver"])->name("resolver");
+    });
+});
+
 // ==========================================
 // ADMINISTRACIÓN — clases personalizadas (solo rol admin)
 // ==========================================

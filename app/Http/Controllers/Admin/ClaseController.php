@@ -19,7 +19,7 @@ class ClaseController extends Controller
 
     public function index()
     {
-        $clases = Clase::withCount('personajes')->orderBy('personalizada', 'desc')->orderBy('nombre')->get();
+        $clases = Clase::whereNull('estado')->withCount('personajes')->orderBy('personalizada', 'desc')->orderBy('nombre')->get();
 
         return view('admin.clases.index', compact('clases'));
     }
@@ -66,7 +66,7 @@ class ClaseController extends Controller
 
     private function soloPersonalizada(Clase $clase): void
     {
-        abort_unless($clase->personalizada, 403, 'Las clases oficiales no se pueden modificar.');
+        abort_unless($clase->personalizada && $clase->estado === null, 403, 'Las clases oficiales no se pueden modificar.');
     }
 
     private function listas(): array

@@ -1,0 +1,143 @@
+@extends('layouts.app')
+
+@php
+    $esRaza = $tipo === 'raza';
+    $filas = old('rasgos') ?? collect($item->rasgos ?? [])->map(function ($r) {
+        if (is_array($r)) {
+            return $r + ['nombre' => $r['name'] ?? ''];
+        }
+        [$n, $d] = array_pad(explode(': ', (string) $r, 2), 2, '');
+        return ['nombre' => $n, 'descripcion' => $d];
+    })->all();
+    $bonos = collect($item->bonificadores_caracteristica ?? [])->mapWithKeys(fn ($b) => [$b['ability_score']['name'] ?? '' => $b['bonus'] ?? 0]);
+@endphp
+
+@section('titulo', ($item->exists ? 'Editar ' : 'Nueva ') . $tipo)
+@section('descripcion', 'Crea tu propia raza o clase.')
+
+@push('head')
+    @vite(['resources/css/pages/homebrew.css', 'resources/js/pages/homebrew.js'])
+@endpush
+
+@section('contenido')
+<div class="contenedor hb">
+    <p><a href="{{ route('homebrew.index') }}">← Mi homebrew</a></p>
+
+    @if ($errors->any())
+        <div class="alerta alerta-error" role="alert"><ul class="alerta-lista">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
+    @endif
+
+    @if ($bases->isNotEmpty())
+        <form class="hb-base" method="GET">
+            <label for="desde">Partir de una existente</label>
+            <select id="desde" name="desde" class="control">
+                @foreach ($bases as $bid => $bnombre)<option value="{{ $bid }}" @selected(request('desde') == $bid)>{{ $bnombre }}</option>@endforeach
+            </select>
+            <button class="btn btn-secundario btn-sm">Copiar</button>
+        </form>
+    @endif
+
+    <form class="tarjeta hb-form" method="POST" action="{{ $item->exists ? route('homebrew.update', [$tipo, $item->id]) : route('homebrew.store', $tipo) }}">
+        @csrf
+        @if ($item->exists) @method('PUT') @endif
+        <p class="campo-ayuda">Con lo marcado con * ya se puede jugar. Si falta algo, se guarda como borrador y solo la ves tú.</p>
+
+        <div class="campo">
+            <label for="nombre">Nombre <span class="req">*</span></label>
+            <input id="nombre" name="nombre" class="control" required maxlength="100" value="{{ old('nombre', $item->nombre) }}">
+        </div>
+
+        @if ($esRaza)
+            <div class="hb-dos">
+                <div class="campo">
+                    <label for="tamano">Tamaño <span class="req">*</span></label>
+                    <select id="tamano" name="tamano" class="control">
+                        <option value="">Sin decidir</option>
+                        @foreach (['Pequeño', 'Mediano', 'Grande'] as $t)<option @selected(old('tamano', $item->{'tamaño'}) === $t)>{{ $t }}</option>@endforeach
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="velocidad">Velocidad en pies <span class="req">*</span></label>
+                    <input id="velocidad" type="number" name="velocidad" class="control" min="0" max="200" step="5" value="{{ old('velocidad', $item->exists ? ($item->velocidad ?: '') : ($item->velocidad ?? 30)) }}">
+                </div>
+            </div>
+        @else
+            <div class="hb-dos">
+                <div class="campo">
+                    <label for="dado">Dado de golpe <span class="req">*</span></label>
+                    <select id="dado" name="dado_golpe" class="control">
+                        <option value="">Sin decidir</option>
+                        @foreach (['d6', 'd8', 'd10', 'd12'] as $d)<option @selected(old('dado_golpe', $item->dado_golpe) === $d)>{{ $d }}</option>@endforeach
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="principal">Característica principal</label>
+                    <select id="principal" name="habilidad_principal" class="control">
+                        <option value="">—</option>
+                        @foreach (array_keys($siglas) as $a)<option @selected(old('habilidad_principal', $item->habilidad_principal) === $a)>{{ $a }}</option>@endforeach
+                    </select>
+                </div>
+            </div>
+            <fieldset class="campo hb-checks">
+                <legend>Salvaciones (hasta 2) <span class="req">*</span></legend>
+                @foreach (array_keys($siglas) as $a)
+                    <label class="check-inline"><input type="checkbox" name="tiradas_salvacion[]" value="{{ $a }}" @checked(in_array($a, old('tiradas_salvacion', $item->tiradas_salvacion ?? [])))> {{ $a }}</label>
+                @endforeach
+            </fieldset>
+        @endif
+
+        <h2 class="form-subtitulo">Opcional: cuando quieras</h2>
+        <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" class="control" rows="3" maxlength="5000">{{ old('descripcion', $item->descripcion) }}</textarea>
+        </div>
+        @if ($esRaza)
+            <div class="campo">
+                <label for="idiomas">Idiomas (separados por comas)</label>
+                <input id="idiomas" name="idiomas" class="control" maxlength="300" value="{{ old('idiomas', implode(', ', $item->idiomas ?? [])) }}">
+            </div>
+            <fieldset class="campo">
+                <legend>Bonificadores</legend>
+                <div class="hb-bonos">
+                    @foreach ($siglas as $a => $s)
+                        <label>{{ $a }}<input type="number" name="bonos[{{ $a }}]" class="control" min="-3" max="3" value="{{ old("bonos.$a", $bonos[$s] ?? '') }}"></label>
+                    @endforeach
+                </div>
+            </fieldset>
+        @endif
+        <p class="campo-etiqueta">{{ $esRaza ? 'Rasgos' : 'Rasgos por nivel' }}</p>
+        @include('homebrew._rasgos', ['filas' => $filas, 'conNivel' => ! $esRaza])
+
+        <button type="submit" class="btn btn-primario">Guardar</button>
+    </form>
+
+    @if (! $esRaza && $item->exists)
+        <section class="tarjeta hb-form" id="subclases">
+            <h2 class="form-subtitulo">Subclases</h2>
+            @foreach ($subclases as $s)
+                <div class="hb-fila">
+                    <span>{{ $s->nombre }} · nivel {{ $s->nivel_disponible }}</span>
+                    <a class="btn btn-secundario btn-sm" href="{{ route('homebrew.edit', [$tipo, $item->id, 'subclase' => $s->id]) }}#subclases">Editar</a>
+                    <form method="POST" action="{{ route('homebrew.subclase.borrar', [$item->id, $s->id]) }}" data-confirm="¿Eliminar la subclase {{ $s->nombre }}?">
+                        @csrf @method('DELETE')
+                        <button class="btn btn-secundario btn-sm">Eliminar</button>
+                    </form>
+                </div>
+            @endforeach
+
+            <form method="POST" action="{{ route('homebrew.subclase', $item->id) }}">
+                @csrf
+                <input type="hidden" name="subclase_id" value="{{ $subclase?->id }}">
+                <p class="campo-etiqueta">{{ $subclase ? 'Editar subclase' : 'Nueva subclase' }}</p>
+                <div class="hb-dos">
+                    <div class="campo"><label for="sub-nombre">Nombre <span class="req">*</span></label><input id="sub-nombre" name="sub_nombre" class="control" required maxlength="100" value="{{ $subclase?->nombre }}"></div>
+                    <div class="campo"><label for="sub-nivel">Se elige en el nivel</label><input id="sub-nivel" type="number" name="sub_nivel" class="control" min="1" max="20" value="{{ $subclase->nivel_disponible ?? 3 }}"></div>
+                </div>
+                <div class="campo"><label for="sub-desc">Descripción</label><textarea id="sub-desc" name="sub_descripcion" class="control" rows="2">{{ $subclase?->descripcion }}</textarea></div>
+                @include('homebrew._rasgos', ['filas' => $subclase->rasgos ?? [], 'conNivel' => true])
+                <button class="btn btn-primario">Guardar subclase</button>
+            </form>
+        </section>
+    @endif
+</div>
+@endsection

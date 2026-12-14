@@ -234,6 +234,23 @@
         </div>
         @endif
 
+        {{-- RASGOS DE RAZA Y CLASE HOMEBREW --}}
+        @php
+            $porNivel = collect();
+            if ($personaje->clase?->estado) {
+                $porNivel = collect($personaje->clase->rasgos)->merge($personaje->subclase?->rasgos ?? [])
+                    ->filter(fn ($r) => ($r['nivel'] ?? 1) <= $personaje->nivel)
+                    ->map(fn ($r) => ($r['nombre'] ?? '').': '.($r['descripcion'] ?? ''));
+            }
+            $rasgosPropios = collect($personaje->raza?->estado ? $personaje->raza->rasgos : [])->merge($porNivel);
+        @endphp
+        @if($rasgosPropios->isNotEmpty())
+        <div class="seccion">
+            <div class="seccion-titulo">@include('partials.icon', ['name' => 'wand']) Rasgos homebrew</div>
+            <ul>@foreach($rasgosPropios as $rasgo)<li>{{ $rasgo }}</li>@endforeach</ul>
+        </div>
+        @endif
+
         {{-- RASGOS DE PERSONALIDAD --}}
         @if($personaje->rasgos_personalidad || $personaje->ideales || $personaje->vinculos || $personaje->defectos)
         <div class="seccion">

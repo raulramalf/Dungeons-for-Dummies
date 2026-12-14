@@ -102,10 +102,12 @@
                         <label>Raza <span class="req">*</span></label>
                         <select name="raza_id" class="form-control" required>
                             <option value="">— Selecciona una raza —</option>
-                            @foreach($razas as $raza)
-                            <option value="{{ $raza->id }}" {{ old('raza_id', $personaje->raza_id) == $raza->id ? 'selected' : '' }}>
-                                {{ $raza->nombre }}
-                            </option>
+                            @foreach($razas->groupBy(fn ($x) => $x->origenPara(auth()->id())) as $grupo => $lista)
+                            <optgroup label="{{ $grupo }}">
+                                @foreach($lista as $raza)
+                                <option value="{{ $raza->id }}" {{ old('raza_id', $personaje->raza_id) == $raza->id ? 'selected' : '' }}>{{ $raza->nombre }}</option>
+                                @endforeach
+                            </optgroup>
                             @endforeach
                         </select>
                     </div>
@@ -113,10 +115,12 @@
                         <label>Clase <span class="req">*</span></label>
                         <select name="clase_id" id="claseSelect" class="form-control" required onchange="filtrarSubclases()">
                             <option value="">— Selecciona una clase —</option>
-                            @foreach($clases as $clase)
-                            <option value="{{ $clase->id }}" {{ old('clase_id', $personaje->clase_id) == $clase->id ? 'selected' : '' }}>
-                                {{ $clase->nombre }}
-                            </option>
+                            @foreach($clases->groupBy(fn ($x) => $x->origenPara(auth()->id())) as $grupo => $lista)
+                            <optgroup label="{{ $grupo }}">
+                                @foreach($lista as $clase)
+                                <option value="{{ $clase->id }}" {{ old('clase_id', $personaje->clase_id) == $clase->id ? 'selected' : '' }}>{{ $clase->nombre }}</option>
+                                @endforeach
+                            </optgroup>
                             @endforeach
                         </select>
                     </div>
