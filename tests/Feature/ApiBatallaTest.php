@@ -276,6 +276,13 @@ class ApiBatallaTest extends TestCase
         ]);
         $this->assertSame('https://batalla.ejemplo.com', $ok->headers->get('Access-Control-Allow-Origin'));
 
+        // El preflight del PUT de los PG finales tiene que pasar: sin PUT en allowed_methods el navegador lo bloquearía.
+        $put = $this->call('OPTIONS', '/api/v1/campanas/1/personajes/pg', [], [], [], [
+            'HTTP_ORIGIN' => 'https://batalla.ejemplo.com', 'HTTP_ACCESS_CONTROL_REQUEST_METHOD' => 'PUT',
+            'HTTP_ACCESS_CONTROL_REQUEST_HEADERS' => 'authorization,content-type',
+        ]);
+        $this->assertContains('PUT', array_map('trim', explode(',', (string) $put->headers->get('Access-Control-Allow-Methods'))));
+
         $mal = $this->call('OPTIONS', '/api/v1/bestiario', [], [], [], [
             'HTTP_ORIGIN' => 'https://malo.example', 'HTTP_ACCESS_CONTROL_REQUEST_METHOD' => 'GET',
         ]);
@@ -296,5 +303,87 @@ class ApiBatallaTest extends TestCase
         $this->assertSame(1, ApiPresenter::pgMedios('1d4 - 9'));     // nunca menos de 1
         $this->assertSame(1, ApiPresenter::pgMedios('texto raro'));
         $this->assertSame(1, ApiPresenter::pgMedios(null));
+    }
+
+    // ---------- PG finales → ficha ----------
+
+    /** @return array{0: Usuario, 1: Campana, 2: Personaje, 3: string} */
+    private function campanaConPj(array $est = []): array
+    {
+        $dm = $this->dm();
+        $camp = $this->campana($dm);
+        $raza = Raza::create(['nombre' => 'Enano', 'velocidad' => 25, 'tamaño' => 'Mediano']);
+        $clase = Clase::create(['nombre' => 'Guerrero', 'dado_golpe' => 'd10', 'puntos_golpe_nivel_1' => 10]);
+        $pj = Personaje::create(['usuario_id' => $dm->id, 'nombre' => 'Thordak', 'nivel' => 3, 'raza_id' => $raza->id, 'clase_id' => $clase->id]);
+        Estadistica::create($est + ['personaje_id' => $pj->id, 'pg_maximos' => 34, 'pg_actuales' => 34, 'pg_temporales' => 0, 'clase_de_armadura' => 17, 'destreza' => 14]);
+        $camp->personajes()->attach($pj->id);
+
+        return [$dm, $camp, $pj, $this->token($dm)];
+    }
+
+    public function test_guarda_los_pg_finales_en_la_ficha_y_devuelve_antes_y_despues(): void
+    {
+        [, $camp, $pj, $t] = $this->campanaConPj();
+
+        $r = $this->con($t)->putJson("/api/v1/campanas/{$camp->id}/personajes/pg", ['personajes' => [['id' => $pj->id, 'pg_actuales' => 12, 'pg_temporales' => 4]]])->assertOk();
+
+        $this->assertSame(['pg_actuales' => 34, 'pg_temporales' => 0], $r->json('cambios.0.antes'));
+        $this->assertSame(['pg_actuales' => 12, 'pg_temporales' => 4], $r->json('cambios.0.despues'));
+        $e = $pj->fresh()->estadisticas;
+        $this->assertSame([12, 4, 34], [$e->pg_actuales, $e->pg_temporales, $e->pg_maximos]);
+    }
+
+    public function test_no_sube_los_pg_por_encima_del_maximo_ni_toca_otros_campos(): void
+    {
+        [, $camp, $pj, $t] = $this->campanaConPj();
+
+        $this->con($t)->putJson("/api/v1/campanas/{$camp->id}/personajes/pg", ['personajes' => [['id' => $pj->id, 'pg_actuales' => 500]]])->assertOk();
+
+        $e = $pj->fresh()->estadisticas;
+        $this->assertSame(34, $e->pg_actuales);
+        $this->assertSame(17, $e->clase_de_armadura);
+        $this->assertSame(0, $e->pg_temporales); // sin temporales en la petición se conservan
+    }
+
+    public function test_un_personaje_ajeno_a_la_campana_rechaza_todo_sin_guardar_nada(): void
+    {
+        [$dm, $camp, $pj, $t] = $this->campanaConPj();
+        $otro = Personaje::create(['usuario_id' => $dm->id, 'nombre' => 'Fuera', 'nivel' => 1, 'raza_id' => $pj->raza_id, 'clase_id' => $pj->clase_id]);
+        Estadistica::create(['personaje_id' => $otro->id, 'pg_maximos' => 10, 'pg_actuales' => 10, 'pg_temporales' => 0, 'clase_de_armadura' => 10]);
+
+        $this->con($t)->putJson("/api/v1/campanas/{$camp->id}/personajes/pg", ['personajes' => [
+            ['id' => $pj->id, 'pg_actuales' => 1], ['id' => $otro->id, 'pg_actuales' => 1],
+        ]])->assertStatus(422);
+
+        $this->assertSame(34, $pj->fresh()->estadisticas->pg_actuales);
+        $this->assertSame(10, $otro->fresh()->estadisticas->pg_actuales);
+    }
+
+    public function test_solo_el_dm_de_la_campana_puede_escribir_pg(): void
+    {
+        [, $camp, $pj] = $this->campanaConPj();
+        $intruso = $this->token($this->dm('otro@example.com'));
+
+        $this->con($intruso)->putJson("/api/v1/campanas/{$camp->id}/personajes/pg", ['personajes' => [['id' => $pj->id, 'pg_actuales' => 1]]])->assertNotFound();
+        $this->app['auth']->forgetGuards();
+        $this->withoutHeader('Authorization')->putJson("/api/v1/campanas/{$camp->id}/personajes/pg", ['personajes' => []])->assertUnauthorized();
+        $this->assertSame(34, $pj->fresh()->estadisticas->pg_actuales);
+    }
+
+    public function test_valida_la_entrada_y_avisa_de_personajes_sin_estadisticas(): void
+    {
+        [$dm, $camp, $pj, $t] = $this->campanaConPj();
+        $url = "/api/v1/campanas/{$camp->id}/personajes/pg";
+
+        $this->con($t)->putJson($url, ['personajes' => [['id' => $pj->id, 'pg_actuales' => -1]]])->assertStatus(422);
+        $this->con($t)->putJson($url, ['personajes' => [['id' => $pj->id, 'pg_actuales' => 'mucho']]])->assertStatus(422);
+        $this->con($t)->putJson($url, ['personajes' => [['id' => $pj->id, 'pg_actuales' => 1], ['id' => $pj->id, 'pg_actuales' => 2]]])->assertStatus(422);
+        $this->con($t)->putJson($url, ['personajes' => []])->assertStatus(422);
+
+        $sin = Personaje::create(['usuario_id' => $dm->id, 'nombre' => 'Sin hoja', 'nivel' => 1, 'raza_id' => $pj->raza_id, 'clase_id' => $pj->clase_id]);
+        $camp->personajes()->attach($sin->id);
+        $r = $this->con($t)->putJson($url, ['personajes' => [['id' => $sin->id, 'pg_actuales' => 3]]])->assertOk();
+        $this->assertSame([$sin->id], $r->json('sin_ficha'));
+        $this->assertSame([], $r->json('cambios'));
     }
 }

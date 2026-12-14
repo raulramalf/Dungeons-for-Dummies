@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BestiarioController;
 use App\Http\Controllers\Api\V1\CampanaController;
 use App\Http\Controllers\Api\V1\CronicaController;
+use App\Http\Controllers\Api\V1\PersonajeEstadoController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -25,6 +26,9 @@ Route::prefix('v1')->group(function () {
 
         Route::get('campanas', [CampanaController::class, 'index']);
         Route::get('campanas/{id}', [CampanaController::class, 'show'])->whereNumber('id');
+
+        // PG finales de los personajes tras el combate → su ficha.
+        Route::put('campanas/{id}/personajes/pg', [PersonajeEstadoController::class, 'pg'])->whereNumber('id');
 
         // Crónica de combate → sesiones de la campaña.
         Route::post('campanas/{id}/sesiones', [CronicaController::class, 'store'])->whereNumber('id');

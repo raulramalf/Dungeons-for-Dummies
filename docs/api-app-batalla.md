@@ -21,6 +21,7 @@ la sesión por cookie de la web **no** vale para la API. Todas las respuestas so
 | GET | `/campanas/{id}` | Personajes (PG, CA, iniciativa, avatar), enemigos asignados y sesiones. Solo el DM; si no, 404. |
 | POST | `/campanas/{id}/sesiones` | Crea una sesión *completada* con la crónica: `{resumen, titulo?, duracion_minutos?, fecha_sesion?}`. |
 | POST | `/campanas/{id}/sesiones/{sesion}/cronica` | Añade `{texto, modo?: anexar\|reemplazar, duracion_minutos?}` al resumen de una sesión. Por defecto **anexa** (no pisa lo que escribió el DM). |
+| PUT | `/campanas/{id}/personajes/pg` | PG finales tras el combate: `{personajes: [{id, pg_actuales, pg_temporales?}]}` (máx. 30). Solo toca `pg_actuales` y `pg_temporales` de personajes **de esa campaña**; los actuales se limitan al máximo de la ficha y, sin `pg_temporales`, se conservan los de la ficha. Es **todo o nada**: si un personaje no pertenece a la campaña (o se repite) responde 422 y no guarda nada. Devuelve `{cambios: [{id, antes, despues}], sin_ficha: [ids], personajes}`. |
 
 ## Seguridad
 - Solo se exponen los datos del DM autenticado; no hay correos ajenos, contraseñas ni historias de personajes.
