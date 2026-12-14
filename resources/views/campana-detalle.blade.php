@@ -572,10 +572,10 @@
 @endif
 
 {{-- ======================= FICHA RESUMIDA (DM y jugador) ======================= --}}
-<dialog class="modal modal--ancho" id="modal-personaje" aria-labelledby="modal-p-nombre">
+<dialog class="modal modal--ancho modal--ficha" id="modal-personaje" aria-labelledby="modal-p-nombre">
     <div class="modal-form">
         <header class="modal-cab pjm-cab">
-            <img id="modal-p-avatar" class="avatar-lg" src="" alt="" width="90" height="90" data-lightbox>
+            <img id="modal-p-avatar" class="avatar-lg" src="" alt="" width="104" height="104" data-lightbox>
             <div class="pjm-titulo">
                 <h2 id="modal-p-nombre"></h2>
                 <p id="modal-p-subtitulo"></p>
@@ -585,23 +585,29 @@
         </header>
         <div class="modal-cuerpo">
             <section class="pjm-seccion">
-                <h3 class="form-subtitulo">Características</h3>
+                <h3 class="pjm-subtitulo">@include('partials.icon', ['name' => 'target']) Características</h3>
                 <div id="modal-p-stats" class="pjm-grid pjm-grid--stats"></div>
             </section>
             <section class="pjm-seccion">
-                <h3 class="form-subtitulo">Combate</h3>
-                <div id="modal-p-combate" class="pjm-grid pjm-grid--combate"></div>
+                <h3 class="pjm-subtitulo">@include('partials.icon', ['name' => 'swords']) Combate</h3>
+                <div class="pjm-grid pjm-grid--combate">
+                    <div class="pjm-dato"><span class="pjm-dato-et">@include('partials.icon', ['name' => 'heart']) HP</span><span class="pjm-dato-val" id="modal-p-pg"></span></div>
+                    <div class="pjm-dato"><span class="pjm-dato-et">@include('partials.icon', ['name' => 'shield']) CA</span><span class="pjm-dato-val" id="modal-p-ca"></span></div>
+                    <div class="pjm-dato"><span class="pjm-dato-et">@include('partials.icon', ['name' => 'bolt']) Velocidad</span><span class="pjm-dato-val" id="modal-p-vel"></span></div>
+                    <div class="pjm-dato"><span class="pjm-dato-et">@include('partials.icon', ['name' => 'target']) PB</span><span class="pjm-dato-val" id="modal-p-pb"></span></div>
+                    <div class="pjm-dato"><span class="pjm-dato-et">@include('partials.icon', ['name' => 'swords']) Iniciativa</span><span class="pjm-dato-val" id="modal-p-ini"></span></div>
+                </div>
             </section>
             <section class="pjm-seccion" id="modal-p-historia-sec" hidden>
-                <h3 class="form-subtitulo">Historia</h3>
+                <h3 class="pjm-subtitulo">@include('partials.icon', ['name' => 'book']) Historia</h3>
                 <p id="modal-p-historia" class="pjm-historia"></p>
             </section>
             <section class="pjm-seccion" id="modal-p-personalidad-sec" hidden>
-                <h3 class="form-subtitulo">Personalidad</h3>
+                <h3 class="pjm-subtitulo">@include('partials.icon', ['name' => 'comment']) Personalidad</h3>
                 <div id="modal-p-personalidad" class="pjm-grid pjm-grid--personalidad"></div>
             </section>
             <section class="pjm-seccion" id="modal-p-equipo-sec" hidden>
-                <h3 class="form-subtitulo">Equipo</h3>
+                <h3 class="pjm-subtitulo">@include('partials.icon', ['name' => 'backpack']) Equipo</h3>
                 <div id="modal-p-equipo" class="pjm-grid pjm-grid--equipo"></div>
             </section>
         </div>
