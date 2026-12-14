@@ -8,6 +8,8 @@
 @endpush
 
 @section('contenido')
+<x-bg-media nombre="castillo-fondo" velo="0.8" />
+
 <div class="contenedor">
 
     @if ($errors->any())
