@@ -58,9 +58,6 @@
                         <span class="en-fol-papeles" data-miniaturas="{{ $carpeta->id }}" aria-hidden="true"></span>
                         <span class="en-fol-tapa">
                             <span class="en-fol-nombre">{{ $carpeta->nombre }}</span>
-                            @if ($carpeta->boss)
-                                <span class="en-fol-boss">Boss: {{ $carpeta->boss->nombre }}</span>
-                            @endif
                             <span class="en-fol-n"><span data-n="{{ $carpeta->id }}">{{ $enemigos->where('carpeta_id', $carpeta->id)->count() }}</span> dentro</span>
                         </span>
                     </a>
