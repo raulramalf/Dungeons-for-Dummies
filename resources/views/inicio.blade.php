@@ -81,7 +81,7 @@
         {{-- CALENDARIO DE SESIONES --}}
         <section class="bloque" aria-labelledby="titulo-calendario">
             <h2 class="seccion-titulo" id="titulo-calendario">Tu calendario</h2>
-            <p class="seccion-subtitulo">Sesiones de tus campañas, pasadas y futuras</p>
+            <p class="seccion-subtitulo">Sesiones de tus campañas. Pulsa un día para ver sus sesiones o asignarlo a una campaña; las ya celebradas aparecen como finalizadas.</p>
 
             <div class="calendario-wrap" data-calendario
                  data-sesiones="{{ json_encode($sesionesCalendario->groupBy('fecha'), JSON_UNESCAPED_UNICODE) }}">
@@ -101,6 +101,42 @@
                 <button type="button" class="cal-hoy-btn" data-cal-hoy>Ir a hoy</button>
             </div>
             <div class="cal-sesiones-dia" data-cal-detalle aria-live="polite"></div>
+
+            {{-- Formulario "asignar este día" (js/calendario.js lo clona al elegir un día) --}}
+            <template data-cal-plantilla-asignar>
+                <div class="cal-asignar">
+                    @if ($campanasDM->isNotEmpty())
+                        <form method="POST" action="{{ route('calendario.asignar') }}" class="cal-asignar-form">
+                            @csrf
+                            <input type="hidden" name="fecha">
+                            <p class="cal-asignar-titulo">Asignar este día a una campaña</p>
+                            <div class="cal-asignar-campos">
+                                <div class="campo">
+                                    <label for="asignar-campana">Campaña</label>
+                                    <select id="asignar-campana" name="campana_id" class="control" required>
+                                        @foreach ($campanasDM as $c)
+                                            <option value="{{ $c->id }}">{{ $c->nombre }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="campo">
+                                    <label for="asignar-hora">Hora <small>(opcional)</small></label>
+                                    <input id="asignar-hora" type="time" name="hora" class="control">
+                                </div>
+                                <div class="campo">
+                                    <label for="asignar-titulo">Título <small>(opcional)</small></label>
+                                    <input id="asignar-titulo" type="text" name="titulo" class="control" maxlength="255" placeholder="Se numera sola">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primario btn-sm">
+                                @include('partials.icon', ['name' => 'plus', 'class' => 'icon-sm']) Asignar día
+                            </button>
+                        </form>
+                    @else
+                        <p class="cal-dia-vacio">Solo el Dungeon Master de una campaña puede asignarle días. <a href="{{ url('/campanyas') }}">Crea una campaña</a> para empezar.</p>
+                    @endif
+                </div>
+            </template>
         </section>
     @endauth
 

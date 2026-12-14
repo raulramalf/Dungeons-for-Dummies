@@ -4,13 +4,14 @@ use App\Http\Controllers\InicioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\EnemigoController;
+use App\Http\Controllers\CarpetaEnemigoController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FeedController;
-use App\Http\Controllers\MinijuegoController;
 use App\Http\Controllers\PersonajeController;
 use App\Http\Controllers\EquipoController;
 use App\Http\Controllers\TrucoController;
 use App\Http\Controllers\CampanaController;
+use App\Http\Controllers\Admin\ClaseController as AdminClaseController;
 
 // ==========================================
 // RUTA DE INICIO (pública — muestra personajes y campañas)
@@ -128,6 +129,10 @@ Route::middleware("auth")->group(function () {
     Route::post("/enemigos", [EnemigoController::class, "store"])->name(
         "enemigos.store",
     );
+    Route::post("/enemigos/carpetas", [CarpetaEnemigoController::class, "store"])->name("carpetas.store");
+    Route::patch("/enemigos/carpetas/{id}", [CarpetaEnemigoController::class, "update"])->name("carpetas.update");
+    Route::delete("/enemigos/carpetas/{id}", [CarpetaEnemigoController::class, "destroy"])->name("carpetas.destroy");
+    Route::patch("/enemigos/{id}/carpeta", [CarpetaEnemigoController::class, "mover"])->name("enemigos.mover");
     Route::delete("/enemigos/{id}", [
         EnemigoController::class,
         "destroy",
@@ -203,6 +208,10 @@ Route::middleware("auth")->group(function () {
         CampanaController::class,
         "añadirSesion",
     ]);
+    Route::post("/calendario/asignar-dia", [
+        CampanaController::class,
+        "asignarDia",
+    ])->name("calendario.asignar");
     Route::patch("/campanyas/{id}/sesiones/{sesion_id}", [
         CampanaController::class,
         "editarSesion",
@@ -239,13 +248,13 @@ Route::middleware("auth")->group(function () {
         CampanaController::class,
         "toggleHistoriaVisible",
     ])->name("campanyas.historia_visible");
-    Route::get("/minijuego", [MinijuegoController::class, "index"])->name(
-        "minijuego.index",
-    );
-    Route::post("/minijuego/responder", [
-        MinijuegoController::class,
-        "responder",
-    ])->name("minijuego.responder");
+});
+
+// ==========================================
+// ADMINISTRACIÓN — clases personalizadas (solo rol admin)
+// ==========================================
+Route::middleware(["auth", "admin"])->prefix("admin")->name("admin.")->group(function () {
+    Route::resource("clases", AdminClaseController::class)->except(["show"]);
 });
 
 require __DIR__ . "/auth.php";

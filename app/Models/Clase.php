@@ -13,6 +13,7 @@ class Clase extends Model
         'competencias_armadura', 'competencias_armas',
         'competencias_herramientas', 'tiradas_salvacion',
         'puntos_golpe_nivel_1', 'habilidad_principal',
+        'personalizada', 'creada_por',
     ];
 
     protected $casts = [
@@ -20,6 +21,7 @@ class Clase extends Model
         'competencias_armas'       => 'array',
         'competencias_herramientas'=> 'array',
         'tiradas_salvacion'        => 'array',
+        'personalizada'            => 'boolean',
     ];
 
     public function subclases()

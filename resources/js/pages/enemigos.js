@@ -11,7 +11,8 @@ import { toast } from "../ui.js";
 const $ = (id) => document.getElementById(id);
 
 /* ----- Búsqueda, orden y filtro ----- */
-const lista = $("lista-enemigos");
+const lista = document.querySelector(".en-grid");
+const listas = [...document.querySelectorAll(".en-grid")];
 
 if (lista) {
     const estado = { texto: "", soloBoss: false, orden: null, asc: true };
@@ -19,7 +20,7 @@ if (lista) {
     const norm = (t) => t.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 
     function aplicar() {
-        const tarjetas = [...lista.querySelectorAll(".en-card")];
+        const tarjetas = [...document.querySelectorAll(".en-card")];
         const texto = norm(estado.texto.trim());
         let visibles = 0;
 
@@ -32,14 +33,23 @@ if (lista) {
 
         if (estado.orden) {
             const dir = estado.asc ? 1 : -1;
-            tarjetas
-                .sort((a, b) =>
-                    estado.orden === "cr"
-                        ? (parseFloat(a.dataset.cr) - parseFloat(b.dataset.cr)) * dir
-                        : a.dataset.nombre.localeCompare(b.dataset.nombre, "es") * dir,
-                )
-                .forEach((t) => lista.append(t));
+            // Se ordena dentro de cada carpeta (las tarjetas no cambian de carpeta)
+            for (const ul of listas) {
+                [...ul.querySelectorAll(".en-card")]
+                    .sort((a, b) =>
+                        estado.orden === "cr"
+                            ? (parseFloat(a.dataset.cr) - parseFloat(b.dataset.cr)) * dir
+                            : a.dataset.nombre.localeCompare(b.dataset.nombre, "es") * dir,
+                    )
+                    .forEach((t) => ul.append(t));
+            }
         }
+
+        // Con filtro activo se ocultan las carpetas que se quedan sin resultados
+        const filtrando = texto !== "" || estado.soloBoss;
+        document.querySelectorAll("[data-carpeta]").forEach((c) => {
+            c.hidden = filtrando && !c.querySelector(".en-card:not([hidden])");
+        });
 
         document.querySelectorAll("[data-orden]").forEach((b) => {
             const activo = b.dataset.orden === estado.orden;
@@ -77,7 +87,7 @@ const CAMPOS = {
     "tipo-armadura": "tipo_armadura", pg: "puntos_de_golpe", velocidad: "velocidad",
     fuerza: "fuerza", destreza: "destreza", constitucion: "constitucion",
     inteligencia: "inteligencia", sabiduria: "sabiduria", carisma: "carisma",
-    descripcion: "descripcion", resistencias: "resistencias", inmunidades: "inmunidades_daño",
+    carpeta: "carpeta_id", descripcion: "descripcion", resistencias: "resistencias", inmunidades: "inmunidades_daño",
     sentidos: "sentidos", idiomas: "idiomas", acciones: "acciones", rasgos: "rasgos_especiales",
 };
 
@@ -108,6 +118,14 @@ async function abrirEnemigo(id) {
 }
 
 document.addEventListener("click", (e) => {
+    const carpeta = e.target.closest("[data-editar-carpeta]");
+    if (carpeta) {
+        const d = carpeta.dataset;
+        $("form-editar-carpeta").action = `/enemigos/carpetas/${d.id}`;
+        $("ec-nombre").value = d.nombre;
+        $("ec-boss").value = d.boss || "";
+        return abrirModal("modal-editar-carpeta");
+    }
     const abrir = e.target.closest("[data-enemigo]");
     if (abrir) abrirEnemigo(abrir.dataset.enemigo);
 });

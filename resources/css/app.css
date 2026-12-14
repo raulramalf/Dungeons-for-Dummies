@@ -29,6 +29,7 @@
 @import "./components/dialog.css";
 @import "./components/modal.css";
 @import "./components/tabs.css";
+@import "./components/datepicker.css";
 
 /* Aspecto clásico (la interfaz original) */
 @import "./layout/clasico.css";

@@ -1,0 +1,235 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\CarpetaEnemigo;
+use App\Models\Campana;
+use App\Models\Clase;
+use App\Models\Enemigo;
+use App\Models\Personaje;
+use App\Models\Raza;
+use App\Models\Sesion;
+use App\Models\Usuario;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class NuevasFuncionesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function campana(Usuario $dm): Campana
+    {
+        return Campana::create([
+            'dungeon_master_id' => $dm->id, 'nombre' => 'Test', 'estado' => 'activa',
+            'nivel_inicial' => 1, 'codigo_invitacion' => Campana::generarCodigo(),
+        ]);
+    }
+
+    private function datosClase(array $extra = []): array
+    {
+        return $extra + ['nombre' => 'Artífice', 'dado_golpe' => 'd8', 'habilidad_principal' => 'Inteligencia',
+            'tiradas_salvacion' => ['Constitucion', 'Inteligencia'], 'competencias_armadura' => ['Medias'],
+            'competencias_armas' => 'Armas simples, Ballestas'];
+    }
+
+    /* ---------- Clases personalizadas: solo admin ---------- */
+
+    public function test_un_jugador_no_puede_gestionar_clases(): void
+    {
+        $jugador = Usuario::factory()->create(['rol' => 'jugador']);
+        $dm = Usuario::factory()->create(['rol' => 'dungeon_master']);
+
+        $this->actingAs($jugador)->get('/admin/clases')->assertForbidden();
+        $this->actingAs($dm)->post('/admin/clases', $this->datosClase())->assertForbidden();
+        $this->assertDatabaseMissing('clases', ['nombre' => 'Artífice']);
+    }
+
+    public function test_el_admin_crea_edita_y_borra_una_clase_personalizada(): void
+    {
+        $admin = Usuario::factory()->create(['rol' => 'admin']);
+
+        $this->actingAs($admin)->post('/admin/clases', $this->datosClase())->assertRedirect('/admin/clases');
+        $clase = Clase::where('nombre', 'Artífice')->firstOrFail();
+        $this->assertTrue($clase->personalizada);
+        $this->assertSame(8, $clase->puntos_golpe_nivel_1);
+        $this->assertSame(['Armas simples', 'Ballestas'], $clase->competencias_armas);
+
+        $this->actingAs($admin)->put("/admin/clases/{$clase->id}", $this->datosClase(['dado_golpe' => 'd10']))->assertRedirect();
+        $this->assertSame('d10', $clase->fresh()->dado_golpe);
+
+        $this->actingAs($admin)->delete("/admin/clases/{$clase->id}")->assertRedirect();
+        $this->assertDatabaseMissing('clases', ['id' => $clase->id]);
+    }
+
+    public function test_las_clases_oficiales_no_se_tocan_desde_la_web(): void
+    {
+        $admin = Usuario::factory()->create(['rol' => 'admin']);
+        $oficial = Clase::create(['nombre' => 'Guerrero', 'dado_golpe' => 'd10', 'puntos_golpe_nivel_1' => 10]);
+
+        $this->actingAs($admin)->get("/admin/clases/{$oficial->id}/edit")->assertForbidden();
+        $this->actingAs($admin)->delete("/admin/clases/{$oficial->id}")->assertForbidden();
+        $this->assertDatabaseHas('clases', ['id' => $oficial->id]);
+    }
+
+    /* ---------- Sesiones: estado según la fecha ---------- */
+
+    public function test_una_sesion_con_fecha_futura_queda_planificada_y_pasada_finalizada(): void
+    {
+        $dm = Usuario::factory()->create();
+        $campana = $this->campana($dm);
+
+        $this->actingAs($dm)->post("/campanyas/{$campana->id}/sesiones", [
+            'titulo' => 'Futura', 'numero_sesion' => 1, 'fecha_sesion' => now()->addDays(5)->format('Y-m-d'), 'hora_sesion' => '19:00',
+        ])->assertRedirect();
+        $this->actingAs($dm)->post("/campanyas/{$campana->id}/sesiones", [
+            'titulo' => 'Pasada', 'numero_sesion' => 2, 'fecha_sesion' => now()->subDays(5)->format('Y-m-d'),
+        ])->assertRedirect();
+
+        $futura = Sesion::where('titulo', 'Futura')->first();
+        $pasada = Sesion::where('titulo', 'Pasada')->first();
+        $this->assertSame('planificada', $futura->estado);
+        $this->assertFalse($futura->finalizada);
+        $this->assertSame('19:00', $futura->fecha_sesion->format('H:i'));
+        $this->assertSame('completada', $pasada->estado);
+        $this->assertTrue($pasada->finalizada);
+    }
+
+    public function test_una_sesion_de_hoy_sin_hora_no_cuenta_como_pasada(): void
+    {
+        $dm = Usuario::factory()->create();
+        $campana = $this->campana($dm);
+        $sesion = $campana->sesiones()->create([
+            'titulo' => 'Hoy', 'numero_sesion' => 1, 'fecha_sesion' => now()->format('Y-m-d').' 00:00:00', 'estado' => 'planificada',
+        ]);
+
+        $this->assertFalse($sesion->finalizada);
+    }
+
+    /* ---------- Calendario: asignar un día a una campaña ---------- */
+
+    public function test_el_dm_asigna_un_dia_futuro_y_se_numera_sola(): void
+    {
+        $dm = Usuario::factory()->create();
+        $campana = $this->campana($dm);
+        $campana->sesiones()->create(['titulo' => 'Anterior', 'numero_sesion' => 4, 'estado' => 'completada']);
+        $dia = now()->addDays(2)->format('Y-m-d');
+
+        $this->actingAs($dm)->post('/calendario/asignar-dia', ['campana_id' => $campana->id, 'fecha' => $dia, 'hora' => '20:00'])
+            ->assertRedirect('/')->assertSessionHas('success');
+
+        $nueva = $campana->sesiones()->where('numero_sesion', 5)->firstOrFail();
+        $this->assertSame('Sesión 5', $nueva->titulo);
+        $this->assertSame('planificada', $nueva->estado);
+        $this->assertSame("$dia 20:00", $nueva->fecha_sesion->format('Y-m-d H:i'));
+    }
+
+    public function test_no_se_puede_asignar_un_dia_pasado_ni_a_campana_ajena(): void
+    {
+        $dm = Usuario::factory()->create();
+        $otro = Usuario::factory()->create();
+        $campana = $this->campana($dm);
+
+        $this->actingAs($dm)->post('/calendario/asignar-dia', ['campana_id' => $campana->id, 'fecha' => now()->subDay()->format('Y-m-d')])
+            ->assertSessionHasErrors('fecha');
+        $this->actingAs($otro)->post('/calendario/asignar-dia', ['campana_id' => $campana->id, 'fecha' => now()->addDay()->format('Y-m-d')])
+            ->assertNotFound();
+        $this->assertSame(0, Sesion::count());
+    }
+
+    public function test_inicio_marca_como_finalizadas_las_sesiones_pasadas(): void
+    {
+        $dm = Usuario::factory()->create();
+        $campana = $this->campana($dm);
+        $campana->sesiones()->create(['titulo' => 'Vieja', 'numero_sesion' => 1, 'fecha_sesion' => now()->subDays(9), 'estado' => 'completada']);
+        $campana->sesiones()->create(['titulo' => 'Nueva', 'numero_sesion' => 2, 'fecha_sesion' => now()->addDays(9), 'estado' => 'planificada']);
+
+        $resp = $this->actingAs($dm)->get('/')->assertOk();
+        $json = html_entity_decode($resp->getContent());
+        $this->assertStringContainsString('"finalizada":true', $json);
+        $this->assertStringContainsString('"finalizada":false', $json);
+        $resp->assertSee('Nueva'); // próxima mesa
+    }
+
+    /* ---------- Bestiario: carpetas ---------- */
+
+    private function enemigo(Usuario $u, array $extra = []): Enemigo
+    {
+        return Enemigo::create($extra + [
+            'usuario_id' => $u->id, 'nombre' => 'Orco', 'tipo' => 'Humanoide', 'tamaño' => 'Mediano',
+            'clase_de_desafio' => 1, 'puntos_de_experiencia' => 10, 'clase_de_armadura' => 12, 'puntos_de_golpe' => '15',
+            'velocidad' => '9 m.', 'fuerza' => 10, 'destreza' => 10, 'constitucion' => 10, 'inteligencia' => 10, 'sabiduria' => 10, 'carisma' => 10,
+        ]);
+    }
+
+    public function test_carpeta_de_boss_agrupa_enemigos_y_borrarla_no_borra_enemigos(): void
+    {
+        $dm = Usuario::factory()->create();
+        $boss = $this->enemigo($dm, ['nombre' => 'Strahd', 'es_boss' => 1]);
+        $esbirro = $this->enemigo($dm, ['nombre' => 'Murciélago']);
+
+        $this->actingAs($dm)->post('/enemigos/carpetas', ['nombre' => 'Guarida', 'boss_id' => $boss->id])->assertRedirect('/enemigos');
+        $carpeta = CarpetaEnemigo::firstOrFail();
+
+        $this->actingAs($dm)->patch("/enemigos/{$esbirro->id}/carpeta", ['carpeta_id' => $carpeta->id])->assertRedirect();
+        $this->assertSame($carpeta->id, $esbirro->fresh()->carpeta_id);
+        $this->actingAs($dm)->get('/enemigos')->assertOk()->assertSee('Guarida')->assertSee('Strahd');
+
+        $this->actingAs($dm)->delete("/enemigos/carpetas/{$carpeta->id}")->assertRedirect('/enemigos');
+        $this->assertNull($esbirro->fresh()->carpeta_id);
+        $this->assertNotNull(Enemigo::find($esbirro->id));
+    }
+
+    public function test_no_se_puede_usar_la_carpeta_ni_el_boss_de_otro_usuario(): void
+    {
+        $dm = Usuario::factory()->create();
+        $otro = Usuario::factory()->create();
+        $bossAjeno = $this->enemigo($otro, ['es_boss' => 1]);
+        $carpetaAjena = CarpetaEnemigo::create(['usuario_id' => $otro->id, 'nombre' => 'Ajena']);
+        $mio = $this->enemigo($dm);
+
+        $this->actingAs($dm)->post('/enemigos/carpetas', ['nombre' => 'X', 'boss_id' => $bossAjeno->id])->assertSessionHasErrors('boss_id');
+        $this->actingAs($dm)->patch("/enemigos/{$mio->id}/carpeta", ['carpeta_id' => $carpetaAjena->id])->assertSessionHasErrors('carpeta_id');
+        $this->actingAs($dm)->delete("/enemigos/carpetas/{$carpetaAjena->id}")->assertNotFound();
+    }
+
+    /* ---------- Campaña: modo Ver / Editar y Reto Diario eliminado ---------- */
+
+    public function test_el_dm_ve_el_selector_de_modo_y_el_jugador_no(): void
+    {
+        $dm = Usuario::factory()->create();
+        $jugador = Usuario::factory()->create();
+        $campana = $this->campana($dm);
+        $campana->usuarios()->attach($jugador->id, ['rol' => 'jugador']);
+
+        $this->actingAs($dm)->get("/campanyas/{$campana->id}")->assertOk()->assertSee('data-modo-btn="editar"', false);
+        $this->actingAs($jugador)->get("/campanyas/{$campana->id}")->assertOk()->assertDontSee('data-modo-btn', false);
+    }
+
+    public function test_el_reto_diario_ya_no_existe(): void
+    {
+        $this->actingAs(Usuario::factory()->create())->get('/minijuego')->assertNotFound();
+    }
+
+    /* ---------- Asistente de personaje: valores derivados en servidor ---------- */
+
+    public function test_al_crear_un_personaje_se_calculan_pg_ca_y_velocidad(): void
+    {
+        $u = Usuario::factory()->create();
+        $clase = Clase::create(['nombre' => 'Guerrero', 'dado_golpe' => 'd10', 'puntos_golpe_nivel_1' => 10]);
+        $raza = Raza::create(['nombre' => 'Enano', 'velocidad' => 25, 'tamaño' => 'Mediano']);
+
+        $this->actingAs($u)->get('/personajes/crear')->assertOk()->assertSee('pc-catalogo', false);
+
+        $this->actingAs($u)->post('/personajes', [
+            'nombre' => 'Thorin', 'nivel' => 3, 'raza_id' => $raza->id, 'clase_id' => $clase->id,
+            'fuerza' => 15, 'destreza' => 14, 'constitucion' => 14, 'inteligencia' => 8, 'sabiduria' => 12, 'carisma' => 10,
+        ])->assertRedirect(route('personajes.index'));
+
+        $est = Personaje::where('nombre', 'Thorin')->firstOrFail()->estadisticas;
+        // nivel 1: 10 + 2 (CON); niveles 2-3: 2 × (5 + 1 + 2) = 16  → 28
+        $this->assertSame(28, $est->pg_maximos);
+        $this->assertSame(12, $est->clase_de_armadura); // 10 + mod DES (+2)
+        $this->assertSame(25, $est->velocidad);
+        $this->assertSame(2, $est->bonus_competencia);
+    }
+}

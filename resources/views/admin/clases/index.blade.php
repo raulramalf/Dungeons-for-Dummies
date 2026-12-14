@@ -1,0 +1,46 @@
+@extends('layouts.app')
+
+@section('titulo', 'Clases')
+@section('descripcion', 'Administración de clases personalizadas.')
+
+@push('head')
+    @vite('resources/css/pages/admin-clases.css')
+@endpush
+
+@section('contenido')
+<div class="contenedor">
+    @if ($errors->any())
+        <div class="alerta alerta-error" role="alert">{{ $errors->first() }}</div>
+    @endif
+
+    <div class="barra-acciones">
+        <p class="barra-acciones-info">{{ $clases->where('personalizada', true)->count() }} personalizadas · {{ $clases->where('personalizada', false)->count() }} oficiales</p>
+        <a href="{{ route('admin.clases.create') }}" class="btn btn-primario">
+            @include('partials.icon', ['name' => 'plus', 'class' => 'icon-sm']) Nueva clase
+        </a>
+    </div>
+
+    <ul class="ac-lista" role="list">
+        @foreach ($clases as $clase)
+            <li class="ac-item tarjeta {{ $clase->personalizada ? 'ac-item--propia' : '' }}">
+                <div class="ac-cuerpo">
+                    <h3>{{ $clase->nombre }}
+                        @if ($clase->personalizada)<span class="ac-badge">Personalizada</span>@endif
+                    </h3>
+                    <p class="ac-meta">{{ $clase->dado_golpe }} · Característica principal: {{ $clase->habilidad_principal ?? '—' }} · {{ $clase->personajes_count }} {{ $clase->personajes_count === 1 ? 'personaje' : 'personajes' }}</p>
+                    @if ($clase->descripcion)<p class="ac-desc">{{ Str::limit($clase->descripcion, 140) }}</p>@endif
+                </div>
+                @if ($clase->personalizada)
+                    <div class="ac-acciones">
+                        <a href="{{ route('admin.clases.edit', $clase) }}" class="btn-icono" aria-label="Editar {{ $clase->nombre }}" title="Editar">@include('partials.icon', ['name' => 'edit'])</a>
+                        <form method="POST" action="{{ route('admin.clases.destroy', $clase) }}" data-confirm="¿Eliminar la clase «{{ $clase->nombre }}»?">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar {{ $clase->nombre }}" title="Eliminar">@include('partials.icon', ['name' => 'trash'])</button>
+                        </form>
+                    </div>
+                @endif
+            </li>
+        @endforeach
+    </ul>
+</div>
+@endsection

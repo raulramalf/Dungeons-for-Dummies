@@ -1,0 +1,66 @@
+/* ----- Selector de fecha propio (js/datepicker.js) ----- */
+.dp-boton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    text-align: left;
+    cursor: pointer;
+}
+.dp-valor::first-letter { text-transform: uppercase; }
+.dp-vacio { color: var(--t-tenue); }
+.dp-flecha { color: var(--t-secundario); transition: transform var(--dur); }
+.dp-boton[aria-expanded="true"] .dp-flecha { transform: rotate(180deg); }
+
+.dp-panel {
+    margin-top: 0.5rem;
+    padding: 0.8rem;
+    background: var(--c-superficie);
+    border: 1px solid var(--b-medio);
+    border-radius: var(--r-md);
+    animation: dp-in 0.18s var(--ease);
+}
+@keyframes dp-in { from { opacity: 0; transform: translateY(-4px); } }
+
+.dp-cab { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+.dp-titulo { font-family: var(--f-titulo); letter-spacing: 1px; text-transform: uppercase; font-size: 0.9rem; }
+.dp-nav {
+    width: 40px; height: 40px;
+    font-size: 1.3rem; line-height: 1;
+    color: var(--t-principal);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--b-neutro);
+    border-radius: var(--r-md);
+    cursor: pointer;
+}
+.dp-nav:hover { background: rgba(179, 3, 3, 0.2); }
+
+.dp-semana, .dp-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.dp-semana span { text-align: center; font-size: 0.7rem; color: var(--t-tenue); text-transform: uppercase; padding-bottom: 4px; }
+
+.dp-dia {
+    aspect-ratio: 1;
+    min-height: 36px;
+    font: inherit;
+    color: var(--t-principal);
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid transparent;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+}
+.dp-dia:hover:not(:disabled) { background: rgba(179, 3, 3, 0.3); }
+.dp-dia:disabled { color: var(--t-tenue); opacity: 0.4; cursor: not-allowed; }
+.dp-hoy { border-color: var(--c-rojo); }
+.dp-sel { background: var(--c-rojo); font-weight: 700; }
+
+.dp-pie { display: flex; justify-content: space-between; margin-top: 0.6rem; }
+.dp-accion {
+    padding: 0.35rem 0.8rem;
+    font: inherit; font-size: 0.85rem;
+    color: var(--t-secundario);
+    background: none;
+    border: 1px solid var(--b-neutro);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.dp-accion:hover { color: var(--t-principal); border-color: var(--b-medio); }

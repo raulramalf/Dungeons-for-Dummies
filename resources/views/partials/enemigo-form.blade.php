@@ -20,6 +20,16 @@
         <input type="text" name="nombre" id="{{ $p }}-nombre" class="control" value="{{ $v('nombre') }}" required maxlength="255">
     </div>
 
+    <div class="campo campo--completo">
+        <label for="{{ $p }}-carpeta">Carpeta del boss</label>
+        <select name="carpeta_id" id="{{ $p }}-carpeta" class="control">
+            <option value="">Sin carpeta</option>
+            @foreach (($carpetas ?? []) as $carpeta)
+                <option value="{{ $carpeta->id }}" @selected($nuevo && (string) old('carpeta_id') === (string) $carpeta->id)>{{ $carpeta->nombre }}</option>
+            @endforeach
+        </select>
+    </div>
+
     <div class="campo">
         <label for="{{ $p }}-tipo">Tipo <span class="req">*</span></label>
         <input type="text" name="tipo" id="{{ $p }}-tipo" class="control" value="{{ $v('tipo') }}" placeholder="Humanoide, Bestia…" required>
