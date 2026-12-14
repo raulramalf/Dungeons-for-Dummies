@@ -212,7 +212,7 @@
                     <div class="imgs-grid">
                         @foreach($imgsPersonaje as $i => $img)
                         <div class="img-existente">
-                            <img src="{{ Storage::url($img) }}" alt="Imagen {{ $i+1 }}">
+                            <img src="{{ Storage::disk('public')->url($img) }}" alt="Imagen {{ $i+1 }}">
                             <button type="button" class="btn-del-img" onclick="eliminarImagen('personaje', {{ $i }})">✕</button>
                         </div>
                         @endforeach
@@ -242,7 +242,7 @@
                     <div class="imgs-grid">
                         @foreach($imgsArmas as $i => $img)
                         <div class="img-existente">
-                            <img src="{{ Storage::url($img) }}" alt="Arma {{ $i+1 }}">
+                            <img src="{{ Storage::disk('public')->url($img) }}" alt="Arma {{ $i+1 }}">
                             <button type="button" class="btn-del-img" onclick="eliminarImagen('arma', {{ $i }})">✕</button>
                         </div>
                         @endforeach

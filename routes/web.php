@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ArchivoController;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PerfilController;
@@ -256,5 +257,8 @@ Route::middleware("auth")->group(function () {
 Route::middleware(["auth", "admin"])->prefix("admin")->name("admin.")->group(function () {
     Route::resource("clases", AdminClaseController::class)->except(["show"]);
 });
+
+// Archivos subidos servidos desde el bucket (público: los avatares salen hasta en el feed).
+Route::get("/archivos/{ruta}", [ArchivoController::class, "mostrar"])->where("ruta", ".+")->name("archivos");
 
 require __DIR__ . "/auth.php";
