@@ -44,18 +44,18 @@
                                 <span class="pj-slide-nivel">Nivel {{ $p->nivel }}</span>
                                 <h3 class="pj-slide-nombre">{{ $p->nombre }}</h3>
                                 <p class="pj-slide-meta">{{ $p->raza->nombre ?? 'Especie' }} · {{ $p->clase->nombre ?? 'Clase' }}</p>
-                                <div class="pj-acciones">
-                                    <a href="{{ route('personajes.show', $p) }}" class="btn btn-primario btn-sm">
+                                <div class="pj-slide-acciones">
+                                    <a href="{{ route('personajes.show', $p) }}" class="pj-sb pj-sb-ver">
                                         @include('partials.icon', ['name' => 'eye', 'class' => 'icon-sm']) Ver ficha
                                     </a>
-                                    <a href="{{ route('personajes.edit', $p) }}" class="btn-icono" aria-label="Editar a {{ $p->nombre }}" title="Editar">
-                                        @include('partials.icon', ['name' => 'edit'])
+                                    <a href="{{ route('personajes.edit', $p) }}" class="pj-sb pj-sb-edit">
+                                        @include('partials.icon', ['name' => 'edit', 'class' => 'icon-sm']) Editar
                                     </a>
                                     <form action="{{ route('personajes.destroy', $p) }}" method="POST"
                                           data-confirm="¿Eliminar a {{ $p->nombre }}? Esta acción no se puede deshacer.">
                                         @csrf @method('DELETE')
-                                        <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar a {{ $p->nombre }}" title="Eliminar">
-                                            @include('partials.icon', ['name' => 'trash'])
+                                        <button type="submit" class="pj-sb pj-sb-del" aria-label="Eliminar a {{ $p->nombre }}" title="Eliminar">
+                                            @include('partials.icon', ['name' => 'trash', 'class' => 'icon-sm'])
                                         </button>
                                     </form>
                                 </div>

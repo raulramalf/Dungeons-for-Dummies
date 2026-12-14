@@ -227,14 +227,17 @@
 .pj-carrusel {
     position: relative;
     margin-bottom: 1.5rem;
-    outline-offset: 4px;
+    outline: none;
 }
+
+.pj-carrusel:focus-visible .pj-slide[data-pos="0"] { outline: 2px solid var(--c-rojo-claro); outline-offset: 3px; }
 
 .pj-carrusel[hidden] { display: none; }
 
 .pj-escena {
     position: relative;
-    height: clamp(380px, 62vw, 560px);
+    aspect-ratio: 2.25 / 1;
+    max-height: 640px;
     overflow: hidden;
     touch-action: pan-y;
     user-select: none;
@@ -348,7 +351,6 @@
     color: var(--t-tenue);
 }
 
-.pj-slide .pj-acciones { margin-top: 0; }
 
 .pj-nav {
     position: absolute;
@@ -368,8 +370,8 @@
 }
 
 .pj-nav:hover { background: var(--c-rojo); transform: translateY(-50%) scale(1.08); }
-.pj-nav-prev { left: 4px; }
-.pj-nav-next { right: 4px; }
+.pj-nav-prev { left: -22px; }
+.pj-nav-next { right: -22px; }
 
 .pj-puntos {
     display: flex;
@@ -397,8 +399,14 @@
 /* Móvil: una carta central y un asomo de las laterales */
 @media (max-width: 700px) {
     .pj-slide { --w: 72%; }
-    .pj-escena { height: clamp(420px, 120vw, 520px); }
+    .pj-escena { aspect-ratio: auto; height: clamp(420px, 120vw, 520px); }
     .pj-nav { width: 40px; height: 40px; }
+    .pj-nav-prev { left: 2px; }
+    .pj-nav-next { right: 2px; }
+    .pj-sb { padding: 0.4rem 0.6rem; font-size: 0.78rem; white-space: nowrap; }
+    .pj-sb-del { padding-inline: 0.55rem; }
+    .pj-sb-ver .icon, .pj-sb-edit .icon { display: none; }
+    .pj-slide-info { padding: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -408,8 +416,54 @@
 /* Con JS activo y vista carrusel, la cuadrícula se oculta */
 [data-pj-vista-activa="carrusel"] .pj-grid { display: none; }
 
-/* En el carrusel «Ver ficha» siempre se ve (la cuadrícula lo oculta en móvil porque su tarjeta entera es un enlace) */
-.pj-slide .pj-acciones .btn { display: inline-flex; flex: 1; white-space: nowrap; }
-.pj-slide .pj-acciones .btn-icono,
-.pj-slide .pj-acciones form { flex: none; width: auto; }
-.pj-slide .pj-acciones .btn-icono { width: 44px; height: 44px; }
+/* Acciones de la carta central: como el original, aparecen al pasar el ratón; en táctil siempre visibles */
+.pj-slide-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.pj-slide-acciones form { display: contents; }
+
+.pj-sb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 36px;
+    padding: 0.4rem 0.95rem;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background var(--dur), transform var(--dur);
+}
+
+.pj-sb-ver { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); }
+.pj-sb-ver:hover { background: rgba(255, 255, 255, 0.26); }
+.pj-sb-edit { background: var(--c-naranja); }
+.pj-sb-edit:hover { background: var(--c-naranja-osc); }
+.pj-sb-del { background: rgba(107, 26, 26, 0.9); padding-inline: 0.7rem; }
+.pj-sb-del:hover { background: #8a2222; }
+
+@media (hover: hover) {
+    .pj-slide-acciones {
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.3s, transform 0.3s 0.05s;
+    }
+
+    .pj-slide[data-pos="0"]:hover .pj-slide-acciones,
+    .pj-slide[data-pos="0"]:focus-within .pj-slide-acciones {
+        opacity: 1;
+        transform: none;
+    }
+
+    .pj-slide[data-pos="0"]:hover img { transform: scale(1.04); }
+}
+
+.pj-slide img { transition: transform 0.6s var(--ease); }
