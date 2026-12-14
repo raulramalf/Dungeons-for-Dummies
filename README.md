@@ -27,16 +27,24 @@ Los seeders de contenido 5.5e (subclases, trasfondos, dotes, conjuros) leen JSON
 ## Despliegue en Vercel
 
 Vercel no es un hosting PHP: sin configuración trata el repo como un sitio estático (por eso fallaba
-con `No Output Directory named "dist"`). Con `vercel.json` + `api/index.php` + el runtime
-[`vercel-php`](https://github.com/juicyfx/vercel-php) (PHP 8.5) la app corre como función serverless.
+con `No Output Directory named "dist"`). Aquí la app corre como función serverless que genera
+`scripts/vercel-build.mjs` con la **Build Output API** de Vercel, usando el PHP 8.5 del paquete
+[`@libphp/almalinux-9-v85`](https://github.com/contributte/libphp).
+
+> **Por qué no se usa el runtime `vercel-php`:** declara su función con el formato antiguo
+> `archivo.función` (`launcher.launcher`) y el puente de Node de Vercel dejó de aceptarlo:
+> `Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/var/task/launcher.launcher'` y 500 en todas las
+> páginas. `scripts/vercel-build.mjs` hace lo mismo que vercel-php, pero declara la función con
+> `launcherType: "Nodejs"` y un handler normal (`scripts/vercel-launcher.cjs`).
 
 **Qué hay en el repo**
 
 | Fichero | Para qué |
 |---|---|
-| `vercel.json` | `npm run build` + `public/` como salida estática, función PHP y variables no secretas (rutas en `/tmp`, logs a stderr, sesión en cookie…) |
-| `api/index.php` | Entrada de la función: crea los directorios de `/tmp` y delega en `public/index.php` |
-| `composer.json` → script `vercel` | Compila Vite también *dentro* de la función PHP (`@vite` lee `public/build/manifest.json` del disco) |
+| `vercel.json` | Comando de build (`vite build` + `scripts/vercel-build.mjs`) y variables no secretas (rutas en `/tmp`, logs a stderr, sesión en cookie…) |
+| `scripts/vercel-build.mjs` | Instala Composer (`--no-dev`), poda `aws-sdk-php` a S3 y genera `.vercel/output`: función `index.func` (PHP + app), `static/` (`public/`) y `config.json` |
+| `scripts/vercel-launcher.cjs` | Handler de la función: arranca `php -S` y le reenvía cada petición. Los fallos de PHP salen en los *Runtime Logs* como líneas `🐘STDERR` |
+| `api/index.php` | Entrada de PHP: crea los directorios de `/tmp` y delega en `public/index.php` |
 | `.vercelignore` | Evita subir `node_modules`, `vendor`, tests… |
 
 **Variables que debes definir en Vercel → Settings → Environment Variables** (son secretas, no van en el repo):
