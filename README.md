@@ -121,9 +121,6 @@ táctiles de 44 px y la app es instalable (manifiesto PWA + iconos en `public/ic
 - **Crear personaje**: asistente por pasos con la información de cada especie/clase/trasfondo, reparto de
   características (estándar, compra de puntos o 4d6), mejora del trasfondo y ficha en vivo. PG, CA y velocidad
   iniciales se calculan en el servidor.
-- **Realidad aumentada** (`js/ar.js`, carga diferida): peana de sobremesa con retrato y hoja de héroe. WebXR con
-  anclaje a superficies donde exista (Chrome/Android); si no, cámara + superposición; sin cámara, visor 3D.
-  La cámara exige **HTTPS** (o `localhost`).
 - El **Reto Diario** se ha retirado (código y rutas). Sus tablas `minijuego_*` siguen en la base de datos; si no
   las quieres, bórralas con una migración propia.
 - Propuesta de colores: `docs/paleta-sugerida.md` (solo sugerencia, no aplicada).

@@ -3,7 +3,7 @@
 @section('titulo', $personaje->nombre . ' — Ficha')
 
 @push('head')
-    @vite(['resources/css/pages/personaje-ficha.css', 'resources/css/pages/ar.css', 'resources/js/pages/personaje-ar.js'])
+    @vite('resources/css/pages/personaje-ficha.css')
 @endpush
 
 @section('contenido')
@@ -69,7 +69,6 @@
             </div>
             <div class="ficha-acciones">
                 <a href="{{ route('personajes.index') }}" class="btn btn-volver">@include('partials.icon', ['name' => 'arrow-left', 'class' => 'icon-sm']) Volver</a>
-                @include('partials.ar-boton', ['personaje' => $personaje])
                 <a href="{{ route('personajes.edit', $personaje) }}" class="btn btn-editar">@include('partials.icon', ['name' => 'edit', 'class' => 'icon-sm']) Editar</a>
                 <a href="{{ route('personajes.exportar', $personaje) }}" class="btn btn-editar">@include('partials.icon', ['name' => 'scroll', 'class' => 'icon-sm']) Exportar Ficha</a>
                 <form action="{{ route('personajes.destroy', $personaje) }}" method="POST" class="en-linea"
