@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Campana;
 use App\Models\Enemigo;
 use Illuminate\Http\Request;
 use App\Models\CarpetaEnemigo;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class EnemigoController extends Controller
@@ -14,7 +17,9 @@ class EnemigoController extends Controller
     {
         $enemigos = Enemigo::where('usuario_id', Auth::id())->orderBy('nombre')->get();
         $carpetas = CarpetaEnemigo::where('usuario_id', Auth::id())->with('boss:id,nombre')->orderBy('nombre')->get();
-        return view('enemigos', compact('enemigos', 'carpetas'));
+        // Sugerencias de nombre al crear carpetas: las campañas que diriges
+        $campanas = Campana::where('dungeon_master_id', Auth::id())->orderBy('nombre')->pluck('nombre', 'id');
+        return view('enemigos', compact('enemigos', 'carpetas', 'campanas'));
     }
 
     public function store(Request $request)
@@ -83,6 +88,31 @@ class EnemigoController extends Controller
         ]);
 
         return redirect('/enemigos')->with('success', 'Enemigo creado correctamente.');
+    }
+
+    /** Copia un enemigo con el siguiente número libre: «Zombi» → «Zombi 2». */
+    public function duplicar($id)
+    {
+        $enemigo = Enemigo::where('id', $id)->where('usuario_id', Auth::id())->firstOrFail();
+
+        $base = preg_replace('/\s+\d+$/u', '', $enemigo->nombre);
+        $mayor = Enemigo::where('usuario_id', Auth::id())->pluck('nombre')
+            ->map(fn ($n) => preg_match('/^' . preg_quote($base, '/') . '\s+(\d+)$/u', $n, $m) ? (int) $m[1] : 1)
+            ->max();
+
+        $copia = $enemigo->replicate();
+        $copia->nombre = Str::limit($base, 240, '') . ' ' . ($mayor + 1);
+
+        // Copia propia de la imagen: al cambiarla en uno se borra el archivo anterior
+        $copia->imagen = null;
+        if ($enemigo->imagen && Storage::disk('public')->exists($enemigo->imagen)) {
+            $destino = 'enemigos/' . Str::random(40) . '.' . pathinfo($enemigo->imagen, PATHINFO_EXTENSION);
+            Storage::disk('public')->copy($enemigo->imagen, $destino);
+            $copia->imagen = $destino;
+        }
+        $copia->save();
+
+        return back()->with('success', "Creado «{$copia->nombre}».");
     }
 
     public function destroy($id)

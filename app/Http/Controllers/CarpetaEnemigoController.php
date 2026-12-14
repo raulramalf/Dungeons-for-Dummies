@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Campana;
 use App\Models\CarpetaEnemigo;
 use App\Models\Enemigo;
 use Illuminate\Http\Request;
@@ -55,6 +56,42 @@ class CarpetaEnemigoController extends Controller
         return redirect('/enemigos')->with('success', 'Carpeta eliminada. Sus enemigos siguen en el bestiario.');
     }
 
+    /** Mueve varios enemigos a la vez (selección múltiple). */
+    public function moverVarios(Request $request)
+    {
+        $datos = $request->validate([
+            'ids'        => ['required', 'array', 'max:500'],
+            'ids.*'      => ['integer', Rule::exists('enemigos', 'id')->where('usuario_id', Auth::id())],
+            'carpeta_id' => ['nullable', Rule::exists('carpetas_enemigos', 'id')->where('usuario_id', Auth::id())],
+        ]);
+
+        Enemigo::where('usuario_id', Auth::id())->whereIn('id', $datos['ids'])
+            ->update(['carpeta_id' => $datos['carpeta_id'] ?? null]);
+
+        return $request->expectsJson()
+            ? response()->json(['movidos' => count($datos['ids'])])
+            : back()->with('success', 'Enemigos movidos.');
+    }
+
+    /** Añade todos los enemigos de una carpeta a una campaña que diriges. */
+    public function anadirACampana(Request $request)
+    {
+        $datos = $request->validate([
+            'carpeta_id' => ['required', Rule::exists('carpetas_enemigos', 'id')->where('usuario_id', Auth::id())],
+            'campana_id' => ['required', 'integer'],
+        ]);
+        $campana = Campana::where('id', $datos['campana_id'])->where('dungeon_master_id', Auth::id())->firstOrFail();
+
+        $ids = Enemigo::where('usuario_id', Auth::id())->where('carpeta_id', $datos['carpeta_id'])->pluck('id');
+        // Los que ya estaban conservan su visibilidad
+        $nuevos = $ids->diff($campana->enemigos()->pluck('enemigos.id'));
+        $campana->enemigos()->attach($nuevos->all(), ['visible_jugadores' => $request->has('visible_jugadores')]);
+
+        return back()->with('success', $nuevos->isEmpty()
+            ? 'Esa carpeta no tiene enemigos nuevos para la campaña.'
+            : "Añadidos {$nuevos->count()} enemigos a «{$campana->nombre}».");
+    }
+
     /** Mueve un enemigo a una carpeta (o fuera de ellas con carpeta_id vacío). */
     public function mover(Request $request, $enemigo_id)
     {
@@ -66,6 +103,8 @@ class CarpetaEnemigoController extends Controller
 
         $enemigo->update(['carpeta_id' => $datos['carpeta_id'] ?? null]);
 
-        return redirect('/enemigos')->with('success', 'Enemigo movido.');
+        return $request->expectsJson()
+            ? response()->json(['carpeta_id' => $enemigo->carpeta_id])
+            : redirect('/enemigos')->with('success', 'Enemigo movido.');
     }
 }
