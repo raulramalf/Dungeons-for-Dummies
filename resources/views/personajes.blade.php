@@ -8,6 +8,8 @@
 @endpush
 
 @section('contenido')
+<x-bg-media nombre="castillo-fondo" velo="0.74" />
+
 <div class="contenedor">
 
     <div class="barra-acciones">

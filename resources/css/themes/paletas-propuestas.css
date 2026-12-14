@@ -136,7 +136,10 @@
    Se vuelve a declarar localmente la paleta oscura para que su texto se siga leyendo. */
 :root[data-theme="pergamino"] body:has(.bg-media) .main-content,
 :root[data-theme="pergamino"] .ficha-wrapper,
-:root[data-theme="pergamino"] .edit-wrapper {
+:root[data-theme="pergamino"] .edit-wrapper,
+:root[data-theme="pergamino"] .sidebar,
+:root[data-theme="pergamino"] .topbar,
+:root[data-theme="pergamino"] .bottomnav {
     color-scheme: dark;
     color: #f4ebe5;
     --c-fondo: #14040a;
