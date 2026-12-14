@@ -28,7 +28,14 @@ class HomebrewController extends Controller
         $dirijo = Campana::where('dungeon_master_id', $yo)->pluck('id');
         $pendientes = fn (string $modelo) => $modelo::where('estado', 'pendiente')->whereIn('campana_id', $dirijo)->with('campana')->get();
 
+        // Los administradores ven todo el homebrew para poder publicarlo a toda la web
+        $todos = fn (string $modelo) => Auth::user()->esAdmin()
+            ? $modelo::whereNotNull('estado')->with('campana')->orderBy('nombre')->get()
+            : collect();
+
         return view('homebrew.index', [
+            'todos' => ['raza' => $todos(Raza::class), 'clase' => $todos(Clase::class)],
+            'autores' => \App\Models\Usuario::pluck('nombre', 'id'),
             'grupos' => ['raza' => $mias(Raza::class), 'clase' => $mias(Clase::class)],
             'pendientes' => ['raza' => $pendientes(Raza::class), 'clase' => $pendientes(Clase::class)],
             'campanas' => Raza::campanasDe($yo)->orderBy('nombre')->pluck('nombre', 'id'),
@@ -134,6 +141,23 @@ class HomebrewController extends Controller
         return back()->with('success', $aprobar ? 'Aprobada para la campaña.' : 'Rechazada.');
     }
 
+    /** Solo admin: publicar para todo el mundo, o retirarlo (vuelve a ser solo del autor). */
+    public function publicar(Request $request, string $tipo, int $id)
+    {
+        abort_unless(Auth::user()->esAdmin(), 403);
+        $item = $this->modelo($tipo)::whereNotNull('estado')->findOrFail($id);
+        abort_if($item->estado === 'borrador', 422, 'Está sin completar.');
+
+        $global = $request->input('decision') === 'global';
+        $item->estado = $global ? 'global' : 'privada';
+        $item->campana_id = null;
+        $item->save();
+
+        return back()->with('success', $global
+            ? "«{$item->nombre}» ya está disponible para todo el mundo."
+            : "«{$item->nombre}» ha dejado de ser global.");
+    }
+
     public function guardarSubclase(Request $request, int $id)
     {
         $clase = $this->propio('clase', $id);
@@ -176,9 +200,17 @@ class HomebrewController extends Controller
         return $tipo === 'raza' ? Raza::class : Clase::class;
     }
 
+    /** Lo tuyo. Lo publicado como global solo lo cambia un admin (afecta a todo el mundo). */
     private function propio(string $tipo, int $id)
     {
-        return $this->modelo($tipo)::where('creada_por', Auth::id())->whereNotNull('estado')->findOrFail($id);
+        $consulta = $this->modelo($tipo)::whereNotNull('estado');
+        if (! Auth::user()->esAdmin()) {
+            $consulta->where('creada_por', Auth::id())->where('estado', '!=', 'global');
+        } else {
+            $consulta->where(fn ($q) => $q->where('creada_por', Auth::id())->orWhere('estado', 'global'));
+        }
+
+        return $consulta->findOrFail($id);
     }
 
     private function formulario(string $tipo, $item, int $subclaseId = 0)
@@ -203,6 +235,9 @@ class HomebrewController extends Controller
             ? $item->{'tamaño'} && $item->velocidad > 0
             : $item->dado_golpe && ! empty($item->tiradas_salvacion);
 
+        if ($item->estado === 'global' && $completa) {
+            return; // lo está editando un admin
+        }
         if (! $completa) {
             $item->estado = 'borrador';
             $item->campana_id = null;
@@ -253,7 +288,7 @@ class HomebrewController extends Controller
         if ($tipo === 'raza') {
             $v = $request->validate($comunes + [
                 'tamano' => ['nullable', Rule::in(self::TAMANOS)],
-                'velocidad' => ['nullable', 'integer', 'min:0', 'max:200'],
+                'velocidad' => ['nullable', 'numeric', 'min:0', 'max:60'],
                 'idiomas' => ['nullable', 'string', 'max:300'],
                 'bonos' => ['nullable', 'array'],
                 'bonos.*' => ['nullable', 'integer', 'min:-3', 'max:3'],
@@ -263,7 +298,7 @@ class HomebrewController extends Controller
                 'nombre' => trim($v['nombre']),
                 'descripcion' => $v['descripcion'] ?? null,
                 'tamaño' => $v['tamano'] ?? '',
-                'velocidad' => (int) ($v['velocidad'] ?? 0),
+                'velocidad' => (float) ($v['velocidad'] ?? 0),
                 'idiomas' => array_values(array_filter(array_map('trim', explode(',', $v['idiomas'] ?? '')))),
                 // Las razas oficiales guardan los rasgos como lista de textos
                 'rasgos' => array_map(fn ($r) => $r['descripcion'] === '' ? $r['nombre'] : "{$r['nombre']}: {$r['descripcion']}", $this->rasgos($request)),

@@ -81,8 +81,9 @@ function iniciar() {
     }
 
     /* ---------------------------------------------------------- tarjetas de opción */
+    const metros = (v) => String(v).replace(".", ",");
     const SUB = {
-        razas: (r) => [r.tamano, r.velocidad ? `${r.velocidad} pies` : ""].filter(Boolean).join(" · "),
+        razas: (r) => [r.tamano, r.velocidad ? `${metros(r.velocidad)} m` : ""].filter(Boolean).join(" · "),
         clases: (c) => [c.dado, c.principal ? `Principal: ${c.principal}` : ""].filter(Boolean).join(" · "),
         trasfondos: (t) => (t.habilidades || []).join(", "),
     };
@@ -156,7 +157,7 @@ function iniciar() {
         if (lista === "razas") {
             dl.append(...[
                 fila("Tamaño", it.tamano),
-                fila("Velocidad", it.velocidad ? `${it.velocidad} pies` : ""),
+                fila("Velocidad", it.velocidad ? `${metros(it.velocidad)} m` : ""),
                 fila("Rasgos", it.rasgos),
                 fila("Idiomas", it.idiomas),
             ].filter(Boolean));
@@ -418,7 +419,7 @@ function iniciar() {
             ca: 10 + mod(finalDe("destreza")),
             ini: mod(finalDe("destreza")),
             comp: 2 + Math.floor((nivel - 1) / 4),
-            vel: parseInt(estado.raza?.velocidad, 10) || (estado.raza ? 30 : null),
+            vel: parseFloat(estado.raza?.velocidad) || (estado.raza ? 9 : null),
         };
     }
 
@@ -446,7 +447,7 @@ function iniciar() {
         datos.replaceChildren();
         for (const [et, val] of [
             ["PG", d.pg ?? "—"], ["CA", d.ca], ["Iniciativa", signo(d.ini)],
-            ["Competencia", `+${d.comp}`], ["Velocidad", d.vel ? `${d.vel} pies` : "—"], ["Dado de golpe", estado.clase?.dado || "—"],
+            ["Competencia", `+${d.comp}`], ["Velocidad", d.vel ? `${metros(d.vel)} m` : "—"], ["Dado de golpe", estado.clase?.dado || "—"],
         ]) {
             const f = el("div", "pc-vivo-dato");
             f.append(el("dt", null, et), el("dd", null, String(val)));

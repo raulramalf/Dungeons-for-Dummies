@@ -21,6 +21,7 @@ trait EsHomebrew
     public function scopeVisiblesPara(Builder $query, int $usuarioId, array $incluir = []): void
     {
         $query->where(fn ($q) => $q->whereNull('estado')
+            ->orWhere('estado', 'global') // aprobado por un admin para todo el mundo
             ->orWhere(fn ($m) => $m->where('creada_por', $usuarioId)->where('estado', '!=', 'borrador'))
             ->orWhere(fn ($c) => $c->where('estado', 'campana')
                 ->whereIn('campana_id', self::campanasDe($usuarioId)->select('id')))
@@ -32,6 +33,7 @@ trait EsHomebrew
     {
         return match (true) {
             $this->estado === null => 'Oficiales',
+            $this->estado === 'global' => 'Comunidad',
             (int) $this->creada_por === $usuarioId => 'Mías',
             default => 'De mi campaña',
         };

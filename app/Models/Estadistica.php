@@ -20,6 +20,7 @@ class Estadistica extends Model
 
     protected $casts = [
         'inspiracion' => 'boolean',
+        'velocidad' => 'float',
     ];
 
     public function personaje()

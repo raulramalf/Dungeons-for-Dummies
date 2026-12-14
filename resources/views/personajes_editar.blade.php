@@ -337,9 +337,9 @@
                                value="{{ old('clase_de_armadura', $est->clase_de_armadura ?? 10) }}" min="0">
                     </div>
                     <div class="combat-field">
-                        <label>@include('partials.icon', ['name' => 'bolt', 'class' => 'icon-sm']) Velocidad (ft)</label>
+                        <label>@include('partials.icon', ['name' => 'bolt', 'class' => 'icon-sm']) Velocidad (m)</label>
                         <input type="number" name="velocidad"
-                               value="{{ old('velocidad', $est->velocidad ?? 30) }}" min="0">
+                               value="{{ old('velocidad', $est->velocidad ?? 9) }}" min="0" step="0.5">
                     </div>
                     <div class="combat-field">
                         <label>@include('partials.icon', ['name' => 'target', 'class' => 'icon-sm']) Bonus Competencia (auto)</label>

@@ -216,7 +216,7 @@ class NuevasFuncionesTest extends TestCase
     {
         $u = Usuario::factory()->create();
         $clase = Clase::create(['nombre' => 'Guerrero', 'dado_golpe' => 'd10', 'puntos_golpe_nivel_1' => 10]);
-        $raza = Raza::create(['nombre' => 'Enano', 'velocidad' => 25, 'tamaño' => 'Mediano']);
+        $raza = Raza::create(['nombre' => 'Enano', 'velocidad' => 7.5, 'tamaño' => 'Mediano']);
 
         $this->actingAs($u)->get('/personajes/crear')->assertOk()->assertSee('pc-catalogo', false);
 
@@ -229,7 +229,7 @@ class NuevasFuncionesTest extends TestCase
         // nivel 1: 10 + 2 (CON); niveles 2-3: 2 × (5 + 1 + 2) = 16  → 28
         $this->assertSame(28, $est->pg_maximos);
         $this->assertSame(12, $est->clase_de_armadura); // 10 + mod DES (+2)
-        $this->assertSame(25, $est->velocidad);
+        $this->assertSame(7.5, $est->velocidad);
         $this->assertSame(2, $est->bonus_competencia);
     }
 

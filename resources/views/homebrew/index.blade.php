@@ -7,7 +7,7 @@
     @vite(['resources/css/pages/homebrew.css', 'resources/js/pages/homebrew.js'])
 @endpush
 
-@php $estados = ['borrador' => 'Borrador', 'privada' => 'Mía', 'pendiente' => 'Pendiente del máster', 'campana' => 'De campaña']; @endphp
+@php $estados = ['borrador' => 'Borrador', 'privada' => 'Mía', 'pendiente' => 'Pendiente del máster', 'campana' => 'De campaña', 'global' => 'Global']; @endphp
 
 @section('contenido')
 <div class="contenedor hb">
@@ -22,14 +22,7 @@
                 @foreach ($lista as $x)
                     <details>
                         <summary>{{ ucfirst($tipo) }}: <strong>{{ $x->nombre }}</strong> · {{ $x->campana->nombre }}</summary>
-                        <p>{{ $tipo === 'raza' ? $x->{'tamaño'}.' · '.$x->velocidad.' pies' : $x->dado_golpe.' · '.implode(', ', $x->tiradas_salvacion ?? []) }}</p>
-                        <p>{{ $x->descripcion }}</p>
-                        <ul>@foreach ($x->rasgos ?? [] as $r)<li>{{ is_array($r) ? 'Nivel '.($r['nivel'] ?? 1).' · '.($r['nombre'] ?? '').': '.($r['descripcion'] ?? '') : $r }}</li>@endforeach</ul>
-                        @if ($tipo === 'clase')
-                            @foreach ($x->subclases as $s)
-                                <p><strong>Subclase {{ $s->nombre }}</strong>: {{ collect($s->rasgos)->map(fn ($r) => ($r['nombre'] ?? '').' ('.($r['descripcion'] ?? '').')')->implode('; ') }}</p>
-                            @endforeach
-                        @endif
+                        @include('homebrew._detalle', ['tipo' => $tipo, 'x' => $x])
                     </details>
                     <form class="hb-fila" method="POST" action="{{ route('homebrew.resolver', [$tipo, $x->id]) }}">
                         @csrf
@@ -41,6 +34,34 @@
         </section>
     @endif
 
+    @if (auth()->user()->esAdmin())
+        <section class="tarjeta hb-form">
+            <h2 class="form-subtitulo">Todo el homebrew (administración)</h2>
+            <p class="campo-ayuda">Lo que marques como global le aparece a todo el mundo.</p>
+            @foreach ($todos as $tipo => $lista)
+                @foreach ($lista as $x)
+                    <details>
+                        <summary>{{ ucfirst($tipo) }}: <strong>{{ $x->nombre }}</strong> · {{ $autores[$x->creada_por] ?? 'sin autor' }} · {{ $estados[$x->estado] }}</summary>
+                        @include('homebrew._detalle', ['tipo' => $tipo, 'x' => $x])
+                        @if ($x->estado !== 'borrador')
+                            <form class="hb-fila" method="POST" action="{{ route('homebrew.publicar', [$tipo, $x->id]) }}">
+                                @csrf
+                                @if ($x->estado === 'global')
+                                    <button class="btn btn-secundario btn-sm" name="decision" value="quitar">Quitar de globales</button>
+                                @else
+                                    <button class="btn btn-primario btn-sm" name="decision" value="global">Aceptar como global</button>
+                                @endif
+                            </form>
+                        @endif
+                    </details>
+                @endforeach
+            @endforeach
+            @if ($todos['raza']->isEmpty() && $todos['clase']->isEmpty())
+                <p class="campo-ayuda">Nadie ha creado nada todavía.</p>
+            @endif
+        </section>
+    @endif
+
     @foreach ($grupos as $tipo => $lista)
         <section class="tarjeta hb-form">
             <div class="hb-fila">
@@ -49,7 +70,11 @@
             </div>
             @forelse ($lista as $x)
                 <div class="hb-fila">
-                    <a href="{{ route('homebrew.edit', [$tipo, $x->id]) }}"><strong>{{ $x->nombre }}</strong></a>
+                    @if ($x->estado === 'global' && ! auth()->user()->esAdmin())
+                        <strong>{{ $x->nombre }}</strong>
+                    @else
+                        <a href="{{ route('homebrew.edit', [$tipo, $x->id]) }}"><strong>{{ $x->nombre }}</strong></a>
+                    @endif
                     <span class="hb-estado hb-estado--{{ $x->estado }}">{{ $estados[$x->estado] }}{{ $x->campana ? ' · '.$x->campana->nombre : '' }}</span>
                     @if ($x->estado === 'privada' && $campanas->isNotEmpty())
                         <form method="POST" action="{{ route('homebrew.proponer', [$tipo, $x->id]) }}">
@@ -60,10 +85,12 @@
                     @elseif (in_array($x->estado, ['pendiente', 'campana']))
                         <form method="POST" action="{{ route('homebrew.retirar', [$tipo, $x->id]) }}">@csrf<button class="btn btn-secundario btn-sm">Retirar</button></form>
                     @endif
-                    <form method="POST" action="{{ route('homebrew.destroy', [$tipo, $x->id]) }}" data-confirm="¿Eliminar {{ $x->nombre }}?">
-                        @csrf @method('DELETE')
-                        <button class="btn-icono btn-icono-peligro" aria-label="Eliminar {{ $x->nombre }}">@include('partials.icon', ['name' => 'trash'])</button>
-                    </form>
+                    @if ($x->estado !== 'global' || auth()->user()->esAdmin())
+                        <form method="POST" action="{{ route('homebrew.destroy', [$tipo, $x->id]) }}" data-confirm="¿Eliminar {{ $x->nombre }}?">
+                            @csrf @method('DELETE')
+                            <button class="btn-icono btn-icono-peligro" aria-label="Eliminar {{ $x->nombre }}">@include('partials.icon', ['name' => 'trash'])</button>
+                        </form>
+                    @endif
                 </div>
             @empty
                 <p class="campo-ayuda">Todavía no has creado ninguna.</p>

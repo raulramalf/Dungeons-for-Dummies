@@ -117,7 +117,7 @@ async function verPersonaje(id) {
 
     $("modal-p-pg").textContent = `${p.pg_actuales ?? "?"}/${p.pg_maximos ?? "?"}`;
     $("modal-p-ca").textContent = p.clase_de_armadura ?? "—";
-    $("modal-p-vel").textContent = `${p.velocidad ?? 30} ft`;
+    $("modal-p-vel").textContent = `${String(p.velocidad ?? 9).replace(".", ",")} m`;
     $("modal-p-pb").textContent = `+${p.bonus_competencia ?? 2}`;
     $("modal-p-ini").textContent = p.iniciativa !== null && p.iniciativa !== undefined ? signo(p.iniciativa) : "—";
 

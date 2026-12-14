@@ -154,7 +154,7 @@
                 </div>
                 <div class="combat-card">
                     <span class="combat-label">@include('partials.icon', ['name' => 'bolt', 'class' => 'icon-sm']) Velocidad</span>
-                    <div class="combat-valor">{{ $est->velocidad ?? 30 }} ft</div>
+                    <div class="combat-valor">{{ str_replace('.', ',', (string) ($est->velocidad ?? 9)) }} m</div>
                 </div>
                 <div class="combat-card">
                     <span class="combat-label">@include('partials.icon', ['name' => 'target', 'class' => 'icon-sm']) Bonus Competencia</span>

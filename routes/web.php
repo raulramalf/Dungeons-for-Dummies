@@ -273,6 +273,7 @@ Route::middleware("auth")->prefix("homebrew")->name("homebrew.")->group(function
         Route::post("/{id}/proponer", [$c, "proponer"])->name("proponer");
         Route::post("/{id}/retirar", [$c, "retirar"])->name("retirar");
         Route::post("/{id}/resolver", [$c, "resolver"])->name("resolver");
+        Route::post("/{id}/publicar", [$c, "publicar"])->name("publicar");
     });
 });
 

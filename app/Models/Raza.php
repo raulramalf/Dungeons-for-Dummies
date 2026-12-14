@@ -19,6 +19,7 @@ class Raza extends Model
         'bonificadores_caracteristica' => 'array',
         'rasgos'   => 'array',
         'idiomas'  => 'array',
+        'velocidad' => 'float',
         'vision'   => 'array',
     ];
 

@@ -57,8 +57,8 @@
                     </select>
                 </div>
                 <div class="campo">
-                    <label for="velocidad">Velocidad en pies <span class="req">*</span></label>
-                    <input id="velocidad" type="number" name="velocidad" class="control" min="0" max="200" step="5" value="{{ old('velocidad', $item->exists ? ($item->velocidad ?: '') : ($item->velocidad ?? 30)) }}">
+                    <label for="velocidad">Velocidad en metros <span class="req">*</span></label>
+                    <input id="velocidad" type="number" name="velocidad" class="control" min="0" max="60" step="0.5" value="{{ old('velocidad', $item->exists ? ($item->velocidad ?: '') : ($item->velocidad ?? 9)) }}">
                 </div>
             </div>
         @else

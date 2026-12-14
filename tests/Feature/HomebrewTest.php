@@ -26,7 +26,7 @@ class HomebrewTest extends TestCase
         $this->assertSame('borrador', $raza->estado);
         $this->assertFalse($this->ve($u, 'Goblin'));
 
-        $this->actingAs($u)->put("/homebrew/raza/{$raza->id}", ['nombre' => 'Goblin', 'tamano' => 'Pequeño', 'velocidad' => 30,
+        $this->actingAs($u)->put("/homebrew/raza/{$raza->id}", ['nombre' => 'Goblin', 'tamano' => 'Pequeño', 'velocidad' => 7.5,
             'rasgos' => [['nombre' => 'Escape ágil', 'descripcion' => 'Se escabulle.']]])->assertRedirect();
         $this->assertSame('privada', $raza->fresh()->estado);
         $this->assertSame(['Escape ágil: Se escabulle.'], $raza->fresh()->rasgos);
@@ -43,7 +43,7 @@ class HomebrewTest extends TestCase
         $campana = Campana::create(['dungeon_master_id' => $dm->id, 'nombre' => 'Mesa', 'estado' => 'activa', 'nivel_inicial' => 1, 'codigo_invitacion' => Campana::generarCodigo()]);
         $campana->usuarios()->attach([$jugador->id, $otro->id]);
 
-        $this->actingAs($jugador)->post('/homebrew/raza', ['nombre' => 'Goblin', 'tamano' => 'Pequeño', 'velocidad' => 30]);
+        $this->actingAs($jugador)->post('/homebrew/raza', ['nombre' => 'Goblin', 'tamano' => 'Pequeño', 'velocidad' => 7.5]);
         $raza = Raza::where('nombre', 'Goblin')->firstOrFail();
         $this->actingAs($jugador)->post("/homebrew/raza/{$raza->id}/proponer", ['campana_id' => $campana->id]);
         $this->assertSame('pendiente', $raza->fresh()->estado);
@@ -55,6 +55,24 @@ class HomebrewTest extends TestCase
         $this->assertTrue($this->ve($otro, 'Goblin'));
         $this->assertFalse($this->ve($fuera, 'Goblin'));
         $this->actingAs($fuera)->get("/homebrew/raza/{$raza->id}")->assertNotFound();
+    }
+
+    public function test_un_admin_la_hace_global_y_el_autor_ya_no_puede_cambiarla(): void
+    {
+        [$autor, $otro, $admin] = Usuario::factory()->count(3)->create()->all();
+        $admin->forceFill(['rol' => 'admin'])->save();
+        $this->actingAs($autor)->post('/homebrew/raza', ['nombre' => 'Goblin', 'tamano' => 'Pequeño', 'velocidad' => 7.5]);
+        $raza = Raza::where('nombre', 'Goblin')->firstOrFail();
+
+        $this->actingAs($autor)->post("/homebrew/raza/{$raza->id}/publicar", ['decision' => 'global'])->assertForbidden();
+        $this->actingAs($admin)->get('/homebrew')->assertOk()->assertSee('Aceptar como global');
+        $this->actingAs($admin)->post("/homebrew/raza/{$raza->id}/publicar", ['decision' => 'global']);
+        $this->assertTrue($this->ve($otro, 'Goblin'));
+        $this->actingAs($autor)->get("/homebrew/raza/{$raza->id}")->assertNotFound();
+        $this->actingAs($autor)->delete("/homebrew/raza/{$raza->id}")->assertNotFound();
+
+        $this->actingAs($admin)->post("/homebrew/raza/{$raza->id}/publicar", ['decision' => 'quitar']);
+        $this->assertFalse($this->ve($otro, 'Goblin'));
     }
 
     public function test_clase_con_subclase_y_no_elegible_por_extranos(): void

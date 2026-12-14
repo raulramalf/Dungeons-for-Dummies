@@ -296,7 +296,7 @@
         <td><div class="lbl">Bono Competencia</div><div class="val">+{{ $bonoComp }}</div></td>
         @php $ini = $est->iniciativa ?? floor((($est->destreza ?? 10) - 10) / 2); @endphp
         <td><div class="lbl">Iniciativa</div><div class="val">{{ $ini >= 0 ? '+' . $ini : $ini }}</div></td>
-        <td><div class="lbl">Velocidad</div><div class="val">{{ $est->velocidad ?? 30 }} ft</div></td>
+        <td><div class="lbl">Velocidad</div><div class="val">{{ str_replace('.', ',', (string) ($est->velocidad ?? 9)) }} m</div></td>
         <td><div class="lbl">Tamaño</div><div class="val" style="font-size:11px">{{ $personaje->raza->tamaño ?? 'Mediano' }}</div></td>
         <td><div class="lbl">Percepción Pasiva</div><div class="val">{{ $percepcionPasiva }}</div></td>
     </tr>

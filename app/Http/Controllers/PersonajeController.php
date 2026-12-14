@@ -159,7 +159,7 @@ class PersonajeController extends Controller
         $modDes = (int) floor(($validated["destreza"] - 10) / 2);
         // Nivel 1: dado al máximo; niveles siguientes: media del dado (redondeada hacia arriba)
         $pg = max(1, $dado + $modCon + ($validated["nivel"] - 1) * (intdiv($dado, 2) + 1 + $modCon));
-        $velocidad = (int) ($raza->velocidad ?? 30) ?: 30;
+        $velocidad = (float) ($raza->velocidad ?? 9) ?: 9;
 
         $personaje = Personaje::create([
             "usuario_id" => auth()->id(),
@@ -404,7 +404,7 @@ class PersonajeController extends Controller
             "pg_maximos" => "nullable|integer|min:1",
             "pg_temporales" => "nullable|integer|min:0",
             "clase_de_armadura" => "nullable|integer|min:0",
-            "velocidad" => "nullable|integer|min:0",
+            "velocidad" => "nullable|numeric|min:0|max:100",
             "iniciativa" => "nullable|integer",
             // Dados de golpe y muerte
             "dados_golpe_disponibles" => "nullable|integer|min:0",
@@ -522,7 +522,7 @@ class PersonajeController extends Controller
                 $validated["clase_de_armadura"] ??
                 ($estadisticas->clase_de_armadura ?? 10),
             "velocidad" =>
-                $validated["velocidad"] ?? ($estadisticas->velocidad ?? 30),
+                $validated["velocidad"] ?? ($estadisticas->velocidad ?? 9),
             "bonus_competencia" => $this->calcularBonusCompetencia($validated["nivel"]),
             "iniciativa" => $validated["iniciativa"] ?? null,
             "dados_golpe_disponibles" =>
@@ -615,7 +615,7 @@ class PersonajeController extends Controller
                     "pg_maximos" => 10,
                     "pg_actuales" => 10,
                     "clase_de_armadura" => 10,
-                    "velocidad" => 30,
+                    "velocidad" => 9,
                     "bonus_competencia" => 2,
                 ],
             );
@@ -728,7 +728,7 @@ class PersonajeController extends Controller
             "clase_de_armadura" =>
                 $personaje->estadisticas->clase_de_armadura ?? null,
             "iniciativa" => $personaje->estadisticas->iniciativa ?? null,
-            "velocidad" => $personaje->estadisticas->velocidad ?? 30,
+            "velocidad" => $personaje->estadisticas->velocidad ?? 9,
             "bonus_competencia" =>
                 $personaje->estadisticas->bonus_competencia ?? 2,
             "equipo" => $personaje->equipo->map(

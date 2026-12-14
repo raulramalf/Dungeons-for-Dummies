@@ -210,7 +210,7 @@
         <tr>
             <td><div class="lbl">Clase Armad.</div><div class="val">{{ $est->clase_de_armadura ?? '—' }}</div></td>
             <td><div class="lbl">Iniciativa</div><div class="val">{{ $ini >= 0 ? '+' . $ini : $ini }}</div></td>
-            <td><div class="lbl">Velocidad</div><div class="val" style="font-size:11px">{{ $est->velocidad ?? 30 }} ft</div></td>
+            <td><div class="lbl">Velocidad</div><div class="val" style="font-size:11px">{{ str_replace('.', ',', (string) ($est->velocidad ?? 9)) }} m</div></td>
         </tr>
     </table>
 

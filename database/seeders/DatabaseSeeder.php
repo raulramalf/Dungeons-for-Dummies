@@ -25,5 +25,8 @@ class DatabaseSeeder extends Seeder
             DotesEdicion55Seeder::class,
             ConjurosEdicion55Seeder::class,
         ]);
+
+        // La API de origen viene en inglés y en pies
+        \App\Support\Espanol::aplicar();
     }
 }
