@@ -376,22 +376,44 @@
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 1.4rem;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 1.2rem 0.4rem 0.4rem;
 }
 
 .cd-companero {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.2rem;
-    min-width: 76px;
+    gap: 0.25rem;
+    min-width: 96px;
     text-align: center;
-    font-size: 0.85rem;
+    font-size: 0.95rem;
 }
 
-.avatar-lg--sm {
-    width: 64px;
-    height: 64px;
+/* El estilo redondo de .avatar-lg está en perfil.css (solo se carga en el perfil): aquí se define completo. */
+.cd-companero img {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 0.35rem;
+    object-fit: cover;
+    border: 3px solid var(--c-verde);
+    border-radius: 50%;
+    background: var(--c-superficie-2);
+    transition: border-color var(--dur), box-shadow var(--dur);
+}
+
+/* El DM: borde y brillo rojos, y una línea que lo separa de los jugadores (como en la app original) */
+.cd-companero:first-child img {
+    border-color: var(--c-rojo);
+    box-shadow: 0 0 14px rgba(179, 3, 3, 0.55);
+}
+
+.cd-companero:first-child {
+    align-self: stretch;
+    justify-content: center;
+    padding-right: 2rem;
+    border-right: 1px solid var(--b-neutro);
 }
 
 .cd-companero-boton {
@@ -402,8 +424,15 @@
     cursor: pointer;
 }
 
-.cd-companero-boton:hover .avatar-lg {
+.cd-companero-boton:hover img,
+.cd-companero-boton:focus-visible img {
     border-color: var(--c-oro);
+    box-shadow: 0 0 12px rgba(201, 162, 39, 0.45);
+}
+
+.cd-companero-boton:focus-visible {
+    outline: 2px solid var(--c-rojo-claro);
+    outline-offset: 3px;
 }
 
 .cd-pj-nombre {
@@ -720,3 +749,10 @@ img[data-lightbox] {
 .vs-estado { margin-bottom: 0.6rem; }
 .cd-nota-titulo { font-size: 1rem; margin: 0; }
 .cd-item-acciones { display: flex; gap: 0.3rem; align-items: flex-start; }
+
+@media (max-width: 600px) {
+    .cd-companeros { gap: 1.2rem; justify-content: center; }
+    .cd-companero { min-width: 84px; }
+    .cd-companero img { width: 80px; height: 80px; }
+    .cd-companero:first-child { align-self: auto; padding-right: 0; border-right: 0; flex-basis: 100%; }
+}
