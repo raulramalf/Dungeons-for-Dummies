@@ -20,7 +20,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, var(--c-fondo-alt) calc(var(--bg-media-velo, 0.62) * 100%), transparent);
+    background: rgba(18, 3, 9, var(--bg-media-velo, 0.62));
 }
 
 .bg-media video {
@@ -44,6 +44,6 @@
         inset: 0;
     }
     .bg-media::after {
-        background: color-mix(in srgb, var(--c-fondo-alt) calc(max(var(--bg-media-velo, 0.62), 0.8) * 100%), transparent);
+        background: rgba(18, 3, 9, max(var(--bg-media-velo, 0.62), 0.8));
     }
 }
