@@ -8,7 +8,7 @@
 @endpush
 
 @section('contenido')
-<x-bg-media nombre="Tavern" velo="0.74" />
+<x-bg-media nombre="campanas-fondo" velo="0.7" />
 
 @php
     $activas = $campanasDM->where('estado', 'activa');
