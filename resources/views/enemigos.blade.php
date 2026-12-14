@@ -8,7 +8,7 @@
 @endpush
 
 @section('contenido')
-<x-bg-media nombre="bestiario-fondo" velo="0.72" />
+<x-bg-media nombre="bestiario-fondo" velo="0.66" />
 
 <div class="contenedor">
 
