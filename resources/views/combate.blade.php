@@ -56,6 +56,7 @@
         </form>
     </section>
 
+    <div class="co-orden" id="co-orden" aria-hidden="true"></div>
     <ol class="co-lista" id="co-lista"></ol>
     <p class="campo-ayuda">El combate se guarda solo en este navegador.</p>
 

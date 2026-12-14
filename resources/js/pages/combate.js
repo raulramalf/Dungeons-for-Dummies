@@ -25,8 +25,8 @@ function nombreLibre(base) {
     return nombre;
 }
 
-function anadir({ nombre, mod = 0, pg = 0, pgMax = pg, ca = null, jugador = false }) {
-    combate.lista.push({ id: combate.siguiente++, nombre: nombreLibre(nombre), mod, pg, pgMax, ca, jugador, ini: null, estados: [] });
+function anadir({ nombre, mod = 0, pg = 0, pgMax = pg, ca = null, jugador = false, img = null, boss = false }) {
+    combate.lista.push({ id: combate.siguiente++, nombre: nombreLibre(nombre), mod, pg, pgMax, ca, jugador, img, boss, ini: null, estados: [] });
 }
 
 const d20 = () => 1 + Math.floor(Math.random() * 20);
@@ -72,53 +72,127 @@ function boton(texto, accion, clase = "btn btn-secundario btn-sm") {
 }
 
 function campo(clase, valor, etiqueta) {
-    const i = el("input", `control co-num ${clase}`);
+    const i = el("input", `control ${clase}`);
     i.type = "number";
     i.value = valor ?? "";
     i.setAttribute("aria-label", etiqueta);
     return i;
 }
 
+const ICONOS = { Agarrado: "✊", Asustado: "😱", Aturdido: "💫", Cegado: "🙈", Concentrado: "🧠", Derribado: "⤵️", Ensordecido: "🙉", Envenenado: "🤢", Hechizado: "💗", Inconsciente: "💤", Paralizado: "⚡", Restringido: "⛓️" };
+
+function retrato(c) {
+    const marco = el("span", `co-retrato ${c.jugador ? "co-retrato--jugador" : ""} ${c.boss ? "co-retrato--boss" : ""}`);
+    const inicial = () => marco.replaceChildren(c.nombre.charAt(0).toUpperCase());
+    if (!c.img) { inicial(); return marco; }
+    const img = el("img");
+    img.src = c.img;
+    img.alt = "";
+    img.addEventListener("error", inicial);
+    marco.append(img);
+    return marco;
+}
+
+const fraccion = (c) => (c.pgMax ? c.pg / c.pgMax : 0);
+
+// Color, texto y «caído» de una tarjeta según su vida
+function pintarVida(li, c) {
+    const f = fraccion(c);
+    li.style.setProperty("--vida", `${Math.round(f * 100)}%`);
+    li.dataset.salud = f > 0.5 ? "bien" : f > 0.25 ? "herido" : "grave";
+    li.classList.toggle("co-caido", c.pg <= 0);
+    li.querySelector(".co-barra").value = c.pg;
+    li.querySelector(".co-pg").textContent = c.pg <= 0 ? "💀 Caído" : `❤ ${c.pg} / ${c.pgMax}`;
+}
+
+// Actualiza la tarjeta sin redibujar la lista, con un «-5» / «+3» flotante
+function cambiarVida(li, c, valor) {
+    const nueva = Math.min(c.pgMax, Math.max(0, valor));
+    const cambio = nueva - c.pg;
+    c.pg = nueva;
+    pintarVida(li, c);
+    pintarOrden();
+    guardar();
+    if (!cambio) return;
+    const aviso = el("span", `co-flota ${cambio < 0 ? "co-flota--dano" : "co-flota--cura"}`, cambio > 0 ? `+${cambio}` : String(cambio));
+    li.append(aviso);
+    setTimeout(() => aviso.remove(), 900);
+}
+
 function fila(c) {
     const li = el("li", "co-fila");
     li.dataset.id = c.id;
     if (c.id === combate.turno) { li.classList.add("co-turno"); li.setAttribute("aria-current", "true"); }
-    if (c.pg <= 0) li.classList.add("co-caido");
 
+    const cab = el("div", "co-cab");
     const quien = el("div", "co-quien");
     quien.append(
         el("strong", "", c.nombre),
-        el("span", "co-meta", `${c.jugador ? "Jugador" : "Enemigo"}${c.ca ? ` · CA ${c.ca}` : ""}${c.pg <= 0 ? " · Caído" : ""}`),
+        el("span", "co-meta", `${c.jugador ? "Jugador" : c.boss ? "Boss" : "Enemigo"}${c.ca ? ` · 🛡 ${c.ca}` : ""}`),
     );
+    const iniciativa = el("label", "co-iniciativa");
+    const ini = campo("co-ini", c.ini, `Iniciativa de ${c.nombre}`);
+    ini.placeholder = "–";
+    iniciativa.append(ini, el("span", "", "Inic."));
+    cab.append(retrato(c), quien, iniciativa);
 
-    const vida = el("div", "co-vida");
-    const cantidad = campo("co-cant", "", `Cantidad de daño o curación a ${c.nombre}`);
-    cantidad.min = 0;
-    vida.append(el("span", "co-pg", `${c.pg}/${c.pgMax} PG`), cantidad, boton("Daño", "dano"), boton("Curar", "curar"));
+    // La barra de vida es un deslizador: se arrastra hasta el valor que se quiera
+    const barra = el("input", "co-barra");
+    barra.type = "range";
+    barra.min = 0;
+    barra.max = c.pgMax;
+    barra.setAttribute("aria-label", `Puntos de golpe de ${c.nombre}`);
+    barra.addEventListener("input", () => {
+        li.style.setProperty("--vida", `${c.pgMax ? (barra.value / c.pgMax) * 100 : 0}%`);
+        li.querySelector(".co-pg").textContent = `❤ ${barra.value} / ${c.pgMax}`;
+    });
+
+    const botones = el("div", "co-rapidos");
+    for (const n of [-10, -5, -1, 1, 5, 10]) {
+        const b = boton(n > 0 ? `+${n}` : `−${-n}`, "vida", `co-golpe ${n < 0 ? "co-golpe--dano" : "co-golpe--cura"}`);
+        b.dataset.n = n;
+        b.setAttribute("aria-label", `${n < 0 ? "Quitar" : "Curar"} ${Math.abs(n)} a ${c.nombre}`);
+        botones.append(b);
+    }
 
     const estados = el("div", "co-estados");
     c.estados.forEach((e) => {
-        const chip = boton(`${e} ×`, "quitar-estado", "co-chip");
+        const chip = boton(`${ICONOS[e] ?? ""} ${e} ×`, "quitar-estado", "co-chip");
         chip.dataset.estado = e;
         estados.append(chip);
     });
-    const selector = el("select", "control co-estado-nuevo");
+    const selector = el("select", "co-estado-nuevo");
     selector.setAttribute("aria-label", `Añadir estado a ${c.nombre}`);
-    selector.append(new Option("+ Estado", ""), ...ESTADOS.filter((e) => !c.estados.includes(e)).map((e) => new Option(e, e)));
+    selector.append(new Option("+ Estado", ""), ...ESTADOS.filter((e) => !c.estados.includes(e)).map((e) => new Option(`${ICONOS[e]} ${e}`, e)));
+    const quitar = boton("×", "quitar", "co-quitar");
+    quitar.setAttribute("aria-label", `Quitar a ${c.nombre} del combate`);
     estados.append(selector);
 
-    const ini = campo("co-ini", c.ini, `Iniciativa de ${c.nombre}`);
-    ini.placeholder = "Ini";
-    li.append(ini, quien, vida, estados, boton("Quitar", "quitar"));
+    li.append(quitar, cab, el("span", "co-pg"), barra, botones, estados);
+    pintarVida(li, c);
     return li;
+}
+
+// Tira de retratos con el orden de turnos
+function pintarOrden() {
+    $("co-orden").replaceChildren(...combate.lista.map((c) => {
+        const ficha = el("span", "co-ficha");
+        if (c.id === combate.turno) ficha.classList.add("co-ficha--activa");
+        if (c.pg <= 0) ficha.classList.add("co-ficha--caida");
+        ficha.title = c.nombre;
+        ficha.append(retrato(c), el("small", "", c.ini ?? "–"));
+        return ficha;
+    }));
 }
 
 function pintar() {
     $("co-lista").replaceChildren(...combate.lista.map(fila));
-    $("co-estado").textContent = combate.turno === null
-        ? (combate.lista.length ? `${combate.lista.length} combatientes` : "Sin combatientes")
-        : `Ronda ${combate.ronda}`;
-    document.querySelector('[data-accion="turno"]').textContent = combate.turno === null ? "Empezar" : "Siguiente turno";
+    pintarOrden();
+    const actual = combate.lista.find((c) => c.id === combate.turno);
+    $("co-estado").textContent = actual
+        ? `Ronda ${combate.ronda} · Turno de ${actual.nombre}`
+        : (combate.lista.length ? `${combate.lista.length} combatientes` : "Sin combatientes: añade alguno abajo");
+    document.querySelector('[data-accion="turno"]').textContent = actual ? "Siguiente turno" : "Empezar";
     guardar();
 }
 
@@ -158,11 +232,7 @@ $("combate").addEventListener("click", (e) => {
         if (!confirm("¿Vaciar el combate actual?")) return;
         combate = vacio();
     }
-    if (accion === "dano" || accion === "curar") {
-        const n = Math.abs(parseInt(li.querySelector(".co-cant").value, 10));
-        if (!n) return;
-        c.pg = accion === "dano" ? Math.max(0, c.pg - n) : Math.min(c.pgMax, c.pg + n);
-    }
+    if (accion === "vida") return cambiarVida(li, c, c.pg + Number(b.dataset.n));
     if (accion === "quitar-estado") c.estados = c.estados.filter((x) => x !== b.dataset.estado);
     if (accion === "quitar") {
         if (combate.turno === c.id) pasarTurno();
@@ -176,7 +246,9 @@ $("combate").addEventListener("change", (e) => {
     const li = e.target.closest(".co-fila");
     if (!li) return;
     const c = combate.lista.find((x) => x.id === Number(li.dataset.id));
-    if (e.target.matches(".co-ini")) {
+    if (e.target.matches(".co-barra")) {
+        return cambiarVida(li, c, Number(e.target.value));
+    } else if (e.target.matches(".co-ini")) {
         c.ini = e.target.value === "" ? null : Number(e.target.value);
         ordenar();
     } else if (e.target.matches(".co-estado-nuevo") && e.target.value) {

@@ -319,16 +319,16 @@
 .en-fol-enlace { position: relative; display: block; height: 200px; color: inherit; text-decoration: none; transition: transform var(--dur) var(--ease); }
 .en-fol-enlace:hover, .en-fol-enlace:focus-visible { transform: translateY(-4px); }
 /* Dorso de la carpeta, con su pestaña */
-.en-fol-enlace::before { content: ""; position: absolute; inset: 18px 0 0; background: #6e5416; border-radius: 0 var(--r-lg) var(--r-lg) var(--r-lg); }
-.en-fol-enlace::after { content: ""; position: absolute; top: 0; left: 0; width: 42%; height: 19px; background: #6e5416; border-radius: var(--r-md) var(--r-md) 0 0; clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%); }
+.en-fol-enlace::before { content: ""; position: absolute; inset: 18px 0 0; background: #6e5416; border-radius: 0 26px 26px 26px; }
+.en-fol-enlace::after { content: ""; position: absolute; top: 0; left: 0; width: 44%; height: 34px; background: #6e5416; border-radius: 18px 22px 0 0; }
 /* Fichas que asoman */
 .en-fol-papeles { position: absolute; z-index: 1; top: 28px; left: 8%; right: 8%; height: 90px; display: flex; justify-content: center; }
-.en-fol-papeles span { width: 34%; margin-inline: -2%; background: #e8dcc0 center / cover; border-radius: var(--r-sm); box-shadow: var(--sombra-sm); transition: transform var(--dur) var(--ease); }
+.en-fol-papeles span { width: 34%; margin-inline: -2%; background: #e8dcc0 center / cover; border-radius: 12px; box-shadow: var(--sombra-sm); transition: transform var(--dur) var(--ease); }
 .en-fol-papeles span:nth-child(1) { transform: rotate(-5deg); }
 .en-fol-papeles span:nth-child(3) { transform: rotate(5deg); }
 .en-fol-enlace:hover .en-fol-papeles span { translate: 0 -10px; }
 /* Tapa frontal */
-.en-fol-tapa { position: absolute; z-index: 2; inset: 76px 0 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 0.3rem; padding: 0.9rem 1rem; background: linear-gradient(170deg, #a9842a, #7d5f18); border-top: 1px solid var(--c-oro-claro); border-radius: var(--r-md) var(--r-md) var(--r-lg) var(--r-lg); box-shadow: var(--sombra-md); }
+.en-fol-tapa { position: absolute; z-index: 2; inset: 76px 0 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 0.3rem; padding: 0.9rem 1rem; background: linear-gradient(170deg, #a9842a, #7d5f18); border-top: 1px solid var(--c-oro-claro); border-radius: 20px 20px 26px 26px; box-shadow: var(--sombra-md); }
 .en-fol-nombre { font-family: var(--f-titulo); font-size: 1.15rem; font-weight: 700; letter-spacing: 1px; color: #fff; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); overflow-wrap: anywhere; }
 .en-fol-boss { padding: 0.1rem 0.5rem; font-size: 0.75rem; color: #fff; background: var(--c-rojo); border-radius: var(--r-sm); }
 .en-fol-n { font-size: 0.8rem; color: #fff6dd; }
@@ -350,7 +350,7 @@
 .en-card.en-arrastrando { opacity: 0.4; }
 .en-acciones { display: flex; flex-direction: column; gap: 0.2rem; }
 .en-soltar-aqui { outline: 2px dashed var(--c-oro-claro); outline-offset: 4px; }
-.en-fol.en-soltar-aqui { border-radius: var(--r-lg); }
+.en-fol.en-soltar-aqui { border-radius: 26px; }
 .en-fol.en-soltar-aqui .en-fol-enlace { transform: scale(1.04); }
 .en-mover-lista { display: flex; flex-direction: column; gap: 0.5rem; }
 
