@@ -35,11 +35,17 @@
     --t-principal: #f2e9e4; /* texto principal, blanco hueso */
     --t-secundario: #b3a59d; /* texto secundario */
     --t-tenue: #a39489; /* texto atenuado (≥ 4.5:1 sobre --c-fondo) */
+    --t-realce: #fff; /* títulos y cifras que destacan sobre las tarjetas (tinta oscura en el tema claro) */
+    --t-sobre-acento: #fff; /* texto sobre fondos de acento (botones, insignias) */
+    --c-peligro: #ea5a5f; /* errores y daño */
+    --c-capa: #000; /* capas translúcidas oscuras sobre las tarjetas (campos, huecos)… */
+    --k-capa: 1; /* …y su intensidad: mucho más suave en el tema claro */
 
     /* Bordes */
-    --b-sutil: rgba(179, 3, 3, 0.15);
-    --b-medio: rgba(179, 3, 3, 0.35);
-    --b-fuerte: rgba(179, 3, 3, 0.6);
+    /* Siguen al color de acento del tema activo (--c-rojo) */
+    --b-sutil: color-mix(in srgb, var(--c-rojo) 15%, transparent);
+    --b-medio: color-mix(in srgb, var(--c-rojo) 35%, transparent);
+    --b-fuerte: color-mix(in srgb, var(--c-rojo) 60%, transparent);
     --b-neutro: rgba(168, 154, 146, 0.15);
     --b-arcano: rgba(107, 133, 184, 0.35);
 
@@ -61,7 +67,7 @@
     --r-xl: 22px;
 
     /* Superficies translúcidas (barras y hojas flotantes) */
-    --glass: rgba(18, 3, 9, 0.94);
+    --glass: color-mix(in srgb, var(--c-fondo-alt) 94%, transparent);
     --glass-borde: rgba(255, 255, 255, 0.08);
 
     /* Foco accesible */

@@ -18,7 +18,7 @@
 .co-ficha--activa .co-retrato { box-shadow: 0 0 0 3px var(--c-oro-claro), 0 0 18px rgba(227, 194, 90, 0.6); }
 .co-ficha--caida { opacity: 0.35; filter: grayscale(1); }
 
-.co-retrato { flex: 0 0 auto; display: grid; place-items: center; width: 52px; height: 52px; overflow: hidden; font-family: var(--f-titulo); font-size: 1.3rem; font-weight: 700; color: #fff; background: var(--c-rojo-osc); border: 2px solid var(--c-rojo); border-radius: 50%; }
+.co-retrato { flex: 0 0 auto; display: grid; place-items: center; width: 52px; height: 52px; overflow: hidden; font-family: var(--f-titulo); font-size: 1.3rem; font-weight: 700; color: var(--t-sobre-acento); background: var(--c-rojo-osc); border: 2px solid var(--c-rojo); border-radius: 50%; }
 .co-retrato img { width: 100%; height: 100%; object-fit: cover; }
 .co-retrato--jugador { background: var(--c-arcano); border-color: var(--c-arcano-claro); }
 .co-retrato--boss { border-color: var(--c-oro-claro); }
@@ -46,9 +46,9 @@
 .co-barra::-moz-range-thumb { width: 16px; height: 16px; background: #fff; border: 4px solid var(--color-vida); border-radius: 50%; }
 
 .co-rapidos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; }
-.co-golpe { min-height: 40px; font: inherit; font-weight: 700; color: #fff; border: 1px solid transparent; border-radius: 14px; cursor: pointer; transition: transform 0.1s; }
+.co-golpe { min-height: 40px; font: inherit; font-weight: 700; color: var(--t-realce); border: 1px solid transparent; border-radius: 14px; cursor: pointer; transition: transform 0.1s; }
 .co-golpe:active { transform: scale(0.9); }
-.co-golpe--dano { background: rgba(179, 3, 3, 0.35); border-color: var(--c-rojo); }
+.co-golpe--dano { background: color-mix(in srgb, var(--c-rojo) 35%, transparent); border-color: var(--c-rojo); }
 .co-golpe--cura { background: rgba(95, 191, 106, 0.2); border-color: #5fbf6a; }
 
 .co-flota { position: absolute; top: 35%; left: 50%; font-family: var(--f-titulo); font-size: 2.2rem; font-weight: 700; pointer-events: none; text-shadow: 0 2px 8px #000; animation: co-flotar 0.9s ease-out forwards; }
@@ -57,5 +57,5 @@
 @keyframes co-flotar { from { opacity: 1; translate: -50% 0; } to { opacity: 0; translate: -50% -50px; } }
 
 .co-estados { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
-.co-chip, .co-estado-nuevo { padding: 0.25rem 0.7rem; font: inherit; font-size: 0.8rem; color: #fff; background: var(--c-arcano); border: 1px solid var(--b-arcano); border-radius: 999px; cursor: pointer; }
+.co-chip, .co-estado-nuevo { padding: 0.25rem 0.7rem; font: inherit; font-size: 0.8rem; color: var(--t-sobre-acento); background: var(--c-arcano); border: 1px solid var(--b-arcano); border-radius: 999px; cursor: pointer; }
 .co-estado-nuevo { background: var(--c-fondo-alt); border-style: dashed; }

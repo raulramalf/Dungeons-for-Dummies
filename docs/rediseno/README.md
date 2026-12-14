@@ -7,7 +7,11 @@ Esta carpeta guarda, como **documentación y base para un futuro rediseño**, la
 
 ## Estado
 
-**La dirección elegida está pendiente.** La combinación recomendada es **Burdeos imperial** (oscuro, por defecto) + **Pergamino y tinta** (claro, opcional).
+**Las cinco paletas ya se pueden elegir desde Perfil → Aspecto**, y **Burdeos imperial** es la de por defecto. La elección se guarda en una cookie del navegador (un año) y se aplica con `data-theme` en `<html>`. El CSS de `resources/css/themes/paletas-propuestas.css` está importado desde `app.css`. Solo se han aplicado los colores: las tipografías de cuerpo y los radios de cada paleta siguen sin usarse.
+
+La combinación recomendada sigue siendo **Burdeos imperial** (oscuro) + **Pergamino y tinta** (claro).
+
+El tema claro usa «islas oscuras» en las zonas con fondo oscuro fijo (Inicio con vídeo, hoja del personaje): se vuelve a declarar la paleta oscura localmente al final del CSS de temas.
 
 ## Contexto de diseño
 
@@ -22,7 +26,7 @@ En el tema **Grimorio arcano**, el botón primario tiene un contraste de 4,35:1 
 
 ## Siguientes pasos
 
-1. Elegir la dirección (o la pareja oscuro + claro).
-2. Importar `resources/css/themes/paletas-propuestas.css` desde `resources/css/app.css`.
-3. Activar el tema con `data-theme="arcano|taberna|pergamino|esmeralda"` en `<html>` (`burdeos` es el valor por defecto de `:root`).
-4. Adaptar las pantallas una a una, comprobando contrastes y la tipografía de las cifras.
+1. Revisar pantalla a pantalla el tema claro (Pergamino) y los demás, y retocar lo que se vea mal.
+2. Sustituir los colores fijos que queden en las hojas de `resources/css/pages/` por tokens.
+3. Valorar guardar la elección en la cuenta del usuario (columna en `usuarios`) para que viaje entre dispositivos.
+4. Aplicar las tipografías de cuerpo y las cifras en Inter si se quiere el rediseño completo.

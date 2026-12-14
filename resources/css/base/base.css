@@ -18,7 +18,7 @@ html {
 body {
     background-color: var(--c-fondo);
     background-image:
-        radial-gradient(ellipse at top, rgba(179, 3, 3, 0.06), transparent 60%),
+        radial-gradient(ellipse at top, color-mix(in srgb, var(--c-rojo) 6%, transparent), transparent 60%),
         radial-gradient(
             ellipse at bottom right,
             rgba(212, 96, 67, 0.04),
@@ -98,8 +98,8 @@ html {
 
 /* Selección de texto */
 ::selection {
-    background: rgba(179, 3, 3, 0.4);
-    color: #fff;
+    background: color-mix(in srgb, var(--c-rojo) 40%, transparent);
+    color: var(--t-sobre-acento);
 }
 
 /* ----- Accesibilidad ----- */
@@ -119,7 +119,7 @@ html {
     z-index: 1000;
     padding: 0.7rem 1.1rem;
     background: var(--c-rojo);
-    color: #fff;
+    color: var(--t-sobre-acento);
     font-family: var(--f-titulo);
     font-size: 0.9rem;
     border-radius: var(--r-md);

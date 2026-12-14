@@ -15,7 +15,7 @@
     color: var(--c-verde-claro);
 }
 .alerta-error {
-    background: rgba(179, 3, 3, 0.12);
+    background: color-mix(in srgb, var(--c-rojo) 12%, transparent);
     border: 1px solid var(--b-fuerte);
     color: var(--c-rojo-claro);
 }

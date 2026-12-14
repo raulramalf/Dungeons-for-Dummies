@@ -13,6 +13,8 @@
 
 /* Fundamentos */
 @import "./base/tokens.css";
+/* Paletas seleccionables desde el perfil (Burdeos es la de por defecto) */
+@import "./themes/paletas-propuestas.css";
 @import "./base/base.css";
 
 /* Estructura global */

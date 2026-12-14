@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use App\Support\Tema;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 class PerfilController extends Controller
@@ -38,6 +40,17 @@ class PerfilController extends Controller
         ]);
 
         return redirect('/perfil')->with('success', 'Perfil actualizado correctamente.');
+    }
+
+    public function tema(Request $request)
+    {
+        $datos = $request->validate([
+            'tema' => ['required', Rule::in(Tema::claves())],
+        ]);
+
+        return redirect('/perfil')
+            ->with('success', 'Paleta «' . Tema::TEMAS[$datos['tema']][0] . '» aplicada.')
+            ->withCookie(cookie(Tema::COOKIE, $datos['tema'], 60 * 24 * 365));
     }
 
     public function password(Request $request)

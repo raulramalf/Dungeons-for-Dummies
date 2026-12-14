@@ -4,7 +4,7 @@
 @section('descripcion', 'Tu perfil: foto, datos de la cuenta y contraseña.')
 
 @push('head')
-    @vite('resources/css/pages/perfil.css')
+    @vite(['resources/css/pages/perfil.css', 'resources/js/pages/perfil.js'])
 @endpush
 
 @section('contenido')
@@ -34,6 +34,33 @@
                 <div><dt>Sesiones</dt><dd>{{ $sesionesCount }}</dd></div>
             </dl>
         </div>
+    </section>
+
+    {{-- ASPECTO --}}
+    <section class="tarjeta" aria-labelledby="titulo-aspecto">
+        <h2 class="seccion-titulo" id="titulo-aspecto">Aspecto</h2>
+        <form method="POST" action="{{ route('perfil.tema') }}" data-temas>
+            @csrf
+            <fieldset class="temas">
+                <legend class="sr-only">Paleta de colores</legend>
+                @php $temaActual = \App\Support\Tema::actual(); @endphp
+                @foreach (\App\Support\Tema::TEMAS as $clave => [$nombreTema, $descripcionTema, $colores])
+                    <label class="tema-opcion">
+                        <input type="radio" name="tema" value="{{ $clave }}" @checked($temaActual === $clave) class="sr-only">
+                        <span class="tema-muestra" aria-hidden="true" style="background: {{ $colores[0] }}">
+                            <span class="tema-tarjeta" style="background: {{ $colores[1] }}">
+                                <i style="background: {{ $colores[4] }}"></i><i style="background: {{ $colores[4] }}"></i>
+                            </span>
+                            <span class="tema-puntos"><i style="background: {{ $colores[2] }}"></i><i style="background: {{ $colores[3] }}"></i></span>
+                        </span>
+                        <span class="tema-nombre">{{ $nombreTema }}@if ($clave === \App\Support\Tema::DEFECTO) <small>(por defecto)</small>@endif</span>
+                        <span class="tema-desc">{{ $descripcionTema }}</span>
+                    </label>
+                @endforeach
+            </fieldset>
+            <p class="tema-ayuda">La paleta se guarda en este navegador.</p>
+            <button type="submit" class="btn btn-primario">Guardar paleta</button>
+        </form>
     </section>
 
     {{-- DATOS --}}

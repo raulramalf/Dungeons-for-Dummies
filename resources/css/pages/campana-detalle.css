@@ -162,7 +162,7 @@
     font-size: 0.66rem;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--t-sobre-acento);
     background: var(--c-rojo);
     border-radius: var(--r-sm);
 }
@@ -220,7 +220,7 @@
 .cd-nota-texto {
     font-size: 0.92rem;
     line-height: 1.7;
-    color: #b8c0c8;
+    color: var(--t-secundario);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
@@ -293,7 +293,7 @@
     font: inherit;
     text-align: left;
     color: inherit;
-    background: rgba(0, 0, 0, 0.2);
+    background: color-mix(in srgb, var(--c-capa) calc(20% * var(--k-capa)), transparent);
     border: 1px solid transparent;
     border-radius: var(--r-md);
     cursor: pointer;
@@ -406,7 +406,7 @@
 /* El DM: borde y brillo rojos, y una línea que lo separa de los jugadores (como en la app original) */
 .cd-companero:first-child img {
     border-color: var(--c-rojo);
-    box-shadow: 0 0 14px rgba(179, 3, 3, 0.55);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--c-rojo) 55%, transparent);
 }
 
 .cd-companero:first-child {
@@ -504,14 +504,14 @@ img[data-lightbox] {
 dialog.modal.modal--ficha {
     --modal-w: 1060px;
     background: linear-gradient(180deg, #1c0509 0%, #14040a 100%);
-    border-color: rgba(179, 3, 3, 0.35);
+    border-color: color-mix(in srgb, var(--c-rojo) 35%, transparent);
 }
 
 .pjm-cab {
     align-items: center;
     gap: 1.4rem;
     padding: 1.6rem 2rem 1.4rem;
-    background: radial-gradient(120% 140% at 0% 0%, rgba(179, 3, 3, 0.18), transparent 60%), rgba(0, 0, 0, 0.35);
+    background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--c-rojo) 18%, transparent), transparent 60%), rgba(0, 0, 0, 0.35);
     border-bottom: 2px solid var(--c-rojo);
 }
 
@@ -524,7 +524,7 @@ dialog.modal.modal--ficha {
     border: 3px solid var(--c-rojo);
     border-radius: 50%;
     background: var(--c-superficie-2);
-    box-shadow: 0 0 18px rgba(179, 3, 3, 0.5);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--c-rojo) 50%, transparent);
     cursor: zoom-in;
 }
 
@@ -617,10 +617,10 @@ dialog.modal.modal--ficha {
     font-size: 1.02rem;
     font-style: italic;
     line-height: 1.8;
-    color: #d9cdc4;
+    color: var(--t-principal);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    background: rgba(0, 0, 0, 0.28);
+    background: color-mix(in srgb, var(--c-capa) calc(28% * var(--k-capa)), transparent);
     border-left: 4px solid var(--c-rojo);
     border-radius: 0 var(--r-md) var(--r-md) 0;
 }
@@ -637,7 +637,7 @@ dialog.modal.modal--ficha {
 
 .pjm-badge--nivel {
     font-weight: 700;
-    color: #fff;
+    color: var(--t-sobre-acento);
     background: var(--c-rojo);
     border-color: transparent;
 }
@@ -666,7 +666,7 @@ dialog.modal.modal--ficha {
     font-size: 2.3rem;
     font-weight: 700;
     line-height: 1.15;
-    color: #fff;
+    color: var(--t-realce);
 }
 
 .pjm-stat-mod {
@@ -678,7 +678,7 @@ dialog.modal.modal--ficha {
 
 .pjm-dato {
     padding: 0.9rem 1rem 0.8rem;
-    background: rgba(0, 0, 0, 0.35);
+    background: color-mix(in srgb, var(--c-capa) calc(35% * var(--k-capa)), transparent);
     border-left: 3px solid var(--c-rojo);
     border-radius: 6px 12px 12px 6px;
 }
@@ -705,13 +705,13 @@ dialog.modal.modal--ficha {
     font-size: 1.7rem;
     font-weight: 700;
     line-height: 1.2;
-    color: #fff;
+    color: var(--t-realce);
 }
 
 .pjm-rasgo {
     min-height: 118px;
     padding: 1rem 1.2rem;
-    background: rgba(0, 0, 0, 0.28);
+    background: color-mix(in srgb, var(--c-capa) calc(28% * var(--k-capa)), transparent);
     border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: 10px;
 }
@@ -728,13 +728,13 @@ dialog.modal.modal--ficha {
 .pjm-rasgo-txt {
     font-size: 1.05rem;
     line-height: 1.65;
-    color: #eadfd6;
+    color: var(--t-principal);
     overflow-wrap: anywhere;
 }
 
 .pjm-equipo {
     padding: 0.8rem 1rem;
-    background: rgba(0, 0, 0, 0.3);
+    background: color-mix(in srgb, var(--c-capa) calc(30% * var(--k-capa)), transparent);
     border-left: 3px solid var(--c-naranja);
     border-radius: 6px 10px 10px 6px;
 }
@@ -742,7 +742,7 @@ dialog.modal.modal--ficha {
 .pjm-equipo-nombre {
     font-size: 1rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--t-realce);
     overflow-wrap: anywhere;
 }
 
@@ -818,10 +818,10 @@ dialog.modal.modal--ficha {
 /* ----- Modo Ver / Editar (solo DM) ----- */
 [data-cd-modo="ver"] [data-solo-editar] { display: none !important; }
 
-.cd-modo { display: inline-flex; padding: 3px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--b-neutro); border-radius: 999px; }
+.cd-modo { display: inline-flex; padding: 3px; background: color-mix(in srgb, var(--c-capa) calc(30% * var(--k-capa)), transparent); border: 1px solid var(--b-neutro); border-radius: 999px; }
 .cd-modo-btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 36px; padding: 0 0.95rem; font: inherit; font-size: 0.85rem; color: var(--t-secundario); background: none; border: 0; border-radius: 999px; cursor: pointer; transition: background var(--dur), color var(--dur); }
 .cd-modo-btn:hover { color: var(--t-principal); }
-.cd-modo-btn[aria-pressed="true"] { color: #fff; background: var(--c-rojo); }
+.cd-modo-btn[aria-pressed="true"] { color: var(--t-sobre-acento); background: var(--c-rojo); }
 .cd-modo-btn[data-modo-btn="editar"][aria-pressed="true"] { background: var(--c-naranja-osc); }
 .cd-modo-btn:focus-visible { outline: none; box-shadow: var(--foco); }
 

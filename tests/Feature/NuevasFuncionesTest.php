@@ -297,4 +297,35 @@ class NuevasFuncionesTest extends TestCase
 
         $this->assertMatchesRegularExpression('#/build/assets/[^"\']+\.css\?v=\d+#', $html);
     }
+
+    public function test_el_tema_por_defecto_es_burdeos_y_se_puede_cambiar_desde_el_perfil(): void
+    {
+        $usuario = Usuario::factory()->create();
+
+        $this->actingAs($usuario)->get('/perfil')
+            ->assertOk()
+            ->assertSee('data-theme="burdeos"', false)
+            ->assertSee('Pergamino y tinta')
+            ->assertSee('Dungeon esmeralda');
+
+        $this->actingAs($usuario)->post('/perfil/tema', ['tema' => 'pergamino'])
+            ->assertRedirect('/perfil')
+            ->assertCookie('tema', 'pergamino');
+
+        // El cliente de pruebas cifra las cookies como el navegador real: la siguiente página usa ese tema
+        $this->actingAs($usuario)->withCookie('tema', 'pergamino')->get('/perfil')
+            ->assertSee('data-theme="pergamino"', false);
+    }
+
+    public function test_un_tema_desconocido_se_rechaza_y_una_cookie_manipulada_usa_burdeos(): void
+    {
+        $usuario = Usuario::factory()->create();
+
+        $this->actingAs($usuario)->from('/perfil')->post('/perfil/tema', ['tema' => 'rosa-chicle'])
+            ->assertSessionHasErrors('tema')
+            ->assertCookieMissing('tema');
+
+        $this->actingAs($usuario)->withCookie('tema', '"><script>')->get('/perfil')
+            ->assertSee('data-theme="burdeos"', false);
+    }
 }

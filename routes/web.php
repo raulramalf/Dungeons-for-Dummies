@@ -168,6 +168,9 @@ Route::middleware("auth")->group(function () {
         PerfilController::class,
         "password",
     ])->name("perfil.password");
+    Route::post("/perfil/tema", [PerfilController::class, "tema"])->name(
+        "perfil.tema",
+    );
     Route::post("/perfil/avatar", [
         PerfilController::class,
         "actualizarAvatar",

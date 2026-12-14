@@ -38,7 +38,7 @@
     color: #fff;
     text-shadow:
         0 4px 24px rgba(0, 0, 0, 0.9),
-        0 0 40px rgba(179, 3, 3, 0.35);
+        0 0 40px color-mix(in srgb, var(--c-rojo) 35%, transparent);
     margin-bottom: 1rem;
 }
 
@@ -47,7 +47,7 @@
     margin: 0 auto 2.2rem;
     font-size: clamp(1rem, 2.6vw, 1.2rem);
     line-height: 1.75;
-    color: #d8ccc4;
+    color: var(--t-principal);
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
 }
 
@@ -108,7 +108,7 @@
     align-items: center;
     gap: 1.1rem;
     padding: 1.15rem 1.3rem;
-    background: linear-gradient(90deg, rgba(179, 3, 3, 0.2), rgba(37, 9, 15, 0.85));
+    background: linear-gradient(90deg, color-mix(in srgb, var(--c-rojo) 20%, transparent), rgba(37, 9, 15, 0.85));
     backdrop-filter: blur(6px);
     border: 1px solid var(--b-medio);
     border-left: 3px solid var(--c-rojo);
@@ -207,7 +207,7 @@
 }
 
 .cal-nav:hover {
-    background: rgba(179, 3, 3, 0.2);
+    background: color-mix(in srgb, var(--c-rojo) 20%, transparent);
 }
 
 .calendario-dias-semana,
@@ -241,7 +241,7 @@
     overflow: hidden;
     font: inherit;
     color: inherit;
-    background: rgba(0, 0, 0, 0.18);
+    background: color-mix(in srgb, var(--c-capa) calc(18% * var(--k-capa)), transparent);
     border: 1px solid transparent;
     border-radius: var(--r-md);
 }
@@ -267,13 +267,13 @@
 
 .cal-con-sesion {
     cursor: pointer;
-    background: rgba(179, 3, 3, 0.16);
+    background: color-mix(in srgb, var(--c-rojo) 16%, transparent);
     transition: background var(--dur);
 }
 
 .cal-con-sesion:hover,
 .cal-activa {
-    background: rgba(179, 3, 3, 0.32);
+    background: color-mix(in srgb, var(--c-rojo) 32%, transparent);
 }
 
 .cal-activa {
