@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\BestiarioController;
 use App\Http\Controllers\Api\V1\CampanaController;
 use App\Http\Controllers\Api\V1\CronicaController;
 use App\Http\Controllers\Api\V1\EmparejamientoController;
+use App\Http\Controllers\Api\V1\ImagenController;
 use App\Http\Controllers\Api\V1\PersonajeEstadoController;
 use App\Http\Controllers\Api\V1\PersonajesController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,9 @@ Route::prefix('v1')->group(function () {
 
         Route::get('bestiario', BestiarioController::class);
         Route::get('personajes', PersonajesController::class);
+
+        // Imágenes externas (avatares de personajes, sin CORS) que el servidor descarga con defensas SSRF.
+        Route::get('imagen', ImagenController::class)->middleware('throttle:60,1');
 
         Route::get('campanas', [CampanaController::class, 'index']);
         Route::get('campanas/{id}', [CampanaController::class, 'show'])->whereNumber('id');
