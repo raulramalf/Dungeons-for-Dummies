@@ -160,6 +160,84 @@ class ApiPresenter
         ];
     }
 
+    /** Habilidades y su característica base (las mismas de la ficha web). */
+    private const HABILIDADES = [
+        'Atletismo' => 'fuerza', 'Acrobacias' => 'destreza', 'Sigilo' => 'destreza', 'Prestidigitación' => 'destreza',
+        'Arcana' => 'inteligencia', 'Historia' => 'inteligencia', 'Investigación' => 'inteligencia',
+        'Naturaleza' => 'inteligencia', 'Religión' => 'inteligencia', 'Medicina' => 'sabiduria',
+        'Percepción' => 'sabiduria', 'Perspicacia' => 'sabiduria', 'Supervivencia' => 'sabiduria',
+        'Trato con animales' => 'sabiduria', 'Engaño' => 'carisma', 'Intimidación' => 'carisma',
+        'Actuación' => 'carisma', 'Persuasión' => 'carisma',
+    ];
+
+    private const CARACTERISTICAS = [
+        'FUE' => 'fuerza', 'DES' => 'destreza', 'CON' => 'constitucion',
+        'INT' => 'inteligencia', 'SAB' => 'sabiduria', 'CAR' => 'carisma',
+    ];
+
+    /** «+3», «-1», «+0». */
+    private static function con_signo(int $n): string
+    {
+        return ($n >= 0 ? '+' : '-').abs($n);
+    }
+
+    /** Lista guardada como JSON (texto o array); vacía si no es válida. */
+    private static function lista(mixed $raw): array
+    {
+        $l = is_string($raw) ? json_decode($raw, true) : $raw;
+
+        return is_array($l) ? array_values(array_filter($l, 'is_string')) : [];
+    }
+
+    /**
+     * Estadísticas del personaje como secciones de texto: características con su modificador, salvaciones
+     * y habilidades con el bonificador ya sumado (la competencia incluida), y los datos de combate.
+     * Con la forma «Des +3» la app los convierte en botones de dado.
+     */
+    public static function estadisticas(Personaje $p): array
+    {
+        $est = $p->estadisticas;
+        if (! $est) {
+            return [];
+        }
+
+        $mod = fn (string $attr): int => self::modificador($est->{$attr});
+        $comp = (int) ($est->bonus_competencia ?? (2 + intdiv(max(1, (int) $p->nivel) - 1, 4)));
+        $salv = self::lista($p->competencias_salvaciones);
+        $habs = self::lista($p->competencias_habilidades);
+
+        $car = [];
+        $sal = [];
+        foreach (self::CARACTERISTICAS as $sigla => $attr) {
+            $car[] = $sigla.' '.($est->{$attr} ?? 10).' ('.self::con_signo($mod($attr)).')';
+            $sal[] = ucfirst(mb_strtolower($sigla)).' '.self::con_signo($mod($attr) + (in_array($attr, $salv, true) ? $comp : 0))
+                .(in_array($attr, $salv, true) ? '*' : '');
+        }
+
+        $hab = [];
+        foreach (self::HABILIDADES as $nombre => $attr) {
+            $esComp = in_array($nombre, $habs, true);
+            $hab[] = $nombre.' '.self::con_signo($mod($attr) + ($esComp ? $comp : 0)).($esComp ? '*' : '');
+        }
+
+        $otros = array_filter([
+            'CA '.(int) ($est->clase_de_armadura ?? 10),
+            'Iniciativa '.self::con_signo((int) ($est->iniciativa ?? $mod('destreza'))),
+            'Velocidad '.str_replace('.', ',', (string) ($est->velocidad ?? 9)).' m',
+            'Competencia '.self::con_signo($comp),
+            $est->dados_golpe_disponibles !== null ? 'Dados de golpe '.$est->dados_golpe_disponibles : null,
+            $est->inspiracion ? 'Inspiración' : null,
+        ]);
+
+        return [
+            'Características' => implode(' · ', $car),
+            'Salvaciones (* competente)' => implode(' · ', $sal),
+            'Habilidades (* competente)' => implode(' · ', $hab),
+            'Combate' => implode(' · ', $otros),
+            'Idiomas' => $p->idiomas,
+        ];
+    }
+
     public static function personaje(Personaje $p): array
     {
         $est = $p->estadisticas;
@@ -176,7 +254,7 @@ class ApiPresenter
             'ca' => (int) ($est?->clase_de_armadura ?? 10),
             'iniciativa' => (int) ($est?->iniciativa ?? self::modificador($est?->destreza)),
             'avatar_url' => self::urlArchivo($p->avatar),
-            'ficha' => self::secciones([
+            'ficha' => self::secciones(self::estadisticas($p) + [
                 'Ataques' => self::ataques($p->ataques),
                 'Trucos' => $p->relationLoaded('trucos') ? $p->trucos->pluck('nombre')->implode(', ') : null,
                 'Dotes' => $p->relationLoaded('dotes') ? $p->dotes->pluck('nombre')->implode(', ') : null,
