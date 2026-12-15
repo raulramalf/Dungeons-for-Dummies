@@ -426,6 +426,34 @@ class ApiBatallaTest extends TestCase
         $this->assertArrayNotHasKey('Reacciones', $secciones);
     }
 
+    public function test_la_ficha_del_personaje_trae_todas_sus_estadisticas_con_los_bonificadores_sumados(): void
+    {
+        $dm = $this->dm();
+        $raza = Raza::create(['nombre' => 'Enano', 'velocidad' => 25, 'tamaño' => 'Mediano']);
+        $clase = Clase::create(['nombre' => 'Bárbaro', 'dado_golpe' => 'd12', 'puntos_golpe_nivel_1' => 12]);
+        // Nivel 4: competencia +2. FUE 17 (+3), DES 12 (+1), CON 15 (+2), INT 8 (-1), SAB 12 (+1), CAR 10 (+0).
+        $pj = Personaje::create(['usuario_id' => $dm->id, 'nombre' => 'Okombo', 'nivel' => 4, 'raza_id' => $raza->id, 'clase_id' => $clase->id,
+            'competencias_salvaciones' => json_encode(['fuerza', 'constitucion']),
+            'competencias_habilidades' => json_encode(['Atletismo', 'Percepción']),
+            'idiomas' => 'Común, Enano']);
+        Estadistica::create(['personaje_id' => $pj->id, 'pg_maximos' => 40, 'pg_actuales' => 40, 'pg_temporales' => 0, 'clase_de_armadura' => 15,
+            'fuerza' => 17, 'destreza' => 12, 'constitucion' => 15, 'inteligencia' => 8, 'sabiduria' => 12, 'carisma' => 10, 'bonus_competencia' => 2]);
+
+        $p = $this->con($this->token($dm))->getJson('/api/v1/personajes')->assertOk()->json('personajes.0');
+        $s = array_column($p['ficha'], 'x', 't');
+
+        $this->assertSame('FUE 17 (+3) · DES 12 (+1) · CON 15 (+2) · INT 8 (-1) · SAB 12 (+1) · CAR 10 (+0)', $s['Características']);
+        // Competente = modificador + competencia: FUE +3+2 = +5, CON +2+2 = +4; el resto, solo el modificador.
+        $this->assertSame('Fue +5* · Des +1 · Con +4* · Int -1 · Sab +1 · Car +0', $s['Salvaciones (* competente)']);
+        $this->assertStringContainsString('Atletismo +5*', $s['Habilidades (* competente)']);
+        $this->assertStringContainsString('Percepción +3*', $s['Habilidades (* competente)']);
+        $this->assertStringContainsString('Sigilo +1', $s['Habilidades (* competente)']);
+        $this->assertStringContainsString('Arcana -1', $s['Habilidades (* competente)']);
+        $this->assertStringContainsString('CA 15', $s['Combate']);
+        $this->assertStringContainsString('Competencia +2', $s['Combate']);
+        $this->assertSame('Común, Enano', $s['Idiomas']);
+    }
+
     public function test_el_texto_se_normaliza_y_se_acota(): void
     {
         $this->assertNull(ApiPresenter::texto(null));
