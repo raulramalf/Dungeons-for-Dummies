@@ -89,7 +89,7 @@ class ApiBatallaTest extends TestCase
 
     public function test_sin_token_o_con_token_falso_no_se_accede(): void
     {
-        foreach (['me', 'bestiario', 'campanas'] as $ruta) {
+        foreach (['me', 'bestiario', 'personajes', 'campanas'] as $ruta) {
             $this->getJson("/api/v1/{$ruta}")->assertUnauthorized();
         }
         $this->con('1|inventado')->getJson('/api/v1/bestiario')->assertUnauthorized();
@@ -128,6 +128,28 @@ class ApiBatallaTest extends TestCase
     }
 
     // ---------- datos ----------
+
+    public function test_personajes_incluye_los_propios_y_los_de_mis_campanas_y_no_los_ajenos(): void
+    {
+        $dm = $this->dm();
+        $otro = $this->dm('otro@example.com');
+        $camp = $this->campana($dm);
+        $base = [
+            'raza_id' => Raza::create(['nombre' => 'Enano', 'velocidad' => 25, 'tamaño' => 'Mediano'])->id,
+            'clase_id' => Clase::create(['nombre' => 'Guerrero', 'dado_golpe' => 'd10', 'puntos_golpe_nivel_1' => 10])->id,
+        ];
+        Personaje::create($base + ['usuario_id' => $dm->id, 'nombre' => 'Mercader Orlo', 'nivel' => 1]);
+        $deJugador = Personaje::create($base + ['usuario_id' => $otro->id, 'nombre' => 'Thordak', 'nivel' => 3]);
+        $camp->personajes()->attach($deJugador->id);
+        Personaje::create($base + ['usuario_id' => $otro->id, 'nombre' => 'Ajeno', 'nivel' => 1]);
+
+        $json = $this->con($this->token($dm))->getJson('/api/v1/personajes')->assertOk()->json('personajes');
+
+        $this->assertSame(['Mercader Orlo', 'Thordak'], array_column($json, 'nombre'));
+        $porNombre = array_column($json, null, 'nombre');
+        $this->assertNull($porNombre['Mercader Orlo']['campana_id']);
+        $this->assertSame($camp->id, $porNombre['Thordak']['campana_id']);
+    }
 
     public function test_el_bestiario_solo_incluye_enemigos_propios_con_pg_numericos(): void
     {

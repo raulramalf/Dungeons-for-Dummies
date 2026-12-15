@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\CampanaController;
 use App\Http\Controllers\Api\V1\CronicaController;
 use App\Http\Controllers\Api\V1\EmparejamientoController;
 use App\Http\Controllers\Api\V1\PersonajeEstadoController;
+use App\Http\Controllers\Api\V1\PersonajesController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -33,6 +34,7 @@ Route::prefix('v1')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
 
         Route::get('bestiario', BestiarioController::class);
+        Route::get('personajes', PersonajesController::class);
 
         Route::get('campanas', [CampanaController::class, 'index']);
         Route::get('campanas/{id}', [CampanaController::class, 'show'])->whereNumber('id');
