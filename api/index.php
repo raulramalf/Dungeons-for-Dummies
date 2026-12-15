@@ -88,4 +88,14 @@ if (getenv('DIAGNOSTICO') === '1') {
     $_ENV['APP_DEBUG'] = $_SERVER['APP_DEBUG'] = 'true';
 }
 
+/*
+ * Esta función vive en /api/index.php, y PHP rellena SCRIPT_NAME con esa ruta. Symfony deduce de ahí la
+ * «URL base» de la app: si la petición empieza por /api (la API v1 de la app de batalla, /api/v1/...),
+ * la toma por prefijo del script y se lo quita a la ruta. Laravel recibe entonces «v1/bestiario» en vez
+ * de «api/v1/bestiario» y responde 404. Se declara el script real (public/index.php, en la raíz) para
+ * que la ruta llegue completa. Las rutas web no empiezan por /api, así que no les afectaba.
+ */
+$_SERVER['SCRIPT_NAME'] = $_SERVER['PHP_SELF'] = '/index.php';
+$_SERVER['SCRIPT_FILENAME'] = __DIR__ . '/../public/index.php';
+
 require __DIR__ . '/../public/index.php';
