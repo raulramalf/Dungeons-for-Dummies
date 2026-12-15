@@ -31,7 +31,7 @@ class CampanaController extends Controller
     {
         $campana = Campana::where('id', $id)
             ->where('dungeon_master_id', $request->user()->id)
-            ->with(['personajes.estadisticas', 'personajes.clase', 'personajes.raza', 'enemigos'])
+            ->with(['personajes.estadisticas', 'personajes.clase', 'personajes.raza', 'personajes.trucos', 'personajes.dotes', 'enemigos'])
             ->firstOrFail();
 
         $sesiones = $campana->sesiones()->orderByDesc('numero_sesion')->limit(100)->get();

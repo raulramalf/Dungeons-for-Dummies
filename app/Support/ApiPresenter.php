@@ -55,6 +55,81 @@ class ApiPresenter
         return str_starts_with($url, '/') ? url($url) : $url;
     }
 
+
+    /**
+     * Texto legible de un campo libre del bestiario o de la ficha. En la base de datos esos campos son JSON
+     * pero se guardan como texto, una lista de textos o una lista de {nombre, descripcion}: se normalizan todos.
+     */
+    public static function texto(mixed $v, int $max = 1800): ?string
+    {
+        if (is_string($v)) {
+            $t = trim($v);
+            $d = json_decode($t, true);
+            if ($t !== '' && json_last_error() === JSON_ERROR_NONE && (is_array($d) || is_string($d))) {
+                $v = $d;
+            } else {
+                $v = $t;
+            }
+        }
+
+        if (is_array($v)) {
+            $lineas = [];
+            foreach ($v as $k => $item) {
+                if (is_array($item)) {
+                    $nombre = trim((string) ($item['nombre'] ?? $item['name'] ?? ''));
+                    $desc = trim((string) ($item['descripcion'] ?? $item['texto'] ?? $item['desc'] ?? ''));
+                    $linea = trim($nombre !== '' && $desc !== '' ? "$nombre. $desc" : $nombre.$desc);
+                } elseif (is_string($item) || is_numeric($item)) {
+                    $linea = trim((is_string($k) ? "$k: " : '').$item);
+                } else {
+                    $linea = '';
+                }
+                if ($linea !== '') {
+                    $lineas[] = $linea;
+                }
+            }
+            $v = implode("\n", $lineas);
+        }
+
+        $t = is_string($v) ? trim($v) : '';
+
+        return $t === '' ? null : mb_substr($t, 0, $max);
+    }
+
+    /** «Espada larga +5 · 1d8+3 cortante» por línea, a partir de la lista de ataques de la ficha. */
+    public static function ataques(mixed $raw): ?string
+    {
+        $lista = is_string($raw) ? json_decode($raw, true) : $raw;
+        if (! is_array($lista)) {
+            return null;
+        }
+        $lineas = [];
+        foreach ($lista as $a) {
+            if (! is_array($a) || trim((string) ($a['nombre'] ?? '')) === '') {
+                continue;
+            }
+            $bonif = trim((string) ($a['bonificador'] ?? ''));
+            $dano = trim((string) ($a['daño'] ?? ''));
+            $lineas[] = trim($a['nombre'].($bonif !== '' ? " $bonif" : '').($dano !== '' ? " · $dano" : ''));
+        }
+
+        return $lineas ? implode("\n", $lineas) : null;
+    }
+
+    /** Secciones de ficha [{t: título, x: texto}] sin las vacías, para mostrar en el combate. */
+    public static function secciones(array $pares): array
+    {
+        $out = [];
+        foreach ($pares as $titulo => $texto) {
+            $t = is_string($texto) ? self::texto($texto) : $texto;
+            if ($t !== null && $t !== '') {
+                $out[] = ['t' => $titulo, 'x' => $t];
+            }
+        }
+
+        return array_slice($out, 0, 12);
+    }
+
     public static function enemigo(Enemigo $e): array
     {
         return [
@@ -71,6 +146,17 @@ class ApiPresenter
             'es_boss' => (bool) $e->es_boss,
             'carpeta_id' => $e->carpeta_id,
             'imagen_url' => self::urlArchivo($e->imagen),
+            'ficha' => self::secciones([
+                'Rasgos especiales' => $e->rasgos_especiales,
+                'Acciones' => $e->acciones,
+                'Acciones adicionales' => $e->acciones_adicionales,
+                'Reacciones' => $e->reacciones,
+                'Acciones legendarias' => $e->acciones_legendarias,
+                'Resistencias' => $e->resistencias,
+                'Inmunidades' => $e->{'inmunidades_daño'},
+                'Vulnerabilidades' => $e->vulnerabilidades,
+                'Sentidos' => $e->sentidos,
+            ]),
         ];
     }
 
@@ -90,6 +176,11 @@ class ApiPresenter
             'ca' => (int) ($est?->clase_de_armadura ?? 10),
             'iniciativa' => (int) ($est?->iniciativa ?? self::modificador($est?->destreza)),
             'avatar_url' => self::urlArchivo($p->avatar),
+            'ficha' => self::secciones([
+                'Ataques' => self::ataques($p->ataques),
+                'Trucos' => $p->relationLoaded('trucos') ? $p->trucos->pluck('nombre')->implode(', ') : null,
+                'Dotes' => $p->relationLoaded('dotes') ? $p->dotes->pluck('nombre')->implode(', ') : null,
+            ]),
         ];
     }
 

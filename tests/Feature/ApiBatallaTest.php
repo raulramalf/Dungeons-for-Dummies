@@ -408,4 +408,30 @@ class ApiBatallaTest extends TestCase
         $this->assertSame([$sin->id], $r->json('sin_ficha'));
         $this->assertSame([], $r->json('cambios'));
     }
+
+    public function test_la_ficha_trae_ataques_y_rasgos_aunque_se_guarden_de_formas_distintas(): void
+    {
+        $dm = $this->dm();
+        $this->enemigo($dm, [
+            'nombre' => 'Ogro',
+            'rasgos_especiales' => json_encode('Olfato agudo.'),
+            'acciones' => json_encode([['nombre' => 'Maza', 'descripcion' => '+6 al ataque, 2d8+4 contundente']]),
+            'reacciones' => json_encode(''),
+        ]);
+
+        $e = $this->con($this->token($dm))->getJson('/api/v1/bestiario')->assertOk()->json('enemigos.0');
+        $secciones = array_column($e['ficha'], 'x', 't');
+        $this->assertSame('Olfato agudo.', $secciones['Rasgos especiales']);
+        $this->assertSame('Maza. +6 al ataque, 2d8+4 contundente', $secciones['Acciones']);
+        $this->assertArrayNotHasKey('Reacciones', $secciones);
+    }
+
+    public function test_el_texto_se_normaliza_y_se_acota(): void
+    {
+        $this->assertNull(ApiPresenter::texto(null));
+        $this->assertNull(ApiPresenter::texto('   '));
+        $this->assertSame("a\nb", ApiPresenter::texto(json_encode(['a', 'b'])));
+        $this->assertSame(10, mb_strlen(ApiPresenter::texto(str_repeat('x', 50), 10)));
+        $this->assertSame("Espada +5 · 1d8", ApiPresenter::ataques(json_encode([['nombre' => 'Espada', 'bonificador' => '+5', 'daño' => '1d8'], ['nombre' => '']])));
+    }
 }

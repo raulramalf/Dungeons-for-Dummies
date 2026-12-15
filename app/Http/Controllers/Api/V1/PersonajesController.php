@@ -22,7 +22,7 @@ class PersonajesController extends Controller
         $campanas = Campana::where('dungeon_master_id', $uid)->pluck('id');
 
         $personajes = Personaje::query()
-            ->with(['estadisticas', 'clase', 'raza', 'campanas' => fn ($q) => $q->whereIn('campanas.id', $campanas)])
+            ->with(['estadisticas', 'clase', 'raza', 'trucos', 'dotes', 'campanas' => fn ($q) => $q->whereIn('campanas.id', $campanas)])
             ->where(function ($q) use ($uid, $campanas) {
                 $q->where('usuario_id', $uid)
                     ->orWhereHas('campanas', fn ($c) => $c->whereIn('campanas.id', $campanas));
