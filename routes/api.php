@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BestiarioController;
 use App\Http\Controllers\Api\V1\CampanaController;
 use App\Http\Controllers\Api\V1\CronicaController;
+use App\Http\Controllers\Api\V1\EmparejamientoController;
 use App\Http\Controllers\Api\V1\PersonajeEstadoController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,7 +19,16 @@ Route::prefix('v1')->group(function () {
     // Login con límite de intentos (por correo + IP) para frenar la fuerza bruta.
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:api-login');
 
+    // Otro dispositivo (tele, portátil): recoge la oferta del código y deja su respuesta. Sin sesión: el código
+    // (8 caracteres, de un solo uso y válido 10 minutos) es la llave, y el límite frena los intentos a ciegas.
+    Route::get('pair/{codigo}', [EmparejamientoController::class, 'oferta'])->middleware('throttle:20,1');
+    Route::post('pair/{codigo}/answer', [EmparejamientoController::class, 'responder'])->middleware('throttle:20,1');
+
     Route::middleware(['auth:sanctum', 'throttle:120,1'])->group(function () {
+        // DM: crear un código de emparejamiento y recoger la respuesta del otro dispositivo.
+        Route::post('pair', [EmparejamientoController::class, 'store']);
+        Route::get('pair/{codigo}/answer', [EmparejamientoController::class, 'respuesta']);
+
         Route::get('me', [AuthController::class, 'me']);
         Route::post('logout', [AuthController::class, 'logout']);
 
