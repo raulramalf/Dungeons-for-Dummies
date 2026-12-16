@@ -2,7 +2,7 @@
    PALETAS SELECCIONABLES DESDE EL PERFIL
    Importado desde app.css tras tokens.css. Usa los mismos nombres de token que
    resources/css/base/tokens.css. El tema se elige en el perfil y se aplica con
-   data-theme="taberna|castillo|chimenea|posada" en <html>.
+   data-theme="taberna|chimenea|tesoro|cobre" en <html>.
    ("burdeos" es el tema por defecto, definido en :root.)
    ============================================================================ */
 
@@ -50,31 +50,31 @@
     --brillo-ambiente: rgba(217,130,43,.25);
     --r-base: 16px;
 }
-/* Sacadas de las imágenes de fondo: el bestiario, la chimenea de inicio y la posada de Personajes */
-:root[data-theme="castillo"] {
-    --c-fondo: #061013;
-    --c-fondo-alt: #040a0c;
-    --c-superficie: #0c1d22;
-    --c-superficie-2: #12292f;
-    --c-superficie-3: #1b3a42;
-    --c-rojo: #2f97a8;
-    --c-rojo-osc: #257b89;
-    --c-rojo-claro: #83d3df;
-    --c-oro: #d99a45;
-    --c-oro-claro: #f4b660;
-    --c-naranja: #e08a35;
-    --c-naranja-osc: #bd6f22;
-    --t-principal: #e8f2f2;
-    --t-secundario: #a6bfc3;
-    --t-tenue: #869fa4;
+/* Sacadas de las imágenes de fondo: la chimenea de inicio, el fuego del dragón y la madera de las tabernas */
+:root[data-theme="tesoro"] {
+    --c-fondo: #120e07;
+    --c-fondo-alt: #0c0904;
+    --c-superficie: #1f1a0f;
+    --c-superficie-2: #2a2314;
+    --c-superficie-3: #3a311c;
+    --c-rojo: #d6a62c;
+    --c-rojo-osc: #b4891c;
+    --c-rojo-claro: #f1cd6a;
+    --c-oro: #e6bd55;
+    --c-oro-claro: #ffdf8a;
+    --c-naranja: #d9772f;
+    --c-naranja-osc: #e8904a;
+    --t-principal: #f6efdd;
+    --t-secundario: #c9bc9c;
+    --t-tenue: #a39777;
     --c-verde-claro: #8fbf7a;
     --c-arcano-claro: #8fb4ff;
-    --t-sobre-acento: #031316;
+    --t-sobre-acento: #1b1302;
     --c-peligro: #ea5a5f;
-    --t-sidebar: #9db7bb;
-    --brillo-ambiente: color-mix(in srgb, #2f97a8 24%, transparent);
-    --velo-fondo: 4 14 18; /* tinte del velo sobre las imágenes de fondo */
-    --r-base: 12px;
+    --t-sidebar: #bdb091;
+    --brillo-ambiente: color-mix(in srgb, #d6a62c 24%, transparent);
+    --velo-fondo: 16 11 4; /* tinte del velo sobre las imágenes de fondo */
+    --r-base: 10px;
 }
 :root[data-theme="chimenea"] {
     --c-fondo: #0e0e10;
@@ -101,28 +101,28 @@
     --velo-fondo: 10 10 12; /* tinte del velo sobre las imágenes de fondo */
     --r-base: 6px;
 }
-:root[data-theme="posada"] {
-    --c-fondo: #11130b;
-    --c-fondo-alt: #0b0d07;
-    --c-superficie: #1d2012;
-    --c-superficie-2: #272b18;
-    --c-superficie-3: #363b21;
-    --c-rojo: #b98d35;
-    --c-rojo-osc: #9a7428;
-    --c-rojo-claro: #e6c46f;
-    --c-oro: #d8b267;
-    --c-oro-claro: #f0d694;
-    --c-naranja: #e27a62;
-    --c-naranja-osc: #dc6a52;
-    --t-principal: #f3ecd9;
-    --t-secundario: #c4bc9e;
-    --t-tenue: #a19a7f;
+:root[data-theme="cobre"] {
+    --c-fondo: #140d0b;
+    --c-fondo-alt: #0e0807;
+    --c-superficie: #221714;
+    --c-superficie-2: #2d1f1b;
+    --c-superficie-3: #3e2c26;
+    --c-rojo: #b4623f;
+    --c-rojo-osc: #964e2f;
+    --c-rojo-claro: #eaa183;
+    --c-oro: #d3a467;
+    --c-oro-claro: #efcb94;
+    --c-naranja: #d9925a;
+    --c-naranja-osc: #e6a672;
+    --t-principal: #f5ebe4;
+    --t-secundario: #c7b2a7;
+    --t-tenue: #a38f85;
     --c-verde-claro: #8fbf7a;
     --c-arcano-claro: #8fb4ff;
-    --t-sobre-acento: #17130a;
+    --t-sobre-acento: #fff;
     --c-peligro: #ea5a5f;
-    --t-sidebar: #b7b093;
-    --brillo-ambiente: color-mix(in srgb, #b98d35 24%, transparent);
-    --velo-fondo: 14 15 8; /* tinte del velo sobre las imágenes de fondo */
+    --t-sidebar: #bba79d;
+    --brillo-ambiente: color-mix(in srgb, #b4623f 24%, transparent);
+    --velo-fondo: 20 10 8; /* tinte del velo sobre las imágenes de fondo */
     --r-base: 14px;
 }

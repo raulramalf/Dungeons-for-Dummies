@@ -306,15 +306,15 @@ class NuevasFuncionesTest extends TestCase
             ->assertOk()
             ->assertSee('data-theme="burdeos"', false)
             ->assertSee('Piedra y lumbre')
-            ->assertSee('Castillo del dragón');
+            ->assertSee('Tesoro del dragón');
 
-        $this->actingAs($usuario)->post('/perfil/tema', ['tema' => 'castillo'])
+        $this->actingAs($usuario)->post('/perfil/tema', ['tema' => 'tesoro'])
             ->assertRedirect('/perfil')
-            ->assertCookie('tema', 'castillo');
+            ->assertCookie('tema', 'tesoro');
 
         // El cliente de pruebas cifra las cookies como el navegador real: la siguiente página usa ese tema
-        $this->actingAs($usuario)->withCookie('tema', 'castillo')->get('/perfil')
-            ->assertSee('data-theme="castillo"', false);
+        $this->actingAs($usuario)->withCookie('tema', 'tesoro')->get('/perfil')
+            ->assertSee('data-theme="tesoro"', false);
     }
 
     public function test_un_tema_desconocido_se_rechaza_y_una_cookie_manipulada_usa_burdeos(): void

@@ -21,9 +21,9 @@ class Tema
     public const TEMAS = [
         'burdeos' => ['Burdeos imperial', 'Oscuro y granate. La paleta por defecto.', ['#14040a', '#220a11', '#c8202a', '#ecca62', '#f4ebe5'], '#0e0206'],
         'taberna' => ['Taberna cálida', 'Marrones de madera y acento ámbar.', ['#150d08', '#251912', '#d9822b', '#f0cf72', '#f7ecdd'], '#0f0905'],
-        'castillo' => ['Castillo del dragón', 'Noche de niebla azulada con fuego de dragón.', ['#061013', '#0c1d22', '#2f97a8', '#f4b660', '#e8f2f2'], '#040a0c'],
         'chimenea' => ['Piedra y lumbre', 'Piedra oscura con el naranja de la chimenea.', ['#0e0e10', '#1a1a1d', '#c2461b', '#ffd36b', '#f2eee8'], '#09090a'],
-        'posada' => ['Posada del bardo', 'Verde oliva, ocre y luz de velas.', ['#11130b', '#1d2012', '#b98d35', '#f0d694', '#f3ecd9'], '#0b0d07'],
+        'tesoro' => ['Tesoro del dragón', 'Negro cálido y oro viejo, como su fuego.', ['#120e07', '#1f1a0f', '#d6a62c', '#ffdf8a', '#f6efdd'], '#0c0904'],
+        'cobre' => ['Cuero y cobre', 'Cuero curtido con remates de cobre.', ['#140d0b', '#221714', '#b4623f', '#efcb94', '#f5ebe4'], '#0e0807'],
     ];
 
     public static function claves(): array
