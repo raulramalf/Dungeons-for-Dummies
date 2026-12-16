@@ -61,6 +61,20 @@ return [
             'report' => false,
         ],
 
+        // Bucket antiguo del que copia «php artisan archivos:copiar-bucket» (p. ej. el de Railway).
+        // Solo se lee; quita las variables ORIGEN_AWS_* cuando termines.
+        'origen' => [
+            'driver' => 's3',
+            'key' => env('ORIGEN_AWS_ACCESS_KEY_ID'),
+            'secret' => env('ORIGEN_AWS_SECRET_ACCESS_KEY'),
+            'region' => env('ORIGEN_AWS_DEFAULT_REGION', 'auto'),
+            'bucket' => env('ORIGEN_AWS_BUCKET'),
+            'endpoint' => env('ORIGEN_AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('ORIGEN_AWS_USE_PATH_STYLE_ENDPOINT', true),
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
