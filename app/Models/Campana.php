@@ -50,6 +50,12 @@ class Campana extends Model
         return $this->hasMany(CarpetaCampana::class)->orderBy('orden')->orderBy('id');
     }
 
+    /** Armas y objetos homebrew que el máster ha puesto en la campaña. */
+    public function objetos()
+    {
+        return $this->belongsToMany(Objeto::class, 'campana_objeto')->withPivot('visible_jugadores')->withTimestamps()->orderBy('nombre');
+    }
+
     public static function generarCodigo(): string
     {
         do {

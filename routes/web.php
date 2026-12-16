@@ -7,7 +7,6 @@ use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\EnemigoController;
 use App\Http\Controllers\CarpetaEnemigoController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\FeedController;
 use App\Http\Controllers\PersonajeController;
 use App\Http\Controllers\EquipoController;
 use App\Http\Controllers\TrucoController;
@@ -99,26 +98,17 @@ Route::middleware("auth")->group(function () {
 });
 
 // ==========================================
-// RUTAS DEL FEED / TABERNA (requieren auth)
+// EL TABLÓN (lo que comparte la comunidad)
 // ==========================================
-Route::middleware("auth")->group(function () {
-    Route::get("/feed", [FeedController::class, "index"])->name("feed.index");
-    Route::post("/feed", [FeedController::class, "store"])->name("feed.store");
-    Route::delete("/feed/{post}", [FeedController::class, "destroy"])->name(
-        "feed.destroy",
-    );
-    Route::post("/comentarios", [
-        FeedController::class,
-        "storeComentario",
-    ])->name("comentarios.store");
-    Route::delete("/comentarios/{comentario}", [
-        FeedController::class,
-        "destroyComentario",
-    ])->name("comentarios.destroy");
-    Route::post("/like", [FeedController::class, "toggleLike"])->name(
-        "like.toggle",
-    );
+Route::middleware("auth")->controller(\App\Http\Controllers\TablonController::class)->prefix("tablon")->name("tablon.")->group(function () {
+    Route::get("/", "index")->name("index");
+    Route::post("/", "publicar")->name("publicar");
+    Route::delete("/{publicacion}", "destroy")->name("destroy");
+    Route::post("/{publicacion}/like", "like")->name("like");
+    Route::post("/{publicacion}/guardar", "guardar")->name("guardar");
 });
+// La antigua Taberna
+Route::redirect("/feed", "/tablon");
 
 // ==========================================
 // RUTAS DE ENEMIGOS (requieren auth)
@@ -264,6 +254,23 @@ Route::middleware("auth")->group(function () {
         CampanaController::class,
         "toggleHistoriaVisible",
     ])->name("campanyas.historia_visible");
+});
+
+// Armas y objetos homebrew
+Route::middleware("auth")->controller(\App\Http\Controllers\ObjetoController::class)->group(function () {
+    Route::prefix("homebrew/objeto")->name("objetos.")->group(function () {
+        Route::get("/crear", "create")->name("create");
+        Route::post("/", "store")->name("store");
+        Route::get("/{objeto}", "edit")->name("edit");
+        Route::put("/{objeto}", "update")->name("update");
+        Route::delete("/{objeto}", "destroy")->name("destroy");
+    });
+    Route::prefix("campanyas/{id}/objetos")->name("campana.objetos.")->group(function () {
+        Route::post("/", "anadir")->name("anadir");
+        Route::delete("/{objeto}", "quitar")->name("quitar");
+        Route::patch("/{objeto}/visibilidad", "visibilidad")->name("visibilidad");
+        Route::post("/{objeto}/entregar", "entregar")->name("entregar");
+    });
 });
 
 // Razas y clases homebrew

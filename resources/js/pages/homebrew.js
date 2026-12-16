@@ -1,6 +1,12 @@
 /* Filas de rasgos que se añaden y quitan en los formularios de homebrew. */
 let siguiente = Date.now();
 
+/* «Añadir a campaña»: la URL del formulario sigue a la campaña elegida. */
+document.addEventListener("change", (e) => {
+    const destino = e.target.closest("[data-destino]");
+    if (destino) destino.form.action = destino.value;
+});
+
 document.addEventListener("click", (e) => {
     const anadir = e.target.closest("[data-anadir-rasgo]");
     if (anadir) {

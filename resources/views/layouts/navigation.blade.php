@@ -5,7 +5,7 @@
      */
     $nav = [
         ['url' => url('/'),           'icono' => 'home',   'texto' => 'Inicio',      'activo' => request()->is('/')],
-        ['url' => url('/feed'),       'icono' => 'feed',   'texto' => 'Taberna',     'activo' => request()->is('feed*')],
+        ['url' => url('/tablon'),     'icono' => 'feed',   'texto' => 'Tablón',      'activo' => request()->is('tablon*')],
         ['url' => url('/personajes'), 'icono' => 'sword',  'texto' => 'Personajes',  'activo' => request()->is('personajes*')],
         ['url' => url('/campanyas'),  'icono' => 'scroll', 'texto' => 'Campañas',    'activo' => request()->is('campanyas*')],
         ['url' => url('/enemigos'),   'icono' => 'skull',  'texto' => 'Bestiario',   'activo' => request()->is('enemigos*')],

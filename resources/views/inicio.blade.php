@@ -25,7 +25,7 @@
                 <a href="{{ route('personajes.create') }}" class="btn btn-primario">
                     Crear personaje
                 </a>
-                <a href="{{ route('feed.index') }}" class="btn btn-secundario">Entrar a la Taberna</a>
+                <a href="{{ route('tablon.index') }}" class="btn btn-secundario">Ver el Tablón</a>
             @else
                 <a href="{{ route('register') }}" class="btn btn-primario">Comenzar la aventura</a>
                 <a href="{{ route('login') }}" class="btn btn-secundario">Iniciar sesión</a>
@@ -50,8 +50,8 @@
                 </article>
                 <article class="funcion">
                     @include('partials.icon', ['name' => 'feed', 'class' => 'icon-lg'])
-                    <h3>La Taberna</h3>
-                    <p>Cuenta tus hazañas, pide consejo sobre reglas y comparte contenido casero con otros aventureros.</p>
+                    <h3>El Tablón</h3>
+                    <p>Comparte tus razas, clases, objetos, enemigos y personajes, y guárdate los de otros aventureros.</p>
                 </article>
             </div>
         </section>

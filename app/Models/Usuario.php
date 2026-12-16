@@ -50,16 +50,6 @@ class Usuario extends Authenticatable
         return $this->hasMany(Personaje::class, 'usuario_id');
     }
 
-    public function posts()
-    {
-        return $this->hasMany(Post::class);
-    }
-
-    public function comentarios()
-    {
-        return $this->hasMany(Comentario::class);
-    }
-
     public function likes()
     {
         return $this->hasMany(Like::class);

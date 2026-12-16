@@ -24,7 +24,7 @@ class HomebrewController extends Controller
     public function index()
     {
         $yo = Auth::id();
-        $mias = fn (string $modelo) => $modelo::where('creada_por', $yo)->whereNotNull('estado')->with('campana')->orderBy('nombre')->get();
+        $mias = fn (string $modelo) => $modelo::where('creada_por', $yo)->whereNotNull('estado')->with(['campana', 'publicacion'])->orderBy('nombre')->get();
         $dirijo = Campana::where('dungeon_master_id', $yo)->pluck('id');
         $pendientes = fn (string $modelo) => $modelo::where('estado', 'pendiente')->whereIn('campana_id', $dirijo)->with('campana')->get();
 
@@ -35,6 +35,8 @@ class HomebrewController extends Controller
 
         return view('homebrew.index', [
             'todos' => ['raza' => $todos(Raza::class), 'clase' => $todos(Clase::class)],
+            'objetos' => \App\Models\Objeto::where('usuario_id', $yo)->with(['campanas', 'publicacion'])->orderBy('nombre')->get(),
+            'dirijo' => Campana::where('dungeon_master_id', $yo)->orderBy('nombre')->pluck('nombre', 'id'),
             'autores' => \App\Models\Usuario::pluck('nombre', 'id'),
             'grupos' => ['raza' => $mias(Raza::class), 'clase' => $mias(Clase::class)],
             'pendientes' => ['raza' => $pendientes(Raza::class), 'clase' => $pendientes(Clase::class)],

@@ -4,7 +4,7 @@
 @section('descripcion', 'Sesiones, jugadores, enemigos y notas de la campaña '.$campana->nombre.'.')
 
 @push('head')
-    @vite(['resources/css/pages/campana-detalle.css', 'resources/js/pages/campana-detalle.js'])
+    @vite(['resources/css/pages/homebrew.css', 'resources/css/pages/campana-detalle.css', 'resources/js/pages/campana-detalle.js'])
 @endpush
 
 @section('contenido')
@@ -232,6 +232,8 @@
             @endif
         </section>
     </div>
+
+    @include('partials.campana-objetos')
 
     {{-- JUGADORES --}}
     <section class="cd-seccion" aria-labelledby="t-jugadores">

@@ -14,7 +14,7 @@ class PersonajeController extends Controller
 {
     public function index()
     {
-        $personajes = Personaje::with(["raza", "clase", "estadisticas"])
+        $personajes = Personaje::with(["raza", "clase", "estadisticas", "publicacion"])
             ->where("usuario_id", auth()->id())
             ->latest()
             ->get();

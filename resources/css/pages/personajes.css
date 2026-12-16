@@ -486,3 +486,7 @@
     min-width: min(100%, 760px);
     margin-inline: auto;
 }
+
+.pj-sb-pub { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); }
+.pj-sb-pub:hover { background: rgba(255, 255, 255, 0.26); }
+.pj-sb.esta-publicado { background: var(--c-oro); color: #1b1302; }

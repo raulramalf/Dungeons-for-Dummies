@@ -37,6 +37,7 @@
         <button type="button" class="btn-icono" data-mover="{{ $enemigo->id }}" aria-label="Mover a {{ $enemigo->nombre }} a otra carpeta" title="Mover a carpeta">
             @include('partials.icon', ['name' => 'folder'])
         </button>
+        @include('partials.publicar', ['tipo' => 'enemigo', 'cosa' => $enemigo, 'soloIcono' => true])
         <form method="POST" action="/enemigos/{{ $enemigo->id }}/duplicar">
             @csrf
             <button type="submit" class="btn-icono" aria-label="Duplicar a {{ $enemigo->nombre }}" title="Duplicar">

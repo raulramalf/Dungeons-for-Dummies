@@ -53,6 +53,7 @@
                                     <a href="{{ route('personajes.edit', $p) }}" class="pj-sb pj-sb-edit">
                                         @include('partials.icon', ['name' => 'edit', 'class' => 'icon-sm']) Editar
                                     </a>
+                                    @include('partials.publicar', ['tipo' => 'personaje', 'cosa' => $p, 'soloIcono' => true, 'clase' => 'pj-sb pj-sb-pub'])
                                     <form action="{{ route('personajes.destroy', $p) }}" method="POST"
                                           data-confirm="¿Eliminar a {{ $p->nombre }}? Esta acción no se puede deshacer.">
                                         @csrf @method('DELETE')
@@ -102,6 +103,7 @@
                             <a href="{{ route('personajes.edit', $p) }}" class="btn-icono" aria-label="Editar a {{ $p->nombre }}" title="Editar">
                                 @include('partials.icon', ['name' => 'edit'])
                             </a>
+                            @include('partials.publicar', ['tipo' => 'personaje', 'cosa' => $p, 'soloIcono' => true])
                             <form action="{{ route('personajes.destroy', $p) }}" method="POST"
                                   data-confirm="¿Eliminar a {{ $p->nombre }}? Esta acción no se puede deshacer.">
                                 @csrf @method('DELETE')

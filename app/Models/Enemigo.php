@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Enemigo extends Model
 {
+    use Concerns\EsPublicable;
+
     protected $table = 'enemigos';
 
     protected $fillable = [

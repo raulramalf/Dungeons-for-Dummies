@@ -1,0 +1,35 @@
+@extends('layouts.app')
+
+@section('titulo', 'El Tablón')
+@section('descripcion', 'Razas, clases, objetos, enemigos y personajes que comparte la comunidad.')
+
+@push('head')
+    @vite(['resources/css/pages/homebrew.css', 'resources/css/pages/tablon.css', 'resources/js/pages/tablon.js'])
+@endpush
+
+@section('contenido')
+<x-bg-media nombre="Tavern" velo="0.7" />
+
+<div class="contenedor tb">
+    <p class="tb-intro">Lo que otros aventureros han clavado en el tablón. Guárdate una copia o publica lo tuyo desde Homebrew, el Bestiario o tus personajes.</p>
+
+    <nav class="tb-filtros" aria-label="Filtrar por tipo">
+        @foreach (['' => 'Todo', 'raza' => 'Razas', 'clase' => 'Clases', 'objeto' => 'Objetos', 'enemigo' => 'Enemigos', 'personaje' => 'Personajes'] as $clave => $texto)
+            <a class="btn btn-sm {{ (string) $tipo === $clave ? 'btn-primario' : 'btn-secundario' }}"
+               href="{{ route('tablon.index', $clave === '' ? [] : ['tipo' => $clave]) }}"
+               @if ((string) $tipo === $clave) aria-current="page" @endif>{{ $texto }}</a>
+        @endforeach
+    </nav>
+
+    @if ($publicaciones->isEmpty())
+        <p class="tarjeta tb-vacio">Todavía no hay nada clavado aquí.</p>
+    @else
+        <ul class="tb-grid" role="list">
+            @foreach ($publicaciones as $p)
+                @include('partials.tablon-card')
+            @endforeach
+        </ul>
+        {{ $publicaciones->links() }}
+    @endif
+</div>
+@endsection

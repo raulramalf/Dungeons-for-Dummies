@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('titulo', 'Homebrew')
-@section('descripcion', 'Tus razas y clases propias para usarlas en tus personajes y campañas.')
+@section('descripcion', 'Tus razas, clases, armas y objetos propios.')
 
 @push('head')
     @vite(['resources/css/pages/homebrew.css', 'resources/js/pages/homebrew.js'])
@@ -85,6 +85,7 @@
                     @elseif (in_array($x->estado, ['pendiente', 'campana']))
                         <form method="POST" action="{{ route('homebrew.retirar', [$tipo, $x->id]) }}">@csrf<button class="btn btn-secundario btn-sm">Retirar</button></form>
                     @endif
+                    @include('partials.publicar', ['tipo' => $tipo, 'cosa' => $x])
                     @if ($x->estado !== 'global' || auth()->user()->esAdmin())
                         <form method="POST" action="{{ route('homebrew.destroy', [$tipo, $x->id]) }}" data-confirm="¿Eliminar {{ $x->nombre }}?">
                             @csrf @method('DELETE')
@@ -97,5 +98,34 @@
             @endforelse
         </section>
     @endforeach
+
+    <section class="tarjeta hb-form">
+        <div class="hb-fila">
+            <h2 class="form-subtitulo">Mis objetos y armas</h2>
+            <a class="btn btn-primario btn-sm" href="{{ route('objetos.create') }}">Nuevo objeto</a>
+        </div>
+        @forelse ($objetos as $o)
+            <div class="hb-fila">
+                <span><a href="{{ route('objetos.edit', $o->id) }}"><strong>{{ $o->nombre }}</strong></a>
+                    <small>{{ \App\Models\Objeto::TIPOS[$o->tipo] }}@if ($o->campanas->isNotEmpty()) · en {{ $o->campanas->pluck('nombre')->implode(', ') }}@endif</small></span>
+                @php $libres = $dirijo->except($o->campanas->pluck('id')->all()); @endphp
+                @if ($libres->isNotEmpty())
+                    <form method="POST" data-campana-objeto action="{{ route('campana.objetos.anadir', $libres->keys()->first()) }}">
+                        @csrf
+                        <input type="hidden" name="objeto_id" value="{{ $o->id }}">
+                        <select class="control" aria-label="Campaña" data-destino>@foreach ($libres as $cid => $c)<option value="{{ route('campana.objetos.anadir', $cid) }}">{{ $c }}</option>@endforeach</select>
+                        <button class="btn btn-secundario btn-sm">Añadir a campaña</button>
+                    </form>
+                @endif
+                @include('partials.publicar', ['tipo' => 'objeto', 'cosa' => $o])
+                <form method="POST" action="{{ route('objetos.destroy', $o->id) }}" data-confirm="¿Eliminar {{ $o->nombre }}?">
+                    @csrf @method('DELETE')
+                    <button class="btn-icono btn-icono-peligro" aria-label="Eliminar {{ $o->nombre }}">@include('partials.icon', ['name' => 'trash'])</button>
+                </form>
+            </div>
+        @empty
+            <p class="campo-ayuda">Todavía no has creado ninguno. Si diriges una campaña, puedes añadirlos sin que nadie los apruebe.</p>
+        @endforelse
+    </section>
 </div>
 @endsection

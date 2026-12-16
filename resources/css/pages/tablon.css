@@ -1,0 +1,49 @@
+/* PÁGINA: EL TABLÓN */
+.tb { display: flex; flex-direction: column; gap: 1.2rem; }
+.tb-intro { max-width: 70ch; color: var(--t-secundario); }
+.tb-filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tb-vacio { padding: 2rem; text-align: center; }
+.tb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 1.4rem; list-style: none; }
+
+/* ----- Carta: la imagen lo llena todo y el texto va encima ----- */
+.tb-card {
+    --tono: var(--c-oro);
+    position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+    aspect-ratio: 1; overflow: hidden; color: #fff;
+    background: radial-gradient(120% 80% at 50% 25%, color-mix(in srgb, var(--tono) 45%, #17120d), #0d0a08 75%);
+    border: 1px solid color-mix(in srgb, var(--tono) 55%, transparent); border-radius: var(--r-lg);
+    box-shadow: var(--sombra-lg); transition: transform 0.2s var(--ease), border-color 0.2s;
+}
+.tb-card:hover, .tb-card:focus-within { border-color: var(--tono); }
+.tb-card:hover { transform: translateY(-5px); }
+.tb-card--enemigo { --tono: #c0453a; }
+.tb-card--personaje { --tono: #c98a3a; }
+.tb-card--objeto { --tono: #4f8fc0; }
+.tb-card--raza { --tono: #5fa06a; }
+.tb-card--clase { --tono: #9a6fc4; }
+.tb-abrir { position: absolute; inset: 0; z-index: 2; background: transparent; border: 0; border-radius: inherit; cursor: pointer; }
+.tb-abrir:focus-visible { outline: 3px solid var(--c-oro-claro); outline-offset: -4px; }
+.tb-img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.tb-icono { position: absolute; top: 32%; left: 50%; z-index: -1; width: 7rem; height: 7rem; translate: -50% -50%; color: color-mix(in srgb, var(--tono) 55%, #fff); opacity: 0.85; }
+.tb-tipo { position: absolute; top: 0.8rem; left: 0.8rem; padding: 0.25rem 0.85rem; font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; background: color-mix(in srgb, var(--tono) 60%, #000); border-radius: 999px; }
+.tb-pie { display: flex; flex-direction: column; gap: 0.35rem; padding: 3.5rem 1.2rem 1.1rem; background: linear-gradient(transparent, rgb(0 0 0 / 0.85) 35%, rgb(0 0 0 / 0.94)); }
+.tb-card .tb-nombre { font-size: 1.45rem; line-height: 1.2; color: #fff; overflow-wrap: anywhere; }
+.tb-card .tb-resumen { color: #f3d98f; }
+.tb-fila { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.tb-card .tb-autor { color: #d6cfc4; }
+.tb-fila form { position: relative; z-index: 3; } /* el corazón queda por encima del botón que abre la carta */
+.tb-autor { font-size: 0.85rem; color: var(--t-secundario); }
+.tb-resumen { color: var(--c-oro-claro); }
+
+.tb-like { display: inline-flex; gap: 0.4rem; align-items: center; min-height: 38px; padding: 0.35rem 0.9rem; color: inherit; background: rgb(127 127 127 / 0.18); border: 1px solid rgb(127 127 127 / 0.45); border-radius: 999px; cursor: pointer; }
+.tb-like[aria-pressed="true"] { color: #fff; background: #a8323c; border-color: #e0606a; }
+
+/* ----- Ventana de detalle ----- */
+.tb-modal { text-align: left; }
+.tb-ficha--imagen { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.tb-retrato { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: var(--r-md); border: 1px solid var(--b-medio); }
+.tb-izq { margin-right: auto; }
+@media (max-width: 700px) {
+    .tb-ficha--imagen { grid-template-columns: minmax(0, 1fr); }
+    .tb-retrato { max-width: 260px; justify-self: center; }
+}
