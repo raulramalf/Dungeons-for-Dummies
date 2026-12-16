@@ -16,3 +16,14 @@
 .hb-estado { padding: 0.15rem 0.7rem; font-size: 0.8rem; border: 1px solid var(--b-medio); border-radius: 999px; }
 .hb-estado--borrador { border-style: dashed; color: var(--t-secundario); }
 .hb-estado--campana { border-color: var(--c-oro); color: var(--c-oro-claro); }
+
+/* ----- Ficha para revisar ----- */
+.hb-detalle { display: flex; flex-direction: column; gap: 0.9rem; max-width: 75ch; padding: 0.8rem 0 0.4rem; }
+.hb-datos { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hb-datos div { padding: 0.35rem 0.8rem; border: 1px solid var(--b-medio); border-radius: var(--r-md); }
+.hb-datos dt { font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--t-secundario); }
+.hb-descripcion { line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+.hb-titulo { font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--c-oro-claro); }
+.hb-rasgos { display: flex; flex-direction: column; gap: 0.6rem; list-style: none; }
+.hb-rasgos li { padding: 0.5rem 0 0.5rem 0.9rem; border-left: 3px solid var(--c-rojo); overflow-wrap: anywhere; }
+.hb-rasgos p { margin-top: 0.2rem; line-height: 1.6; white-space: pre-line; }

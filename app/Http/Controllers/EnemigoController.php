@@ -125,7 +125,10 @@ class EnemigoController extends Controller
     public function show($id)
     {
         $enemigo = Enemigo::where('id', $id)->where('usuario_id', Auth::id())->firstOrFail();
-        return response()->json($enemigo);
+        // La URL depende del disco (local o bucket): el navegador no debe construirla
+        return response()->json($enemigo->toArray() + [
+            'imagen_url' => $enemigo->imagen ? Storage::disk('public')->url($enemigo->imagen) : null,
+        ]);
     }
 
     public function update(Request $request, $id)

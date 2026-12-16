@@ -173,7 +173,7 @@
                                placeholder="https://..." value="{{ old('avatar', $personaje->avatar) }}"
                                onchange="document.getElementById('avatarPreview').src = this.value || '{{ $personaje->avatar_url }}'">
                         @if($personaje->avatar)
-                        <img src="{{ $personaje->avatar }}" class="avatar-preview" alt="Avatar actual">
+                        <img src="{{ $personaje->avatar_url }}" class="avatar-preview" alt="Avatar actual">
                         @endif
                     </div>
                     <div class="form-group">

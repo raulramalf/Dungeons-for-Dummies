@@ -245,8 +245,8 @@ async function abrirEnemigo(id) {
     $("ver-boss").checked = Number(e.es_boss) === 1;
 
     const preview = $("ver-imagen-preview");
-    preview.hidden = !e.imagen;
-    if (e.imagen) preview.src = `/storage/${e.imagen}`;
+    preview.hidden = !e.imagen_url;
+    if (e.imagen_url) preview.src = e.imagen_url;
     document.querySelector("#modal-ver-enemigo [data-archivo-nombre]").textContent = "Seleccionar imagen…";
     $("ver-imagen").value = "";
 

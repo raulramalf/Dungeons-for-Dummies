@@ -3,6 +3,7 @@
    Solo lo que necesita TODA la página. Lo específico de cada vista vive en
    js/pages/ y se carga únicamente allí (Alpine, three.js, calendario…).
    ============================================================================ */
+import "./comprimir-imagenes.js";
 import "./ui.js";
 import "./bg-media.js";
 import "./confirm.js";
