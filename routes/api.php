@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\EmparejamientoController;
 use App\Http\Controllers\Api\V1\ImagenController;
 use App\Http\Controllers\Api\V1\PersonajeEstadoController;
 use App\Http\Controllers\Api\V1\PersonajesController;
+use App\Http\Controllers\Api\V1\SalaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -26,7 +27,19 @@ Route::prefix('v1')->group(function () {
     Route::get('pair/{codigo}', [EmparejamientoController::class, 'oferta'])->middleware('throttle:20,1');
     Route::post('pair/{codigo}/answer', [EmparejamientoController::class, 'responder'])->middleware('throttle:20,1');
 
+    // Sala de invitación (un enlace para todos los jugadores): el jugador entra sin sesión, con el código de la sala.
+    Route::post('room/{codigo}/join', [SalaController::class, 'unirse'])->middleware('throttle:12,1');
+    Route::get('room/{codigo}/requests/{ticket}/status', [SalaController::class, 'estado'])->middleware('throttle:90,1');
+    Route::post('room/{codigo}/requests/{ticket}/answer', [SalaController::class, 'responder'])->middleware('throttle:20,1');
+
     Route::middleware(['auth:sanctum', 'throttle:120,1'])->group(function () {
+        // DM: abrir y cerrar la sala, ver las solicitudes y admitirlas o rechazarlas.
+        Route::post('room', [SalaController::class, 'store']);
+        Route::delete('room/{codigo}', [SalaController::class, 'destroy']);
+        Route::get('room/{codigo}/requests', [SalaController::class, 'solicitudes']);
+        Route::put('room/{codigo}/requests/{ticket}', [SalaController::class, 'decidir']);
+        Route::delete('room/{codigo}/requests/{ticket}', [SalaController::class, 'descartar']);
+
         // DM: crear un código de emparejamiento y recoger la respuesta del otro dispositivo.
         Route::post('pair', [EmparejamientoController::class, 'store']);
         Route::get('pair/{codigo}/answer', [EmparejamientoController::class, 'respuesta']);
