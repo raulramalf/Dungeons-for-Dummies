@@ -1,6 +1,7 @@
 /* ============================================================================
    PÁGINA: BESTIARIO
    ============================================================================ */
+@import "../components/carpetas.css";
 
 /* ----- Búsqueda y filtros ----- */
 .en-filtros {
@@ -297,79 +298,12 @@
     }
 }
 
-/* ----- Carpetas ----- */
-.barra-acciones-botones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-@media (max-width: 600px) { .barra-acciones-botones { width: 100%; } .barra-acciones-botones .btn { flex: 1 1 100%; } }
-
-.en-carpetas { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 1.6rem 1.2rem; margin-bottom: 2.2rem; }
-.en-carpetas[hidden], .en-vista[hidden] { display: none; }
-.en-fol-enlace { position: relative; display: block; height: 200px; color: inherit; text-decoration: none; transition: transform var(--dur) var(--ease); }
-.en-fol-enlace:hover, .en-fol-enlace:focus-visible { transform: translateY(-4px); }
-/* Dorso de la carpeta, con su pestaña */
-.en-fol-enlace::before { content: ""; position: absolute; inset: 18px 0 0; background: var(--fol-dorso); border-radius: 0 26px 26px 26px; }
-.en-fol-enlace::after { content: ""; position: absolute; top: 0; left: 0; width: 44%; height: 34px; background: var(--fol-dorso); border-radius: 18px 22px 0 0; }
-/* Fichas que asoman */
-.en-fol-papeles { position: absolute; z-index: 1; top: 28px; left: 8%; right: 8%; height: 90px; display: flex; justify-content: center; }
-.en-fol-papeles span { width: 34%; margin-inline: -2%; background: #e8dcc0 center / cover; border-radius: 12px; box-shadow: var(--sombra-sm); transition: transform var(--dur) var(--ease); }
-.en-fol-papeles span:nth-child(1) { transform: rotate(-5deg); }
-.en-fol-papeles span:nth-child(3) { transform: rotate(5deg); }
-.en-fol-enlace:hover .en-fol-papeles span { translate: 0 -10px; }
-/* Tapa frontal */
-.en-fol-tapa { position: absolute; z-index: 2; inset: 76px 0 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 0.3rem; padding: 0.9rem 1rem; background: linear-gradient(170deg, var(--fol-claro), var(--fol)); border-top: 1px solid color-mix(in srgb, var(--fol-claro) 55%, #fff); border-radius: 20px 20px 26px 26px; box-shadow: var(--sombra-md); }
-.en-fol-nombre { font-family: var(--f-titulo); font-size: 1.15rem; font-weight: 700; letter-spacing: 1px; color: #2b1a00; overflow-wrap: anywhere; }
-.en-fol-n { font-size: 0.8rem; color: #3b2500; }
-
-/* Color de cada carpeta (amarillo si no se elige). Tonos claros: el rótulo oscuro se lee en todos */
-.en-fol, .en-color { --fol-claro: #ffe54a; --fol: #fbcb1c; --fol-dorso: #dfae12; }
-.en-fol--naranja { --fol-claro: #ffc27a; --fol: #f79a3e; --fol-dorso: #d77c22; }
-.en-fol--rojo { --fol-claro: #ff9d94; --fol: #f26d63; --fol-dorso: #cc4c43; }
-.en-fol--rosa { --fol-claro: #ffc4dc; --fol: #f593bb; --fol-dorso: #d06e98; }
-.en-fol--violeta { --fol-claro: #d5c2ff; --fol: #ac8ef5; --fol-dorso: #896bd0; }
-.en-fol--azul { --fol-claro: #b3dcff; --fol: #6fb6f2; --fol-dorso: #4a94d0; }
-.en-fol--verde { --fol-claro: #c3ee9c; --fol: #8fd062; --fol-dorso: #6dac42; }
-.en-fol--gris { --fol-claro: #e4e1dc; --fol: #bdb8b0; --fol-dorso: #99948c; }
-.en-fol--lima { --fol-claro: #eef58a; --fol: #cfdc3c; --fol-dorso: #a9b524; }
-.en-fol--turquesa { --fol-claro: #a9efe6; --fol: #52cfc0; --fol-dorso: #33a89b; }
-.en-fol--marron { --fol-claro: #dcb690; --fol: #bd8a5c; --fol-dorso: #97683f; }
-.en-fol--blanco { --fol-claro: #fffdf7; --fol: #eee8da; --fol-dorso: #c9c1ae; }
-.en-fol--oscura .en-fol-nombre, .en-fol--oscura .en-fol-n { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
-.en-color-propio { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; width: 100%; margin-top: 0.4rem; }
-.en-color-otro { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; }
-.en-color-propio input[type="color"] { width: 48px; height: 40px; padding: 2px; background: none; border: 1px solid var(--b-medio); border-radius: var(--r-md); cursor: pointer; }
-.en-color-propio .control { width: 8.5rem; font-family: monospace; }
-.en-colores { display: flex; flex-wrap: wrap; gap: 0.6rem; border: 0; }
-.en-colores legend { margin-bottom: 0.4rem; }
-.en-color { cursor: pointer; }
-.en-color span[aria-hidden] { display: block; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(170deg, var(--fol-claro), var(--fol)); }
-.en-color input:checked + span { outline: 3px solid var(--t-realce); outline-offset: 2px; }
-.en-color input:focus-visible + span { box-shadow: var(--foco); }
-
-.en-vista { margin-bottom: 1.6rem; border-radius: var(--r-md); }
-.en-vista--libre { min-height: 120px; }
-.en-vista-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
-.en-vista-titulo { font-size: 1.3rem; letter-spacing: 1px; margin-bottom: 0.8rem; overflow-wrap: anywhere; }
-.en-vista-cab .en-vista-titulo { margin: 0; }
-.en-vista-acciones { display: flex; gap: 0.2rem; margin-left: auto; }
-.en-boss.en-boss--inline { position: static; }
-.en-destinos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
-.en-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; font-size: 0.85rem; color: var(--t-secundario); text-decoration: none; border: 1px dashed var(--c-oro); border-radius: var(--r-md); }
-.en-carpeta-vacia { margin-bottom: 1rem; color: var(--t-tenue); font-style: italic; }
-.campo-ayuda { margin-top: 0.4rem; font-size: 0.82rem; color: var(--t-tenue); }
-
 /* ----- Arrastrar y soltar ----- */
 .en-card[draggable="true"] .en-abrir { cursor: grab; }
 .en-card.en-arrastrando { opacity: 0.4; }
 .en-acciones { display: flex; flex-direction: column; gap: 0.2rem; }
-.en-soltar-aqui { outline: 2px dashed var(--c-oro-claro); outline-offset: 4px; }
-.en-fol.en-soltar-aqui { border-radius: 26px; }
-.en-fol.en-soltar-aqui .en-fol-enlace { transform: scale(1.04); }
-.en-mover-lista { display: flex; flex-direction: column; gap: 0.5rem; }
-
 /* ----- Selección múltiple y acciones de carpeta ----- */
 .en-card.en-seleccionada { outline: 3px solid var(--c-oro-claro); outline-offset: 2px; }
-.en-barra-seleccion { position: fixed; z-index: 40; left: 50%; translate: -50% 0; bottom: calc(1rem + var(--safe-b)); display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 1rem; white-space: nowrap; background: var(--glass); border: 1px solid var(--c-oro); border-radius: var(--r-lg); box-shadow: var(--sombra-lg); }
-.en-barra-seleccion[hidden] { display: none; }
-@media (max-width: 900px) { .en-barra-seleccion { bottom: calc(var(--bottomnav-h) + 0.5rem + var(--safe-b)); } }
 .en-carpeta-usar, .en-carpeta-usar form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .en-carpeta-usar { margin-bottom: 1.2rem; }
 .en-carpeta-usar .control { width: auto; }

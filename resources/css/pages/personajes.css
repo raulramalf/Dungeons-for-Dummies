@@ -3,6 +3,7 @@
    Cuadrícula de tarjetas: 1 columna en móvil estrecho, 2 en móvil ancho,
    y hasta 4+ en escritorio. Sin JS.
    ============================================================================ */
+@import "../components/carpetas.css";
 
 .pj-grid {
     list-style: none;
@@ -114,14 +115,16 @@
     position: relative;
     z-index: 2;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: 0.4rem;
     margin-top: 0.8rem;
 }
 
 .pj-acciones .btn {
-    flex: 1;
-    min-height: 44px;
+    flex: 1 0 100%;
+    min-height: 40px;
 }
 
 .pj-acciones form {
@@ -241,6 +244,9 @@
     touch-action: pan-y;
     user-select: none;
 }
+
+[data-pj-copia] { pointer-events: none; }
+.pj-nav[hidden], .pj-puntos[hidden] { display: none; }
 
 .pj-slide {
     --d: 0;
@@ -423,7 +429,7 @@
 }
 
 /* Con JS activo y vista carrusel, la cuadrícula se oculta */
-[data-pj-vista-activa="carrusel"] .pj-grid { display: none; }
+[data-pj-vista-activa="carrusel"] .pj-libre .pj-grid { display: none; }
 
 /* Acciones de la carta central: como el original, aparecen al pasar el ratón; en táctil siempre visibles */
 .pj-slide-acciones {
@@ -490,3 +496,30 @@
 .pj-sb-pub { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); }
 .pj-sb-pub:hover { background: rgba(255, 255, 255, 0.26); }
 .pj-sb.esta-publicado { background: var(--c-oro); color: #1b1302; }
+
+/* ----- Carpetas ----- */
+.pj-libre { display: flex; flex-direction: column; }
+.pj-libre > * { width: 100%; }
+.pj-vista[hidden] { display: none; }
+.pj-carpetas[hidden] { display: none; }
+/* Cuadrícula: carpetas encima. Carrusel: debajo */
+.pj-carpetas { order: -1; }
+[data-pj-vista-activa="carrusel"] .pj-carpetas { order: 1; margin-top: 2rem; }
+.pj-card[draggable="true"] { cursor: grab; }
+.pj-card.en-arrastrando { opacity: 0.4; }
+.pj-card.en-seleccionada { outline: 3px solid var(--c-oro-claro); outline-offset: 2px; }
+.pj-en-carpeta .pj-vistas { display: none; }
+.pj-seleccionando .pj-carrusel { display: none; }
+[data-pj-vista-activa="carrusel"].pj-seleccionando .pj-libre .pj-grid { display: grid; }
+
+/* Carpetas algo más pequeñas que las del bestiario */
+.pj-carpetas .en-carpetas { grid-template-columns: repeat(auto-fill, minmax(150px, 190px)); gap: 1rem; margin-bottom: 1.4rem; }
+.pj-carpetas .en-fol-enlace { height: 130px; }
+.pj-carpetas .en-fol-enlace::before { top: 12px; border-radius: 0 18px 18px 18px; }
+.pj-carpetas .en-fol-enlace::after { height: 24px; border-radius: 12px 16px 0 0; }
+.pj-carpetas .en-fol-papeles { top: 19px; height: 56px; }
+.pj-carpetas .en-fol-papeles span { border-radius: 8px; }
+.pj-carpetas .en-fol-tapa { top: 50px; gap: 0.1rem; padding: 0.6rem 0.8rem; border-radius: 14px 14px 18px 18px; }
+.pj-carpetas .en-fol-nombre { font-size: 0.95rem; }
+.pj-carpetas .en-fol-n { font-size: 0.72rem; }
+.pj-carpetas .en-fol.en-soltar-aqui { border-radius: 18px; }

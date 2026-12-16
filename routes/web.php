@@ -32,6 +32,12 @@ Route::middleware("auth")->group(function () {
     Route::get("/personajes", [PersonajeController::class, "index"])->name(
         "personajes.index",
     );
+    Route::controller(\App\Http\Controllers\CarpetaPersonajeController::class)->name("personajes.carpetas.")->group(function () {
+        Route::post("/personajes/carpetas", "store")->name("store");
+        Route::patch("/personajes/carpetas/{id}", "update")->name("update");
+        Route::delete("/personajes/carpetas/{id}", "destroy")->name("destroy");
+        Route::patch("/personajes/mover", "mover")->name("mover");
+    });
     Route::get("/personajes/crear", [
         PersonajeController::class,
         "create",

@@ -4,6 +4,8 @@
    que es la vista por defecto; la elección se recuerda en este navegador.
    ============================================================================ */
 
+import "./personajes-carpetas.js";
+
 const raiz = document.querySelector("[data-pj-carrusel]");
 const contenedor = document.querySelector(".contenedor");
 const conmutador = document.querySelector("[data-pj-vistas]");
@@ -16,7 +18,7 @@ if (raiz && contenedor && conmutador) {
     const CLAVE = "pj-vista";
     let actual = 0;
     let temporizador = 0;
-    // Posición continua de cada carta respecto a la central (…, -2, -1, 0, 1, 2, …). Al avanzar de una en una se
+    // Posición de cada carta respecto a la central (…, -2, -1, 0, 1, 2, …). Al avanzar de una en una se
     // mueve la tira entera: la que sale se desliza fuera por un borde y la nueva entra por el otro, como el original.
     const pos = slides.map(() => 0);
 
@@ -35,7 +37,6 @@ if (raiz && contenedor && conmutador) {
         slide.style.setProperty("--d", valor);
         const a = Math.abs(valor);
         slide.dataset.pos = a <= 2 ? String(valor) : "far";
-        slide.toggleAttribute("inert", valor !== 0);
         slide.setAttribute("aria-hidden", valor === 0 ? "false" : "true");
         if (!animar) {
             void slide.offsetWidth; // aplica el estilo sin transición antes de volver a activarla
@@ -43,12 +44,22 @@ if (raiz && contenedor && conmutador) {
         }
     }
 
-    // Lleva cada carta a su posición canónica sin animar (lo que quedó pendiente tras una animación)
-    function normalizar() {
+    const quitarCopias = () => {
         clearTimeout(temporizador);
-        slides.forEach((_, i) => {
-            if (pos[i] !== canonica(i)) colocar(i, canonica(i), false);
-        });
+        raiz.querySelectorAll("[data-pj-copia]").forEach((c) => c.remove());
+    };
+
+    // Copia de una carta que se desliza hasta salir, mientras la original entra por el otro lado
+    function despedir(i, hasta) {
+        const copia = slides[i].cloneNode(true);
+        copia.removeAttribute("data-pj-slide");
+        copia.setAttribute("data-pj-copia", "");
+        copia.setAttribute("aria-hidden", "true");
+        copia.setAttribute("inert", "");
+        slides[i].parentNode.append(copia);
+        void copia.offsetWidth;
+        copia.style.setProperty("--d", hasta);
+        copia.dataset.pos = Math.abs(hasta) <= 2 ? String(hasta) : "far";
     }
 
     function pintarEstado(anunciar) {
@@ -60,42 +71,38 @@ if (raiz && contenedor && conmutador) {
         destino = ((destino % total) + total) % total;
         if (destino === actual) return;
 
-        normalizar();
+        quitarCopias();
 
         let delta = (((destino - actual) % total) + total) % total;
         if (delta > total / 2) delta -= total;
         actual = destino;
 
-        slides.forEach((slide, i) => {
+        // Toda la tira se desplaza «delta» posiciones
+        slides.forEach((_, i) => {
             const nueva = canonica(i);
-            if (Math.abs(delta) !== 1) return colocar(i, nueva); // salto de varias cartas: se recolocan todas
-
-            const continua = pos[i] - delta; // la tira se desplaza una posición
-            if (Math.abs(continua) > 2) return colocar(i, nueva, false); // ya estaba fuera de la escena: salto invisible
-            colocar(i, continua);
+            const continua = pos[i] - delta;
+            if (nueva !== continua) {
+                // Da la vuelta: sale una copia por un borde y la carta entra por el contrario
+                despedir(i, continua);
+                colocar(i, nueva + delta, false);
+            }
+            colocar(i, nueva);
         });
-
-        // Las cartas que salen por un borde reaparecen en el otro (fuera de la escena) cuando termina el deslizamiento
-        temporizador = setTimeout(() => {
-            slides.forEach((slide, i) => {
-                if (pos[i] === canonica(i)) return;
-                const visible = Math.abs(canonica(i)) <= 1;
-                colocar(i, canonica(i), false);
-                if (visible) { // con muy pocos personajes reaparece dentro: aparece suavemente
-                    slide.style.opacity = "0";
-                    requestAnimationFrame(() => { slide.style.transition = "opacity 0.35s"; slide.style.opacity = ""; });
-                    setTimeout(() => { slide.style.transition = ""; }, 400);
-                }
-            });
-        }, 520);
+        temporizador = setTimeout(quitarCopias, 520);
 
         pintarEstado(anunciar);
     }
 
+    if (total < 2) raiz.querySelectorAll("[data-pj-nav], .pj-puntos").forEach((e) => (e.hidden = true));
     slides.forEach((_, i) => colocar(i, canonica(i), false));
     pintarEstado(false);
 
+    let deslizado = false;
+
     raiz.addEventListener("click", (e) => {
+        // El clic que llega al soltar tras deslizar no debe mover otra vez
+        if (deslizado) { deslizado = false; return; }
+
         const nav = e.target.closest("[data-pj-nav]");
         if (nav) return irA(actual + Number(nav.dataset.pjNav));
 
@@ -122,12 +129,16 @@ if (raiz && contenedor && conmutador) {
     escena.addEventListener("pointerdown", (e) => {
         if (e.target.closest("a, button, form")) return;
         inicioX = e.clientX;
+        deslizado = false;
     });
     escena.addEventListener("pointerup", (e) => {
         if (inicioX === null) return;
         const dx = e.clientX - inicioX;
         inicioX = null;
-        if (Math.abs(dx) > 45) irA(actual + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 45) {
+            deslizado = true;
+            irA(actual + (dx < 0 ? 1 : -1));
+        }
     });
     escena.addEventListener("pointercancel", () => { inicioX = null; });
 

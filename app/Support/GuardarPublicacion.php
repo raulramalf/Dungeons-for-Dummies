@@ -79,6 +79,7 @@ class GuardarPublicacion
         $copia->avatar = self::archivo($original->avatar, 'avatars');
         $copia->imagenes_personaje = null;
         $copia->imagenes_armas = null;
+        $copia->carpeta_id = null;
 
         // Si usa homebrew que yo no puedo ver, me llevo mi propia copia (así el autor puede borrar el suyo)
         if ($original->raza && ! Raza::visiblesPara($usuarioId)->whereKey($original->raza_id)->exists()) {

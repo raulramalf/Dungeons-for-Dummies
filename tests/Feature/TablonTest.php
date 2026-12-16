@@ -114,6 +114,30 @@ class TablonTest extends TestCase
         $this->assertSame(['Daga'], $copia->equipo->pluck('nombre')->all());
     }
 
+    public function test_carpetas_de_personajes_e_iniciativa(): void
+    {
+        [$yo, $otro] = Usuario::factory()->count(2)->create();
+        $clase = new Clase();
+        $clase->forceFill(['nombre' => 'Guerrero', 'dado_golpe' => 'd10', 'puntos_golpe_nivel_1' => 10])->save();
+        $pj = Personaje::create(['usuario_id' => $yo->id, 'nombre' => 'Bruna', 'nivel' => 1, 'raza_id' => $this->raza($yo)->id, 'clase_id' => $clase->id]);
+
+        $this->actingAs($yo)->get("/personajes/{$pj->id}/json")->assertJson(['iniciativa' => 0]);
+
+        $this->actingAs($yo)->get('/personajes')->assertOk()->assertSee('Bruna')->assertDontSee('Sin carpeta');
+        $this->actingAs($yo)->post('/personajes/carpetas', ['nombre' => 'Mesa del jueves', 'color' => 'azul'])->assertRedirect();
+        $carpeta = \App\Models\CarpetaPersonaje::sole();
+
+        $this->actingAs($otro)->patch('/personajes/mover', ['ids' => [$pj->id], 'carpeta_id' => $carpeta->id])->assertSessionHasErrors();
+        $this->actingAs($otro)->delete("/personajes/carpetas/{$carpeta->id}")->assertNotFound();
+
+        $this->actingAs($yo)->patch('/personajes/mover', ['ids' => [$pj->id], 'carpeta_id' => $carpeta->id])->assertSessionHasNoErrors();
+        $this->assertSame($carpeta->id, $pj->fresh()->carpeta_id);
+        $this->actingAs($yo)->get('/personajes')->assertOk()->assertSee('Mesa del jueves')->assertSee('1 dentro')->assertSee('Todos tus personajes están guardados en carpetas');
+
+        $this->actingAs($yo)->delete("/personajes/carpetas/{$carpeta->id}")->assertRedirect();
+        $this->assertNull($pj->fresh()->carpeta_id);
+    }
+
     public function test_el_master_usa_sus_objetos_sin_aprobacion_y_solo_en_su_campana(): void
     {
         [$dm, $jugador, $ajeno] = Usuario::factory()->count(3)->create();

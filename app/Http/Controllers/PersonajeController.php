@@ -19,7 +19,9 @@ class PersonajeController extends Controller
             ->latest()
             ->get();
 
-        return view("personajes", compact("personajes"));
+        $carpetas = \App\Models\CarpetaPersonaje::where("usuario_id", auth()->id())->orderBy("nombre")->get();
+
+        return view("personajes", compact("personajes", "carpetas"));
     }
 
     /**
@@ -727,7 +729,8 @@ class PersonajeController extends Controller
             "pg_maximos" => $personaje->estadisticas->pg_maximos ?? null,
             "clase_de_armadura" =>
                 $personaje->estadisticas->clase_de_armadura ?? null,
-            "iniciativa" => $personaje->estadisticas->iniciativa ?? null,
+            "iniciativa" => $personaje->estadisticas->iniciativa
+                ?? (int) floor((($personaje->estadisticas->destreza ?? 10) - 10) / 2),
             "velocidad" => $personaje->estadisticas->velocidad ?? 9,
             "bonus_competencia" =>
                 $personaje->estadisticas->bonus_competencia ?? 2,
