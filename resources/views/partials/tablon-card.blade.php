@@ -8,10 +8,12 @@
         $tipo === 'personaje' && (bool) $x->avatar => $x->avatar_url,
         default => null,
     };
-    $icono = ['raza' => 'user', 'clase' => 'wand', 'objeto' => 'sword', 'enemigo' => 'skull', 'personaje' => 'user'][$tipo];
+    $icono = ['raza' => 'user', 'clase' => 'wand', 'subclase' => 'wand', 'conjuro' => 'book', 'objeto' => 'sword', 'enemigo' => 'skull', 'personaje' => 'user'][$tipo];
     $resumen = match ($tipo) {
         'raza' => $x->{'tamaño'} ?: 'Borrador',
         'clase' => $x->dado_golpe ? 'Dado de golpe '.$x->dado_golpe : 'Borrador',
+        'subclase' => 'De '.($x->clase->nombre ?? 'una clase').' · nivel '.$x->nivel_disponible,
+        'conjuro' => ($x->nivel ? 'Nivel '.$x->nivel : 'Truco').($x->escuela ? ' · '.$x->escuela : ''),
         'objeto' => \App\Models\Objeto::TIPOS[$x->tipo].' · '.\App\Models\Objeto::RAREZAS[$x->rareza],
         'enemigo' => 'CR '.$x->cr_texto.' · '.$x->tipo,
         'personaje' => ($x->raza->nombre ?? 'Especie').' · '.($x->clase->nombre ?? 'Clase').' · nivel '.$x->nivel,
@@ -19,8 +21,9 @@
     $mia = $p->usuario_id === auth()->id();
     // Editar desde la ventana (los enemigos se editan en el bestiario)
     $admin = auth()->user()->esAdmin();
-    $editar = $mia || ($admin && ($tipo === 'raza' || $tipo === 'clase') && $x->estado === 'global') ? match (true) {
-        ($tipo === 'raza' || $tipo === 'clase') && ($x->estado !== 'global' || auth()->user()->esAdmin()) => route('homebrew.edit', [$tipo, $x->id]),
+    $hb = in_array($tipo, ['raza', 'clase', 'subclase', 'conjuro']);
+    $editar = $mia || ($admin && $hb && $x->estado === 'global') ? match (true) {
+        $hb && ($x->estado !== 'global' || $admin) => route('homebrew.edit', [$tipo, $x->id]),
         $tipo === 'objeto' => route('objetos.edit', $x->id),
         $tipo === 'personaje' => route('personajes.edit', $x),
         default => null,
@@ -88,7 +91,7 @@
                     <div>
                         <p class="tb-resumen">{{ \App\Models\Publicacion::TIPOS[$tipo][1] }} · {{ $resumen }}</p>
                         <p class="tb-autor">Publicado por {{ $p->usuario->nombre }} · {{ $p->created_at->diffForHumans() }}</p>
-            @if ($tipo === 'raza' || $tipo === 'clase')
+            @if ($hb)
                 @include('homebrew._detalle', ['tipo' => $tipo, 'x' => $x, 'sinImagen' => true])
             @elseif ($tipo === 'objeto')
                 @include('partials.objeto-datos', ['objeto' => $x, 'sinImagen' => true])

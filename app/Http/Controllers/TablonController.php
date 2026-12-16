@@ -22,6 +22,7 @@ class TablonController extends Controller
             ->whereHasMorph('publicable', $modelos)
             ->with(['usuario', 'publicable' => fn (MorphTo $m) => $m->morphWith([
                 \App\Models\Clase::class => ['subclases'],
+                \App\Models\Subclase::class => ['clase'],
                 \App\Models\Personaje::class => ['raza', 'clase', 'subclase', 'estadisticas'],
             ])])
             ->withCount('likes')
@@ -42,7 +43,7 @@ class TablonController extends Controller
         ]);
 
         $modelo = Publicacion::TIPOS[$v['tipo']][0];
-        $columna = in_array($v['tipo'], ['raza', 'clase'], true) ? 'creada_por' : 'usuario_id';
+        $columna = in_array($v['tipo'], ['raza', 'clase', 'subclase', 'conjuro'], true) ? 'creada_por' : 'usuario_id';
         $cosa = $modelo::where($columna, Auth::id())->findOrFail($v['id']);
 
         $cosa->publicacion()->firstOrCreate([], ['usuario_id' => Auth::id()]);

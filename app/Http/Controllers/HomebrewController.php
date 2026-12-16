@@ -47,7 +47,7 @@ class HomebrewController extends Controller
     {
         $yo = Auth::id();
         $mias = fn (string $modelo) => $modelo::where('creada_por', $yo)->whereNotNull('estado')
-            ->with(method_exists($modelo, 'publicacion') ? ['campana', 'publicacion'] : ['campana'])->orderBy('nombre')->get();
+            ->with(['campana', 'publicacion'])->orderBy('nombre')->get();
         $dirijo = Campana::where('dungeon_master_id', $yo)->pluck('id');
         $pendientes = fn (string $modelo) => $modelo::where('estado', 'pendiente')->whereIn('campana_id', $dirijo)->with('campana')->get();
 
@@ -119,7 +119,7 @@ class HomebrewController extends Controller
             return back()->withErrors(['homebrew' => 'Hay personajes que la usan: no se puede eliminar.']);
         }
         if ($tipo === 'clase') {
-            $item->subclases()->delete();
+            $item->subclases->each->delete();
         }
         $item->delete();
         if ($tipo === 'raza' && $item->imagen) {

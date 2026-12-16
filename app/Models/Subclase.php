@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Subclase extends Model
 {
     use \App\Models\Concerns\EsHomebrew;
+    use \App\Models\Concerns\EsPublicable;
 
     protected $table = 'subclases';
 

@@ -101,9 +101,7 @@
                     @if ($x->estado !== 'global' || auth()->user()->esAdmin())
                         <a class="btn-icono" href="{{ route('homebrew.edit', [$tipo, $x->id]) }}" aria-label="Editar {{ $x->nombre }}" title="Editar">@include('partials.icon', ['name' => 'edit'])</a>
                     @endif
-                    @if (in_array($tipo, ['raza', 'clase']))
-                        @include('partials.publicar', ['tipo' => $tipo, 'cosa' => $x])
-                    @endif
+                    @include('partials.publicar', ['tipo' => $tipo, 'cosa' => $x])
                     @if ($x->estado !== 'global' || auth()->user()->esAdmin())
                         <form method="POST" action="{{ route('homebrew.destroy', [$tipo, $x->id]) }}" data-confirm="¿Eliminar {{ $x->nombre }}?">
                             @csrf @method('DELETE')

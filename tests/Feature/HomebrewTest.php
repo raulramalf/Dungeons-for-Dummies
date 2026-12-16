@@ -51,6 +51,17 @@ class HomebrewTest extends TestCase
             $this->actingAs($autor)->get("/homebrew/$ruta")->assertOk();
         }
         $this->actingAs($otro)->get("/homebrew/subclase/{$sub->id}")->assertNotFound();
+
+        // Se comparten en el Tablón sin aprobación de nadie; quien los guarda se queda una copia
+        foreach (['subclase' => $sub->id, 'conjuro' => $conjuro->id] as $tipo => $id) {
+            $this->actingAs($autor)->post('/tablon', ['tipo' => $tipo, 'id' => $id])->assertRedirect();
+        }
+        $this->actingAs($otro)->get('/tablon')->assertOk()->assertSee('Caballero rúnico')->assertSee('Chispa');
+        foreach (\App\Models\Publicacion::all() as $p) {
+            $this->actingAs($otro)->post("/tablon/{$p->id}/guardar")->assertSessionHas('success');
+        }
+        $this->assertSame(1, \App\Models\Subclase::visiblesPara($otro->id)->count());
+        $this->assertSame(1, \App\Models\Conjuro::visiblesPara($otro->id)->count());
     }
 
     public function test_sin_lo_obligatorio_queda_en_borrador_y_no_se_puede_elegir(): void

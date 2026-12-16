@@ -24,6 +24,8 @@ class GuardarPublicacion
     {
         return DB::transaction(fn () => match (true) {
             $original instanceof Raza, $original instanceof Clase => self::homebrew($original, $usuarioId) ? route('homebrew.index') : '',
+            $original instanceof Subclase => self::subclase($original, $usuarioId),
+            $original instanceof Conjuro => self::conjuro($original, $usuarioId),
             $original instanceof Objeto => self::objeto($original, $usuarioId),
             $original instanceof Enemigo => self::enemigo($original, $usuarioId),
             $original instanceof Personaje => self::personaje($original, $usuarioId),
@@ -50,6 +52,25 @@ class GuardarPublicacion
         }
 
         return $copia;
+    }
+
+    private static function subclase(Subclase $original, int $usuarioId): string
+    {
+        $copia = self::propia($original, $usuarioId);
+        // Si es de una clase que no puedo ver, me llevo también la clase
+        if (! Clase::visiblesPara($usuarioId)->whereKey($original->clase_id)->exists()) {
+            $copia->clase_id = self::homebrew($original->clase, $usuarioId)->id;
+        }
+        $copia->save();
+
+        return route('homebrew.index');
+    }
+
+    private static function conjuro(Conjuro $original, int $usuarioId): string
+    {
+        self::propia($original, $usuarioId)->save();
+
+        return route('homebrew.index');
     }
 
     /** Copia privada (sin guardar) de una subclase o un hechizo. */

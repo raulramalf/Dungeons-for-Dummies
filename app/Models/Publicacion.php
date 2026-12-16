@@ -14,6 +14,8 @@ class Publicacion extends Model
     public const TIPOS = [
         'raza' => [Raza::class, 'Raza'],
         'clase' => [Clase::class, 'Clase'],
+        'subclase' => [Subclase::class, 'Subclase'],
+        'conjuro' => [Conjuro::class, 'Hechizo'],
         'objeto' => [Objeto::class, 'Objeto'],
         'enemigo' => [Enemigo::class, 'Enemigo'],
         'personaje' => [Personaje::class, 'Personaje'],
