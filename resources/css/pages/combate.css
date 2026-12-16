@@ -57,5 +57,5 @@
 @keyframes co-flotar { from { opacity: 1; translate: -50% 0; } to { opacity: 0; translate: -50% -50px; } }
 
 .co-estados { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
-.co-chip, .co-estado-nuevo { padding: 0.25rem 0.7rem; font: inherit; font-size: 0.8rem; color: var(--t-sobre-acento); background: var(--c-arcano); border: 1px solid var(--b-arcano); border-radius: 999px; cursor: pointer; }
+.co-chip, .co-estado-nuevo { padding: 0.25rem 0.7rem; font: inherit; font-size: 0.8rem; color: #fff; background: var(--c-arcano); border: 1px solid var(--b-arcano); border-radius: 999px; cursor: pointer; }
 .co-estado-nuevo { background: var(--c-fondo-alt); border-style: dashed; }

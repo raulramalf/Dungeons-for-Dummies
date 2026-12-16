@@ -386,9 +386,18 @@
     flex-direction: column;
     align-items: center;
     gap: 0.25rem;
-    min-width: 96px;
+    /* Ancho fijo: un nombre largo se parte en líneas en vez de separar a los demás */
+    width: 132px;
+    min-width: 0;
     text-align: center;
     font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.cd-companero > strong,
+.cd-companero > span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 /* El estilo redondo de .avatar-lg está en perfil.css (solo se carga en el perfil): aquí se define completo. */
@@ -436,6 +445,10 @@
 }
 
 .cd-pj-nombre {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
     font-size: 0.76rem;
     color: var(--c-naranja);
 }
@@ -835,8 +848,9 @@ dialog.modal.modal--ficha {
 .cd-item-acciones { display: flex; gap: 0.3rem; align-items: flex-start; }
 
 @media (max-width: 600px) {
-    .cd-companeros { gap: 1.2rem; justify-content: center; }
-    .cd-companero { min-width: 84px; }
+    /* Rejilla: columnas iguales y el DM en una fila propia */
+    .cd-companeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 1.2rem 0.6rem; }
+    .cd-companero { width: auto; }
     .cd-companero img { width: 80px; height: 80px; }
-    .cd-companero:first-child { align-self: auto; padding-right: 0; border-right: 0; flex-basis: 100%; }
+    .cd-companero:first-child { grid-column: 1 / -1; padding: 0 0 1rem; border-right: 0; border-bottom: 1px solid var(--b-neutro); }
 }

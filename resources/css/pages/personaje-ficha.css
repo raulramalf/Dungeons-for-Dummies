@@ -107,7 +107,7 @@
 .btn-volver:hover  { background: rgba(255,255,255,0.1); color: var(--t-realce); }
 .btn-editar  { background: var(--c-naranja); color: #1a0f08; }
 .btn-editar:hover  { background: var(--c-naranja-osc); transform: translateY(-1px); }
-.btn-eliminar { background: #6b1a1a; color: var(--t-sobre-acento); }
+.btn-eliminar { background: #6b1a1a; color: #fff; }
 .btn-eliminar:hover { background: #8a2222; transform: translateY(-1px); }
 
 /* =============================================

@@ -357,7 +357,7 @@
                     @endif
                     <strong>{{ $companero->nombre }}</strong>
                     @if ($pComp)
-                        <span class="cd-pj-nombre">{{ $pComp->nombre }}</span>
+                        <span class="cd-pj-nombre" title="{{ $pComp->nombre }}">{{ $pComp->nombre }}</span>
                         <span class="cd-texto-suave">{{ $pComp->clase->nombre ?? '' }} Nv.{{ $pComp->nivel }}</span>
                     @else
                         <span class="cd-texto-suave">Sin personaje</span>

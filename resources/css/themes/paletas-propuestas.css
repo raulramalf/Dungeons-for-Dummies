@@ -139,7 +139,12 @@
 :root[data-theme="pergamino"] .edit-wrapper,
 :root[data-theme="pergamino"] .sidebar,
 :root[data-theme="pergamino"] .topbar,
-:root[data-theme="pergamino"] .bottomnav {
+:root[data-theme="pergamino"] .bottomnav,
+:root[data-theme="pergamino"] dialog.modal,
+:root[data-theme="pergamino"] .sheet,
+:root[data-theme="pergamino"] .cd-miniatura--vacia,
+:root[data-theme="pergamino"] .cd-amenaza-vacia,
+:root[data-theme="pergamino"] .auth-page {
     color-scheme: dark;
     color: #f4ebe5;
     --c-fondo: #14040a;
@@ -171,4 +176,9 @@
 :root[data-theme="esmeralda"] {
     --c-naranja: #e0b85c;
     --c-naranja-osc: #b8923a;
+}
+
+/* Las listas desplegables se pintan sobre --c-fondo-alt (oscuro) */
+:root[data-theme="pergamino"] select option {
+    color: #f4ebe5;
 }

@@ -51,7 +51,7 @@
 
 .btn-peligro {
     background: #6b1a1a;
-    color: var(--t-sobre-acento);
+    color: #fff;
 }
 .btn-peligro:hover {
     background: #8a2222;

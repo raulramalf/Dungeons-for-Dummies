@@ -40,7 +40,7 @@
 }
 
 .tab-boton[aria-selected="true"] {
-    color: var(--t-sobre-acento);
+    color: var(--t-realce);
     border-bottom-color: var(--c-rojo);
 }
 

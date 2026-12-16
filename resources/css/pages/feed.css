@@ -50,7 +50,7 @@
 }
 
 .sala-tab[aria-current="page"] {
-    color: var(--t-sobre-acento);
+    color: var(--t-realce);
     background: linear-gradient(90deg, color-mix(in srgb, var(--c-rojo) 32%, transparent), color-mix(in srgb, var(--c-rojo) 6%, transparent));
     box-shadow: inset 0 0 0 1px var(--b-medio);
 }
