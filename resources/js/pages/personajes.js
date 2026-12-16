@@ -161,4 +161,28 @@ if (raiz && contenedor && conmutador) {
 
     conmutador.hidden = false;
     vista(guardada === "cuadricula" ? "cuadricula" : "carrusel", false);
+
+    // Avance automático. Se para mientras lo miras o usas, y si el sistema pide menos movimiento.
+    const PAUSA = 4000;
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+    const conRaton = matchMedia("(hover: hover)");
+    let reloj = 0;
+
+    const ocupado = () =>
+        quieto.matches || document.hidden || raiz.hidden || inicioX !== null ||
+        (conRaton.matches && escena.matches(":hover")) ||
+        raiz.matches(":focus-visible") || raiz.querySelector(":focus-visible") ||
+        document.querySelector("dialog[open]");
+
+    // Tras cada toque se vuelve a contar desde cero
+    function programar() {
+        clearInterval(reloj);
+        reloj = setInterval(() => { if (!ocupado()) irA(actual + 1, false); }, PAUSA);
+    }
+
+    if (total > 1) {
+        ["click", "keydown", "pointerup"].forEach((tipo) => raiz.addEventListener(tipo, programar));
+        escena.addEventListener("pointerleave", programar);
+        programar();
+    }
 }
