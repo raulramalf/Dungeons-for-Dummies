@@ -64,6 +64,21 @@ return [
             ]) : [],
         ],
 
+        // Base antigua de la que copia «php artisan datos:copiar» (p. ej. el MySQL de Railway).
+        // Solo se lee; déjala vacía cuando ya no la necesites.
+        'origen' => [
+            'driver' => 'mysql',
+            'url' => env('ORIGEN_DB_URL'),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                Mysql::ATTR_SSL_CA => env('ORIGEN_MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),
