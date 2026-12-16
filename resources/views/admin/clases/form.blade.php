@@ -9,6 +9,7 @@
 @endpush
 
 @section('contenido')
+<x-bg-media nombre="homebrew-fondo" velo="0.66" :video="false" />
 <div class="contenedor">
     <form class="tarjeta ac-form" method="POST"
           action="{{ $editando ? route('admin.clases.update', $clase) : route('admin.clases.store') }}">

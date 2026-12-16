@@ -8,6 +8,7 @@
 @endpush
 
 @section('contenido')
+<x-bg-media nombre="homebrew-fondo" velo="0.66" :video="false" />
 <div class="contenedor">
     @if ($errors->any())
         <div class="alerta alerta-error" role="alert">{{ $errors->first() }}</div>

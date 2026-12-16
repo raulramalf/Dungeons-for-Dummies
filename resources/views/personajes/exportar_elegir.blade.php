@@ -7,6 +7,7 @@
 @endpush
 
 @section('contenido')
+<x-bg-media nombre="personajes-fondo" velo="0.82" :video="false" />
 <div class="contenedor">
 
     <div class="exportar-cabecera">

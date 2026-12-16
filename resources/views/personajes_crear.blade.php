@@ -8,6 +8,7 @@
 @endpush
 
 @section('contenido')
+<x-bg-media nombre="personajes-fondo" velo="0.82" :video="false" />
 @php
     $stats = ['fuerza' => 'FUE', 'destreza' => 'DES', 'constitucion' => 'CON', 'inteligencia' => 'INT', 'sabiduria' => 'SAB', 'carisma' => 'CAR'];
 @endphp

@@ -8,6 +8,7 @@
 @endpush
 
 @section('contenido')
+<x-bg-media nombre="bestiario-fondo" velo="0.72" :video="false" />
 <div class="contenedor" id="combate" data-usuario="{{ auth()->id() }}">
     <div class="barra-acciones">
         <p class="barra-acciones-info" id="co-estado" role="status">Sin combatientes</p>
