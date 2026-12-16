@@ -8,6 +8,7 @@
 @endpush
 
 @section('contenido')
+<x-bg-media nombre="campanas-fondo" velo="0.7" :video="false" />
 @php
     $dm = $campana->dungeonMaster;
     $sesiones = $campana->sesiones->sortByDesc('numero_sesion');
