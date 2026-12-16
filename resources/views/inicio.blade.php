@@ -10,7 +10,7 @@
 @section('contenido')
 @include('partials.d20-button')
 
-<x-bg-media nombre="castillo-fondo" />
+<x-bg-media nombre="inicio-fondo" velo="0.66" :video="false" />
 
 <div class="contenedor">
 
