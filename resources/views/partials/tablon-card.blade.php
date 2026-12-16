@@ -29,20 +29,27 @@
         default => null,
     } : null;
 @endphp
-@if ($tipo === 'clase')
-    {{-- Las clases no tienen ilustración: salen como una publicación escrita --}}
+@if (in_array($tipo, ['clase', 'subclase', 'conjuro']))
+    {{-- No tienen ilustración: salen como una publicación escrita --}}
     <li class="tb-post tarjeta">
         <button type="button" class="tb-abrir" data-modal-abrir="tb-{{ $p->id }}" aria-label="Ver {{ $x->nombre }}" aria-haspopup="dialog"></button>
         <img class="tb-avatar" src="{{ $p->usuario->avatar_url }}" alt="" width="46" height="46" loading="lazy">
         <div class="tb-post-cuerpo">
-            <p class="tb-post-autor"><strong>{{ $p->usuario->nombre }}</strong> · {{ $p->created_at->diffForHumans() }} · <span class="tb-post-tipo">Clase</span></p>
+            <p class="tb-post-autor"><strong>{{ $p->usuario->nombre }}</strong> · {{ $p->created_at->diffForHumans() }} · <span class="tb-post-tipo">{{ \App\Models\Publicacion::TIPOS[$tipo][1] }}</span></p>
             <h2 class="tb-post-nombre">{{ $x->nombre }}</h2>
             @if ($x->descripcion)<p class="tb-post-texto">{{ $x->descripcion }}</p>@endif
             <ul class="tb-chips" role="list">
+                @if ($tipo === 'subclase')
+                    <li>De {{ $x->clase->nombre ?? 'una clase' }}</li>
+                    <li>Se elige en el nivel {{ $x->nivel_disponible }}</li>
+                @elseif ($tipo === 'conjuro')
+                    <li>{{ $x->nivel ? 'Nivel '.$x->nivel : 'Truco' }}</li>
+                    @foreach (array_filter([$x->escuela, $x->tiempo_lanzamiento, $x->alcance, $x->duracion]) as $dato)<li>{{ $dato }}</li>@endforeach
+                @endif
                 @if ($x->dado_golpe)<li>Dado de golpe {{ $x->dado_golpe }}</li>@endif
                 @if (! empty($x->tiradas_salvacion))<li>Salvaciones: {{ implode(', ', $x->tiradas_salvacion) }}</li>@endif
                 @if ($x->habilidad_principal)<li>{{ $x->habilidad_principal }}</li>@endif
-                @php $propias = $x->subclases->whereNull('estado')->count(); @endphp
+                @php $propias = $tipo === 'clase' ? $x->subclases->whereNull('estado')->count() : 0; @endphp
                 @if ($propias)<li>{{ $propias }} {{ $propias === 1 ? 'subclase' : 'subclases' }}</li>@endif
             </ul>
             @if (! empty($x->rasgos))

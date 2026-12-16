@@ -24,7 +24,7 @@
     @if ($publicaciones->isEmpty())
         <p class="tarjeta tb-vacio">Todavía no hay nada clavado aquí.</p>
     @else
-        <ul class="tb-grid {{ $tipo === 'clase' ? 'tb-grid--muro' : '' }}" role="list">
+        <ul class="tb-grid {{ in_array($tipo, ['clase', 'subclase', 'conjuro']) ? 'tb-grid--muro' : '' }}" role="list">
             @foreach ($publicaciones as $p)
                 @include('partials.tablon-card')
             @endforeach
