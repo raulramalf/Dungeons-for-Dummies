@@ -9,7 +9,6 @@
         [$n, $d] = array_pad(explode(': ', (string) $r, 2), 2, '');
         return ['nombre' => $n, 'descripcion' => $d];
     })->all();
-    $bonos = collect($item->bonificadores_caracteristica ?? [])->mapWithKeys(fn ($b) => [$b['ability_score']['name'] ?? '' => $b['bonus'] ?? 0]);
 @endphp
 
 @section('titulo', ($item->exists ? 'Editar ' : 'Nueva ') . $tipo)
@@ -96,14 +95,6 @@
                 <label for="idiomas">Idiomas (separados por comas)</label>
                 <input id="idiomas" name="idiomas" class="control" maxlength="300" value="{{ old('idiomas', implode(', ', $item->idiomas ?? [])) }}">
             </div>
-            <fieldset class="campo">
-                <legend>Bonificadores</legend>
-                <div class="hb-bonos">
-                    @foreach ($siglas as $a => $s)
-                        <label>{{ $a }}<input type="number" name="bonos[{{ $a }}]" class="control" min="-3" max="3" value="{{ old("bonos.$a", $bonos[$s] ?? '') }}"></label>
-                    @endforeach
-                </div>
-            </fieldset>
         @endif
         <p class="campo-etiqueta">{{ $esRaza ? 'Rasgos' : 'Rasgos por nivel' }}</p>
         @include('homebrew._rasgos', ['filas' => $filas, 'conNivel' => ! $esRaza])

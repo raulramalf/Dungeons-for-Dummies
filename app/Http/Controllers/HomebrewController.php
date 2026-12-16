@@ -290,8 +290,6 @@ class HomebrewController extends Controller
                 'tamano' => ['nullable', Rule::in(self::TAMANOS)],
                 'velocidad' => ['nullable', 'numeric', 'min:0', 'max:60'],
                 'idiomas' => ['nullable', 'string', 'max:300'],
-                'bonos' => ['nullable', 'array'],
-                'bonos.*' => ['nullable', 'integer', 'min:-3', 'max:3'],
             ]);
 
             return [
@@ -302,10 +300,8 @@ class HomebrewController extends Controller
                 'idiomas' => array_values(array_filter(array_map('trim', explode(',', $v['idiomas'] ?? '')))),
                 // Las razas oficiales guardan los rasgos como lista de textos
                 'rasgos' => array_map(fn ($r) => $r['descripcion'] === '' ? $r['nombre'] : "{$r['nombre']}: {$r['descripcion']}", $this->rasgos($request)),
-                'bonificadores_caracteristica' => collect($v['bonos'] ?? [])
-                    ->filter(fn ($n, $a) => (int) $n !== 0 && isset(self::SIGLAS[$a]))
-                    ->map(fn ($n, $a) => ['bonus' => (int) $n, 'ability_score' => ['name' => self::SIGLAS[$a], 'index' => strtolower(self::SIGLAS[$a])]])
-                    ->values()->all(),
+                // Reglas 2024: la raza no sube características (lo hace el trasfondo)
+                'bonificadores_caracteristica' => [],
             ];
         }
 

@@ -13,8 +13,6 @@
             'Tamaño' => $x->{'tamaño'},
             'Velocidad' => str_replace('.', ',', (string) $x->velocidad).' m',
             'Idiomas' => implode(', ', $x->idiomas ?? []),
-            'Bonificadores' => collect($x->bonificadores_caracteristica ?? [])
-                ->map(fn ($b) => ($b['bonus'] > 0 ? '+' : '').$b['bonus'].' '.($b['ability_score']['name'] ?? ''))->implode(', '),
         ]
         : [
             'Dado de golpe' => $x->dado_golpe,

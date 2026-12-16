@@ -19,7 +19,8 @@ dialog.modal {
     max-height: min(92dvh, 920px);
     margin: auto;
     padding: 0;
-    overflow: hidden;
+    /* «clip» y no «hidden»: al enfocar un campo oculto el navegador desplazaba el diálogo entero y quedaba en blanco */
+    overflow: clip;
     color: var(--t-principal);
     background: var(--c-fondo-alt);
     border: 1px solid var(--b-medio);
@@ -73,6 +74,7 @@ dialog.modal::backdrop {
 }
 
 .modal-cuerpo {
+    position: relative; /* los campos ocultos (.sr-only) se quedan dentro de la zona que se desplaza */
     flex: 1;
     min-height: 0;
     padding: 1.3rem;
