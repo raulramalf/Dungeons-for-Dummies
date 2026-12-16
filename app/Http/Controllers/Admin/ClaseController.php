@@ -10,6 +10,7 @@ use Illuminate\Validation\Rule;
 /**
  * Clases personalizadas. Solo accesible con rol admin (middleware «admin»).
  * Las clases oficiales (importadas) se listan, pero no se editan ni borran desde aquí.
+ * Las homebrew aceptadas como globales se editan con el formulario de Homebrew.
  */
 class ClaseController extends Controller
 {
@@ -19,7 +20,7 @@ class ClaseController extends Controller
 
     public function index()
     {
-        $clases = Clase::whereNull('estado')->withCount('personajes')->orderBy('personalizada', 'desc')->orderBy('nombre')->get();
+        $clases = Clase::where(fn ($q) => $q->whereNull('estado')->orWhere('estado', 'global'))->withCount('personajes')->orderBy('personalizada', 'desc')->orderBy('nombre')->get();
 
         return view('admin.clases.index', compact('clases'));
     }

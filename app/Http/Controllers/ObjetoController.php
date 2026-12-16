@@ -6,6 +6,7 @@ use App\Models\Campana;
 use App\Models\Objeto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 /** Armas y objetos homebrew. El máster los mete en sus campañas sin que nadie los apruebe. */
@@ -20,6 +21,7 @@ class ObjetoController extends Controller
     {
         $objeto = new Objeto($this->datos($request));
         $objeto->usuario_id = Auth::id();
+        $this->ponerImagen($request, $objeto);
         $objeto->save();
 
         if ($request->filled('campana_id')) {
@@ -37,14 +39,20 @@ class ObjetoController extends Controller
     public function update(Request $request, int $objeto)
     {
         $objeto = $this->propio($objeto);
-        $objeto->update($this->datos($request));
+        $objeto->fill($this->datos($request));
+        $this->ponerImagen($request, $objeto);
+        $objeto->save();
 
         return redirect()->route('homebrew.index')->with('success', "«{$objeto->nombre}» guardado.");
     }
 
     public function destroy(int $objeto)
     {
-        $this->propio($objeto)->delete();
+        $objeto = $this->propio($objeto);
+        $objeto->delete();
+        if ($objeto->imagen) {
+            Storage::disk('public')->delete($objeto->imagen);
+        }
 
         return redirect()->route('homebrew.index')->with('success', 'Objeto eliminado.');
     }
@@ -100,6 +108,18 @@ class ObjetoController extends Controller
         return back()->with('success', "«{$objeto->nombre}» ya está en el inventario de {$personaje->nombre}.");
     }
 
+    private function ponerImagen(Request $request, Objeto $objeto): void
+    {
+        $request->validate(['imagen' => ['nullable', 'image', 'max:2048']]);
+        if (! $request->hasFile('imagen') && ! $request->boolean('quitar_imagen')) {
+            return;
+        }
+        if ($objeto->imagen) {
+            Storage::disk('public')->delete($objeto->imagen);
+        }
+        $objeto->imagen = $request->hasFile('imagen') ? $request->file('imagen')->store('objetos', 'public') : null;
+    }
+
     private function propio(int $id): Objeto
     {
         return Objeto::where('usuario_id', Auth::id())->findOrFail($id);
@@ -133,7 +153,8 @@ class ObjetoController extends Controller
         ]);
 
         return $v + [
-            'magico' => $request->boolean('magico'),
+            // Un «objeto mágico» lo es aunque no se marque la casilla
+            'magico' => $request->boolean('magico') || $v['tipo'] === 'maravilloso',
             'requiere_sintonizacion' => $request->boolean('requiere_sintonizacion'),
         ];
     }

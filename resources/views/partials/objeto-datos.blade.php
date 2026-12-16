@@ -1,5 +1,8 @@
 {{-- Ficha de un arma u objeto. Parámetro: $objeto --}}
 <div class="hb-detalle">
+    @if ($objeto->imagen && empty($sinImagen))
+        <img class="hb-imagen" src="{{ Storage::disk('public')->url($objeto->imagen) }}" alt="" loading="lazy">
+    @endif
     <dl class="hb-datos">
         @foreach ($objeto->datos() as $etiqueta => $valor)
             <div><dt>{{ $etiqueta }}</dt><dd>{{ $valor }}</dd></div>

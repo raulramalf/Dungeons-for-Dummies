@@ -32,7 +32,7 @@ class PersonajeController extends Controller
         $yo = auth()->id();
         $columnas = ["id", "nombre", "estado", "creada_por"];
         $razas = Raza::visiblesPara($yo, [$personaje?->raza_id])->select($columnas)->orderBy("nombre")->get();
-        $clases = Clase::visiblesPara($yo, [$personaje?->clase_id])->select($columnas)->orderBy("nombre")->get();
+        $clases = Clase::visiblesPara($yo, [$personaje?->clase_id])->select([...$columnas, "personalizada"])->orderBy("nombre")->get();
 
         return [
             "razas" => $razas,

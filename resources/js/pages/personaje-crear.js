@@ -108,7 +108,6 @@ function iniciar() {
             const sub = SUB[lista](it);
             if (sub) lab.append(el("span", "pc-card-sub", sub));
             if (it.origen && it.origen !== "Oficiales") lab.append(el("span", "pc-card-etq", it.origen));
-            else if (it.personalizada) lab.append(el("span", "pc-card-etq", "Personalizada"));
             caja.append(lab);
         }
 

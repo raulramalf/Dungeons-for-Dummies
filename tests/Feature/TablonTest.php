@@ -197,4 +197,58 @@ class TablonTest extends TestCase
         $this->actingAs($autor)->get('/tablon?tipo=clase')->assertOk()
             ->assertSee('tb-post', false)->assertSee('Nivel 1 · Chispa')->assertSee("/homebrew/clase/{$clase->id}");
     }
+
+    public function test_un_arma_puede_llevar_foto_y_al_guardarla_se_copia(): void
+    {
+        Storage::fake('public');
+        [$autor, $otro] = Usuario::factory()->count(2)->create();
+        $datos = ['nombre' => 'Arco largo', 'tipo' => 'arma', 'rareza' => 'común'];
+
+        $this->actingAs($autor)->post('/homebrew/objeto', $datos + ['imagen' => UploadedFile::fake()->image('arco.jpg')])->assertRedirect();
+        $objeto = Objeto::sole();
+        Storage::disk('public')->assertExists($objeto->imagen);
+
+        $p = $objeto->publicacion()->create(['usuario_id' => $autor->id]);
+        $this->actingAs($otro)->get('/tablon')->assertOk()->assertSee($objeto->imagen);
+        $this->actingAs($otro)->post("/tablon/{$p->id}/guardar");
+        $copia = Objeto::where('usuario_id', $otro->id)->sole();
+        $this->assertNotSame($objeto->imagen, $copia->imagen);
+        Storage::disk('public')->assertExists($copia->imagen);
+
+        $this->actingAs($autor)->delete("/homebrew/objeto/{$objeto->id}");
+        Storage::disk('public')->assertMissing($objeto->imagen);
+        Storage::disk('public')->assertExists($copia->imagen);
+    }
+
+    public function test_un_admin_edita_lo_global_de_otros_y_el_autor_no(): void
+    {
+        Storage::fake('public');
+        $autor = Usuario::factory()->create();
+        $admin = Usuario::factory()->create(['rol' => 'admin']);
+        $raza = $this->raza($autor, 'global');
+        $clase = new Clase();
+        $clase->forceFill(['nombre' => 'Artífice', 'dado_golpe' => 'd8', 'puntos_golpe_nivel_1' => 8, 'estado' => 'global', 'creada_por' => $autor->id,
+            'tiradas_salvacion' => ['Inteligencia']])->save();
+        $raza->publicacion()->create(['usuario_id' => $autor->id]);
+
+        $this->actingAs($admin)->get('/admin/clases')->assertOk()->assertSee('Artífice')->assertSee("/homebrew/clase/{$clase->id}");
+        $this->actingAs($admin)->get('/homebrew')->assertSee("/homebrew/raza/{$raza->id}");
+        $this->actingAs($admin)->get('/tablon')->assertSee("/homebrew/raza/{$raza->id}");
+        $this->actingAs($admin)->put("/homebrew/raza/{$raza->id}", [
+            'nombre' => 'Goblin', 'tamano' => 'Pequeño', 'velocidad' => 9, 'imagen' => UploadedFile::fake()->image('g.jpg'),
+        ])->assertRedirect();
+        $this->assertNotNull($raza->fresh()->imagen);
+        $this->assertSame('global', $raza->fresh()->estado);
+        $this->assertSame($autor->id, (int) $raza->fresh()->creada_por);
+
+        $this->actingAs($autor)->get("/homebrew/raza/{$raza->id}")->assertNotFound();
+    }
+
+    public function test_la_administracion_separa_lo_aceptado_de_lo_pendiente(): void
+    {
+        $admin = Usuario::factory()->create(['rol' => 'admin']);
+        $this->raza($admin, 'global');
+
+        $this->actingAs($admin)->get('/homebrew')->assertOk()->assertSeeInOrder(['Sin aceptar', 'No hay nada aquí.', 'Aceptado', 'Goblin']);
+    }
 }

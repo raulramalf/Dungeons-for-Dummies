@@ -15,7 +15,7 @@
         <div class="alerta alerta-error" role="alert"><ul class="alerta-lista">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
     @endif
 
-    <form class="tarjeta hb-form" method="POST" action="{{ $objeto->exists ? route('objetos.update', $objeto->id) : route('objetos.store') }}">
+    <form class="tarjeta hb-form" method="POST" enctype="multipart/form-data" action="{{ $objeto->exists ? route('objetos.update', $objeto->id) : route('objetos.store') }}">
         @csrf
         @if ($objeto->exists) @method('PUT') @endif
 
@@ -60,6 +60,14 @@
         <div class="hb-checks">
             <label class="check-inline"><input type="checkbox" name="magico" value="1" @checked(old('magico', $objeto->magico))> Mágico</label>
             <label class="check-inline"><input type="checkbox" name="requiere_sintonizacion" value="1" @checked(old('requiere_sintonizacion', $objeto->requiere_sintonizacion))> Requiere sintonización</label>
+        </div>
+        <div class="campo">
+            <label for="imagen">Foto</label>
+            @if ($objeto->imagen)
+                <img class="hb-imagen" src="{{ Storage::disk('public')->url($objeto->imagen) }}" alt="Foto actual de {{ $objeto->nombre }}">
+                <label class="check-inline"><input type="checkbox" name="quitar_imagen" value="1"> Quitar la foto</label>
+            @endif
+            <input id="imagen" type="file" name="imagen" class="control" accept="image/*">
         </div>
         <div class="campo">
             <label for="descripcion">Descripción</label>

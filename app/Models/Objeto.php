@@ -13,7 +13,7 @@ class Objeto extends Model
 
     public const TIPOS = [
         'arma' => 'Arma', 'armadura' => 'Armadura', 'escudo' => 'Escudo',
-        'maravilloso' => 'Objeto maravilloso', 'consumible' => 'Poción o consumible', 'otro' => 'Otro',
+        'maravilloso' => 'Objeto mágico', 'consumible' => 'Poción o consumible', 'otro' => 'Otro',
     ];
 
     public const RAREZAS = [

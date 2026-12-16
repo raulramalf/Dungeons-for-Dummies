@@ -32,7 +32,9 @@ trait EsHomebrew
     public function origenPara(int $usuarioId): string
     {
         return match (true) {
-            $this->estado === null => 'Oficiales',
+            // Las que crea un admin desde «Clases» cuentan como de la comunidad
+            $this->estado === null && ! $this->personalizada => 'Oficiales',
+            $this->estado === null => 'Comunidad',
             $this->estado === 'global' => 'Comunidad',
             (int) $this->creada_por === $usuarioId => 'Mías',
             default => 'De mi campaña',

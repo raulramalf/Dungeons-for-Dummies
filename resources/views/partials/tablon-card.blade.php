@@ -4,7 +4,7 @@
     $tipo = $p->tipo;
     $imagen = match (true) {
         $tipo === 'enemigo' && (bool) $x->imagen => Storage::disk('public')->url($x->imagen),
-        $tipo === 'raza' && (bool) $x->imagen => Storage::disk('public')->url($x->imagen),
+        ($tipo === 'raza' || $tipo === 'objeto') && (bool) $x->imagen => Storage::disk('public')->url($x->imagen),
         $tipo === 'personaje' && (bool) $x->avatar => $x->avatar_url,
         default => null,
     };
@@ -18,7 +18,8 @@
     };
     $mia = $p->usuario_id === auth()->id();
     // Editar desde la ventana (los enemigos se editan en el bestiario)
-    $editar = $mia ? match (true) {
+    $admin = auth()->user()->esAdmin();
+    $editar = $mia || ($admin && ($tipo === 'raza' || $tipo === 'clase') && $x->estado === 'global') ? match (true) {
         ($tipo === 'raza' || $tipo === 'clase') && ($x->estado !== 'global' || auth()->user()->esAdmin()) => route('homebrew.edit', [$tipo, $x->id]),
         $tipo === 'objeto' => route('objetos.edit', $x->id),
         $tipo === 'personaje' => route('personajes.edit', $x),
@@ -89,7 +90,7 @@
             @if ($tipo === 'raza' || $tipo === 'clase')
                 @include('homebrew._detalle', ['tipo' => $tipo, 'x' => $x, 'sinImagen' => true])
             @elseif ($tipo === 'objeto')
-                @include('partials.objeto-datos', ['objeto' => $x])
+                @include('partials.objeto-datos', ['objeto' => $x, 'sinImagen' => true])
             @elseif ($tipo === 'enemigo')
                 <div class="hb-detalle">
                     <dl class="hb-datos">

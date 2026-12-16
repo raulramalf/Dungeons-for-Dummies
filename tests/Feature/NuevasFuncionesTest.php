@@ -51,6 +51,8 @@ class NuevasFuncionesTest extends TestCase
         $this->actingAs($admin)->post('/admin/clases', $this->datosClase())->assertRedirect('/admin/clases');
         $clase = Clase::where('nombre', 'Artífice')->firstOrFail();
         $this->assertTrue($clase->personalizada);
+        // Para los jugadores es de la comunidad, no oficial
+        $this->assertSame('Comunidad', $clase->origenPara(0));
         $this->assertSame(8, $clase->puntos_golpe_nivel_1);
         $this->assertSame(['Armas simples', 'Ballestas'], $clase->competencias_armas);
 

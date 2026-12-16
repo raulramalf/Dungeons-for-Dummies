@@ -54,6 +54,7 @@ class GuardarPublicacion
     {
         $copia = $original->replicate();
         $copia->usuario_id = $usuarioId;
+        $copia->imagen = self::archivo($original->imagen, 'objetos');
         $copia->save();
 
         return route('homebrew.index');

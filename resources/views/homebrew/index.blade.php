@@ -38,11 +38,21 @@
         <section class="tarjeta hb-form">
             <h2 class="form-subtitulo">Todo el homebrew (administración)</h2>
             <p class="campo-ayuda">Lo que marques como global le aparece a todo el mundo.</p>
-            @foreach ($todos as $tipo => $lista)
-                @foreach ($lista as $x)
+            @php
+                $deTodos = collect($todos)->flatMap(fn ($lista, $tipo) => $lista->map(fn ($x) => [$tipo, $x]));
+                [$aceptado, $sinAceptar] = $deTodos->partition(fn ($par) => $par[1]->estado === 'global');
+            @endphp
+            @foreach (['Sin aceptar' => $sinAceptar, 'Aceptado' => $aceptado] as $titulo => $grupo)
+                <details class="hb-grupo">
+                    <summary>{{ $titulo }} <span class="hb-estado">{{ $grupo->count() }}</span></summary>
+                    <div class="hb-grupo-cuerpo">
+                        @forelse ($grupo as [$tipo, $x])
                     <details>
                         <summary>{{ ucfirst($tipo) }}: <strong>{{ $x->nombre }}</strong> · {{ $autores[$x->creada_por] ?? 'sin autor' }} · {{ $estados[$x->estado] }}</summary>
                         @include('homebrew._detalle', ['tipo' => $tipo, 'x' => $x])
+                        @if ($x->estado === 'global' || $x->creada_por === auth()->id())
+                            <p><a class="btn btn-secundario btn-sm" href="{{ route('homebrew.edit', [$tipo, $x->id]) }}">@include('partials.icon', ['name' => 'edit', 'class' => 'icon-sm']) Editar{{ $tipo === 'raza' ? ' o poner imagen' : '' }}</a></p>
+                        @endif
                         @if ($x->estado !== 'borrador')
                             <form class="hb-fila" method="POST" action="{{ route('homebrew.publicar', [$tipo, $x->id]) }}">
                                 @csrf
@@ -54,11 +64,12 @@
                             </form>
                         @endif
                     </details>
-                @endforeach
+                        @empty
+                            <p class="campo-ayuda">No hay nada aquí.</p>
+                        @endforelse
+                    </div>
+                </details>
             @endforeach
-            @if ($todos['raza']->isEmpty() && $todos['clase']->isEmpty())
-                <p class="campo-ayuda">Nadie ha creado nada todavía.</p>
-            @endif
         </section>
     @endif
 

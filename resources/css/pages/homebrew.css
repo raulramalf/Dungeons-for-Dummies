@@ -28,3 +28,6 @@
 .hb-rasgos p { margin-top: 0.2rem; line-height: 1.6; white-space: pre-line; }
 .hb-imagen { display: block; width: 100%; max-width: 280px; max-height: 320px; object-fit: cover; border: 1px solid var(--b-medio); border-radius: var(--r-md); }
 .hb-fila select.control { max-width: 180px; }
+.hb-grupo { border: 1px solid var(--b-medio); border-radius: var(--r-md); }
+.hb-grupo > summary { padding: 0.7rem 1rem; font-weight: 700; cursor: pointer; }
+.hb-grupo-cuerpo { display: flex; flex-direction: column; gap: 0.8rem; padding: 0.4rem 1rem 1rem; border-top: 1px solid var(--b-sutil); }
