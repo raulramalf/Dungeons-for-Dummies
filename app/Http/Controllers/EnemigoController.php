@@ -15,7 +15,7 @@ class EnemigoController extends Controller
 {
     public function index()
     {
-        $enemigos = Enemigo::where('usuario_id', Auth::id())->orderBy('nombre')->get();
+        $enemigos = Enemigo::where('usuario_id', Auth::id())->orderByDesc('es_boss')->orderBy('nombre')->get();
         $carpetas = CarpetaEnemigo::where('usuario_id', Auth::id())->with('boss:id,nombre')->orderBy('nombre')->get();
         // Sugerencias de nombre al crear carpetas: las campañas que diriges
         $campanas = Campana::where('dungeon_master_id', Auth::id())->orderBy('nombre')->pluck('nombre', 'id');

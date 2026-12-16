@@ -127,7 +127,8 @@
             <h2 class="seccion-titulo" id="t-enemigos">@include('partials.icon', ['name' => 'skull']) Enemigos ({{ $campana->enemigos->count() }})</h2>
 
             @php
-                $porCarpeta = $campana->enemigos->sortBy('nombre', SORT_NATURAL | SORT_FLAG_CASE)->groupBy(fn ($e) => $e->pivot->carpeta_campana_id ?? 0);
+                // Los boss primero; el resto, por nombre
+                $porCarpeta = $campana->enemigos->sort(fn ($a, $b) => (int) $b->es_boss <=> (int) $a->es_boss ?: strnatcasecmp($a->nombre, $b->nombre))->groupBy(fn ($e) => $e->pivot->carpeta_campana_id ?? 0);
                 $sueltos = $porCarpeta->get(0, collect());
             @endphp
 
@@ -455,7 +456,8 @@
             <h2 class="seccion-titulo" id="t-amenazas">@include('partials.icon', ['name' => 'skull']) Amenazas conocidas</h2>
             @php
                 // Solo aparecen las carpetas con algún enemigo que el jugador pueda ver
-                $porCarpeta = $enemigosVisibles->sortBy('nombre', SORT_NATURAL | SORT_FLAG_CASE)->groupBy(fn ($e) => $e->pivot->carpeta_campana_id ?? 0);
+                // Los boss primero; el resto, por nombre
+                $porCarpeta = $enemigosVisibles->sort(fn ($a, $b) => (int) $b->es_boss <=> (int) $a->es_boss ?: strnatcasecmp($a->nombre, $b->nombre))->groupBy(fn ($e) => $e->pivot->carpeta_campana_id ?? 0);
                 $conEnemigos = $campana->carpetas->filter(fn ($c) => $porCarpeta->has($c->id));
                 $sueltos = $porCarpeta->get(0, collect());
             @endphp

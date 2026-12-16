@@ -36,16 +36,16 @@ function aplicar() {
             t.hidden = !(norm(t.dataset.nombre).includes(texto) && (!estado.soloBoss || t.dataset.boss === "1"));
             if (!t.hidden) aqui++;
         }
-        if (estado.orden) {
-            const dir = estado.asc ? 1 : -1;
-            tarjetas
-                .sort((a, b) =>
-                    estado.orden === "cr"
-                        ? (parseFloat(a.dataset.cr) - parseFloat(b.dataset.cr)) * dir
-                        : a.dataset.nombre.localeCompare(b.dataset.nombre, "es") * dir,
-                )
-                .forEach((t) => ul.append(t));
-        }
+        // Los boss siempre primero; dentro de cada grupo, por el orden elegido (por nombre si no hay)
+        const dir = estado.asc ? 1 : -1;
+        tarjetas
+            .sort(
+                (a, b) =>
+                    b.dataset.boss - a.dataset.boss ||
+                    (estado.orden === "cr" ? (parseFloat(a.dataset.cr) - parseFloat(b.dataset.cr)) * dir : 0) ||
+                    a.dataset.nombre.localeCompare(b.dataset.nombre, "es", { numeric: true }) * (estado.orden === "nombre" ? dir : 1),
+            )
+            .forEach((t) => ul.append(t));
 
         // Buscando desde la raíz se muestran resultados de todas las carpetas
         const esRaiz = vista.dataset.vista === "";
@@ -145,8 +145,8 @@ async function mover(tarjetas, destino) {
     lista.append(...pendientes);
     const que = pendientes.length === 1 ? pendientes[0].dataset.nombre : `${pendientes.length} enemigos`;
     if (seleccionando) modoSeleccion(false);
-    pintarCarpetas();
     aplicar();
+    pintarCarpetas();
     toast(`${que} → ${document.querySelector(`[data-destino="${destino}"]`).textContent.trim()}`);
 }
 
