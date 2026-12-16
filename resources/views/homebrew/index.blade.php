@@ -10,6 +10,7 @@
 @php $estados = ['borrador' => 'Borrador', 'privada' => 'Mía', 'pendiente' => 'Pendiente del máster', 'campana' => 'De campaña', 'global' => 'Global']; @endphp
 
 @section('contenido')
+<x-bg-media nombre="homebrew-fondo" velo="0.66" :video="false" />
 <div class="contenedor hb">
     @if ($errors->any())
         <div class="alerta alerta-error" role="alert"><ul class="alerta-lista">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>

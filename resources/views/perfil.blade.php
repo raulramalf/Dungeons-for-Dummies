@@ -10,6 +10,8 @@
 @section('contenido')
 @php $usuario = auth()->user(); @endphp
 
+<x-bg-media nombre="perfil-fondo" velo="0.6" :video="false" />
+
 <div class="perfil">
 
     {{-- CABECERA --}}

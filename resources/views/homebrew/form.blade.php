@@ -19,6 +19,7 @@
 @endpush
 
 @section('contenido')
+<x-bg-media nombre="homebrew-fondo" velo="0.66" :video="false" />
 <div class="contenedor hb">
     <p><a href="{{ route('homebrew.index') }}">← Mi homebrew</a></p>
 
