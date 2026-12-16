@@ -462,4 +462,11 @@ class ApiBatallaTest extends TestCase
         $this->assertSame(10, mb_strlen(ApiPresenter::texto(str_repeat('x', 50), 10)));
         $this->assertSame("Espada +5 · 1d8", ApiPresenter::ataques(json_encode([['nombre' => 'Espada', 'bonificador' => '+5', 'daño' => '1d8'], ['nombre' => '']])));
     }
+
+    public function test_login_con_datos_de_tipo_raro_da_422_y_no_error_de_servidor(): void
+    {
+        foreach ([['email' => ['x'], 'password' => 'a'], ['email' => (object) ['a' => 1], 'password' => 'a'], ['email' => 'a@b.es', 'password' => ['x']]] as $datos) {
+            $this->postJson('/api/v1/login', $datos)->assertStatus(422);
+        }
+    }
 }

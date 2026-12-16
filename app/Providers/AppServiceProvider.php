@@ -24,7 +24,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // API de la app de batalla: 5 intentos de login por minuto y por pareja correo + IP.
-        RateLimiter::for('api-login', fn (Request $r) => Limit::perMinute(5)->by(strtolower((string) $r->input('email')).'|'.$r->ip()));
+        RateLimiter::for('api-login', function (Request $r) {
+            // El correo puede llegar como lista u objeto en una petición hostil: se trata como vacío (la validación lo rechaza después con 422).
+            $correo = $r->input('email');
+
+            return Limit::perMinute(5)->by(strtolower(is_string($correo) ? $correo : '').'|'.$r->ip());
+        });
 
         // En Vercel el CSS/JS se publican sin hash en el nombre (SIN_HASH=1), así que el navegador puede seguir
         // usando una versión antigua tras un despliegue. Se añade ?v=<fecha del archivo> a cada recurso de Vite:
