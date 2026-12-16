@@ -204,6 +204,14 @@ Route::middleware("auth")->group(function () {
     );
     Route::patch("/campanyas/{id}", [CampanaController::class, "update"]);
     Route::delete("/campanyas/{id}", [CampanaController::class, "destroy"]);
+    // Carpetas de enemigos de una campaña (solo su máster)
+    Route::controller(\App\Http\Controllers\CarpetaCampanaController::class)->prefix("/campanyas/{id}")->group(function () {
+        Route::post("/carpetas", "store")->name("campana.carpetas.store");
+        Route::patch("/carpetas/{carpeta}", "update")->name("campana.carpetas.update");
+        Route::patch("/carpetas/{carpeta}/orden", "ordenar")->name("campana.carpetas.ordenar");
+        Route::delete("/carpetas/{carpeta}", "destroy")->name("campana.carpetas.destroy");
+        Route::patch("/enemigos/{enemigo}/carpeta", "mover")->name("campana.enemigos.mover");
+    });
     Route::post("/campanyas/{id}/enemigos", [
         CampanaController::class,
         "añadirEnemigo",

@@ -40,8 +40,14 @@ class Campana extends Model
     public function enemigos()
     {
         return $this->belongsToMany(Enemigo::class, 'campana_enemigo')
-                    ->withPivot('visible_jugadores', 'notas_dm')
+                    ->withPivot('visible_jugadores', 'notas_dm', 'carpeta_campana_id')
                     ->withTimestamps();
+    }
+
+    /** Carpetas en las que el máster agrupa los enemigos. */
+    public function carpetas()
+    {
+        return $this->hasMany(CarpetaCampana::class)->orderBy('orden')->orderBy('id');
     }
 
     public static function generarCodigo(): string

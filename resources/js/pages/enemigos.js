@@ -260,6 +260,11 @@ document.addEventListener("click", (e) => {
         $("form-editar-carpeta").action = `/enemigos/carpetas/${d.id}`;
         $("ec-nombre").value = d.nombre;
         $("ec-boss").value = d.boss || "";
+        const propio = (d.color || "").startsWith("#");
+        const color = document.querySelector(`#form-editar-carpeta input[name="color"][value="${propio ? "otro" : d.color || ""}"]`);
+        if (color) color.checked = true;
+        const caja = $("form-editar-carpeta").querySelector(".en-colores");
+        caja.querySelector("[data-color-hex]").value = caja.querySelector("[data-color-selector]").value = propio ? d.color : "#fbcb1c";
         return abrirModal("modal-editar-carpeta");
     }
     const abrir = e.target.closest("[data-enemigo]");
@@ -268,6 +273,22 @@ document.addEventListener("click", (e) => {
         return contarSeleccion();
     }
     if (abrir) abrirEnemigo(abrir.dataset.enemigo);
+});
+
+/* ----- Color propio de la carpeta: el selector y el código van a la par ----- */
+document.addEventListener("input", (e) => {
+    const caja = e.target.closest(".en-colores");
+    if (!caja || !e.target.matches("[data-color-selector], [data-color-hex]")) return;
+    const hex = caja.querySelector("[data-color-hex]");
+    if (e.target === hex) {
+        // Admite pegar el código sin «#»
+        const valor = hex.value.trim().replace(/^#?/, "#");
+        if (!/^#[0-9a-f]{6}$/i.test(valor)) return;
+        hex.value = caja.querySelector("[data-color-selector]").value = valor.toLowerCase();
+    } else {
+        hex.value = e.target.value;
+    }
+    caja.querySelector('input[value="otro"]').checked = true;
 });
 
 /* ----- Vista previa de la imagen seleccionada ----- */

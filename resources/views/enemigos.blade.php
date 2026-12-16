@@ -55,7 +55,7 @@
         {{-- VISTA RAÍZ: las carpetas y, debajo, lo que no está en ninguna --}}
         <ul class="en-carpetas" id="en-carpetas" role="list" @if ($carpetas->isEmpty()) hidden @endif>
             @foreach ($carpetas as $carpeta)
-                <li class="en-fol" data-soltar="{{ $carpeta->id }}">
+                <li class="en-fol {{ $carpeta->colorPropio() ? '' : 'en-fol--'.$carpeta->color }} {{ $carpeta->esOscura() ? 'en-fol--oscura' : '' }}" style="{{ $carpeta->estiloColor() }}" data-soltar="{{ $carpeta->id }}">
                     <a class="en-fol-enlace" href="#carpeta-{{ $carpeta->id }}" draggable="false">
                         <span class="en-fol-papeles" data-miniaturas="{{ $carpeta->id }}" aria-hidden="true"></span>
                         <span class="en-fol-tapa">
@@ -99,7 +99,7 @@
                     @endif
                     <div class="en-vista-acciones">
                         <button type="button" class="btn-icono" data-editar-carpeta
-                                data-id="{{ $carpeta->id }}" data-nombre="{{ $carpeta->nombre }}" data-boss="{{ $carpeta->boss_id }}"
+                                data-id="{{ $carpeta->id }}" data-nombre="{{ $carpeta->nombre }}" data-boss="{{ $carpeta->boss_id }}" data-color="{{ $carpeta->color }}"
                                 aria-label="Editar la carpeta {{ $carpeta->nombre }}" title="Editar carpeta">@include('partials.icon', ['name' => 'edit'])</button>
                         <form method="POST" action="/enemigos/carpetas/{{ $carpeta->id }}"
                               data-confirm="¿Eliminar la carpeta «{{ $carpeta->nombre }}»? Sus enemigos no se borran: pasan a «Sin carpeta».">
@@ -180,6 +180,20 @@
                     <p class="campo-ayuda">Marca a un enemigo como «Es un boss» para poder asociarlo aquí.</p>
                 @endif
             </div>
+            <fieldset class="campo en-colores">
+                <legend class="campo-etiqueta">Color</legend>
+                @foreach (\App\Models\CarpetaEnemigo::COLORES as $clave => $nombre)
+                    <label class="en-color en-fol--{{ $clave }}" title="{{ $nombre }}">
+                        <input type="radio" name="color" value="{{ $clave }}" class="sr-only" @checked($clave === '')>
+                        <span aria-hidden="true"></span><span class="sr-only">{{ $nombre }}</span>
+                    </label>
+                @endforeach
+                <div class="en-color-propio">
+                    <label class="en-color-otro"><input type="radio" name="color" value="otro"> Otro</label>
+                    <input type="color" value="#fbcb1c" data-color-selector aria-label="Elegir color">
+                    <input type="text" name="color_hex" class="control" value="#fbcb1c" maxlength="7" pattern="#[0-9a-fA-F]{6}" placeholder="#rrggbb" spellcheck="false" data-color-hex aria-label="Código del color">
+                </div>
+            </fieldset>
         </div>
         <footer class="modal-pie">
             <button type="button" class="btn btn-secundario" data-modal-cerrar>Cancelar</button>

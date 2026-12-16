@@ -63,6 +63,18 @@ if (raiz) {
     });
 }
 
+/* ----- Carpetas de enemigos: recordar cuáles están abiertas al recargar ----- */
+const claveCarpetas = `cd-carpetas-${campanaId}`;
+let abiertas = [];
+try { abiertas = JSON.parse(sessionStorage.getItem(claveCarpetas)) || []; } catch {}
+for (const carpeta of document.querySelectorAll("details[data-carpeta]")) {
+    carpeta.open = abiertas.includes(carpeta.dataset.carpeta);
+    carpeta.addEventListener("toggle", () => {
+        abiertas = [...document.querySelectorAll("details[data-carpeta][open]")].map((d) => d.dataset.carpeta);
+        try { sessionStorage.setItem(claveCarpetas, JSON.stringify(abiertas)); } catch {}
+    });
+}
+
 /* ----- Ver una sesión completa (solo lectura) ----- */
 let sesionVista = null;
 function verSesion(d) {

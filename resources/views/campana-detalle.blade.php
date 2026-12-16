@@ -126,35 +126,60 @@
         <section aria-labelledby="t-enemigos">
             <h2 class="seccion-titulo" id="t-enemigos">@include('partials.icon', ['name' => 'skull']) Enemigos ({{ $campana->enemigos->count() }})</h2>
 
-            @forelse ($campana->enemigos as $enemigo)
-                <article class="cd-item">
-                    <div class="cd-item-cuerpo cd-item-cuerpo--fila">
-                        @if ($enemigo->imagen)
-                            <img class="cd-miniatura" src="{{ Storage::disk('public')->url($enemigo->imagen) }}" alt="{{ $enemigo->nombre }}" width="48" height="48" loading="lazy" data-lightbox>
-                        @else
-                            <span class="cd-miniatura cd-miniatura--vacia">@include('partials.icon', ['name' => 'skull'])</span>
-                        @endif
-                        <div>
-                            <p class="cd-nombre">
-                                @if ($enemigo->es_boss)<span class="cd-boss">Boss</span>@endif
-                                {{ $enemigo->nombre }}
-                            </p>
-                            <p class="cd-meta">{{ $enemigo->tipo }} · CR {{ $enemigo->cr_texto }}</p>
-                            @if ($enemigo->pivot->visible_jugadores)
-                                <span class="cd-visibilidad cd-visibilidad--si">@include('partials.icon', ['name' => 'eye', 'class' => 'icon-sm']) Visible para jugadores</span>
-                            @else
-                                <span class="cd-visibilidad">@include('partials.icon', ['name' => 'lock', 'class' => 'icon-sm']) Solo DM</span>
-                            @endif
+            @php
+                $porCarpeta = $campana->enemigos->sortBy('nombre', SORT_NATURAL | SORT_FLAG_CASE)->groupBy(fn ($e) => $e->pivot->carpeta_campana_id ?? 0);
+                $sueltos = $porCarpeta->get(0, collect());
+            @endphp
+
+            @foreach ($campana->carpetas as $carpeta)
+                @php $dentro = $porCarpeta->get($carpeta->id, collect()); @endphp
+                <details class="cd-carpeta" data-carpeta="{{ $carpeta->id }}">
+                    <summary>
+                        @include('partials.icon', ['name' => 'folder'])
+                        <span class="cd-carpeta-nombre">{{ $carpeta->nombre }}</span>
+                        <span class="cd-carpeta-n">{{ $dentro->count() }}</span>
+                    </summary>
+                    <div class="cd-carpeta-cuerpo">
+                        <div class="cd-carpeta-gestion" data-solo-editar>
+                            <form method="POST" action="{{ route('campana.carpetas.update', [$campana->id, $carpeta->id]) }}">
+                                @csrf @method('PATCH')
+                                <input type="text" name="nombre" class="control" value="{{ $carpeta->nombre }}" required maxlength="80" aria-label="Nombre de la carpeta">
+                                <button type="submit" class="btn btn-secundario btn-sm">Renombrar</button>
+                            </form>
+                            <form method="POST" action="{{ route('campana.carpetas.ordenar', [$campana->id, $carpeta->id]) }}">
+                                @csrf @method('PATCH')
+                                <button type="submit" name="direccion" value="subir" class="btn btn-secundario btn-sm" @disabled($loop->first) aria-label="Subir {{ $carpeta->nombre }}">↑</button>
+                                <button type="submit" name="direccion" value="bajar" class="btn btn-secundario btn-sm" @disabled($loop->last) aria-label="Bajar {{ $carpeta->nombre }}">↓</button>
+                            </form>
+                            <form method="POST" action="{{ route('campana.carpetas.destroy', [$campana->id, $carpeta->id]) }}" data-confirm="¿Eliminar la carpeta «{{ $carpeta->nombre }}»? Sus enemigos siguen en la campaña.">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar la carpeta {{ $carpeta->nombre }}" title="Eliminar carpeta">@include('partials.icon', ['name' => 'trash'])</button>
+                            </form>
                         </div>
+                        @forelse ($dentro as $enemigo)
+                            @include('partials.campana-enemigo')
+                        @empty
+                            <p class="cd-vacio">Carpeta vacía.</p>
+                        @endforelse
                     </div>
-                    <form class="cd-item-acciones" data-solo-editar method="POST" action="/campanyas/{{ $campana->id }}/enemigos/{{ $enemigo->id }}" data-confirm="¿Quitar a {{ $enemigo->nombre }} de la campaña?">
-                        @csrf @method('DELETE')
-                        <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Quitar a {{ $enemigo->nombre }}" title="Quitar">@include('partials.icon', ['name' => 'x'])</button>
-                    </form>
-                </article>
-            @empty
+                </details>
+            @endforeach
+
+            @if ($campana->carpetas->isNotEmpty() && $sueltos->isNotEmpty())
+                <h3 class="cd-sueltos">Sin carpeta</h3>
+            @endif
+            @foreach ($sueltos as $enemigo)
+                @include('partials.campana-enemigo')
+            @endforeach
+            @if ($campana->enemigos->isEmpty())
                 <p class="cd-vacio">No hay enemigos asignados.</p>
-            @endforelse
+            @endif
+
+            <form class="cd-form-enemigo" data-solo-editar method="POST" action="{{ route('campana.carpetas.store', $campana->id) }}">
+                @csrf
+                <input type="text" name="nombre" class="control" required maxlength="80" placeholder="Sesión 3, Capítulo II…" aria-label="Nombre de la nueva carpeta">
+                <button type="submit" class="btn btn-secundario btn-sm">@include('partials.icon', ['name' => 'folder', 'class' => 'icon-sm']) Nueva carpeta</button>
+            </form>
 
             @php $misCarpetas = $esDM ? \App\Models\CarpetaEnemigo::where('usuario_id', auth()->id())->withCount('enemigos')->orderBy('nombre')->get() : collect(); @endphp
             @if ($misCarpetas->isNotEmpty())
@@ -167,6 +192,14 @@
                             <option value="{{ $c->id }}">{{ $c->nombre }} ({{ $c->enemigos_count }})</option>
                         @endforeach
                     </select>
+                    @if ($campana->carpetas->isNotEmpty())
+                        <select name="carpeta_campana_id" class="control" aria-label="Carpeta de la campaña donde guardar">
+                            <option value="">Sin carpeta</option>
+                            @foreach ($campana->carpetas as $destino)
+                                <option value="{{ $destino->id }}">En: {{ $destino->nombre }}</option>
+                            @endforeach
+                        </select>
+                    @endif
                     <label class="check-inline"><input type="checkbox" name="visible_jugadores"> Visibles</label>
                     <button type="submit" class="btn btn-secundario btn-sm">@include('partials.icon', ['name' => 'folder', 'class' => 'icon-sm']) Añadir carpeta</button>
                 </form>
@@ -182,6 +215,14 @@
                             <option value="{{ $e->id }}">{{ $e->nombre }} (CR {{ $e->cr_texto }})</option>
                         @endforeach
                     </select>
+                    @if ($campana->carpetas->isNotEmpty())
+                        <select name="carpeta_campana_id" class="control" aria-label="Carpeta de la campaña donde guardar">
+                            <option value="">Sin carpeta</option>
+                            @foreach ($campana->carpetas as $destino)
+                                <option value="{{ $destino->id }}">En: {{ $destino->nombre }}</option>
+                            @endforeach
+                        </select>
+                    @endif
                     <label class="check-inline" for="enemigo_visible">
                         <input type="checkbox" name="visible_jugadores" id="enemigo_visible"> Visible
                     </label>

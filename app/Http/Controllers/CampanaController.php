@@ -64,6 +64,7 @@ class CampanaController extends Controller
             ->with([
                 'sesiones',
                 'enemigos',
+                'carpetas',
                 'personajes' => function($q) {
                     $q->withPivot('estado', 'historia_visible')->with(['usuario', 'clase', 'raza']);
                 },
@@ -160,12 +161,15 @@ class CampanaController extends Controller
                           ->firstOrFail();
 
         $request->validate([
-            'enemigo_id' => ['required', 'exists:enemigos,id'],
+            // Solo de tu propio bestiario
+            'enemigo_id' => ['required', \Illuminate\Validation\Rule::exists('enemigos', 'id')->where('usuario_id', Auth::id())],
+            'carpeta_campana_id' => ['nullable', \Illuminate\Validation\Rule::exists('carpetas_campana', 'id')->where('campana_id', $campana->id)],
         ]);
 
         $campana->enemigos()->syncWithoutDetaching([
             $request->enemigo_id => [
                 'visible_jugadores' => $request->has('visible_jugadores'),
+                'carpeta_campana_id' => $request->input('carpeta_campana_id') ?: null,
             ]
         ]);
 

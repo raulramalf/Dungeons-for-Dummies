@@ -4,7 +4,10 @@
 
     <div class="en-media">
         @if ($enemigo->imagen)
-            <img src="{{ Storage::disk('public')->url($enemigo->imagen) }}" alt="" draggable="false" loading="lazy" decoding="async" width="400" height="260">
+            {{-- La primera copia rellena el fondo; la segunda muestra la imagen entera, sin recortar --}}
+            @php $url = Storage::disk('public')->url($enemigo->imagen); @endphp
+            <img class="en-media-fondo" src="{{ $url }}" alt="" draggable="false" loading="lazy" decoding="async">
+            <img src="{{ $url }}" alt="" draggable="false" loading="lazy" decoding="async" width="400" height="260">
         @else
             @include('partials.icon', ['name' => 'skull', 'class' => 'en-media-icono'])
         @endif

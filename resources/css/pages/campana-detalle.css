@@ -854,3 +854,22 @@ dialog.modal.modal--ficha {
     .cd-companero img { width: 80px; height: 80px; }
     .cd-companero:first-child { grid-column: 1 / -1; padding: 0 0 1rem; border-right: 0; border-bottom: 1px solid var(--b-neutro); }
 }
+
+/* ----- Carpetas de enemigos de la campaña ----- */
+.cd-carpeta { margin-bottom: 0.7rem; border: 1px solid var(--b-medio); border-radius: var(--r-lg); }
+.cd-carpeta > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.5rem 1rem; cursor: pointer; list-style: none; }
+.cd-carpeta > summary::-webkit-details-marker { display: none; }
+.cd-carpeta > summary::after { content: "▸"; color: var(--t-secundario); transition: transform var(--dur); }
+.cd-carpeta[open] > summary::after { transform: rotate(90deg); }
+.cd-carpeta > summary .icon { flex-shrink: 0; color: var(--c-oro); }
+.cd-carpeta-nombre { flex: 1; min-width: 0; font-family: var(--f-titulo); font-weight: 700; overflow-wrap: anywhere; }
+.cd-carpeta-n { padding: 0 0.6rem; font-size: 0.8rem; color: var(--t-secundario); border: 1px solid var(--b-neutro); border-radius: 999px; }
+.cd-carpeta-cuerpo { padding: 0 0.7rem 0.1rem; }
+.cd-carpeta-cuerpo > .cd-vacio { margin-bottom: 0.7rem; }
+.cd-carpeta-gestion { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
+.cd-carpeta-gestion form { display: flex; gap: 0.4rem; }
+.cd-carpeta-gestion form:first-child { flex: 1 1 220px; }
+.cd-carpeta-gestion .control { flex: 1; min-width: 0; }
+.cd-sueltos { margin: 1rem 0 0.6rem; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--t-secundario); }
+.cd-mover { margin-top: 0.4rem; }
+.cd-mover .control { width: auto; max-width: 100%; min-height: 36px; font-size: 0.82rem; }
