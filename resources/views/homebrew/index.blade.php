@@ -1,12 +1,13 @@
 @extends('layouts.app')
 
 @section('titulo', 'Homebrew')
-@section('descripcion', 'Tus razas, clases, armas y objetos propios.')
+@section('descripcion', 'Tus razas, clases, subclases, hechizos, armas y objetos propios.')
 
 @push('head')
     @vite(['resources/css/pages/homebrew.css', 'resources/js/pages/homebrew.js'])
 @endpush
 
+@php $nombres = ['raza' => 'Raza', 'clase' => 'Clase', 'subclase' => 'Subclase', 'conjuro' => 'Hechizo']; @endphp
 @php $estados = ['borrador' => 'Borrador', 'privada' => 'Mía', 'pendiente' => 'Pendiente del máster', 'campana' => 'De campaña', 'global' => 'Global']; @endphp
 
 @section('contenido')
@@ -16,13 +17,13 @@
         <div class="alerta alerta-error" role="alert"><ul class="alerta-lista">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
     @endif
 
-    @if ($pendientes['raza']->isNotEmpty() || $pendientes['clase']->isNotEmpty())
+    @if (collect($pendientes)->flatten(1)->isNotEmpty())
         <section class="tarjeta hb-form">
             <h2 class="form-subtitulo">Esperan tu aprobación</h2>
             @foreach ($pendientes as $tipo => $lista)
                 @foreach ($lista as $x)
                     <details>
-                        <summary>{{ ucfirst($tipo) }}: <strong>{{ $x->nombre }}</strong> · {{ $x->campana->nombre }}</summary>
+                        <summary>{{ $nombres[$tipo] }}: <strong>{{ $x->nombre }}</strong> · {{ $x->campana->nombre }}</summary>
                         @include('homebrew._detalle', ['tipo' => $tipo, 'x' => $x])
                     </details>
                     <form class="hb-fila" method="POST" action="{{ route('homebrew.resolver', [$tipo, $x->id]) }}">
@@ -49,7 +50,7 @@
                     <div class="hb-grupo-cuerpo">
                         @forelse ($grupo as [$tipo, $x])
                     <details>
-                        <summary>{{ ucfirst($tipo) }}: <strong>{{ $x->nombre }}</strong> · {{ $autores[$x->creada_por] ?? 'sin autor' }} · {{ $estados[$x->estado] }}</summary>
+                        <summary>{{ $nombres[$tipo] }}: <strong>{{ $x->nombre }}</strong> · {{ $autores[$x->creada_por] ?? 'sin autor' }} · {{ $estados[$x->estado] }}</summary>
                         @include('homebrew._detalle', ['tipo' => $tipo, 'x' => $x])
                         @if ($x->estado === 'global' || $x->creada_por === auth()->id())
                             <p><a class="btn btn-secundario btn-sm" href="{{ route('homebrew.edit', [$tipo, $x->id]) }}">@include('partials.icon', ['name' => 'edit', 'class' => 'icon-sm']) Editar{{ $tipo === 'raza' ? ' o poner imagen' : '' }}</a></p>
@@ -77,8 +78,8 @@
     @foreach ($grupos as $tipo => $lista)
         <section class="tarjeta hb-form">
             <div class="hb-fila">
-                <h2 class="form-subtitulo">{{ $tipo === 'raza' ? 'Mis razas' : 'Mis clases' }}</h2>
-                <a class="btn btn-primario btn-sm" href="{{ route('homebrew.create', $tipo) }}">Nueva {{ $tipo }}</a>
+                <h2 class="form-subtitulo">{{ ['raza' => 'Mis razas', 'clase' => 'Mis clases', 'subclase' => 'Mis subclases', 'conjuro' => 'Mis hechizos'][$tipo] }}</h2>
+                <a class="btn btn-primario btn-sm" href="{{ route('homebrew.create', $tipo) }}">{{ $tipo === 'conjuro' ? 'Nuevo hechizo' : 'Nueva '.$tipo }}</a>
             </div>
             @forelse ($lista as $x)
                 <div class="hb-fila">
@@ -100,7 +101,9 @@
                     @if ($x->estado !== 'global' || auth()->user()->esAdmin())
                         <a class="btn-icono" href="{{ route('homebrew.edit', [$tipo, $x->id]) }}" aria-label="Editar {{ $x->nombre }}" title="Editar">@include('partials.icon', ['name' => 'edit'])</a>
                     @endif
-                    @include('partials.publicar', ['tipo' => $tipo, 'cosa' => $x])
+                    @if (in_array($tipo, ['raza', 'clase']))
+                        @include('partials.publicar', ['tipo' => $tipo, 'cosa' => $x])
+                    @endif
                     @if ($x->estado !== 'global' || auth()->user()->esAdmin())
                         <form method="POST" action="{{ route('homebrew.destroy', [$tipo, $x->id]) }}" data-confirm="¿Eliminar {{ $x->nombre }}?">
                             @csrf @method('DELETE')
@@ -109,7 +112,7 @@
                     @endif
                 </div>
             @empty
-                <p class="campo-ayuda">Todavía no has creado ninguna.</p>
+                <p class="campo-ayuda">Todavía no has creado {{ $tipo === 'conjuro' ? 'ninguno' : 'ninguna' }}.</p>
             @endforelse
         </section>
     @endforeach

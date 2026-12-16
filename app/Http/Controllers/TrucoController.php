@@ -26,7 +26,7 @@ class TrucoController extends Controller
                 ->with('success', 'Ese conjuro ya estaba en la lista del personaje.');
         }
 
-        $conjuro = Conjuro::findOrFail($request->conjuro_id);
+        $conjuro = Conjuro::visiblesPara(auth()->id())->findOrFail($request->conjuro_id);
 
         $personaje->trucos()->create([
             'conjuro_id' => $conjuro->id,

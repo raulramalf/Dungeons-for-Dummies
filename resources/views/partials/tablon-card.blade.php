@@ -39,7 +39,8 @@
                 @if ($x->dado_golpe)<li>Dado de golpe {{ $x->dado_golpe }}</li>@endif
                 @if (! empty($x->tiradas_salvacion))<li>Salvaciones: {{ implode(', ', $x->tiradas_salvacion) }}</li>@endif
                 @if ($x->habilidad_principal)<li>{{ $x->habilidad_principal }}</li>@endif
-                @if ($x->subclases->isNotEmpty())<li>{{ $x->subclases->count() }} {{ $x->subclases->count() === 1 ? 'subclase' : 'subclases' }}</li>@endif
+                @php $propias = $x->subclases->whereNull('estado')->count(); @endphp
+                @if ($propias)<li>{{ $propias }} {{ $propias === 1 ? 'subclase' : 'subclases' }}</li>@endif
             </ul>
             @if (! empty($x->rasgos))
                 <ul class="tb-post-rasgos" role="list">

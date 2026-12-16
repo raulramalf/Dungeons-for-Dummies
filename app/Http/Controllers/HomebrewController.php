@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Campana;
 use App\Models\Clase;
+use App\Models\Conjuro;
 use App\Models\Personaje;
 use App\Models\Raza;
 use App\Models\Subclase;
@@ -13,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 /**
- * Razas y clases creadas por los jugadores. Sin lo obligatorio quedan en borrador;
+ * Razas, clases, subclases y hechizos creados por los jugadores. Sin lo obligatorio quedan en borrador;
  * completas son privadas; con el visto bueno del máster las usa toda la campaña.
  */
 class HomebrewController extends Controller
@@ -22,10 +23,31 @@ class HomebrewController extends Controller
     public const DADOS = ['d6', 'd8', 'd10', 'd12'];
     public const SIGLAS = ['Fuerza' => 'STR', 'Destreza' => 'DEX', 'Constitucion' => 'CON', 'Inteligencia' => 'INT', 'Sabiduria' => 'WIS', 'Carisma' => 'CHA'];
 
+    public const TIPOS = ['raza' => Raza::class, 'clase' => Clase::class, 'subclase' => Subclase::class, 'conjuro' => Conjuro::class];
+    public const ESCUELAS = ['Abjuración', 'Adivinación', 'Conjuración', 'Encantamiento', 'Evocación', 'Ilusionismo', 'Nigromancia', 'Transmutación'];
+    // El catálogo guarda las clases de cada conjuro con su nombre en inglés
+    public const LANZADORES = ['Bard' => 'Bardo', 'Cleric' => 'Clérigo', 'Druid' => 'Druida', 'Paladin' => 'Paladín', 'Ranger' => 'Explorador', 'Sorcerer' => 'Hechicero', 'Warlock' => 'Brujo', 'Wizard' => 'Mago'];
+
+    /**
+     * Quién puede lanzar un hechizo: las oficiales más las clases homebrew que ves.
+     * $ya conserva lo que el hechizo tuviera marcado aunque ya no la veas.
+     */
+    private function lanzadores(array $ya = []): array
+    {
+        $propias = Clase::visiblesPara(Auth::id())
+            ->where(fn ($q) => $q->whereNotNull('estado')->orWhere('personalizada', true))
+            ->where(fn ($q) => $q->whereNull('estado')->orWhere('estado', '!=', 'borrador'))
+            ->orderBy('nombre')->pluck('nombre')->all();
+        $extra = array_diff(array_merge($propias, $ya), array_keys(self::LANZADORES));
+
+        return self::LANZADORES + array_combine($extra, $extra);
+    }
+
     public function index()
     {
         $yo = Auth::id();
-        $mias = fn (string $modelo) => $modelo::where('creada_por', $yo)->whereNotNull('estado')->with(['campana', 'publicacion'])->orderBy('nombre')->get();
+        $mias = fn (string $modelo) => $modelo::where('creada_por', $yo)->whereNotNull('estado')
+            ->with(method_exists($modelo, 'publicacion') ? ['campana', 'publicacion'] : ['campana'])->orderBy('nombre')->get();
         $dirijo = Campana::where('dungeon_master_id', $yo)->pluck('id');
         $pendientes = fn (string $modelo) => $modelo::where('estado', 'pendiente')->whereIn('campana_id', $dirijo)->with('campana')->get();
 
@@ -34,13 +56,15 @@ class HomebrewController extends Controller
             ? $modelo::whereNotNull('estado')->with('campana')->orderBy('nombre')->get()
             : collect();
 
+        $porTipo = fn (\Closure $lista) => array_map($lista, self::TIPOS);
+
         return view('homebrew.index', [
-            'todos' => ['raza' => $todos(Raza::class), 'clase' => $todos(Clase::class)],
+            'todos' => $porTipo($todos),
             'objetos' => \App\Models\Objeto::where('usuario_id', $yo)->with(['campanas', 'publicacion'])->orderBy('nombre')->get(),
             'dirijo' => Campana::where('dungeon_master_id', $yo)->orderBy('nombre')->pluck('nombre', 'id'),
             'autores' => \App\Models\Usuario::pluck('nombre', 'id'),
-            'grupos' => ['raza' => $mias(Raza::class), 'clase' => $mias(Clase::class)],
-            'pendientes' => ['raza' => $pendientes(Raza::class), 'clase' => $pendientes(Clase::class)],
+            'grupos' => $porTipo($mias),
+            'pendientes' => $porTipo($pendientes),
             'campanas' => Raza::campanasDe($yo)->orderBy('nombre')->pluck('nombre', 'id'),
         ]);
     }
@@ -51,7 +75,7 @@ class HomebrewController extends Controller
         $item = new $modelo();
 
         // «Partir de una existente»: copia todo menos la identidad
-        if ($base = $modelo::visiblesPara(Auth::id())->find($request->integer('desde'))) {
+        if ($base = $this->bases($tipo)->find($request->integer('desde'))) {
             $item = $base->replicate(['estado', 'campana_id', 'creada_por', 'personalizada', 'imagen']);
             $item->nombre = $base->nombre . ' (variante)';
         }
@@ -80,7 +104,7 @@ class HomebrewController extends Controller
     public function update(Request $request, string $tipo, int $id)
     {
         $item = $this->propio($tipo, $id);
-        $item->forceFill($this->datos($request, $tipo));
+        $item->forceFill($this->datos($request, $tipo, $item->clases ?? []));
         $this->ponerEstado($item, $tipo);
         $this->ponerImagen($request, $item, $tipo);
         $item->save();
@@ -176,7 +200,7 @@ class HomebrewController extends Controller
             'sub_nivel' => ['required', 'integer', 'min:1', 'max:20'],
         ] + $this->reglasRasgos());
 
-        $sub = ($v['subclase_id'] ?? null) ? $clase->subclases()->findOrFail($v['subclase_id']) : new Subclase();
+        $sub = ($v['subclase_id'] ?? null) ? $clase->subclases()->whereNull('estado')->findOrFail($v['subclase_id']) : new Subclase();
         $sub->forceFill([
             'clase_id' => $clase->id,
             'nombre' => $v['sub_nombre'],
@@ -194,7 +218,7 @@ class HomebrewController extends Controller
 
     public function borrarSubclase(int $id, int $subclase)
     {
-        $sub = $this->propio('clase', $id)->subclases()->findOrFail($subclase);
+        $sub = $this->propio('clase', $id)->subclases()->whereNull('estado')->findOrFail($subclase);
         if (Personaje::where('subclase_id', $sub->id)->exists()) {
             return back()->withErrors(['homebrew' => 'Hay personajes con esa subclase.']);
         }
@@ -205,7 +229,18 @@ class HomebrewController extends Controller
 
     private function modelo(string $tipo): string
     {
-        return $tipo === 'raza' ? Raza::class : Clase::class;
+        return self::TIPOS[$tipo];
+    }
+
+    /** Lo que se puede copiar o, para las subclases, lo que este usuario ve. */
+    private function bases(string $tipo)
+    {
+        $consulta = $this->modelo($tipo)::visiblesPara(Auth::id());
+        if ($tipo === 'subclase') {
+            $consulta->whereIn('clase_id', Clase::visiblesPara(Auth::id())->select('id'));
+        }
+
+        return $consulta;
     }
 
     /** Lo tuyo. Lo publicado como global solo lo cambia un admin (afecta a todo el mundo). */
@@ -223,16 +258,17 @@ class HomebrewController extends Controller
 
     private function formulario(string $tipo, $item, int $subclaseId = 0)
     {
-        $modelo = $this->modelo($tipo);
         $conSubclases = $tipo === 'clase' && $item->exists;
 
         return view('homebrew.form', [
             'tipo' => $tipo,
             'item' => $item,
             'siglas' => self::SIGLAS,
-            'bases' => $item->exists ? collect() : $modelo::visiblesPara(Auth::id())->orderBy('nombre')->pluck('nombre', 'id'),
-            'subclases' => $conSubclases ? $item->subclases()->orderBy('nombre')->get() : collect(),
-            'subclase' => $conSubclases && $subclaseId ? $item->subclases()->find($subclaseId) : null,
+            'bases' => $item->exists ? collect() : $this->bases($tipo)->orderBy('nombre')->pluck('nombre', 'id'),
+            'subclases' => $conSubclases ? $item->subclases()->whereNull('estado')->orderBy('nombre')->get() : collect(),
+            'subclase' => $conSubclases && $subclaseId ? $item->subclases()->whereNull('estado')->find($subclaseId) : null,
+            'lanzadores' => $tipo === 'conjuro' ? $this->lanzadores($item->clases ?? []) : [],
+            'clasesBase' => $tipo === 'subclase' ? Clase::visiblesPara(Auth::id(), [$item->clase_id])->orderBy('nombre')->pluck('nombre', 'id') : collect(),
         ]);
     }
 
@@ -255,9 +291,12 @@ class HomebrewController extends Controller
     /** Completa → privada (o sigue compartida); incompleta → borrador. */
     private function ponerEstado($item, string $tipo): void
     {
-        $completa = $tipo === 'raza'
-            ? $item->{'tamaño'} && $item->velocidad > 0
-            : $item->dado_golpe && ! empty($item->tiradas_salvacion);
+        $completa = match ($tipo) {
+            'raza' => $item->{'tamaño'} && $item->velocidad > 0,
+            'clase' => $item->dado_golpe && ! empty($item->tiradas_salvacion),
+            'subclase' => filled($item->descripcion) || ! empty($item->rasgos),
+            'conjuro' => filled($item->escuela) && filled($item->descripcion),
+        };
 
         if ($item->estado === 'global' && $completa) {
             return; // lo está editando un admin
@@ -304,10 +343,61 @@ class HomebrewController extends Controller
             ->sortBy('nivel')->values()->all();
     }
 
-    private function datos(Request $request, string $tipo): array
+    private function datos(Request $request, string $tipo, $marcadas = []): array
     {
         // Solo el nombre es imprescindible para guardar: el resto decide si sale del borrador
         $comunes = ['nombre' => ['required', 'string', 'max:100'], 'descripcion' => ['nullable', 'string', 'max:5000']] + $this->reglasRasgos();
+
+        if ($tipo === 'subclase') {
+            $v = $request->validate($comunes + [
+                'clase_id' => ['required', Rule::in(Clase::visiblesPara(Auth::id())->pluck('id'))],
+                'nivel_disponible' => ['required', 'integer', 'min:1', 'max:20'],
+            ]);
+
+            return [
+                'clase_id' => (int) $v['clase_id'],
+                'nombre' => trim($v['nombre']),
+                'descripcion' => $v['descripcion'] ?? null,
+                'nivel_disponible' => $v['nivel_disponible'],
+                'rasgos' => $this->rasgos($request),
+                'edicion' => '5.5',
+            ];
+        }
+
+        if ($tipo === 'conjuro') {
+            $v = $request->validate([
+                'nombre' => ['required', 'string', 'max:100'],
+                'descripcion' => ['nullable', 'string', 'max:5000'],
+                'nivel' => ['required', 'integer', 'min:0', 'max:9'],
+                'escuela' => ['nullable', Rule::in(self::ESCUELAS)],
+                'tiempo_lanzamiento' => ['nullable', 'string', 'max:100'],
+                'alcance' => ['nullable', 'string', 'max:100'],
+                'componentes' => ['nullable', 'array'],
+                'componentes.*' => [Rule::in(['V', 'S', 'M'])],
+                'material' => ['nullable', 'string', 'max:500'],
+                'duracion' => ['nullable', 'string', 'max:100'],
+                'a_niveles_superiores' => ['nullable', 'string', 'max:3000'],
+                'clases' => ['nullable', 'array'],
+                'clases.*' => [Rule::in(array_keys($this->lanzadores((array) $marcadas)))],
+            ]);
+
+            return [
+                'nombre' => trim($v['nombre']),
+                'descripcion' => $v['descripcion'] ?? '',
+                'nivel' => (int) $v['nivel'],
+                'escuela' => $v['escuela'] ?? '',
+                'tiempo_lanzamiento' => $v['tiempo_lanzamiento'] ?? '',
+                'alcance' => $v['alcance'] ?? '',
+                'componentes' => array_values($v['componentes'] ?? []),
+                'material' => $v['material'] ?? null,
+                'duracion' => $v['duracion'] ?? '',
+                'concentracion' => $request->boolean('concentracion'),
+                'ritual' => $request->boolean('ritual'),
+                'a_niveles_superiores' => $v['a_niveles_superiores'] ?? null,
+                'clases' => array_values($v['clases'] ?? []),
+                'edicion' => '5.5',
+            ];
+        }
 
         if ($tipo === 'raza') {
             $v = $request->validate($comunes + [

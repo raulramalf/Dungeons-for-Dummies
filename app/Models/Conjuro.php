@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Conjuro extends Model
 {
+    use \App\Models\Concerns\EsHomebrew;
+
     protected $table = 'conjuros';
 
     protected $fillable = [
@@ -25,4 +27,10 @@ class Conjuro extends Model
         'requiere_ataque'           => 'boolean',
         'requiere_objetivo_visible' => 'boolean',
     ];
+
+    /** Quién lo lleva en la ficha. */
+    public function personajes()
+    {
+        return $this->belongsToMany(Personaje::class, 'trucos');
+    }
 }

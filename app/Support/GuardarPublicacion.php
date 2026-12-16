@@ -3,6 +3,8 @@
 namespace App\Support;
 
 use App\Models\Clase;
+use App\Models\Conjuro;
+use App\Models\Subclase;
 use App\Models\Enemigo;
 use App\Models\Objeto;
 use App\Models\Personaje;
@@ -40,12 +42,22 @@ class GuardarPublicacion
         $copia->save();
 
         if ($original instanceof Clase) {
-            foreach ($original->subclases as $subclase) {
+            foreach ($original->subclases()->whereNull('estado')->get() as $subclase) {
                 $sub = $subclase->replicate();
                 $sub->clase_id = $copia->id;
                 $sub->save();
             }
         }
+
+        return $copia;
+    }
+
+    /** Copia privada (sin guardar) de una subclase o un hechizo. */
+    private static function propia(Subclase|Conjuro $original, int $usuarioId): Subclase|Conjuro
+    {
+        $copia = $original->replicate(['estado', 'campana_id', 'creada_por']);
+        $copia->estado = $original->estado === 'borrador' ? 'borrador' : 'privada';
+        $copia->creada_por = $usuarioId;
 
         return $copia;
     }
@@ -92,6 +104,14 @@ class GuardarPublicacion
                 ? $clase->subclases()->where('nombre', $original->subclase->nombre)->value('id')
                 : null;
         }
+        // Lo mismo con la subclase homebrew
+        $sub = $original->subclase;
+        if ($sub?->estado && ! Subclase::visiblesPara($usuarioId)->whereKey($sub->id)->exists()) {
+            $nueva = self::propia($sub, $usuarioId);
+            $nueva->clase_id = $copia->clase_id;
+            $nueva->save();
+            $copia->subclase_id = $nueva->id;
+        }
         $copia->save();
 
         if ($original->estadisticas) {
@@ -103,6 +123,12 @@ class GuardarPublicacion
         foreach ([...$original->equipo, ...$original->trucos] as $hijo) {
             $nuevo = $hijo->replicate();
             $nuevo->personaje_id = $copia->id;
+            $conjuro = $hijo instanceof \App\Models\Truco && $hijo->conjuro_id ? Conjuro::find($hijo->conjuro_id) : null;
+            if ($conjuro?->estado && ! Conjuro::visiblesPara($usuarioId)->whereKey($conjuro->id)->exists()) {
+                $suyo = self::propia($conjuro, $usuarioId);
+                $suyo->save();
+                $nuevo->conjuro_id = $suyo->id;
+            }
             $nuevo->save();
         }
         $copia->dotes()->sync($original->dotes->pluck('id'));

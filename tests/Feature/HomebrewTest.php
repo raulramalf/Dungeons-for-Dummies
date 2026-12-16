@@ -18,6 +18,41 @@ class HomebrewTest extends TestCase
         return Raza::visiblesPara($u->id)->where('nombre', $nombre)->exists();
     }
 
+    public function test_subclase_sobre_una_clase_existente_y_hechizo_propio(): void
+    {
+        $autor = \App\Models\Usuario::factory()->create();
+        $otro = \App\Models\Usuario::factory()->create();
+        $clase = \App\Models\Clase::forceCreate(['nombre' => 'Guerrero', 'dado_golpe' => 'd10', 'tiradas_salvacion' => ['Fuerza'], 'puntos_golpe_nivel_1' => 10, 'competencias_armadura' => [], 'competencias_armas' => []]);
+
+        $this->actingAs($autor)->post('/homebrew/subclase', ['nombre' => 'Caballero rúnico', 'clase_id' => $clase->id, 'nivel_disponible' => 3, 'descripcion' => 'Runas.'])->assertRedirect();
+        $this->actingAs($autor)->post('/homebrew/conjuro', ['nombre' => 'Chispa', 'nivel' => 0])->assertRedirect();
+        $sub = \App\Models\Subclase::firstWhere('nombre', 'Caballero rúnico');
+        $conjuro = \App\Models\Conjuro::firstWhere('nombre', 'Chispa');
+        $this->assertSame('privada', $sub->estado);
+        $this->assertSame('borrador', $conjuro->estado);
+
+        $this->actingAs($autor)->put("/homebrew/conjuro/{$conjuro->id}", ['nombre' => 'Chispa', 'nivel' => 0, 'escuela' => 'Evocación', 'descripcion' => 'Una chispa.', 'clases' => ['Wizard']])->assertRedirect();
+        $this->assertSame('privada', $conjuro->fresh()->estado);
+
+        // Las clases homebrew propias también se pueden marcar; las ajenas no
+        \App\Models\Clase::forceCreate(['nombre' => 'Runista', 'estado' => 'privada', 'creada_por' => $autor->id, 'dado_golpe' => 'd8', 'tiradas_salvacion' => [], 'puntos_golpe_nivel_1' => 8, 'competencias_armadura' => [], 'competencias_armas' => []]);
+        $datos = ['nombre' => 'Chispa', 'nivel' => 0, 'escuela' => 'Evocación', 'descripcion' => 'Una chispa.', 'clases' => ['Wizard', 'Runista']];
+        $this->actingAs($autor)->get("/homebrew/conjuro/{$conjuro->id}")->assertSee('Runista');
+        $this->actingAs($autor)->put("/homebrew/conjuro/{$conjuro->id}", $datos)->assertSessionHasNoErrors();
+        $this->assertSame(['Wizard', 'Runista'], $conjuro->fresh()->clases);
+        $this->actingAs($otro)->post('/homebrew/conjuro', $datos)->assertSessionHasErrors('clases.1');
+
+        $this->assertSame(1, \App\Models\Subclase::visiblesPara($autor->id)->count());
+        $this->assertSame(0, \App\Models\Subclase::visiblesPara($otro->id)->count());
+        $this->assertSame(0, \App\Models\Conjuro::visiblesPara($otro->id)->count());
+
+        $this->actingAs($autor)->get('/homebrew')->assertOk()->assertSee('Caballero rúnico')->assertSee('Chispa');
+        foreach (["subclase/{$sub->id}", "conjuro/{$conjuro->id}", 'subclase/crear', 'conjuro/crear', 'clase/crear'] as $ruta) {
+            $this->actingAs($autor)->get("/homebrew/$ruta")->assertOk();
+        }
+        $this->actingAs($otro)->get("/homebrew/subclase/{$sub->id}")->assertNotFound();
+    }
+
     public function test_sin_lo_obligatorio_queda_en_borrador_y_no_se_puede_elegir(): void
     {
         $u = Usuario::factory()->create();

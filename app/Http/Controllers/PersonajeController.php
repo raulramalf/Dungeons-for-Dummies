@@ -40,7 +40,8 @@ class PersonajeController extends Controller
             "razas" => $razas,
             "clases" => $clases,
             "trasfondos" => Trasfondo::select("id", "nombre")->orderBy("nombre")->get(),
-            "subclases" => \App\Models\Subclase::select("id", "nombre", "clase_id")
+            "subclases" => \App\Models\Subclase::visiblesPara($yo, [$personaje?->subclase_id])
+                ->select("id", "nombre", "clase_id")
                 ->whereIn("clase_id", $clases->pluck("id"))
                 ->with("clase:id,nombre")
                 ->orderBy("nombre")
@@ -95,7 +96,7 @@ class PersonajeController extends Controller
                 "origen" => $c->origenPara($yo),
                 "rasgos" => collect($c->rasgos ?? [])->map(fn ($r) => "Nv. " . ($r["nivel"] ?? 1) . ": " . ($r["nombre"] ?? ""))->all(),
             ])->all(),
-            "subclases" => \App\Models\Subclase::whereIn("clase_id", $clases->pluck("id"))->orderBy("nombre")->get()->map(fn ($s) => [
+            "subclases" => \App\Models\Subclase::visiblesPara($yo)->whereIn("clase_id", $clases->pluck("id"))->orderBy("nombre")->get()->map(fn ($s) => [
                 "id" => $s->id,
                 "clase_id" => $s->clase_id,
                 "nombre" => $s->nombre,
@@ -333,7 +334,8 @@ class PersonajeController extends Controller
         // (hay rasgos, dotes y trasfondos que dan acceso a conjuros de otras clases).
         // Solo las columnas que pinta la lista: el resto (descripción, componentes…)
         // son textos largos que no hace falta traer de 391 conjuros en cada visita.
-        $conjurosCatalogo = \App\Models\Conjuro::select("id", "nombre", "escuela", "nivel")
+        $conjurosCatalogo = \App\Models\Conjuro::visiblesPara(auth()->id())
+            ->select("id", "nombre", "escuela", "nivel")
             ->orderBy("nivel")
             ->orderBy("nombre")
             ->get();
@@ -353,7 +355,7 @@ class PersonajeController extends Controller
         return [
             "raza_id" => ["required", \Illuminate\Validation\Rule::in(Raza::visiblesPara($yo, [$personaje?->raza_id])->pluck("id"))],
             "clase_id" => ["required", \Illuminate\Validation\Rule::in($clases)],
-            "subclase_id" => ["nullable", \Illuminate\Validation\Rule::in(\App\Models\Subclase::whereIn("clase_id", $clases)->pluck("id"))],
+            "subclase_id" => ["nullable", \Illuminate\Validation\Rule::in(\App\Models\Subclase::visiblesPara($yo, [$personaje?->subclase_id])->whereIn("clase_id", $clases)->pluck("id"))],
         ];
     }
 
@@ -549,7 +551,7 @@ class PersonajeController extends Controller
                 ->pluck("conjuro_id")
                 ->filter()
                 ->toArray();
-            $aAnadir = \App\Models\Conjuro::whereIn(
+            $aAnadir = \App\Models\Conjuro::visiblesPara(auth()->id())->whereIn(
                 "id",
                 array_diff($conjurosNuevos, $yaTiene),
             )->get();

@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Subclase extends Model
 {
+    use \App\Models\Concerns\EsHomebrew;
+
     protected $table = 'subclases';
 
     protected $fillable = [

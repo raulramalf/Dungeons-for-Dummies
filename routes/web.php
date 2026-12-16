@@ -279,13 +279,13 @@ Route::middleware("auth")->controller(\App\Http\Controllers\ObjetoController::cl
     });
 });
 
-// Razas y clases homebrew
+// Razas, clases, subclases y hechizos homebrew
 Route::middleware("auth")->prefix("homebrew")->name("homebrew.")->group(function () {
     $c = \App\Http\Controllers\HomebrewController::class;
     Route::get("/", [$c, "index"])->name("index");
     Route::post("/clase/{id}/subclases", [$c, "guardarSubclase"])->name("subclase");
     Route::delete("/clase/{id}/subclases/{subclase}", [$c, "borrarSubclase"])->name("subclase.borrar");
-    Route::prefix("{tipo}")->whereIn("tipo", ["raza", "clase"])->group(function () use ($c) {
+    Route::prefix("{tipo}")->whereIn("tipo", ["raza", "clase", "subclase", "conjuro"])->group(function () use ($c) {
         Route::get("/crear", [$c, "create"])->name("create");
         Route::post("/", [$c, "store"])->name("store");
         Route::get("/{id}", [$c, "edit"])->name("edit");

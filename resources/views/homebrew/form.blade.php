@@ -2,6 +2,7 @@
 
 @php
     $esRaza = $tipo === 'raza';
+    $titulo = ($item->exists ? 'Editar ' : ($tipo === 'conjuro' ? 'Nuevo ' : 'Nueva ')) . ($tipo === 'conjuro' ? 'hechizo' : $tipo);
     $filas = old('rasgos') ?? collect($item->rasgos ?? [])->map(function ($r) {
         if (is_array($r)) {
             return $r + ['nombre' => $r['name'] ?? ''];
@@ -11,8 +12,8 @@
     })->all();
 @endphp
 
-@section('titulo', ($item->exists ? 'Editar ' : 'Nueva ') . $tipo)
-@section('descripcion', 'Crea tu propia raza o clase.')
+@section('titulo', $titulo)
+@section('descripcion', 'Crea tu propio contenido.')
 
 @push('head')
     @vite(['resources/css/pages/homebrew.css', 'resources/js/pages/homebrew.js'])
@@ -47,7 +48,61 @@
             <input id="nombre" name="nombre" class="control" required maxlength="100" value="{{ old('nombre', $item->nombre) }}">
         </div>
 
-        @if ($esRaza)
+        @if ($tipo === 'subclase')
+            <div class="hb-dos">
+                <div class="campo">
+                    <label for="clase">Clase <span class="req">*</span></label>
+                    <select id="clase" name="clase_id" class="control" required>
+                        @foreach ($clasesBase as $cid => $cnombre)<option value="{{ $cid }}" @selected(old('clase_id', $item->clase_id) == $cid)>{{ $cnombre }}</option>@endforeach
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="nivel-sub">Se elige en el nivel</label>
+                    <input id="nivel-sub" type="number" name="nivel_disponible" class="control" min="1" max="20" required value="{{ old('nivel_disponible', $item->nivel_disponible ?? 3) }}">
+                </div>
+            </div>
+            <p class="campo-ayuda">Además pon una descripción o al menos un rasgo.</p>
+        @elseif ($tipo === 'conjuro')
+            <div class="hb-dos">
+                <div class="campo">
+                    <label for="nivel">Nivel <span class="req">*</span></label>
+                    <select id="nivel" name="nivel" class="control">
+                        @foreach (range(0, 9) as $n)<option value="{{ $n }}" @selected((int) old('nivel', $item->nivel) === $n)>{{ $n ? 'Nivel '.$n : 'Truco' }}</option>@endforeach
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="escuela">Escuela <span class="req">*</span></label>
+                    <select id="escuela" name="escuela" class="control">
+                        <option value="">Sin decidir</option>
+                        @foreach (\App\Http\Controllers\HomebrewController::ESCUELAS as $e)<option @selected(old('escuela', $item->escuela) === $e)>{{ $e }}</option>@endforeach
+                    </select>
+                </div>
+                @foreach (['tiempo_lanzamiento' => ['Tiempo de lanzamiento', 'Acción'], 'alcance' => ['Alcance', '18 metros'], 'duracion' => ['Duración', 'Instantáneo']] as $campo => [$etiqueta, $ejemplo])
+                    <div class="campo">
+                        <label for="{{ $campo }}">{{ $etiqueta }}</label>
+                        <input id="{{ $campo }}" name="{{ $campo }}" class="control" maxlength="100" placeholder="{{ $ejemplo }}" value="{{ old($campo, $item->$campo) }}">
+                    </div>
+                @endforeach
+                <div class="campo">
+                    <label for="material">Componente material</label>
+                    <input id="material" name="material" class="control" maxlength="500" value="{{ old('material', $item->material) }}">
+                </div>
+            </div>
+            <fieldset class="campo hb-checks">
+                <legend>Componentes</legend>
+                @foreach (['V' => 'Verbal', 'S' => 'Somático', 'M' => 'Material'] as $v => $etiqueta)
+                    <label class="check-inline"><input type="checkbox" name="componentes[]" value="{{ $v }}" @checked(in_array($v, old('componentes', $item->componentes ?? [])))> {{ $etiqueta }}</label>
+                @endforeach
+                <label class="check-inline"><input type="checkbox" name="concentracion" value="1" @checked(old('concentracion', $item->concentracion))> Concentración</label>
+                <label class="check-inline"><input type="checkbox" name="ritual" value="1" @checked(old('ritual', $item->ritual))> Ritual</label>
+            </fieldset>
+            <fieldset class="campo hb-checks">
+                <legend>Clases que lo lanzan</legend>
+                @foreach ($lanzadores as $v => $etiqueta)
+                    <label class="check-inline"><input type="checkbox" name="clases[]" value="{{ $v }}" @checked(in_array($v, old('clases', $item->clases ?? [])))> {{ $etiqueta }}</label>
+                @endforeach
+            </fieldset>
+        @elseif ($esRaza)
             <div class="hb-dos">
                 <div class="campo">
                     <label for="tamano">Tamaño <span class="req">*</span></label>
@@ -86,9 +141,9 @@
             </fieldset>
         @endif
 
-        <h2 class="form-subtitulo">Opcional: cuando quieras</h2>
+        <h2 class="form-subtitulo">{{ $tipo === 'conjuro' ? 'Qué hace' : 'Opcional: cuando quieras' }}</h2>
         <div class="campo">
-            <label for="descripcion">Descripción</label>
+            <label for="descripcion">Descripción @if ($tipo === 'conjuro')<span class="req">*</span>@endif</label>
             <textarea id="descripcion" name="descripcion" class="control" rows="3" maxlength="5000">{{ old('descripcion', $item->descripcion) }}</textarea>
         </div>
         @if ($esRaza)
@@ -105,13 +160,20 @@
                 <input id="idiomas" name="idiomas" class="control" maxlength="300" value="{{ old('idiomas', implode(', ', $item->idiomas ?? [])) }}">
             </div>
         @endif
-        <p class="campo-etiqueta">{{ $esRaza ? 'Rasgos' : 'Rasgos por nivel' }}</p>
-        @include('homebrew._rasgos', ['filas' => $filas, 'conNivel' => ! $esRaza])
+        @if ($tipo === 'conjuro')
+            <div class="campo">
+                <label for="superiores">A niveles superiores</label>
+                <textarea id="superiores" name="a_niveles_superiores" class="control" rows="2" maxlength="3000">{{ old('a_niveles_superiores', $item->a_niveles_superiores) }}</textarea>
+            </div>
+        @else
+            <p class="campo-etiqueta">{{ $esRaza ? 'Rasgos' : 'Rasgos por nivel' }}</p>
+            @include('homebrew._rasgos', ['filas' => $filas, 'conNivel' => ! $esRaza])
+        @endif
 
         <button type="submit" class="btn btn-primario">Guardar</button>
     </form>
 
-    @if (! $esRaza && $item->exists)
+    @if ($tipo === 'clase' && $item->exists)
         <section class="tarjeta hb-form" id="subclases">
             <h2 class="form-subtitulo">Subclases</h2>
             @foreach ($subclases as $s)
