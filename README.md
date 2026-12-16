@@ -170,19 +170,32 @@ táctiles de 44 px y la app es instalable (manifiesto PWA + iconos en `public/ic
 ## Fotos subidas (avatares, enemigos, personajes)
 
 Vercel tiene el disco efímero: los archivos subidos se pierden. Para que persistan, usa un bucket
-compatible con S3 (Cloudflare R2, Railway Bucket, AWS S3...) y define estas variables en Vercel:
+compatible con S3 (Neon Object Storage, Cloudflare R2, AWS S3...) y define estas variables en Vercel:
 
 | Variable | Valor |
 |---|---|
 | `AWS_BUCKET` | nombre del bucket (con él definido, se activa el bucket) |
 | `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | credenciales del bucket |
-| `AWS_DEFAULT_REGION` | `auto` en R2; la región en S3 |
-| `AWS_ENDPOINT` | endpoint S3 del proveedor (no hace falta en AWS S3) |
-| `AWS_URL` | solo si el bucket es público: su URL, sin barra final. Si no se define, la app sirve los archivos en `/archivos/...` (necesario con Railway, que es privado) |
-| `AWS_USE_PATH_STYLE_ENDPOINT` | `true` si el proveedor lo pide (Railway, MinIO) |
+| `AWS_DEFAULT_REGION` | la región (en Neon, la de `AWS_REGION`, p. ej. `eu-central-1`); `auto` en R2 |
+| `AWS_ENDPOINT` | endpoint S3 del proveedor (en Neon, el valor de `AWS_ENDPOINT_URL_S3`; no hace falta en AWS S3) |
+| `AWS_URL` | solo si el bucket es público: su URL, sin barra final. Si no se define, la app sirve los archivos en `/archivos/...` (necesario con un bucket privado, como el de Neon por defecto) |
+| `AWS_USE_PATH_STYLE_ENDPOINT` | `true` si el proveedor lo pide (Neon, MinIO) |
 
 Sin `AWS_BUCKET` se usa el disco local (`storage/app/public`, con `php artisan storage:link`).
 Los archivos que ya se perdieron no se recuperan: hay que volver a subirlos.
+
+### Pasar las fotos de un bucket a otro (p. ej. de Railway a Neon)
+
+Pon en el `.env` las variables `AWS_*` del bucket nuevo y las del antiguo con el prefijo `ORIGEN_`
+(`ORIGEN_AWS_ACCESS_KEY_ID`, `ORIGEN_AWS_SECRET_ACCESS_KEY`, `ORIGEN_AWS_BUCKET`, `ORIGEN_AWS_ENDPOINT`,
+`ORIGEN_AWS_DEFAULT_REGION`). Después:
+
+```bash
+php artisan archivos:copiar-bucket --simular   # lista lo que copiaría
+php artisan archivos:copiar-bucket             # copia; se salta lo que ya existe (--forzar para sobrescribir)
+```
+
+Solo lee del bucket antiguo y conserva las rutas, así que la base de datos no cambia.
 
 ### Recuperar fotos de un servidor anterior
 
