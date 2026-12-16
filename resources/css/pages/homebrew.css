@@ -31,6 +31,6 @@
 .hb-grupo { border: 1px solid var(--b-medio); border-radius: var(--r-md); }
 .hb-grupo > summary { padding: 0.7rem 1rem; font-weight: 700; cursor: pointer; }
 .hb-grupo-cuerpo { display: flex; flex-direction: column; gap: 0.8rem; padding: 0.4rem 1rem 1rem; border-top: 1px solid var(--b-sutil); }
-.hb-intro { display: flex; flex-direction: column; gap: 0.4rem; max-width: 75ch; line-height: 1.6; color: var(--t-secundario); }
+.hb-intro { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.2rem; line-height: 1.6; }
 .hb-intro ul { padding-left: 1.2rem; }
 .hb-intro a { color: var(--c-oro-claro); }

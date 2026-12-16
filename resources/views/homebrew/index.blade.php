@@ -17,7 +17,7 @@
         <div class="alerta alerta-error" role="alert"><ul class="alerta-lista">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
     @endif
 
-    <div class="hb-intro">
+    <div class="hb-intro tarjeta">
         <p>Aquí creas tus propias razas, clases, subclases, hechizos y objetos. Lo que creas es solo tuyo hasta que lo compartas:</p>
         <ul>
             <li><strong>Usar en campaña:</strong> se lo envías al máster y, si lo aprueba, se puede usar en esa campaña.</li>
