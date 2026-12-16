@@ -3,7 +3,7 @@
 Compañero web para jugar a **D&D 5.5e en español**: fichas de personaje (con exportación a PDF),
 campañas con calendario de sesiones, bestiario del DM y una taberna social.
 
-Laravel 13 · PHP 8.5 · MySQL/MariaDB · Vite · CSS propio con tokens (de Tailwind solo se usa su capa base/reset) · JS sin framework.
+Laravel 13 · PHP 8.5 · MySQL/MariaDB o PostgreSQL (Neon) · Vite · CSS propio con tokens (de Tailwind solo se usa su capa base/reset) · JS sin framework.
 
 ## Puesta en marcha
 
@@ -53,10 +53,21 @@ con `No Output Directory named "dist"`). Aquí la app corre como función server
 |---|---|
 | `APP_KEY` | `php artisan key:generate --show` en local |
 | `APP_URL` | `https://tu-proyecto.vercel.app` |
-| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Una base **MySQL/MariaDB accesible desde internet** (la de tu PC/XAMPP no sirve). Si exige TLS: `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt` |
+| `DB_CONNECTION`, `DB_URL` | **Neon (PostgreSQL, gratis)**: `DB_CONNECTION=pgsql` y `DB_URL` con la cadena de conexión de Neon (incluye `sslmode=require`). También vale una base **MySQL/MariaDB accesible desde internet** con `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` (si exige TLS: `MYSQL_ATTR_SSL_CA=/etc/pki/tls/certs/ca-bundle.crt`) |
 
 Vercel **no ejecuta migraciones**: lánzalas tú contra esa base desde local
 (`DB_HOST=… DB_DATABASE=… php artisan migrate --force` y los seeders que necesites).
+
+### Pasar los datos de MySQL (Railway) a PostgreSQL (Neon)
+
+`php artisan datos:copiar` copia todas las tablas de la base antigua a la actual. Solo **lee** del origen.
+
+1. Copia de seguridad del origen: `mysqldump ... --result-file=copia.sql`.
+2. Apunta el `.env` a Neon (`DB_CONNECTION=pgsql`, `DB_URL=...`) y añade `ORIGEN_DB_URL="mysql://usuario:clave@host:puerto/base"`.
+3. `php artisan migrate --force` (crea las tablas en Neon).
+4. `php artisan datos:copiar --simular`: revisa todas las filas sin escribir nada (JSON roto, fechas `0000-00-00`, columnas obligatorias vacías...).
+5. `php artisan datos:copiar` (añade `--vaciar` si el destino ya tenía filas). Va en una sola transacción: o se copia todo o nada. Al final reajusta los contadores de ID y compara las filas tabla a tabla.
+
 
 **Limitaciones de un entorno serverless** (importantes para esta app):
 
