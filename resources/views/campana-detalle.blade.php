@@ -453,21 +453,40 @@
     @if ($enemigosVisibles->isNotEmpty())
         <section class="cd-seccion" aria-labelledby="t-amenazas">
             <h2 class="seccion-titulo" id="t-amenazas">@include('partials.icon', ['name' => 'skull']) Amenazas conocidas</h2>
-            <ul class="cd-amenazas" role="list">
-                @foreach ($enemigosVisibles as $enemigo)
-                    <li class="tarjeta cd-amenaza">
-                        @if ($enemigo->imagen)
-                            <img src="{{ Storage::disk('public')->url($enemigo->imagen) }}" alt="{{ $enemigo->nombre }}" width="300" height="115" loading="lazy" data-lightbox>
-                        @else
-                            <span class="cd-amenaza-vacia">@include('partials.icon', ['name' => 'skull', 'class' => 'icon-lg'])</span>
-                        @endif
-                        <div class="cd-amenaza-cuerpo">
-                            <p class="cd-nombre">@if ($enemigo->es_boss)<span class="cd-boss">Boss</span>@endif {{ $enemigo->nombre }}</p>
-                            <p class="cd-texto-suave">{{ $enemigo->tipo }} · CR {{ $enemigo->cr_texto }}</p>
-                        </div>
-                    </li>
-                @endforeach
-            </ul>
+            @php
+                // Solo aparecen las carpetas con algún enemigo que el jugador pueda ver
+                $porCarpeta = $enemigosVisibles->sortBy('nombre', SORT_NATURAL | SORT_FLAG_CASE)->groupBy(fn ($e) => $e->pivot->carpeta_campana_id ?? 0);
+                $conEnemigos = $campana->carpetas->filter(fn ($c) => $porCarpeta->has($c->id));
+                $sueltos = $porCarpeta->get(0, collect());
+            @endphp
+
+            @foreach ($conEnemigos as $carpeta)
+                <details class="cd-carpeta" data-carpeta="{{ $carpeta->id }}">
+                    <summary>
+                        @include('partials.icon', ['name' => 'folder'])
+                        <span class="cd-carpeta-nombre">{{ $carpeta->nombre }}</span>
+                        <span class="cd-carpeta-n">{{ $porCarpeta[$carpeta->id]->count() }}</span>
+                    </summary>
+                    <div class="cd-carpeta-cuerpo">
+                        <ul class="cd-amenazas" role="list">
+                            @foreach ($porCarpeta[$carpeta->id] as $enemigo)
+                                @include('partials.campana-amenaza')
+                            @endforeach
+                        </ul>
+                    </div>
+                </details>
+            @endforeach
+
+            @if ($sueltos->isNotEmpty())
+                @if ($conEnemigos->isNotEmpty())
+                    <h3 class="cd-sueltos">Sin carpeta</h3>
+                @endif
+                <ul class="cd-amenazas" role="list">
+                    @foreach ($sueltos as $enemigo)
+                        @include('partials.campana-amenaza')
+                    @endforeach
+                </ul>
+            @endif
         </section>
     @endif
     @endif

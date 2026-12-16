@@ -41,6 +41,10 @@ class EnemigoController extends Controller
             'carisma'             => ['required', 'integer'],
             'carpeta_id'          => ['nullable', Rule::exists('carpetas_enemigos', 'id')->where('usuario_id', Auth::id())],
             'imagen'              => ['nullable', 'file', 'mimes:jpg,jpeg,png,gif,webp', 'max:2048'],
+            'encuadre'              => ['nullable', 'array:x,y,zoom'],
+            'encuadre.x'            => ['nullable', 'integer', 'between:0,100'],
+            'encuadre.y'            => ['nullable', 'integer', 'between:0,100'],
+            'encuadre.zoom'         => ['nullable', 'integer', 'between:100,300'],
         ]);
 
         $imagenPath = null;
@@ -85,6 +89,7 @@ class EnemigoController extends Controller
             'visible_jugadores'     => $request->has('visible_jugadores'),
             'es_boss'               => $request->has('es_boss'),
             'imagen'                => $imagenPath,
+            'encuadre'              => $request->input('encuadre'),
         ]);
 
         return redirect('/enemigos')->with('success', 'Enemigo creado correctamente.');
@@ -152,6 +157,10 @@ class EnemigoController extends Controller
             'carisma'               => ['required', 'integer'],
             'carpeta_id'            => ['nullable', Rule::exists('carpetas_enemigos', 'id')->where('usuario_id', Auth::id())],
             'imagen'                => ['nullable', 'file', 'mimes:jpg,jpeg,png,gif,webp', 'max:2048'],
+            'encuadre'              => ['nullable', 'array:x,y,zoom'],
+            'encuadre.x'            => ['nullable', 'integer', 'between:0,100'],
+            'encuadre.y'            => ['nullable', 'integer', 'between:0,100'],
+            'encuadre.zoom'         => ['nullable', 'integer', 'between:100,300'],
         ]);
 
         $imagenPath = $enemigo->imagen;
@@ -191,6 +200,7 @@ class EnemigoController extends Controller
             // ponía a false en cada edición, ocultando el enemigo a los jugadores.
             'es_boss'               => $request->has('es_boss'),
             'imagen'                => $imagenPath,
+            'encuadre'              => $request->input('encuadre'),
         ]);
 
         return redirect('/enemigos')->with('success', 'Enemigo actualizado correctamente.');

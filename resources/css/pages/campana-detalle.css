@@ -873,3 +873,4 @@ dialog.modal.modal--ficha {
 .cd-sueltos { margin: 1rem 0 0.6rem; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--t-secundario); }
 .cd-mover { margin-top: 0.4rem; }
 .cd-mover .control { width: auto; max-width: 100%; min-height: 36px; font-size: 0.82rem; }
+.cd-carpeta-cuerpo > .cd-amenazas { padding-bottom: 0.6rem; }

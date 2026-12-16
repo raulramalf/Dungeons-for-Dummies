@@ -57,4 +57,15 @@ class CarpetasCampanaTest extends TestCase
         $this->actingAs($dm)->patch("/campanyas/{$campana->id}/enemigos/{$enemigo->id}/carpeta", ['carpeta_campana_id' => $carpetaAjena->id])->assertNotFound();
         $this->actingAs($dm)->post("/campanyas/{$campana->id}/enemigos", ['enemigo_id' => $enemigo->id, 'carpeta_campana_id' => $carpetaAjena->id])->assertSessionHasErrors('carpeta_campana_id');
     }
+
+    public function test_los_jugadores_ven_las_carpetas_solo_con_enemigos_visibles(): void
+    {
+        [$dm, $campana, $enemigo] = $this->montar();
+        $visible = CarpetaCampana::create(['campana_id' => $campana->id, 'nombre' => 'Capítulo uno']);
+        CarpetaCampana::create(['campana_id' => $campana->id, 'nombre' => 'Secreto final']);
+        $campana->enemigos()->updateExistingPivot($enemigo->id, ['visible_jugadores' => true, 'carpeta_campana_id' => $visible->id]);
+
+        $this->actingAs(Usuario::factory()->create())->get("/campanyas/{$campana->id}")
+            ->assertOk()->assertSee('Capítulo uno')->assertSee('Zombi')->assertDontSee('Secreto final');
+    }
 }

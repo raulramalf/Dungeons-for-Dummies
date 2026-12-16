@@ -16,8 +16,20 @@ class Enemigo extends Model
         'tiradas_salvacion', 'competencias', 'resistencias', 'inmunidades_daño',
         'vulnerabilidades', 'inmunidades_condicion', 'sentidos', 'idiomas',
         'rasgos_especiales', 'acciones', 'acciones_adicionales', 'reacciones',
-        'acciones_legendarias', 'imagen', 'visible_jugadores', 'es_boss',
+        'acciones_legendarias', 'imagen', 'visible_jugadores', 'es_boss', 'encuadre',
     ];
+
+    protected $casts = ['encuadre' => 'array'];
+
+    /** Sin ajustar, la imagen llena la carta centrada y un poco hacia arriba (donde suele estar la cara). */
+    public const ENCUADRE = ['x' => 50, 'y' => 20, 'zoom' => 100];
+
+    public function getEstiloImagenAttribute(): string
+    {
+        ['x' => $x, 'y' => $y, 'zoom' => $zoom] = array_map('intval', array_merge(self::ENCUADRE, $this->encuadre ?? []));
+
+        return "object-position: {$x}% {$y}%; transform-origin: {$x}% {$y}%; transform: scale(" . ($zoom / 100) . ');';
+    }
 
     /** Clase de desafío legible: 0.125 → "1/8", 0.25 → "1/4", 0.5 → "1/2", 10.00 → "10". */
     public function getCrTextoAttribute(): string

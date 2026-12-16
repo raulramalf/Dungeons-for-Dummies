@@ -82,7 +82,8 @@
     position: relative;
     display: grid;
     place-items: center;
-    height: 260px;
+    /* Misma forma que el marco de encuadre del formulario */
+    aspect-ratio: 5 / 4;
     overflow: hidden;
     background: linear-gradient(160deg, var(--c-superficie-3), var(--c-fondo));
 }
@@ -92,13 +93,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-}
-
-.en-media .en-media-fondo {
     object-fit: cover;
-    filter: blur(14px) brightness(0.6);
-    transform: scale(1.15);
 }
 
 .en-media::after {
@@ -262,21 +257,6 @@
     color: var(--t-secundario);
 }
 
-.en-preview {
-    display: block;
-    width: 100%;
-    max-height: 160px;
-    margin-bottom: 0.6rem;
-    object-fit: cover;
-    border: 1px solid var(--b-medio);
-    border-radius: var(--r-md);
-    cursor: zoom-in;
-}
-
-.en-preview[hidden] {
-    display: none;
-}
-
 .subir-archivo {
     display: flex;
     align-items: center;
@@ -307,7 +287,7 @@
     }
 
     .en-media {
-        height: 240px;
+        aspect-ratio: 5 / 4;
     }
 }
 
@@ -393,3 +373,12 @@
 .en-carpeta-usar, .en-carpeta-usar form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .en-carpeta-usar { margin-bottom: 1.2rem; }
 .en-carpeta-usar .control { width: auto; }
+
+/* ----- Encuadre de la imagen ----- */
+.en-encuadre { max-width: 360px; margin-bottom: 0.6rem; }
+.en-encuadre[hidden] { display: none; }
+.en-encuadre-marco { position: relative; aspect-ratio: 5 / 4; overflow: hidden; border: 1px solid var(--b-medio); border-radius: var(--r-md); cursor: grab; touch-action: none; user-select: none; }
+.en-encuadre-marco:active { cursor: grabbing; }
+.en-encuadre-marco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.en-encuadre .en-encuadre-zoom { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem; font-size: 0.85rem; }
+.en-encuadre .en-encuadre-zoom input { flex: 1; accent-color: var(--c-rojo); }

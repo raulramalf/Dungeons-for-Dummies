@@ -120,7 +120,18 @@
 
 <div class="campo">
     <span class="campo-etiqueta">Imagen</span>
-    <img id="{{ $p }}-imagen-preview" class="en-preview" src="" alt="Vista previa de la imagen" data-lightbox hidden>
+    {{-- Encuadre: el marco tiene la misma forma que la carta (js/pages/enemigos.js) --}}
+    <div class="en-encuadre" data-encuadre hidden>
+        <div class="en-encuadre-marco" data-encuadre-marco tabindex="0" role="application" aria-label="Encuadre de la imagen: arrástrala o muévela con las flechas">
+            <img id="{{ $p }}-imagen-preview" src="" alt="Vista previa de la imagen" draggable="false">
+        </div>
+        <label class="en-encuadre-zoom">Zoom
+            <input type="range" name="encuadre[zoom]" min="100" max="300" value="100">
+        </label>
+        <input type="hidden" name="encuadre[x]" value="50">
+        <input type="hidden" name="encuadre[y]" value="20">
+        <p class="campo-ayuda">Arrastra la imagen para elegir qué se ve en la carta.</p>
+    </div>
     <label class="subir-archivo" for="{{ $p }}-imagen">
         @include('partials.icon', ['name' => 'image'])
         <span data-archivo-nombre>Seleccionar imagen…</span>

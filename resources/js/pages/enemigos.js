@@ -245,7 +245,8 @@ async function abrirEnemigo(id) {
     $("ver-boss").checked = Number(e.es_boss) === 1;
 
     const preview = $("ver-imagen-preview");
-    preview.hidden = !e.imagen_url;
+    preview.closest("[data-encuadre]").hidden = !e.imagen_url;
+    ponerEncuadre(preview.closest("[data-encuadre]"), e.encuadre);
     if (e.imagen_url) preview.src = e.imagen_url;
     document.querySelector("#modal-ver-enemigo [data-archivo-nombre]").textContent = "Seleccionar imagen…";
     $("ver-imagen").value = "";
@@ -291,6 +292,63 @@ document.addEventListener("input", (e) => {
     caja.querySelector('input[value="otro"]').checked = true;
 });
 
+/* ----- Encuadre de la imagen: arrastrar para mover, deslizador para ampliar ----- */
+const ENCUADRE = { x: 50, y: 20, zoom: 100 };
+const entre = (n) => Math.min(100, Math.max(0, n));
+
+function ponerEncuadre(caja, valores) {
+    const { x, y, zoom } = { ...ENCUADRE, ...valores };
+    for (const [clave, valor] of Object.entries({ x, y, zoom })) caja.querySelector(`[name="encuadre[${clave}]"]`).value = Math.round(valor);
+    const estilo = caja.querySelector("img").style;
+    estilo.objectPosition = estilo.transformOrigin = `${x}% ${y}%`;
+    estilo.transform = `scale(${zoom / 100})`;
+}
+
+const leerEncuadre = (caja) =>
+    Object.fromEntries(["x", "y", "zoom"].map((c) => [c, Number(caja.querySelector(`[name="encuadre[${c}]"]`).value)]));
+
+document.addEventListener("input", (e) => {
+    const caja = e.target.closest("[data-encuadre]");
+    if (caja) ponerEncuadre(caja, leerEncuadre(caja));
+});
+
+let arrastre = null;
+document.addEventListener("pointerdown", (e) => {
+    const marco = e.target.closest("[data-encuadre-marco]");
+    if (!marco) return;
+    e.preventDefault();
+    marco.setPointerCapture(e.pointerId);
+    const caja = marco.closest("[data-encuadre]");
+    arrastre = { marco, caja, x0: e.clientX, y0: e.clientY, ...leerEncuadre(caja) };
+});
+
+document.addEventListener("pointermove", (e) => {
+    if (!arrastre) return;
+    const { marco, caja, x0, y0, x, y, zoom } = arrastre;
+    const img = marco.querySelector("img");
+    // Cuánto sobra de imagen en cada eje: lo que recorta «cover» más lo que añade el zoom
+    const escala = Math.max(marco.clientWidth / img.naturalWidth, marco.clientHeight / img.naturalHeight) || 1;
+    const sobraX = img.naturalWidth * escala * (zoom / 100) - marco.clientWidth;
+    const sobraY = img.naturalHeight * escala * (zoom / 100) - marco.clientHeight;
+    ponerEncuadre(caja, {
+        x: sobraX > 1 ? entre(x - ((e.clientX - x0) / sobraX) * 100) : x,
+        y: sobraY > 1 ? entre(y - ((e.clientY - y0) / sobraY) * 100) : y,
+        zoom,
+    });
+});
+
+for (const fin of ["pointerup", "pointercancel"]) document.addEventListener(fin, () => (arrastre = null));
+
+document.addEventListener("keydown", (e) => {
+    const marco = e.target.closest?.("[data-encuadre-marco]");
+    const paso = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key];
+    if (!marco || !paso) return;
+    e.preventDefault();
+    const caja = marco.closest("[data-encuadre]");
+    const actual = leerEncuadre(caja);
+    ponerEncuadre(caja, { ...actual, x: entre(actual.x + paso[0]), y: entre(actual.y + paso[1]) });
+});
+
 /* ----- Vista previa de la imagen seleccionada ----- */
 document.addEventListener("change", (e) => {
     const input = e.target.closest("input[data-archivo-preview]");
@@ -301,7 +359,8 @@ document.addEventListener("change", (e) => {
     const preview = $(input.dataset.archivoPreview);
     if (archivo && preview) {
         preview.src = URL.createObjectURL(archivo);
-        preview.hidden = false;
+        preview.closest("[data-encuadre]").hidden = false;
+        ponerEncuadre(preview.closest("[data-encuadre]")); // imagen nueva: encuadre de partida
     }
 });
 
