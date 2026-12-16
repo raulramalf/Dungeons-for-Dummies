@@ -15,7 +15,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // PostgreSQL con soporte para Neon aunque la libpq de PHP no envíe SNI (Vercel, Windows).
+        $this->app->bind('db.connector.pgsql', \App\Database\NeonPostgresConnector::class);
     }
 
     /**
