@@ -380,6 +380,8 @@
         @endif
     </section>
 
+    @include('partials.campana-objetos')
+
     {{-- 2. COMPAÑEROS --}}
     <section class="cd-seccion" aria-labelledby="t-companeros">
         <h2 class="seccion-titulo" id="t-companeros">@include('partials.icon', ['name' => 'user']) Compañeros de aventura</h2>

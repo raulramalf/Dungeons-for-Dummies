@@ -138,7 +138,9 @@ class TablonTest extends TestCase
         $this->actingAs($dm)->post("/campanyas/{$campana->id}/objetos/{$objeto->id}/entregar", ['personaje_id' => $pj->id])->assertRedirect();
         $this->assertSame('Martillo de trueno', $pj->equipo()->sole()->nombre);
 
+        $this->actingAs($jugador)->get("/campanyas/{$campana->id}")->assertOk()->assertSee('Armas y objetos')->assertSee($objeto->nombre)->assertDontSee('Ocultar a jugadores');
         $this->actingAs($dm)->patch("/campanyas/{$campana->id}/objetos/{$objeto->id}/visibilidad");
+        $this->actingAs($jugador)->get("/campanyas/{$campana->id}")->assertOk()->assertDontSee('Armas y objetos');
         $this->actingAs($jugador)->get("/campanyas/{$campana->id}")->assertDontSee('Martillo de trueno');
 
         // No puede meter objetos de otra persona en su campaña

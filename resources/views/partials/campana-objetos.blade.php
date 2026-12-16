@@ -13,6 +13,9 @@
                 <summary>
                     <span class="cd-carpeta-nombre">{{ $objeto->nombre }}</span>
                     <span class="cd-carpeta-n">{{ \App\Models\Objeto::RAREZAS[$objeto->rareza] }}</span>
+                    @if ($esDM)
+                        <span @class(['cd-visibilidad', 'cd-visibilidad--si' => $objeto->pivot->visible_jugadores])>@include('partials.icon', ['name' => $objeto->pivot->visible_jugadores ? 'eye' : 'lock', 'class' => 'icon-sm']) {{ $objeto->pivot->visible_jugadores ? 'Visible' : 'Solo DM' }}</span>
+                    @endif
                 </summary>
                 <div class="cd-carpeta-cuerpo">
                     @include('partials.objeto-datos')
@@ -36,7 +39,6 @@
                                 <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Quitar {{ $objeto->nombre }}">@include('partials.icon', ['name' => 'trash'])</button>
                             </form>
                         </div>
-                        @unless ($objeto->pivot->visible_jugadores)<p class="cd-vacio">Oculto para los jugadores.</p>@endunless
                     @endif
                 </div>
             </details>
