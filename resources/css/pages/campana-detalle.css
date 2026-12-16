@@ -877,3 +877,6 @@ dialog.modal.modal--ficha {
 
 .cd-objeto-gestion, .cd-objeto-gestion form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .cd-objeto-gestion .control { width: auto; }
+
+/* El formulario de «Eliminar» estira su botón como los demás de la fila */
+.cd-cab-acciones form { display: flex; }

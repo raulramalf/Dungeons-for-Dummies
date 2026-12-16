@@ -17,6 +17,16 @@
         <div class="alerta alerta-error" role="alert"><ul class="alerta-lista">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
     @endif
 
+    <div class="hb-intro">
+        <p>Aquí creas tus propias razas, clases, subclases, hechizos y objetos. Lo que creas es solo tuyo hasta que lo compartas:</p>
+        <ul>
+            <li><strong>Usar en campaña:</strong> se lo envías al máster y, si lo aprueba, se puede usar en esa campaña.</li>
+            <li><strong>Global:</strong> un administrador puede aceptarlo para que lo tenga toda la web. No hace falta que lo envíes.</li>
+            <li><strong>Publicar:</strong> lo cuelga en el <a href="{{ route('tablon.index') }}">Tablón</a> para que otros lo vean y se guarden una copia, sin necesidad de que nadie lo apruebe.</li>
+        </ul>
+        <p>Los objetos no necesitan aprobación: si diriges una campaña, los añades tú.</p>
+    </div>
+
     @if (collect($pendientes)->flatten(1)->isNotEmpty())
         <section class="tarjeta hb-form">
             <h2 class="form-subtitulo">Esperan tu aprobación</h2>
