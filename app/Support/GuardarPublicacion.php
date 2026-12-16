@@ -34,6 +34,9 @@ class GuardarPublicacion
         $copia = $original->replicate(['estado', 'campana_id', 'creada_por']);
         $copia->estado = $original->estado === 'borrador' ? 'borrador' : 'privada';
         $copia->creada_por = $usuarioId;
+        if ($original instanceof Raza) {
+            $copia->imagen = self::archivo($original->imagen, 'razas');
+        }
         $copia->save();
 
         if ($original instanceof Clase) {

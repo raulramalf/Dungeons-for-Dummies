@@ -47,3 +47,19 @@
     .tb-ficha--imagen { grid-template-columns: minmax(0, 1fr); }
     .tb-retrato { max-width: 260px; justify-self: center; }
 }
+
+/* ----- Clases: publicación escrita, a todo lo ancho ----- */
+.tb-grid { grid-auto-flow: dense; }
+.tb-post { position: relative; grid-column: 1 / -1; display: flex; gap: 0.9rem; padding: 1.1rem 1.2rem; transition: border-color 0.2s; }
+.tb-post:hover, .tb-post:focus-within { border-color: var(--c-oro); }
+.tb-grid--muro { grid-template-columns: minmax(0, 680px); justify-content: center; }
+.tb-avatar { flex-shrink: 0; width: 46px; height: 46px; object-fit: cover; border-radius: 50%; }
+.tb-post-cuerpo { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 0.5rem; overflow-wrap: anywhere; }
+.tb-post-autor { font-size: 0.9rem; color: var(--t-secundario); }
+.tb-post-autor strong { color: var(--t-principal); }
+.tb-post-tipo { color: #c3a0ea; }
+.tb-post-nombre { font-size: 1.3rem; }
+.tb-post-texto { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.65; white-space: pre-line; }
+.tb-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; }
+.tb-chips li { padding: 0.2rem 0.7rem; font-size: 0.82rem; border: 1px solid var(--b-medio); border-radius: 999px; }
+.tb-post-rasgos { padding-left: 0.8rem; border-left: 3px solid #9a6fc4; list-style: none; color: var(--t-secundario); }

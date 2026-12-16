@@ -12,6 +12,8 @@ use App\Models\Publicacion;
 use App\Models\Raza;
 use App\Models\Usuario;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class TablonTest extends TestCase
@@ -154,5 +156,45 @@ class TablonTest extends TestCase
         $this->actingAs($yo)->get('/homebrew/objeto/crear')->assertOk()->assertSee('Rareza');
         $this->actingAs($yo)->get('/homebrew/objeto/' . Objeto::sole()->id)->assertOk()->assertSee('Filo del alba');
         $this->actingAs($yo)->get('/feed')->assertRedirect('/tablon');
+    }
+
+    public function test_una_raza_puede_llevar_imagen_y_al_guardarla_se_copia(): void
+    {
+        Storage::fake('public');
+        [$autor, $otro] = Usuario::factory()->count(2)->create();
+
+        $this->actingAs($autor)->post('/homebrew/raza', [
+            'nombre' => 'Sátiro', 'tamano' => 'Mediano', 'velocidad' => 9,
+            'imagen' => UploadedFile::fake()->image('satiro.jpg'),
+        ])->assertRedirect();
+        $raza = Raza::where('creada_por', $autor->id)->sole();
+        Storage::disk('public')->assertExists($raza->imagen);
+
+        $p = $raza->publicacion()->create(['usuario_id' => $autor->id]);
+        $this->actingAs($otro)->get('/tablon')->assertOk()->assertSee($raza->imagen)->assertDontSee('>Editar</a>', false);
+        $this->actingAs($autor)->get('/tablon')->assertSee("/homebrew/raza/{$raza->id}");
+
+        $this->actingAs($otro)->post("/tablon/{$p->id}/guardar");
+        $copia = Raza::where('creada_por', $otro->id)->sole();
+        $this->assertNotSame($raza->imagen, $copia->imagen);
+        Storage::disk('public')->assertExists($copia->imagen);
+
+        $this->actingAs($autor)->put("/homebrew/raza/{$raza->id}", [
+            'nombre' => 'Sátiro', 'tamano' => 'Mediano', 'velocidad' => 9, 'quitar_imagen' => 1,
+        ]);
+        $this->assertNull($raza->fresh()->imagen);
+        Storage::disk('public')->assertExists($copia->imagen);
+    }
+
+    public function test_una_clase_sale_como_publicacion_escrita(): void
+    {
+        $autor = Usuario::factory()->create();
+        $clase = new Clase();
+        $clase->forceFill(['nombre' => 'Artífice', 'dado_golpe' => 'd8', 'puntos_golpe_nivel_1' => 8, 'estado' => 'privada', 'creada_por' => $autor->id,
+            'rasgos' => [['nivel' => 1, 'nombre' => 'Chispa', 'descripcion' => '']]])->save();
+        $clase->publicacion()->create(['usuario_id' => $autor->id]);
+
+        $this->actingAs($autor)->get('/tablon?tipo=clase')->assertOk()
+            ->assertSee('tb-post', false)->assertSee('Nivel 1 · Chispa')->assertSee("/homebrew/clase/{$clase->id}");
     }
 }

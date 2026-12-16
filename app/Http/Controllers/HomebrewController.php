@@ -9,6 +9,7 @@ use App\Models\Raza;
 use App\Models\Subclase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 /**
@@ -51,7 +52,7 @@ class HomebrewController extends Controller
 
         // «Partir de una existente»: copia todo menos la identidad
         if ($base = $modelo::visiblesPara(Auth::id())->find($request->integer('desde'))) {
-            $item = $base->replicate(['estado', 'campana_id', 'creada_por', 'personalizada']);
+            $item = $base->replicate(['estado', 'campana_id', 'creada_por', 'personalizada', 'imagen']);
             $item->nombre = $base->nombre . ' (variante)';
         }
 
@@ -65,6 +66,7 @@ class HomebrewController extends Controller
         $item->forceFill($this->datos($request, $tipo));
         $item->creada_por = Auth::id();
         $this->ponerEstado($item, $tipo);
+        $this->ponerImagen($request, $item, $tipo);
         $item->save();
 
         return redirect()->route('homebrew.edit', [$tipo, $item->id])->with('success', $this->aviso($item));
@@ -80,6 +82,7 @@ class HomebrewController extends Controller
         $item = $this->propio($tipo, $id);
         $item->forceFill($this->datos($request, $tipo));
         $this->ponerEstado($item, $tipo);
+        $this->ponerImagen($request, $item, $tipo);
         $item->save();
 
         return redirect()->route('homebrew.edit', [$tipo, $item->id])->with('success', $this->aviso($item));
@@ -95,6 +98,9 @@ class HomebrewController extends Controller
             $item->subclases()->delete();
         }
         $item->delete();
+        if ($tipo === 'raza' && $item->imagen) {
+            Storage::disk('public')->delete($item->imagen);
+        }
 
         return redirect()->route('homebrew.index')->with('success', 'Eliminada.');
     }
@@ -228,6 +234,22 @@ class HomebrewController extends Controller
             'subclases' => $conSubclases ? $item->subclases()->orderBy('nombre')->get() : collect(),
             'subclase' => $conSubclases && $subclaseId ? $item->subclases()->find($subclaseId) : null,
         ]);
+    }
+
+    /** Solo las razas llevan ilustración. */
+    private function ponerImagen(Request $request, $item, string $tipo): void
+    {
+        if ($tipo !== 'raza') {
+            return;
+        }
+        $request->validate(['imagen' => ['nullable', 'image', 'max:2048']]);
+        if (! $request->hasFile('imagen') && ! $request->boolean('quitar_imagen')) {
+            return;
+        }
+        if ($item->imagen) {
+            Storage::disk('public')->delete($item->imagen);
+        }
+        $item->imagen = $request->hasFile('imagen') ? $request->file('imagen')->store('razas', 'public') : null;
     }
 
     /** Completa → privada (o sigue compartida); incompleta → borrador. */

@@ -26,3 +26,5 @@
 .hb-rasgos { display: flex; flex-direction: column; gap: 0.6rem; list-style: none; }
 .hb-rasgos li { padding: 0.5rem 0 0.5rem 0.9rem; border-left: 3px solid var(--c-rojo); overflow-wrap: anywhere; }
 .hb-rasgos p { margin-top: 0.2rem; line-height: 1.6; white-space: pre-line; }
+.hb-imagen { display: block; width: 100%; max-width: 280px; max-height: 320px; object-fit: cover; border: 1px solid var(--b-medio); border-radius: var(--r-md); }
+.hb-fila select.control { max-width: 180px; }

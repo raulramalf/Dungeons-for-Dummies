@@ -4,6 +4,7 @@
     $tipo = $p->tipo;
     $imagen = match (true) {
         $tipo === 'enemigo' && (bool) $x->imagen => Storage::disk('public')->url($x->imagen),
+        $tipo === 'raza' && (bool) $x->imagen => Storage::disk('public')->url($x->imagen),
         $tipo === 'personaje' && (bool) $x->avatar => $x->avatar_url,
         default => null,
     };
@@ -16,8 +17,41 @@
         'personaje' => ($x->raza->nombre ?? 'Especie').' · '.($x->clase->nombre ?? 'Clase').' · nivel '.$x->nivel,
     };
     $mia = $p->usuario_id === auth()->id();
+    // Editar desde la ventana (los enemigos se editan en el bestiario)
+    $editar = $mia ? match (true) {
+        ($tipo === 'raza' || $tipo === 'clase') && ($x->estado !== 'global' || auth()->user()->esAdmin()) => route('homebrew.edit', [$tipo, $x->id]),
+        $tipo === 'objeto' => route('objetos.edit', $x->id),
+        $tipo === 'personaje' => route('personajes.edit', $x),
+        default => null,
+    } : null;
 @endphp
-<li class="tb-card tb-card--{{ $tipo }}">
+@if ($tipo === 'clase')
+    {{-- Las clases no tienen ilustración: salen como una publicación escrita --}}
+    <li class="tb-post tarjeta">
+        <button type="button" class="tb-abrir" data-modal-abrir="tb-{{ $p->id }}" aria-label="Ver {{ $x->nombre }}" aria-haspopup="dialog"></button>
+        <img class="tb-avatar" src="{{ $p->usuario->avatar_url }}" alt="" width="46" height="46" loading="lazy">
+        <div class="tb-post-cuerpo">
+            <p class="tb-post-autor"><strong>{{ $p->usuario->nombre }}</strong> · {{ $p->created_at->diffForHumans() }} · <span class="tb-post-tipo">Clase</span></p>
+            <h2 class="tb-post-nombre">{{ $x->nombre }}</h2>
+            @if ($x->descripcion)<p class="tb-post-texto">{{ $x->descripcion }}</p>@endif
+            <ul class="tb-chips" role="list">
+                @if ($x->dado_golpe)<li>Dado de golpe {{ $x->dado_golpe }}</li>@endif
+                @if (! empty($x->tiradas_salvacion))<li>Salvaciones: {{ implode(', ', $x->tiradas_salvacion) }}</li>@endif
+                @if ($x->habilidad_principal)<li>{{ $x->habilidad_principal }}</li>@endif
+                @if ($x->subclases->isNotEmpty())<li>{{ $x->subclases->count() }} {{ $x->subclases->count() === 1 ? 'subclase' : 'subclases' }}</li>@endif
+            </ul>
+            @if (! empty($x->rasgos))
+                <ul class="tb-post-rasgos" role="list">
+                    @foreach (array_slice($x->rasgos, 0, 3) as $r)
+                        <li>@if (is_array($r))Nivel {{ $r['nivel'] ?? 1 }} · {{ $r['nombre'] ?? '' }}@else{{ $r }}@endif</li>
+                    @endforeach
+                    @if (count($x->rasgos) > 3)<li>y {{ count($x->rasgos) - 3 }} más…</li>@endif
+                </ul>
+            @endif
+            <div class="tb-fila">@include('partials.tablon-like')</div>
+        </div>
+@else
+    <li class="tb-card tb-card--{{ $tipo }}">
     <button type="button" class="tb-abrir" data-modal-abrir="tb-{{ $p->id }}" aria-label="Ver {{ $x->nombre }}" aria-haspopup="dialog"></button>
 
     @if ($imagen)
@@ -36,6 +70,8 @@
         </div>
     </div>
 
+@endif
+
     <dialog class="modal modal--ancho tb-modal" id="tb-{{ $p->id }}" aria-labelledby="tb-t-{{ $p->id }}">
         <div class="modal-form">
             <header class="modal-cab">
@@ -51,7 +87,7 @@
                         <p class="tb-resumen">{{ \App\Models\Publicacion::TIPOS[$tipo][1] }} · {{ $resumen }}</p>
                         <p class="tb-autor">Publicado por {{ $p->usuario->nombre }} · {{ $p->created_at->diffForHumans() }}</p>
             @if ($tipo === 'raza' || $tipo === 'clase')
-                @include('homebrew._detalle', ['tipo' => $tipo, 'x' => $x])
+                @include('homebrew._detalle', ['tipo' => $tipo, 'x' => $x, 'sinImagen' => true])
             @elseif ($tipo === 'objeto')
                 @include('partials.objeto-datos', ['objeto' => $x])
             @elseif ($tipo === 'enemigo')
@@ -91,6 +127,9 @@
             </div>
             <footer class="modal-pie">
                 <div class="tb-izq">@include('partials.tablon-like')</div>
+                @if ($editar)
+                    <a class="btn btn-secundario" href="{{ $editar }}">Editar</a>
+                @endif
                 @if ($mia || auth()->user()->esAdmin())
                     <form method="POST" action="{{ route('tablon.destroy', $p) }}">
                         @csrf @method('DELETE')

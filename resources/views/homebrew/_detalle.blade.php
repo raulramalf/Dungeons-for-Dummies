@@ -20,6 +20,9 @@
         ];
 @endphp
 <div class="hb-detalle">
+    @if ($tipo === 'raza' && $x->imagen && empty($sinImagen))
+        <img class="hb-imagen" src="{{ Storage::disk('public')->url($x->imagen) }}" alt="" loading="lazy">
+    @endif
     <dl class="hb-datos">
         @foreach (array_filter($datos) as $etiqueta => $valor)
             <div><dt>{{ $etiqueta }}</dt><dd>{{ $valor }}</dd></div>

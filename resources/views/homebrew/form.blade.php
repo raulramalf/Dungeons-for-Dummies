@@ -36,7 +36,7 @@
         </form>
     @endif
 
-    <form class="tarjeta hb-form" method="POST" action="{{ $item->exists ? route('homebrew.update', [$tipo, $item->id]) : route('homebrew.store', $tipo) }}">
+    <form class="tarjeta hb-form" method="POST" enctype="multipart/form-data" action="{{ $item->exists ? route('homebrew.update', [$tipo, $item->id]) : route('homebrew.store', $tipo) }}">
         @csrf
         @if ($item->exists) @method('PUT') @endif
         <p class="campo-ayuda">Con lo marcado con * ya se puede jugar. Si falta algo, se guarda como borrador y solo la ves tú.</p>
@@ -91,6 +91,14 @@
             <textarea id="descripcion" name="descripcion" class="control" rows="3" maxlength="5000">{{ old('descripcion', $item->descripcion) }}</textarea>
         </div>
         @if ($esRaza)
+            <div class="campo">
+                <label for="imagen">Ilustración</label>
+                @if ($item->imagen)
+                    <img class="hb-imagen" src="{{ Storage::disk('public')->url($item->imagen) }}" alt="Ilustración actual de {{ $item->nombre }}">
+                    <label class="check-inline"><input type="checkbox" name="quitar_imagen" value="1"> Quitar la imagen</label>
+                @endif
+                <input id="imagen" type="file" name="imagen" class="control" accept="image/*">
+            </div>
             <div class="campo">
                 <label for="idiomas">Idiomas (separados por comas)</label>
                 <input id="idiomas" name="idiomas" class="control" maxlength="300" value="{{ old('idiomas', implode(', ', $item->idiomas ?? [])) }}">

@@ -85,6 +85,9 @@
                     @elseif (in_array($x->estado, ['pendiente', 'campana']))
                         <form method="POST" action="{{ route('homebrew.retirar', [$tipo, $x->id]) }}">@csrf<button class="btn btn-secundario btn-sm">Retirar</button></form>
                     @endif
+                    @if ($x->estado !== 'global' || auth()->user()->esAdmin())
+                        <a class="btn-icono" href="{{ route('homebrew.edit', [$tipo, $x->id]) }}" aria-label="Editar {{ $x->nombre }}" title="Editar">@include('partials.icon', ['name' => 'edit'])</a>
+                    @endif
                     @include('partials.publicar', ['tipo' => $tipo, 'cosa' => $x])
                     @if ($x->estado !== 'global' || auth()->user()->esAdmin())
                         <form method="POST" action="{{ route('homebrew.destroy', [$tipo, $x->id]) }}" data-confirm="¿Eliminar {{ $x->nombre }}?">
@@ -117,6 +120,7 @@
                         <button class="btn btn-secundario btn-sm">Añadir a campaña</button>
                     </form>
                 @endif
+                <a class="btn-icono" href="{{ route('objetos.edit', $o->id) }}" aria-label="Editar {{ $o->nombre }}" title="Editar">@include('partials.icon', ['name' => 'edit'])</a>
                 @include('partials.publicar', ['tipo' => 'objeto', 'cosa' => $o])
                 <form method="POST" action="{{ route('objetos.destroy', $o->id) }}" data-confirm="¿Eliminar {{ $o->nombre }}?">
                     @csrf @method('DELETE')
