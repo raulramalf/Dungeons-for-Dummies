@@ -15,7 +15,7 @@
 <meta name="description" content="{{ $descripcion }}">
 @php $temaActual = \App\Support\Tema::actual(); @endphp
 <meta name="theme-color" content="{{ \App\Support\Tema::TEMAS[$temaActual][3] }}">
-<meta name="color-scheme" content="{{ \App\Support\Tema::esClaro($temaActual) ? 'light' : 'dark' }}">
+<meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">

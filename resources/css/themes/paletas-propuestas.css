@@ -2,7 +2,7 @@
    PALETAS SELECCIONABLES DESDE EL PERFIL
    Importado desde app.css tras tokens.css. Usa los mismos nombres de token que
    resources/css/base/tokens.css. El tema se elige en el perfil y se aplica con
-   data-theme="arcano|taberna|pergamino|esmeralda" en <html>.
+   data-theme="taberna|castillo|chimenea|posada" en <html>.
    ("burdeos" es el tema por defecto, definido en :root.)
    ============================================================================ */
 
@@ -28,28 +28,6 @@
     --brillo-ambiente: rgba(200,32,42,.22);
     --r-base: 12px;
 }
-:root[data-theme="arcano"] {
-    --c-fondo: #0a0919;
-    --c-fondo-alt: #07061a;
-    --c-superficie: #141233;
-    --c-superficie-2: #1c1945;
-    --c-superficie-3: #28235c;
-    --c-rojo: #7c5cff;
-    --c-rojo-osc: #6444e6;
-    --c-rojo-claro: #b3a0ff;
-    --c-oro: #d4b04c;
-    --c-oro-claro: #f0d27a;
-    --t-principal: #eeeafb;
-    --t-secundario: #b0a9d6;
-    --t-tenue: #9189c0;
-    --c-verde-claro: #7fb069;
-    --c-arcano-claro: #8fb4ff;
-    --t-sobre-acento: #fff;
-    --c-peligro: #ea5a5f;
-    --t-sidebar: #aaa3cf;
-    --brillo-ambiente: rgba(124,92,255,.28);
-    --r-base: 12px;
-}
 :root[data-theme="taberna"] {
     --c-fondo: #150d08;
     --c-fondo-alt: #0f0905;
@@ -72,113 +50,79 @@
     --brillo-ambiente: rgba(217,130,43,.25);
     --r-base: 16px;
 }
-:root[data-theme="pergamino"] {
-    --c-fondo: #ede0c3;
-    --c-fondo-alt: #2e0b10;
-    --c-superficie: #f8f0dc;
-    --c-superficie-2: #f1e5c8;
-    --c-superficie-3: #e5d3ab;
-    --c-rojo: #7d1f24;
-    --c-rojo-osc: #621519;
-    --c-rojo-claro: #8c2227;
-    --c-oro: #a67c1a;
-    --c-oro-claro: #8a6410;
-    --t-principal: #2a1b12;
-    --t-secundario: #5e4836;
-    --t-tenue: #6f5a46;
-    --c-verde-claro: #46703a;
-    --c-arcano-claro: #2e4a86;
-    --t-sobre-acento: #fff;
-    --c-peligro: #a52a2e;
-    --t-sidebar: #d6c1b3;
-    --brillo-ambiente: rgba(166,124,26,.2);
-    --r-base: 8px;
-}
-:root[data-theme="esmeralda"] {
-    --c-fondo: #06130f;
-    --c-fondo-alt: #040d0a;
-    --c-superficie: #0e231c;
-    --c-superficie-2: #143128;
-    --c-superficie-3: #1c4235;
-    --c-rojo: #2fa97c;
-    --c-rojo-osc: #238863;
-    --c-rojo-claro: #6fdcae;
-    --c-oro: #d4a64a;
-    --c-oro-claro: #efca7a;
-    --t-principal: #e8f3ed;
-    --t-secundario: #a2c1b2;
-    --t-tenue: #86a798;
-    --c-verde-claro: #6fdcae;
-    --c-arcano-claro: #7a95cc;
-    --t-sobre-acento: #04130e;
+/* Sacadas de las imágenes de fondo: el bestiario, la chimenea de inicio y la posada de Personajes */
+:root[data-theme="castillo"] {
+    --c-fondo: #061013;
+    --c-fondo-alt: #040a0c;
+    --c-superficie: #0c1d22;
+    --c-superficie-2: #12292f;
+    --c-superficie-3: #1b3a42;
+    --c-rojo: #2f97a8;
+    --c-rojo-osc: #257b89;
+    --c-rojo-claro: #83d3df;
+    --c-oro: #d99a45;
+    --c-oro-claro: #f4b660;
+    --c-naranja: #e08a35;
+    --c-naranja-osc: #bd6f22;
+    --t-principal: #e8f2f2;
+    --t-secundario: #a6bfc3;
+    --t-tenue: #869fa4;
+    --c-verde-claro: #8fbf7a;
+    --c-arcano-claro: #8fb4ff;
+    --t-sobre-acento: #031316;
     --c-peligro: #ea5a5f;
-    --t-sidebar: #9dbcae;
-    --brillo-ambiente: rgba(47,169,124,.24);
+    --t-sidebar: #9db7bb;
+    --brillo-ambiente: color-mix(in srgb, #2f97a8 24%, transparent);
+    --velo-fondo: 4 14 18; /* tinte del velo sobre las imágenes de fondo */
     --r-base: 12px;
 }
-
-/* ----------------------------------------------------------------------------
-   Ajustes de integración (no forman parte de las paletas originales)
-   ---------------------------------------------------------------------------- */
-:root[data-theme="pergamino"] {
-    color-scheme: light;
-    --t-realce: #1a0f08;
-    --c-naranja: #9c3f1c;
-    --c-naranja-osc: #7e3016;
-    --c-verde: #46703a;
-    --c-oro-claro: #8a6410;
-    --c-arcano: #2e4a86;
-    --c-capa: #3a2412;
-    --k-capa: 0.16;
+:root[data-theme="chimenea"] {
+    --c-fondo: #0e0e10;
+    --c-fondo-alt: #09090a;
+    --c-superficie: #1a1a1d;
+    --c-superficie-2: #232326;
+    --c-superficie-3: #313135;
+    --c-rojo: #c2461b;
+    --c-rojo-osc: #9d3712;
+    --c-rojo-claro: #ff9d6b;
+    --c-oro: #d9a93a;
+    --c-oro-claro: #ffd36b;
+    --c-naranja: #e8a13a;
+    --c-naranja-osc: #9a5f12;
+    --t-principal: #f2eee8;
+    --t-secundario: #bdb8b0;
+    --t-tenue: #9a958e;
+    --c-verde-claro: #8fbf7a;
+    --c-arcano-claro: #8fb4ff;
+    --t-sobre-acento: #fff;
+    --c-peligro: #ea5a5f;
+    --t-sidebar: #aca7a0;
+    --brillo-ambiente: color-mix(in srgb, #c2461b 24%, transparent);
+    --velo-fondo: 10 10 12; /* tinte del velo sobre las imágenes de fondo */
+    --r-base: 6px;
 }
-
-/* «Islas oscuras»: zonas con fondo oscuro fijo (vídeo de fondo, hoja del personaje) dentro del tema claro.
-   Se vuelve a declarar localmente la paleta oscura para que su texto se siga leyendo. */
-:root[data-theme="pergamino"] body:has(.bg-media) .main-content,
-:root[data-theme="pergamino"] .ficha-wrapper,
-:root[data-theme="pergamino"] .edit-wrapper,
-:root[data-theme="pergamino"] .sidebar,
-:root[data-theme="pergamino"] .topbar,
-:root[data-theme="pergamino"] .bottomnav,
-:root[data-theme="pergamino"] dialog.modal,
-:root[data-theme="pergamino"] .sheet,
-:root[data-theme="pergamino"] .cd-miniatura--vacia,
-:root[data-theme="pergamino"] .cd-amenaza-vacia,
-:root[data-theme="pergamino"] .auth-page {
-    color-scheme: dark;
-    color: #f4ebe5;
-    --c-fondo: #14040a;
-    --c-superficie: #220a11;
-    --c-superficie-2: #2c0f18;
-    --c-superficie-3: #3a1520;
-    --c-rojo: #c8202a;
-    --c-rojo-osc: #a21820;
-    --c-rojo-claro: #f2767b;
-    --c-oro: #c9a227;
-    --c-oro-claro: #ecca62;
-    --c-naranja: #d46043;
-    --c-naranja-osc: #b84a30;
-    --c-verde-claro: #7fb069;
-    --c-arcano-claro: #7a95cc;
-    --t-principal: #f4ebe5;
-    --t-secundario: #bcaea6;
-    --t-tenue: #9d8e85;
-    --t-realce: #fff;
-    --c-capa: #000;
-    --k-capa: 1;
-}
-
-/* Sin naranja/rojo en las paletas violeta y verde: el acento secundario pasa a oro. */
-:root[data-theme="arcano"] {
-    --c-naranja: #e3c06a;
-    --c-naranja-osc: #b8923a;
-}
-:root[data-theme="esmeralda"] {
-    --c-naranja: #e0b85c;
-    --c-naranja-osc: #b8923a;
-}
-
-/* Las listas desplegables se pintan sobre --c-fondo-alt (oscuro) */
-:root[data-theme="pergamino"] select option {
-    color: #f4ebe5;
+:root[data-theme="posada"] {
+    --c-fondo: #11130b;
+    --c-fondo-alt: #0b0d07;
+    --c-superficie: #1d2012;
+    --c-superficie-2: #272b18;
+    --c-superficie-3: #363b21;
+    --c-rojo: #b98d35;
+    --c-rojo-osc: #9a7428;
+    --c-rojo-claro: #e6c46f;
+    --c-oro: #d8b267;
+    --c-oro-claro: #f0d694;
+    --c-naranja: #e27a62;
+    --c-naranja-osc: #dc6a52;
+    --t-principal: #f3ecd9;
+    --t-secundario: #c4bc9e;
+    --t-tenue: #a19a7f;
+    --c-verde-claro: #8fbf7a;
+    --c-arcano-claro: #8fb4ff;
+    --t-sobre-acento: #17130a;
+    --c-peligro: #ea5a5f;
+    --t-sidebar: #b7b093;
+    --brillo-ambiente: color-mix(in srgb, #b98d35 24%, transparent);
+    --velo-fondo: 14 15 8; /* tinte del velo sobre las imágenes de fondo */
+    --r-base: 14px;
 }
