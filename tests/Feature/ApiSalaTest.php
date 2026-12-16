@@ -179,4 +179,12 @@ class ApiSalaTest extends TestCase
             'HTTP_ORIGIN' => 'https://app.example', 'HTTP_ACCESS_CONTROL_REQUEST_METHOD' => 'POST', 'HTTP_ACCESS_CONTROL_REQUEST_HEADERS' => 'content-type',
         ])->assertHeader('Access-Control-Allow-Origin', 'https://app.example');
     }
+
+    public function test_el_cors_permite_cerrar_la_sala_y_descartar_solicitudes(): void
+    {
+        config(['cors.allowed_origins' => ['https://app.example']]);
+        $this->call('OPTIONS', '/api/v1/room/ABCDEFGH', [], [], [], [
+            'HTTP_ORIGIN' => 'https://app.example', 'HTTP_ACCESS_CONTROL_REQUEST_METHOD' => 'DELETE', 'HTTP_ACCESS_CONTROL_REQUEST_HEADERS' => 'authorization',
+        ])->assertHeader('Access-Control-Allow-Origin', 'https://app.example');
+    }
 }
