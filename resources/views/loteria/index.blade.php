@@ -58,7 +58,6 @@
         </div>
 
         <button type="button" class="lot-palanca" data-tirar @disabled($restantes === 0) aria-describedby="lot-ayuda">
-            <span class="lot-palanca-bola" aria-hidden="true"></span>
             <span class="lot-palanca-texto">Tirar</span>
         </button>
         <span class="lot-bandeja" aria-hidden="true"></span>

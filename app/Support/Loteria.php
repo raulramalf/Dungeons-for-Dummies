@@ -27,7 +27,7 @@ class Loteria
      * Probabilidad de cada rareza, sobre 10 000 tiradas (se puede cambiar en config/loteria.php).
      * Común 70 % · Raro 20 % · Épico 7,5 % · Legendario 2 % · Ultrararo 0,5 %.
      */
-    public const PROBABILIDADES = ['comun' => 7000, 'raro' => 2000, 'epico' => 750, 'legendario' => 200, 'ultrararo' => 50];
+    public const PROBABILIDADES = ['comun' => 7040, 'raro' => 2000, 'epico' => 750, 'legendario' => 200, 'ultrararo' => 10];
 
     /** @return array<string, int> */
     public static function probabilidades(): array
