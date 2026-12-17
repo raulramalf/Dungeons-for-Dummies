@@ -62,16 +62,17 @@ class ImagenRemota
                 ->get($url);
         } catch (\Throwable $e) {
             $grande = str_contains($e->getMessage(), 'demasiado grande');
+
             return $grande
                 ? ['error' => 'La imagen pesa demasiado (máximo 5 MB).', 'estado' => 413]
                 : ['error' => 'No se pudo descargar la imagen.', 'estado' => 502];
         }
 
         if ($resp->status() >= 300 && $resp->status() < 400) {
-            return ['error' => 'La imagen redirige a otra dirección (' . $resp->status() . '); usa la dirección final.', 'estado' => 502];
+            return ['error' => 'La imagen redirige a otra dirección ('.$resp->status().'); usa la dirección final.', 'estado' => 502];
         }
         if (! $resp->successful()) {
-            return ['error' => 'La imagen respondió con error ' . $resp->status() . '.', 'estado' => 502];
+            return ['error' => 'La imagen respondió con error '.$resp->status().'.', 'estado' => 502];
         }
         $tipo = strtolower(trim(explode(';', (string) $resp->header('Content-Type'))[0]));
         if (! in_array($tipo, self::TIPOS, true)) {
@@ -126,9 +127,9 @@ class ImagenRemota
         if (strlen($bin) === 16) {
             // IPv4 incrustada: se comprueba la IPv4 de dentro
             $incrustada = match (true) {
-                str_starts_with($bin, str_repeat("\0", 10) . "\xff\xff") => substr($bin, 12, 4), // ::ffff:a.b.c.d
+                str_starts_with($bin, str_repeat("\0", 10)."\xff\xff") => substr($bin, 12, 4), // ::ffff:a.b.c.d
                 str_starts_with($bin, str_repeat("\0", 12)) => substr($bin, 12, 4),                 // ::a.b.c.d
-                str_starts_with($bin, "\x00\x64\xff\x9b" . str_repeat("\0", 8)) => substr($bin, 12, 4), // NAT64
+                str_starts_with($bin, "\x00\x64\xff\x9b".str_repeat("\0", 8)) => substr($bin, 12, 4), // NAT64
                 str_starts_with($bin, "\x20\x02") => substr($bin, 2, 4),                          // 6to4
                 default => null,
             };
