@@ -1,15 +1,16 @@
-/* Nieve muy leve sobre la página. Se respeta «reducir movimiento» y se puede apagar. */
-const CLAVE = "nieve";
+/* =====================================================================
+   SOLSTICIO DE INVIERNO: nieve con chispas arcanas, interruptor «Modo Invierno»
+   y aviso con cuenta atrás. Solo actúa si el servidor pintó la decoración.
+   Respeta «reducir movimiento» y se pausa con la pestaña oculta.
+   ===================================================================== */
+const COOKIE = "modo_invierno";
 
-function apagada() {
-    try {
-        return localStorage.getItem(CLAVE) === "off";
-    } catch {
-        return false;
-    }
+function guardarModo(encendido) {
+    const unAnio = 60 * 60 * 24 * 365;
+    document.cookie = `${COOKIE}=${encendido ? "on" : "off"}; path=/; max-age=${unAnio}; SameSite=Lax`;
 }
 
-function iniciar(canvas) {
+function iniciarNieve(canvas) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return null;
     let copos = [];
@@ -19,6 +20,20 @@ function iniciar(canvas) {
     let ultimo = 0;
     let frame = 0;
 
+    const nuevo = (enCualquierAltura) => {
+        const chispa = Math.random() < 0.12; // ~1 de cada 8: chispa arcana dorada
+        return {
+            x: Math.random() * ancho,
+            y: enCualquierAltura ? Math.random() * alto : -6,
+            r: chispa ? 0.7 + Math.random() * 0.9 : 0.8 + Math.random() * 1.8,
+            v: chispa ? 6 + Math.random() * 10 : 12 + Math.random() * 22, // px/s: caída lenta
+            deriva: Math.random() * Math.PI * 2,
+            a: chispa ? 0.35 + Math.random() * 0.35 : 0.25 + Math.random() * 0.4,
+            fase: Math.random() * Math.PI * 2,
+            chispa,
+        };
+    };
+
     const medir = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         ancho = window.innerWidth;
@@ -26,19 +41,9 @@ function iniciar(canvas) {
         canvas.width = Math.round(ancho * dpr);
         canvas.height = Math.round(alto * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        // Pocos copos: uno por cada ~28 000 px², entre 18 y 60
         const n = Math.max(18, Math.min(60, Math.round((ancho * alto) / 28000)));
         copos = Array.from({ length: n }, () => nuevo(true));
     };
-
-    const nuevo = (enCualquierAltura) => ({
-        x: Math.random() * ancho,
-        y: enCualquierAltura ? Math.random() * alto : -6,
-        r: 0.8 + Math.random() * 1.8,
-        v: 12 + Math.random() * 22, // px por segundo: caída lenta
-        deriva: Math.random() * Math.PI * 2,
-        a: 0.25 + Math.random() * 0.4,
-    });
 
     const pintar = (t) => {
         if (!animando) return;
@@ -49,18 +54,31 @@ function iniciar(canvas) {
         ctx.clearRect(0, 0, ancho, alto);
         for (const c of copos) {
             c.deriva += dt * 0.6;
+            c.fase += dt * 2.2;
             c.y += c.v * dt;
             c.x += Math.sin(c.deriva) * 8 * dt;
             if (c.y > alto + 6) Object.assign(c, nuevo(false));
-            ctx.globalAlpha = c.a;
+            if (c.chispa) {
+                // Titila despacio y deja un halo cálido
+                ctx.globalAlpha = c.a * (0.55 + 0.45 * Math.sin(c.fase));
+                ctx.shadowColor = "rgba(240, 196, 90, 0.9)";
+                ctx.shadowBlur = 6;
+                ctx.fillStyle = "#f3d58a";
+            } else {
+                ctx.globalAlpha = c.a;
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = "#eef4f8";
+            }
             ctx.beginPath();
             ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-            ctx.fillStyle = "#fff";
             ctx.fill();
         }
+        ctx.shadowBlur = 0;
     };
 
-    const control = {
+    medir();
+    window.addEventListener("resize", medir);
+    return {
         on() {
             if (animando) return;
             canvas.hidden = false;
@@ -75,38 +93,46 @@ function iniciar(canvas) {
             canvas.hidden = true;
         },
     };
+}
 
-    medir();
-    window.addEventListener("resize", medir);
-    return control;
+function iniciarAviso(aviso) {
+    const clave = `invierno-aviso:${aviso.dataset.inviernoAviso}`;
+    try {
+        if (localStorage.getItem(clave) === "cerrado") return;
+    } catch {
+        /* sin almacenamiento: se muestra */
+    }
+    aviso.hidden = false;
+    aviso.querySelector("[data-invierno-aviso-cerrar]")?.addEventListener("click", () => {
+        aviso.hidden = true;
+        try {
+            localStorage.setItem(clave, "cerrado");
+        } catch {
+            /* solo en esta visita */
+        }
+    });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const canvas = document.querySelector("[data-nieve]");
-    if (!canvas) return;
-    const botones = document.querySelectorAll("[data-nieve-boton]");
-    const movimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const nieve = iniciar(canvas);
-    if (!nieve) return;
-
-    let encendida = !apagada() && !movimiento.matches;
-    const aplicar = () => {
-        if (encendida && !document.hidden) nieve.on();
-        else nieve.off();
-        botones.forEach((b) => b.setAttribute("aria-pressed", String(encendida)));
-    };
-
-    botones.forEach((b) =>
+    document.querySelectorAll("[data-invierno-boton]").forEach((b) =>
         b.addEventListener("click", () => {
-            encendida = !encendida;
-            try {
-                localStorage.setItem(CLAVE, encendida ? "on" : "off");
-            } catch {
-                /* sin almacenamiento: solo en esta visita */
-            }
-            aplicar();
+            guardarModo(b.getAttribute("aria-pressed") !== "true");
+            window.location.reload();
         }),
     );
+
+    document.querySelectorAll("[data-invierno-aviso]").forEach(iniciarAviso);
+
+    const canvas = document.querySelector("[data-nieve]");
+    if (!canvas) return;
+    const nieve = iniciarNieve(canvas);
+    if (!nieve) return;
+    const movimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const aplicar = () => {
+        if (!movimiento.matches && !document.hidden) nieve.on();
+        else nieve.off();
+    };
     document.addEventListener("visibilitychange", aplicar);
+    movimiento.addEventListener?.("change", aplicar);
     aplicar();
 });

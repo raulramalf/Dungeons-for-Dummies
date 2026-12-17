@@ -1,8 +1,19 @@
 /* =====================================================================
-   NAVIDAD (components/navidad*, guirnalda, acebo; js/navidad.js)
-   Nieve leve, guirnaldas de luces, acebo y nieve acumulada. Solo en temporada.
-   Todo es decorativo: sin clics (pointer-events: none) y oculto a lectores.
-   ============================================================================ */
+   SOLSTICIO DE INVIERNO EN LA TABERNA (decoración de temporada)
+   Todo junto: components/navidad*, acebo, adorno, cuenta-atras-invierno,
+   js/navidad.js y este fichero. Solo se pinta con html[data-navidad]
+   (App\Support\Navidad): NAVIDAD=off lo quita de golpe.
+   Es decorativo: sin clics (pointer-events: none) y oculto a lectores.
+   ===================================================================== */
+html[data-navidad] {
+    --inv-lacre: #8e1b1f;
+    --inv-lacre-claro: #b8343a;
+    --inv-pino: #1f3a2b;
+    --inv-oro: #b48f3e;
+    --inv-escarcha: #e6eef3;
+}
+
+/* ---------- Nieve mágica (canvas) ---------- */
 .nieve {
     position: fixed;
     inset: 0;
@@ -13,88 +24,7 @@
 }
 .nieve[hidden] { display: none; }
 
-/* ---------- Guirnalda de luces ---------- */
-.guirnalda {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 34px;
-    pointer-events: none;
-    z-index: 2;
-}
-.guirnalda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.guirnalda-cable { fill: none; stroke: #33482f; stroke-width: 2.2; vector-effect: non-scaling-stroke; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.6)); }
-/* Ganchos dorados clavados en el borde superior, donde se sujeta el cable */
-.gancho {
-    position: absolute;
-    top: -3px;
-    left: calc(var(--i) / var(--n) * 100%);
-    width: 7px;
-    height: 7px;
-    margin-left: -3.5px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff3c4, #c9a227 45%, #6e5410);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-}
-.guirnalda-luces {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-/* Cada bombilla cuelga del punto más bajo de su tramo de cable */
-.bombilla {
-    --color: #e0414a;
-    position: absolute;
-    top: 12px;
-    left: calc((var(--i) + 0.5) / var(--n) * 100%);
-    transform-origin: 50% -3px;
-    width: 10px;
-    height: 15px;
-    margin-left: -5px;
-    border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
-    background: radial-gradient(circle at 40% 35%, #fff8 0 1.5px, transparent 2.5px), var(--color);
-    box-shadow: 0 0 6px 1px color-mix(in srgb, var(--color) 70%, transparent);
-    animation: bombilla-brillo 2.4s ease-in-out infinite, bombilla-vaiven 3.6s ease-in-out infinite alternate;
-    animation-delay: calc(var(--i) * -0.6s), calc(var(--i) * -0.45s);
-}
-/* Casquillo */
-.bombilla::before {
-    content: "";
-    position: absolute;
-    top: -3px;
-    left: 3px;
-    width: 4px;
-    height: 4px;
-    border-radius: 1px;
-    background: #6b6450;
-}
-.bombilla--verde { --color: #4fa86f; }
-.bombilla--dorada { --color: #f0c75e; }
-.bombilla--azul { --color: #6aa8e8; }
-
-@keyframes bombilla-vaiven { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-/* Lo que cuelga del penúltimo gancho (bolas) */
-.guirnalda-colgante { position: absolute; top: 0; left: calc((var(--n) - 1) / var(--n) * 100%); }
-.guirnalda-colgante .adorno { top: -2px; left: 0; }
-@keyframes bombilla-brillo {
-    0%, 100% { opacity: 1; box-shadow: 0 0 8px 2px color-mix(in srgb, var(--color) 75%, transparent); }
-    50% { opacity: 0.7; box-shadow: 0 0 2px 0 color-mix(in srgb, var(--color) 40%, transparent); }
-}
-
-/* Dónde va cada guirnalda */
-.sidebar-logo,
-.page-header,
-.auth-card { position: relative; }
-.main-content { position: relative; }
-/* De borde a borde del contenido (de la barra lateral al borde derecho de la ventana) */
-.guirnalda--cabecera { top: 8px; left: 0; right: 0; }
-.guirnalda--auth { top: 2px; left: 12px; right: 12px; }
-html[data-navidad] .page-header { padding-top: 34px; }
-
-/* ---------- Acebo ---------- */
+/* ---------- Acebo (logo de acceso) ---------- */
 .acebo {
     position: absolute;
     width: 46px;
@@ -103,56 +33,31 @@ html[data-navidad] .page-header { padding-top: 34px; }
     z-index: 3;
     filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
 }
-.acebo-hoja { fill: #2f7a45; stroke: #1d4d2b; stroke-width: 1; }
-.acebo-hoja--b { fill: #38894f; }
-.acebo-nervio { fill: none; stroke: #1d4d2b; stroke-width: 1; }
-.acebo-baya { fill: #c8202a; }
+.acebo-hoja { fill: #2d5a3d; stroke: var(--inv-pino, #1f3a2b); stroke-width: 1; }
+.acebo-hoja--b { fill: #35694a; }
+.acebo-nervio { fill: none; stroke: var(--inv-pino, #1f3a2b); stroke-width: 1; }
+.acebo-baya { fill: var(--inv-lacre-claro, #b8343a); }
 .acebo-brillo { fill: #fff; opacity: 0.7; }
-.acebo--auth-izq { left: -14px; top: -12px; transform: rotate(-24deg); }
-.acebo--auth-der { right: -14px; top: -12px; transform: scaleX(-1) rotate(-24deg); }
+html[data-navidad] .marca-logo { position: relative; }
+.acebo--logo { top: -12px; left: calc(50% - 102px); width: 34px; height: 25px; transform: rotate(-28deg); }
 
-/* ---------- Nieve acumulada ---------- */
-/* Montoncito de nieve en el pie de la barra lateral y en el borde inferior de la tarjeta de acceso */
-html[data-navidad] .auth-card { position: relative; }
-html[data-navidad] .auth-card::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 16px;
-    pointer-events: none;
-    background:
-        radial-gradient(ellipse 34px 12px at 20px 16px, #fff 70%, transparent 72%) 0 0 / 52px 16px repeat-x,
-        radial-gradient(ellipse 24px 9px at 46px 16px, #f1f4fa 70%, transparent 72%) 0 0 / 52px 16px repeat-x;
-    opacity: 0.16;
-}
-html[data-navidad] .auth-card::after { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-    .bombilla { animation: none; }
-}
-
-/* ---------- Botón para apagar/encender la nieve ---------- */
+/* ---------- Interruptor «Modo Invierno» ---------- */
 .navidad-boton {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
     min-height: 24px;
-    padding: 0.1rem 0.5rem;
+    padding: 0.1rem 0.55rem;
     font: inherit;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: inherit;
     background: none;
     border: 1px solid var(--b-medio);
     border-radius: 999px;
     cursor: pointer;
 }
-.navidad-boton[aria-pressed="false"] { opacity: 0.7; text-decoration: line-through; }
-
-/* Con la barra superior fija (móvil y tableta), la guirnalda va justo debajo */
-@media (max-width: 1024px) {
-    .guirnalda--cabecera { top: calc(var(--topbar-h) + var(--safe-t) + 4px); }
-}
+.navidad-boton strong { font-weight: 700; letter-spacing: 0.04em; }
+.navidad-boton[aria-pressed="false"] { opacity: 0.75; }
 
 /* ---------- Adornos en imagen (public/images/navidad) ----------
    Se tiñen un poco hacia la luz cálida de las velas, llevan sombra de
@@ -187,11 +92,7 @@ html[data-navidad] .auth-card::after { display: none; }
     animation: adorno-destello 7s ease-in-out infinite;
     animation-delay: var(--retraso, 1s);
 }
-.adorno--colgante { transform-origin: top center; animation: adorno-aparecer 1.2s ease-out both, adorno-vaiven 4s ease-in-out 1.2s infinite alternate; }
 
-/* App: bolas colgando del cable de luces, esquina superior derecha */
-.adorno--bolas-app { width: 76px; margin-left: -38px; --retraso: 2s; }
-html[data-navidad] .page-header { padding-right: 110px; }
 
 /* Acceso: guirnalda centrada sobre el borde superior de la tarjeta,
    mitad fuera y mitad dentro; regalo y bola apoyados en la esquina. */
@@ -208,17 +109,8 @@ html[data-navidad] .auth-card { margin-top: 70px; padding-top: calc(clamp(1.5rem
 .adorno--bola-auth { bottom: -10px; left: 28px; width: 32px; z-index: 4; --retraso: 6s; }
 
 @keyframes adorno-aparecer { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-@keyframes adorno-vaiven { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
 @keyframes adorno-destello { 0%, 70% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
-@keyframes estrella-latido {
-    0%, 100% { filter: brightness(0.95) drop-shadow(0 0 6px rgba(255, 210, 110, 0.45)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
-    50% { filter: brightness(1.08) drop-shadow(0 0 18px rgba(255, 210, 110, 0.85)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
-}
 
-@media (max-width: 1024px) {
-    .adorno--bolas-app { display: none; }
-    html[data-navidad] .page-header { padding-right: 0; }
-}
 @media (max-width: 760px) {
     .adorno--regalo-auth, .adorno--bola-auth { display: none; }
     html[data-navidad] .auth-card { margin-top: 60px; padding-top: calc(clamp(1.5rem, 6vw, 2.4rem) + 36px); }
@@ -229,15 +121,93 @@ html[data-navidad] .auth-card { margin-top: 70px; padding-top: calc(clamp(1.5rem
     .adorno::after { display: none; }
 }
 
-/* ---------- Muñecos de nieve ---------- */
-.muneco { display: block; pointer-events: none; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); }
-/* Asomando por la esquina inferior derecha de la tarjeta de acceso */
-.muneco--auth { position: absolute; right: -26px; bottom: -6px; width: 54px; height: 72px; z-index: 3; }
-@media (max-width: 560px) {
-    .muneco--auth { right: -6px; bottom: -10px; width: 42px; height: 56px; }
+
+/* ---------- Escarcha en tarjetas y marcos ---------- */
+html[data-navidad] .tarjeta:not(.tema-tarjeta):not(.tb-post),
+html[data-navidad] .auth-card {
+    background-image:
+        radial-gradient(circle at 0 0, color-mix(in srgb, var(--inv-escarcha) 16%, transparent), transparent 46px),
+        radial-gradient(circle at 100% 0, color-mix(in srgb, var(--inv-escarcha) 12%, transparent), transparent 38px),
+        radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--inv-escarcha) 9%, transparent), transparent 34px);
+    background-repeat: no-repeat;
+}
+html[data-navidad] .tarjeta:not(.tema-tarjeta):not(.tb-post) { border-top-color: color-mix(in srgb, var(--inv-escarcha) 22%, var(--b-sutil)); }
+
+/* ---------- Sellos de lacre en avisos destacados ---------- */
+html[data-navidad] .alerta,
+.sello-lacre { position: relative; }
+html[data-navidad] .alerta::after,
+.sello-lacre::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    right: 12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 47% 53% 50% 48% / 52% 46% 54% 48%;
+    background:
+        radial-gradient(circle at 50% 50%, transparent 0 4px, rgba(0, 0, 0, 0.22) 4.5px 5.5px, transparent 6px),
+        radial-gradient(circle at 35% 30%, var(--inv-lacre-claro), var(--inv-lacre) 60%, #4d0b0e);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5), inset 0 -1px 2px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
 }
 
-/* ---------- Estrellas que titilan en la tarjeta de acceso ---------- */
+/* ---------- Aviso de taberna: cuenta atrás ---------- */
+.invierno-aviso {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0 0 1.2rem;
+    padding: 0.65rem 2.6rem 0.65rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--inv-oro) 45%, transparent);
+    border-left: 3px solid var(--inv-lacre-claro);
+    border-radius: var(--r-md);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--inv-pino) 55%, transparent), color-mix(in srgb, var(--c-fondo-alt) 80%, transparent));
+    font-size: 0.92rem;
+}
+.invierno-aviso[hidden] { display: none; }
+.invierno-aviso p { margin: 0; }
+.invierno-aviso-titulo {
+    display: block;
+    font-family: var(--f-titulo);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-oro-claro);
+}
+.invierno-aviso strong { color: var(--c-oro-claro); }
+.invierno-aviso-cerrar {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    width: 28px;
+    height: 28px;
+    margin-top: -14px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.invierno-aviso-cerrar:hover { background: color-mix(in srgb, var(--inv-escarcha) 12%, transparent); }
+
+/* ---------- Dado d20: borde escarchado y destello dorado en el 20 natural ---------- */
+html[data-navidad] #d20-canvas-wrapper {
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--inv-escarcha) 35%, transparent), 0 0 14px 2px color-mix(in srgb, var(--inv-escarcha) 16%, transparent);
+}
+html[data-navidad] #d20-crit-overlay.show:not(.fail) {
+    background: radial-gradient(circle at 50% 50%, rgba(255, 196, 90, 0.38), rgba(120, 70, 10, 0.25) 35%, rgba(0, 0, 0, 0.6) 70%);
+    animation: invierno-destello-20 1.4s ease-out;
+}
+html[data-navidad] #d20-crit-overlay.show:not(.fail) #d20-crit-text {
+    text-shadow: 0 0 18px rgba(255, 214, 120, 0.95), 0 0 60px rgba(255, 170, 60, 0.7), 0 4px 0 rgba(80, 50, 0, 0.9);
+}
+@keyframes invierno-destello-20 { 0% { filter: brightness(1.8); } 100% { filter: none; } }
+
+/* ---------- Estrellas que titilan tras la tarjeta de acceso ---------- */
 html[data-navidad] .auth-page::before {
     content: "";
     position: fixed;
@@ -247,16 +217,18 @@ html[data-navidad] .auth-page::before {
     background:
         radial-gradient(circle, #fff8 0 1px, transparent 1.6px),
         radial-gradient(circle, #fff6 0 1px, transparent 1.6px),
-        radial-gradient(circle, #fff7 0 1.2px, transparent 1.8px);
+        radial-gradient(circle, #f3d58a99 0 1.2px, transparent 1.8px);
     background-size: 220px 180px, 310px 260px, 170px 230px;
     background-position: 0 0, 60px 40px, 120px 90px;
     opacity: 0.5;
-    animation: estrellas 6s ease-in-out infinite alternate;
+    animation: estrellas 7s ease-in-out infinite alternate;
 }
-@keyframes estrellas { from { opacity: 0.25; } to { opacity: 0.6; } }
+@keyframes estrellas { from { opacity: 0.25; } to { opacity: 0.55; } }
 
+/* ---------- Movimiento reducido: todo quieto ---------- */
 @media (prefers-reduced-motion: reduce) {
-    html[data-navidad] .auth-page::before { animation: none; }
+    html[data-navidad] .auth-page::before,
+    html[data-navidad] #d20-crit-overlay.show:not(.fail) { animation: none; }
 }
 
 /* ---------- Gorro de Papá Noel sobre las fotos de perfil ---------- */
@@ -275,3 +247,6 @@ html[data-navidad] .auth-page::before {
 .gorro-tela { fill: #d3262f; }
 .gorro-sombra { fill: #a51a22; }
 .gorro-borde { fill: #f8f6f0; stroke: #d9d5c9; stroke-width: 1; }
+
+/* El sello del aviso de taberna deja sitio al botón de cerrar */
+.invierno-aviso.sello-lacre::after { right: 46px; }

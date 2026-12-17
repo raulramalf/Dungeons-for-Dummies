@@ -1,9 +1,13 @@
 <?php
 
+use App\Http\Middleware\CabecerasSeguridad;
+use App\Http\Middleware\SoloAdmin;
+use App\Support\Navidad;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Session\Middleware\AuthenticateSession;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -13,11 +17,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias(['admin' => \App\Http\Middleware\SoloAdmin::class]);
+        $middleware->alias(['admin' => SoloAdmin::class]);
         // CSP, nosniff, Referrer-Policy... en todas las respuestas (web y API)
-        $middleware->append(\App\Http\Middleware\CabecerasSeguridad::class);
+        $middleware->append(CabecerasSeguridad::class);
         // Cierra las sesiones de otros dispositivos cuando cambia la contraseña (ver App\Support\CambioContrasena).
-        $middleware->web(append: [\Illuminate\Session\Middleware\AuthenticateSession::class]);
+        $middleware->web(append: [AuthenticateSession::class]);
+        // Preferencia «Modo Invierno» (on/off): la escribe js/navidad.js en claro, no lleva datos.
+        $middleware->encryptCookies(except: [Navidad::COOKIE]);
 
         // Detrás de un proxy/CDN (p. ej. Vercel) la petición llega a la app por HTTP
         // interno: sin esto asset()/url() generan http:// y el navegador bloquea el

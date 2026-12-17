@@ -20,9 +20,34 @@ class NavidadTest extends TestCase
     public function test_la_decoracion_se_puede_forzar_o_apagar(): void
     {
         config(['app.navidad' => 'on']);
-        $this->get('/login')->assertSee('data-navidad', false)->assertSee('data-nieve-boton', false);
+        $this->get('/login')->assertSee('data-navidad', false)->assertSee('data-invierno-boton', false)->assertSee('Modo Invierno', false);
 
         config(['app.navidad' => 'off']);
-        $this->get('/login')->assertDontSee('data-navidad', false)->assertDontSee('data-nieve', false);
+        $this->get('/login')->assertDontSee('data-navidad', false)->assertDontSee('data-nieve', false)->assertDontSee('Modo Invierno', false);
+    }
+
+    public function test_el_usuario_puede_apagar_el_modo_invierno_y_se_recuerda(): void
+    {
+        config(['app.navidad' => 'on']);
+        $respuesta = $this->withUnencryptedCookie(Navidad::COOKIE, 'off')->get('/login');
+        $respuesta->assertDontSee('data-navidad', false)
+            ->assertDontSee('data-nieve', false)
+            ->assertSee('data-invierno-boton', false)
+            ->assertSee('aria-pressed="false"', false)
+            ->assertSee('OFF', false);
+    }
+
+    public function test_cuenta_atras_a_la_proxima_sesion_especial(): void
+    {
+        $navidad = Navidad::proximaSesionEspecial(Carbon::parse('2026-12-17 18:00'));
+        $this->assertSame('Navidad', $navidad['nombre']);
+        $this->assertSame('2026-12-24', $navidad['fecha']->toDateString());
+
+        $reyes = Navidad::proximaSesionEspecial(Carbon::parse('2026-12-28'));
+        $this->assertSame('Reyes', $reyes['nombre']);
+        $this->assertSame('2027-01-06', $reyes['fecha']->toDateString());
+
+        $this->assertSame('Reyes', Navidad::proximaSesionEspecial(Carbon::parse('2027-01-06'))['nombre']);
+        $this->assertNull(Navidad::proximaSesionEspecial(Carbon::parse('2027-01-07')));
     }
 }
