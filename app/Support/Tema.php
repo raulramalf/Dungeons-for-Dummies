@@ -23,6 +23,7 @@ class Tema
         'taberna' => ['Taberna cálida', 'Marrones de madera y acento ámbar.', ['#150d08', '#251912', '#d9822b', '#f0cf72', '#f7ecdd'], '#0f0905'],
         'chimenea' => ['Piedra y lumbre', 'Piedra oscura con el naranja de la chimenea.', ['#0e0e10', '#1a1a1d', '#c2461b', '#ffd36b', '#f2eee8'], '#09090a'],
         'tesoro' => ['Tesoro del dragón', 'Negro cálido y oro viejo, como su fuego.', ['#120e07', '#1f1a0f', '#d6a62c', '#ffdf8a', '#f6efdd'], '#0c0904'],
+        'navidad' => ['Navidad', 'Verde pino, rojo y dorado. Para las fiestas.', ['#07140d', '#0f2418', '#c0392b', '#f3d98b', '#f3efe6'], '#040e08'],
         'cobre' => ['Cuero y cobre', 'Cuero curtido con remates de cobre.', ['#140d0b', '#221714', '#b4623f', '#efcb94', '#f5ebe4'], '#0e0807'],
     ];
 

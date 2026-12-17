@@ -29,6 +29,22 @@ import {
     WebGLRenderer,
 } from 'three';
 
+/**
+ * Colores de la paleta elegida (los tokens CSS del tema), como [r, g, b].
+ * Se leen una vez al montar el dado; al cambiar de paleta la página se recarga.
+ */
+function colorDe(token, respaldo) {
+    const sonda = document.createElement('span');
+    sonda.style.color = getComputedStyle(document.documentElement).getPropertyValue(token).trim() || respaldo;
+    document.body.append(sonda);
+    const [r, g, b] = getComputedStyle(sonda).color.match(/[\d.]+/g).map(Number);
+    sonda.remove();
+    return [r, g, b];
+}
+const mezclar = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const css = (c, alfa = 1) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${alfa})`;
+const hex = (c) => (c[0] << 16) | (c[1] << 8) | c[2];
+
 /** Muestra el resultado y, si es 1 o 20, el aviso a pantalla completa. */
 function mostrarResultado({ container, badge, critOverlay, critText }, resultado) {
     badge.textContent = resultado;
@@ -94,6 +110,15 @@ export function iniciarD20(container) {
     let isRolling = false;
     const elementos = { container, badge, critOverlay, critText };
 
+    // --- Colores de la paleta ---
+    const NEGRO = [0, 0, 0];
+    const BLANCO = [255, 255, 255];
+    const rojo = colorDe('--c-rojo', '#c8202a');
+    const base = mezclar(colorDe('--c-rojo-osc', '#a21820'), NEGRO, 0.1);
+    const oro = colorDe('--c-oro', '#c9a227');
+    const oroClaro = colorDe('--c-oro-claro', '#ecca62');
+    const calida = colorDe('--c-rojo-claro', '#f2767b');
+
     // --- Escena y cámara ---
     const scene = new Scene();
     const camera = new PerspectiveCamera(35, 1, 0.1, 1000);
@@ -142,8 +167,8 @@ export function iniciarD20(container) {
         canvas.height = SIZE;
         const ctx = canvas.getContext('2d');
 
-        // Rojo base, un punto más oscuro que antes (#cc0000 -> #a80404)
-        ctx.fillStyle = '#a80404';
+        // Color base de la paleta, un punto más oscuro que el acento
+        ctx.fillStyle = css(base);
         ctx.fillRect(0, 0, SIZE, SIZE);
 
         // --- Veteado marmoleado interior ---
@@ -151,10 +176,10 @@ export function iniciarD20(container) {
         // oscuras que el rojo base, para dar sensación de dado macizo
         // con textura interna (como una piedra/resina veteada).
         const veinColors = [
-            'rgba(210, 40, 40, 0.35)',   // veta clara
-            'rgba(255, 120, 100, 0.18)', // veta clara cálida
-            'rgba(70, 0, 0, 0.35)',      // veta oscura
-            'rgba(40, 0, 0, 0.25)',      // veta muy oscura
+            css(mezclar(rojo, BLANCO, 0.05), 0.35),   // veta clara
+            css(calida, 0.18),                        // veta clara cálida
+            css(mezclar(base, NEGRO, 0.6), 0.35),     // veta oscura
+            css(mezclar(base, NEGRO, 0.8), 0.25),     // veta muy oscura
         ];
         for (let i = 0; i < 9; i++) {
             ctx.strokeStyle = veinColors[i % veinColors.length];
@@ -213,7 +238,7 @@ export function iniciarD20(container) {
         // Número dorado oscuro
         ctx.shadowColor = 'rgba(0,0,0,0.8)';
         ctx.shadowBlur = SIZE * 0.015;
-        ctx.fillStyle = '#d4a017';
+        ctx.fillStyle = css(mezclar(oro, NEGRO, 0.06));
         ctx.fillText(number.toString(), cx, cy);
 
         const texture = new CanvasTexture(canvas);
@@ -244,7 +269,7 @@ export function iniciarD20(container) {
         map: createFaceTexture(num),
         roughness: 0.3,
         metalness: 0.0,
-        emissive: new Color(0x330000),
+        emissive: new Color(hex(mezclar(base, NEGRO, 0.8))),
         emissiveIntensity: 0.1,
         side: FrontSide,
     }));
@@ -255,7 +280,7 @@ export function iniciarD20(container) {
 
     // Bordes dorados
     const edgesGeo = new EdgesGeometry(geometry);
-    const edgesMat = new LineBasicMaterial({ color: 0xffd700, transparent: true, opacity: 0.3 });
+    const edgesMat = new LineBasicMaterial({ color: hex(oroClaro), transparent: true, opacity: 0.3 });
     dice.add(new LineSegments(edgesGeo, edgesMat));
 
     // --- FIX: alinear la cara ganadora con la cámara ---

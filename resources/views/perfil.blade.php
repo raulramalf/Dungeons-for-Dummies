@@ -19,7 +19,7 @@
         <form method="POST" action="{{ route('perfil.avatar') }}" enctype="multipart/form-data" class="perfil-avatar-form">
             @csrf
             <label class="perfil-avatar" for="inputAvatar" title="Cambiar foto de perfil">
-                <img class="avatar-lg" src="{{ $usuario->avatar_url }}" alt="Tu foto de perfil" width="88" height="88">
+                <x-gorro><img class="avatar-lg" src="{{ $usuario->avatar_url }}" alt="Tu foto de perfil" width="88" height="88"></x-gorro>
                 <span class="perfil-avatar-editar" aria-hidden="true">@include('partials.icon', ['name' => 'edit', 'class' => 'icon-sm'])</span>
                 <span class="sr-only">Cambiar foto de perfil</span>
             </label>

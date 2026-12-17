@@ -126,3 +126,30 @@
     --velo-fondo: 20 10 8; /* tinte del velo sobre las imágenes de fondo */
     --r-base: 14px;
 }
+
+/* Navidad: verde pino, rojo acebo y dorado */
+:root[data-theme="navidad"] {
+    --c-fondo: #07140d;
+    --c-fondo-alt: #040e08;
+    --c-superficie: #0f2418;
+    --c-superficie-2: #163020;
+    --c-superficie-3: #1f4029;
+    --c-rojo: #c0392b;
+    --c-rojo-osc: #a02a1f;
+    --c-rojo-claro: #f0847a;
+    --c-oro: #d9b44a;
+    --c-oro-claro: #f3d98b;
+    --c-naranja: #d9772f;
+    --c-naranja-osc: #e8904a;
+    --t-principal: #f3efe6;
+    --t-secundario: #b9c4b5;
+    --t-tenue: #93a08f;
+    --c-verde-claro: #8fcf8a;
+    --c-arcano-claro: #8fb4ff;
+    --t-sobre-acento: #fff;
+    --c-peligro: #ea5a5f;
+    --t-sidebar: #a9b8a6;
+    --brillo-ambiente: color-mix(in srgb, #c0392b 22%, transparent);
+    --velo-fondo: 4 14 8; /* tinte del velo sobre las imágenes de fondo */
+    --r-base: 12px;
+}

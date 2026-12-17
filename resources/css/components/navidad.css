@@ -1,4 +1,4 @@
-/* ============================================================================
+/* =====================================================================
    NAVIDAD (components/navidad*, guirnalda, acebo; js/navidad.js)
    Nieve leve, guirnaldas de luces, acebo y nieve acumulada. Solo en temporada.
    Todo es decorativo: sin clics (pointer-events: none) y oculto a lectores.
@@ -188,3 +188,20 @@ html[data-navidad] .auth-page::before {
 @media (prefers-reduced-motion: reduce) {
     .arbolito-luz, .arbolito-estrella, html[data-navidad] .auth-page::before { animation: none; }
 }
+
+/* ---------- Gorro de Papá Noel sobre las fotos de perfil ---------- */
+.con-gorro { position: relative; display: inline-flex; flex-shrink: 0; align-self: flex-start; }
+.con-gorro > img { display: block; }
+.gorro {
+    position: absolute;
+    top: -33%;
+    left: 6%;
+    width: 68%;
+    pointer-events: none;
+    z-index: 2;
+    transform: scaleX(-1) rotate(-6deg);
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+.gorro-tela { fill: #d3262f; }
+.gorro-sombra { fill: #a51a22; }
+.gorro-borde { fill: #f8f6f0; stroke: #d9d5c9; stroke-width: 1; }

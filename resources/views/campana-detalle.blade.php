@@ -388,7 +388,7 @@
         <h2 class="seccion-titulo" id="t-companeros">@include('partials.icon', ['name' => 'user']) Compañeros de aventura</h2>
         <ul class="cd-companeros" role="list">
             <li class="cd-companero">
-                <img class="avatar-lg avatar-lg--sm" src="{{ $dm->avatar_url }}" alt="" width="96" height="96" loading="lazy" data-lightbox>
+                <x-gorro><img class="avatar-lg avatar-lg--sm" src="{{ $dm->avatar_url }}" alt="" width="96" height="96" loading="lazy" data-lightbox></x-gorro>
                 <strong>{{ $dm->nombre }}</strong>
                 <span class="cd-rol cd-rol--dm">DM</span>
             </li>
@@ -397,10 +397,10 @@
                 <li class="cd-companero">
                     @if ($pComp)
                         <button type="button" class="cd-companero-boton" data-ver-personaje="{{ $pComp->id }}" aria-label="Ver la ficha de {{ $pComp->nombre }}">
-                            <img class="avatar-lg avatar-lg--sm" src="{{ $pComp->avatar_url }}" alt="" width="96" height="96" loading="lazy">
+                            <x-gorro><img class="avatar-lg avatar-lg--sm" src="{{ $pComp->avatar_url }}" alt="" width="96" height="96" loading="lazy"></x-gorro>
                         </button>
                     @else
-                        <img class="avatar-lg avatar-lg--sm" src="{{ $companero->avatar_url }}" alt="" width="96" height="96" loading="lazy">
+                        <x-gorro><img class="avatar-lg avatar-lg--sm" src="{{ $companero->avatar_url }}" alt="" width="96" height="96" loading="lazy"></x-gorro>
                     @endif
                     <strong>{{ $companero->nombre }}</strong>
                     @if ($pComp)

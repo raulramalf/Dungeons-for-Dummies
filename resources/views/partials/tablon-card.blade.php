@@ -33,7 +33,7 @@
     {{-- No tienen ilustración: salen como una publicación escrita --}}
     <li class="tb-post tarjeta">
         <button type="button" class="tb-abrir" data-modal-abrir="tb-{{ $p->id }}" aria-label="Ver {{ $x->nombre }}" aria-haspopup="dialog"></button>
-        <img class="tb-avatar" src="{{ $p->usuario->avatar_url }}" alt="" width="46" height="46" loading="lazy">
+        <x-gorro><img class="tb-avatar" src="{{ $p->usuario->avatar_url }}" alt="Foto de {{ $p->usuario->nombre }}" title="Ver foto" width="46" height="46" loading="lazy" data-lightbox></x-gorro>
         <div class="tb-post-cuerpo">
             <p class="tb-post-autor"><strong>{{ $p->usuario->nombre }}</strong> · {{ $p->created_at->diffForHumans() }} · <span class="tb-post-tipo">{{ \App\Models\Publicacion::TIPOS[$tipo][1] }}</span></p>
             <h2 class="tb-post-nombre">{{ $x->nombre }}</h2>
@@ -77,7 +77,7 @@
         <h2 class="tb-nombre">{{ $x->nombre }}</h2>
         <p class="tb-resumen">{{ $resumen }}</p>
         <div class="tb-fila">
-            <p class="tb-autor">de {{ $p->usuario->nombre }}</p>
+            <p class="tb-autor tb-autor--foto"><img class="tb-autor-foto" src="{{ $p->usuario->avatar_url }}" alt="Foto de {{ $p->usuario->nombre }}" title="Ver foto" width="28" height="28" loading="lazy" data-lightbox> {{ $p->usuario->nombre }}</p>
             @include('partials.tablon-like')
         </div>
     </div>
@@ -97,7 +97,7 @@
                     @endif
                     <div>
                         <p class="tb-resumen">{{ \App\Models\Publicacion::TIPOS[$tipo][1] }} · {{ $resumen }}</p>
-                        <p class="tb-autor">Publicado por {{ $p->usuario->nombre }} · {{ $p->created_at->diffForHumans() }}</p>
+                        <p class="tb-autor tb-autor--foto"><img class="tb-autor-foto" src="{{ $p->usuario->avatar_url }}" alt="Foto de {{ $p->usuario->nombre }}" title="Ver foto" width="28" height="28" loading="lazy" data-lightbox> Publicado por {{ $p->usuario->nombre }} · {{ $p->created_at->diffForHumans() }}</p>
             @if ($hb)
                 @include('homebrew._detalle', ['tipo' => $tipo, 'x' => $x, 'sinImagen' => true])
             @elseif ($tipo === 'objeto')
