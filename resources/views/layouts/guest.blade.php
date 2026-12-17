@@ -12,11 +12,12 @@
 
     <main class="auth-card{{ $attributes->get('ancho') ? ' auth-card--ancho' : '' }}">
         @if (\App\Support\Navidad::activa())
-            <img class="adorno adorno--guirnalda-auth" src="{{ asset('images/navidad/guirnalda.png') }}" alt="" width="880" height="363" aria-hidden="true">
-            <img class="adorno adorno--bolas-auth" src="{{ asset('images/navidad/bolas-colgando.png') }}" alt="" width="240" height="350" aria-hidden="true">
-            <img class="adorno adorno--estrella-auth" src="{{ asset('images/navidad/estrella.png') }}" alt="" width="160" height="182" aria-hidden="true">
-            <img class="adorno adorno--regalo-auth" src="{{ asset('images/navidad/regalo.png') }}" alt="" width="160" height="171" aria-hidden="true">
-            <img class="adorno adorno--bola-auth" src="{{ asset('images/navidad/bola.png') }}" alt="" width="160" height="216" aria-hidden="true">
+            <x-adorno class="adorno--guirnalda-auth" img="guirnalda.png" ancho="880" alto="363" />
+            <x-adorno class="adorno--estrella-auth" img="estrella.png" ancho="160" alto="182" />
+            <x-adorno class="adorno--colgante adorno--bolas-auth" img="bolas-colgando.png" ancho="240" alto="350" />
+            <x-adorno class="adorno--regalo-auth" img="regalo.png" ancho="160" alto="171" />
+            <x-adorno class="adorno--bola-auth" img="bola.png" ancho="160" alto="216" />
+            <span class="adorno-sombra adorno-sombra--auth" aria-hidden="true"></span>
         @endif
         <x-muneco-nieve class="muneco--auth" />
         <a href="{{ url('/') }}" class="marca-logo auth-logo" aria-label="Dungeons for Dummies, ir al inicio">
