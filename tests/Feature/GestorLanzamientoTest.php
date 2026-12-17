@@ -79,6 +79,14 @@ class GestorLanzamientoTest extends TestCase
         $this->postJson('/api/v1/lanzar', [])->assertStatus(422);
     }
 
+    public function test_la_politica_de_seguridad_deja_ir_a_la_app(): void
+    {
+        $dm = Usuario::factory()->create();
+        $c = $this->campana($dm);
+        $csp = $this->actingAs($dm)->get("/campanyas/{$c->id}")->headers->get('Content-Security-Policy');
+        $this->assertStringContainsString("form-action 'self' https://".parse_url(config('services.gestor.url'), PHP_URL_HOST), $csp);
+    }
+
     public function test_el_dm_ve_el_boton_en_su_campana_y_un_jugador_no(): void
     {
         $dm = Usuario::factory()->create();
