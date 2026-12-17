@@ -74,6 +74,9 @@ class CampanaController extends Controller
             ])
             ->firstOrFail();
 
+        // Solo su máster y sus jugadores. 404 y no 403: no se revela qué campañas existen.
+        abort_unless(Auth::user()->can('view', $campana), 404);
+
         $esDM = $campana->dungeon_master_id === Auth::id();
         $enemigos = $esDM ? Enemigo::where('usuario_id', Auth::id())->get() : collect();
         

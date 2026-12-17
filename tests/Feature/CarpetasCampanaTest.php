@@ -65,7 +65,11 @@ class CarpetasCampanaTest extends TestCase
         CarpetaCampana::create(['campana_id' => $campana->id, 'nombre' => 'Secreto final']);
         $campana->enemigos()->updateExistingPivot($enemigo->id, ['visible_jugadores' => true, 'carpeta_campana_id' => $visible->id]);
 
-        $this->actingAs(Usuario::factory()->create())->get("/campanyas/{$campana->id}")
+        // Un jugador unido a la campaña (un extraño ya no puede verla: ver AutorizacionTest)
+        $jugador = Usuario::factory()->create();
+        $campana->usuarios()->attach($jugador->id, ['rol' => 'jugador']);
+
+        $this->actingAs($jugador)->get("/campanyas/{$campana->id}")
             ->assertOk()->assertSee('Capítulo uno')->assertSee('Zombi')->assertDontSee('Secreto final');
     }
 }
