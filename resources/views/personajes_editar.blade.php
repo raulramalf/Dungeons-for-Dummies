@@ -84,13 +84,13 @@
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Nombre <span class="req">*</span></label>
-                        <input type="text" name="nombre" class="form-control @error('nombre') is-error @enderror"
+                        <label for="campo-nombre">Nombre <span class="req">*</span></label>
+                        <input id="campo-nombre" type="text" name="nombre" class="form-control @error('nombre') is-error @enderror"
                                value="{{ old('nombre', $personaje->nombre) }}" required>
                         @error('nombre') <span class="error-msg">{{ $message }}</span> @enderror
                     </div>
                     <div class="form-group">
-                        <label>Nivel <span class="req">*</span></label>
+                        <label for="nivelInput">Nivel <span class="req">*</span></label>
                         <input type="number" name="nivel" id="nivelInput" class="form-control @error('nivel') is-error @enderror"
                                 value="{{ old('nivel', $personaje->nivel) }}" min="1" max="20" required
                                 oninput="actualizarBonusCompetencia()">
@@ -100,8 +100,8 @@
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Raza <span class="req">*</span></label>
-                        <select name="raza_id" class="form-control" required>
+                        <label for="campo-raza_id">Raza <span class="req">*</span></label>
+                        <select id="campo-raza_id" name="raza_id" class="form-control" required>
                             <option value="">— Selecciona una raza —</option>
                             @foreach($razas->groupBy(fn ($x) => $x->origenPara(auth()->id())) as $grupo => $lista)
                             <optgroup label="{{ $grupo }}">
@@ -113,7 +113,7 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Clase <span class="req">*</span></label>
+                        <label for="claseSelect">Clase <span class="req">*</span></label>
                         <select name="clase_id" id="claseSelect" class="form-control" required onchange="filtrarSubclases()">
                             <option value="">— Selecciona una clase —</option>
                             @foreach($clases->groupBy(fn ($x) => $x->origenPara(auth()->id())) as $grupo => $lista)
@@ -128,7 +128,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Subclase</label>
+                    <label for="subclaseSelect">Subclase</label>
                     <select name="subclase_id" id="subclaseSelect" class="form-control @error('subclase_id') error @enderror">
                         <option value="">Sin subclase todavía</option>
                         @foreach($subclases as $subclase)
@@ -144,8 +144,8 @@
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Trasfondo</label>
-                        <select name="trasfondo_id" class="form-control">
+                        <label for="campo-trasfondo_id">Trasfondo</label>
+                        <select id="campo-trasfondo_id" name="trasfondo_id" class="form-control">
                             <option value="">— Sin trasfondo —</option>
                             @foreach($trasfondos as $tf)
                             <option value="{{ $tf->id }}" {{ old('trasfondo_id', $personaje->trasfondo_id) == $tf->id ? 'selected' : '' }}>
@@ -155,8 +155,8 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Alineamiento</label>
-                        <select name="alineamiento" class="form-control">
+                        <label for="campo-alineamiento">Alineamiento</label>
+                        <select id="campo-alineamiento" name="alineamiento" class="form-control">
                             <option value="">— Sin alineamiento —</option>
                             @foreach(['Legal Bueno','Neutral Bueno','Caótico Bueno','Legal Neutral','Neutral','Caótico Neutral','Legal Malvado','Neutral Malvado','Caótico Malvado'] as $al)
                             <option value="{{ $al }}" {{ old('alineamiento', $personaje->alineamiento) == $al ? 'selected' : '' }}>
@@ -169,8 +169,8 @@
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Avatar (URL)</label>
-                        <input type="url" name="avatar" class="form-control"
+                        <label for="campo-avatar">Avatar (URL)</label>
+                        <input id="campo-avatar" type="url" name="avatar" class="form-control"
                                placeholder="https://..." value="{{ old('avatar', $personaje->avatar) }}"
                                onchange="document.getElementById('avatarPreview').src = this.value || '{{ $personaje->avatar_url }}'">
                         @if($personaje->avatar)
@@ -178,15 +178,15 @@
                         @endif
                     </div>
                     <div class="form-group">
-                        <label>Divinidad / Deidad</label>
-                        <input type="text" name="divinidad" class="form-control"
+                        <label for="campo-divinidad">Divinidad / Deidad</label>
+                        <input id="campo-divinidad" type="text" name="divinidad" class="form-control"
                                placeholder="Ej: Torm, Selûne..." value="{{ old('divinidad', $personaje->divinidad) }}">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label>Historia del personaje</label>
-                    <textarea name="historia" class="form-control" rows="4"
+                    <label for="campo-historia">Historia del personaje</label>
+                    <textarea id="campo-historia" name="historia" class="form-control" rows="4"
                               placeholder="Cuenta el origen y motivaciones de tu héroe...">{{ old('historia', $personaje->historia) }}</textarea>
                 </div>
             </details>
@@ -197,7 +197,7 @@
 
                 {{-- Imágenes del personaje --}}
                 <div class="form-group">
-                    <label>Imágenes del Personaje (máx. 5 — {{ count($imgsPersonaje) }}/5 actuales)</label>
+                    <label for="uploadPersonaje">Imágenes del Personaje (máx. 5 — {{ count($imgsPersonaje) }}/5 actuales)</label>
 
                     @if(count($imgsPersonaje) < 5)
                     <div class="upload-zone" onclick="document.getElementById('uploadPersonaje').click()">
@@ -227,7 +227,7 @@
 
                 {{-- Imágenes de armas --}}
                 <div class="form-group">
-                    <label>Imágenes de Armas (máx. 5 — {{ count($imgsArmas) }}/5 actuales)</label>
+                    <label for="uploadArmas">Imágenes de Armas (máx. 5 — {{ count($imgsArmas) }}/5 actuales)</label>
 
                     @if(count($imgsArmas) < 5)
                     <div class="upload-zone" onclick="document.getElementById('uploadArmas').click()">
@@ -267,8 +267,8 @@
                         $modStr = $mod >= 0 ? '+' . $mod : (string)$mod;
                     @endphp
                     <div class="stat-edit">
-                        <span class="stat-label">{{ $label }}</span>
-                        <input type="number" name="{{ $attr }}" class="stat-input"
+                        <label class="stat-label" for="stat-{{ $attr }}">{{ $label }}</label>
+                        <input type="number" name="{{ $attr }}" id="stat-{{ $attr }}" class="stat-input" aria-describedby="mod-{{ $attr }}"
                                value="{{ $val }}" min="1" max="30" required
                                oninput="actualizarMod(this)">
                         <span class="stat-mod" id="mod-{{ $attr }}">{{ $modStr }}</span>
@@ -318,45 +318,45 @@
                 <div class="combat-grid">
                     @php $est = $personaje->estadisticas; @endphp
                     <div class="combat-field">
-                        <label>@include('partials.icon', ['name' => 'heart', 'class' => 'icon-sm']) PG Actuales</label>
-                        <input type="number" name="pg_actuales"
+                        <label for="campo-pg_actuales">@include('partials.icon', ['name' => 'heart', 'class' => 'icon-sm']) PG Actuales</label>
+                        <input id="campo-pg_actuales" type="number" name="pg_actuales"
                                value="{{ old('pg_actuales', $est->pg_actuales ?? 10) }}" min="0">
                     </div>
                     <div class="combat-field">
-                        <label>@include('partials.icon', ['name' => 'heart', 'class' => 'icon-sm']) PG Máximos</label>
-                        <input type="number" name="pg_maximos"
+                        <label for="campo-pg_maximos">@include('partials.icon', ['name' => 'heart', 'class' => 'icon-sm']) PG Máximos</label>
+                        <input id="campo-pg_maximos" type="number" name="pg_maximos"
                                value="{{ old('pg_maximos', $est->pg_maximos ?? 10) }}" min="1">
                     </div>
                     <div class="combat-field">
-                        <label>@include('partials.icon', ['name' => 'heart', 'class' => 'icon-sm']) PG Temporales</label>
-                        <input type="number" name="pg_temporales"
+                        <label for="campo-pg_temporales">@include('partials.icon', ['name' => 'heart', 'class' => 'icon-sm']) PG Temporales</label>
+                        <input id="campo-pg_temporales" type="number" name="pg_temporales"
                                value="{{ old('pg_temporales', $est->pg_temporales ?? 0) }}" min="0">
                     </div>
                     <div class="combat-field">
-                        <label>@include('partials.icon', ['name' => 'shield', 'class' => 'icon-sm']) Clase de Armadura</label>
-                        <input type="number" name="clase_de_armadura"
+                        <label for="campo-clase_de_armadura">@include('partials.icon', ['name' => 'shield', 'class' => 'icon-sm']) Clase de Armadura</label>
+                        <input id="campo-clase_de_armadura" type="number" name="clase_de_armadura"
                                value="{{ old('clase_de_armadura', $est->clase_de_armadura ?? 10) }}" min="0">
                     </div>
                     <div class="combat-field">
-                        <label>@include('partials.icon', ['name' => 'bolt', 'class' => 'icon-sm']) Velocidad (m)</label>
-                        <input type="number" name="velocidad"
+                        <label for="campo-velocidad">@include('partials.icon', ['name' => 'bolt', 'class' => 'icon-sm']) Velocidad (m)</label>
+                        <input id="campo-velocidad" type="number" name="velocidad"
                                value="{{ old('velocidad', $est->velocidad ?? 9) }}" min="0" step="0.5">
                     </div>
                     <div class="combat-field">
-                        <label>@include('partials.icon', ['name' => 'target', 'class' => 'icon-sm']) Bonus Competencia (auto)</label>
+                        <label for="bonusCompetenciaDisplay">@include('partials.icon', ['name' => 'target', 'class' => 'icon-sm']) Bonus Competencia (auto)</label>
                         <input type="number" id="bonusCompetenciaDisplay"
                             value="{{ $est->bonus_competencia ?? 2 }}" disabled
                             class="campo-auto">
                     </div>
                     <div class="combat-field">
-                        <label>@include('partials.icon', ['name' => 'swords', 'class' => 'icon-sm']) Iniciativa (mod)</label>
-                        <input type="number" name="iniciativa"
+                        <label for="campo-iniciativa">@include('partials.icon', ['name' => 'swords', 'class' => 'icon-sm']) Iniciativa (mod)</label>
+                        <input id="campo-iniciativa" type="number" name="iniciativa"
                                value="{{ old('iniciativa', $est->iniciativa ?? '') }}"
                                placeholder="Auto">
                     </div>
                     <div class="combat-field">
-                        <label>@include('partials.icon', ['name' => 'dice', 'class' => 'icon-sm']) Dados de Golpe disponibles</label>
-                        <input type="number" name="dados_golpe_disponibles"
+                        <label for="campo-dados_golpe_disponibles">@include('partials.icon', ['name' => 'dice', 'class' => 'icon-sm']) Dados de Golpe disponibles</label>
+                        <input id="campo-dados_golpe_disponibles" type="number" name="dados_golpe_disponibles"
                                value="{{ old('dados_golpe_disponibles', $est->dados_golpe_disponibles ?? '') }}" min="0">
                     </div>
                 </div>
@@ -364,14 +364,14 @@
                 {{-- Muerte / inspiración --}}
                 <div class="ed-muerte">
                     <div>
-                        <label class="ed-muerte-et">✔ Éxitos de muerte</label>
-                        <input type="number" name="exitos_muerte" min="0" max="3"
+                        <label class="ed-muerte-et" for="campo-exitos_muerte">✔ Éxitos de muerte</label>
+                        <input type="number" id="campo-exitos_muerte" name="exitos_muerte" min="0" max="3"
                                value="{{ old('exitos_muerte', $est->exitos_muerte ?? 0) }}"
                                class="ed-contador">
                     </div>
                     <div>
-                        <label class="ed-muerte-et">✖ Fallos de muerte</label>
-                        <input type="number" name="fallos_muerte" min="0" max="3"
+                        <label class="ed-muerte-et" for="campo-fallos_muerte">✖ Fallos de muerte</label>
+                        <input type="number" id="campo-fallos_muerte" name="fallos_muerte" min="0" max="3"
                                value="{{ old('fallos_muerte', $est->fallos_muerte ?? 0) }}"
                                class="ed-contador">
                     </div>
@@ -392,7 +392,7 @@
 
                 @if($personaje->equipo && $personaje->equipo->count() > 0)
                 <div class="form-group ed-ataque-rapido">
-                    <label>Añadir rápido desde tu equipo</label>
+                    <label for="armaDesdeEquipo">Añadir rápido desde tu equipo</label>
                     <select class="form-control" id="armaDesdeEquipo" onchange="addAtaqueDesdeEquipo(this)">
                         <option value="">— Elige un objeto de tu inventario —</option>
                         @foreach($personaje->equipo as $item)
@@ -539,23 +539,23 @@
                 <summary class="seccion-titulo">@include('partials.icon', ['name' => 'user']) Personalidad</summary>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Rasgos de personalidad</label>
-                        <textarea name="rasgos_personalidad" class="form-control" rows="3"
+                        <label for="campo-rasgos_personalidad">Rasgos de personalidad</label>
+                        <textarea id="campo-rasgos_personalidad" name="rasgos_personalidad" class="form-control" rows="3"
                                   placeholder="¿Cómo se comporta tu personaje?">{{ old('rasgos_personalidad', $personaje->rasgos_personalidad) }}</textarea>
                     </div>
                     <div class="form-group">
-                        <label>Ideales</label>
-                        <textarea name="ideales" class="form-control" rows="3"
+                        <label for="campo-ideales">Ideales</label>
+                        <textarea id="campo-ideales" name="ideales" class="form-control" rows="3"
                                   placeholder="¿En qué cree tu personaje?">{{ old('ideales', $personaje->ideales) }}</textarea>
                     </div>
                     <div class="form-group">
-                        <label>Vínculos</label>
-                        <textarea name="vinculos" class="form-control" rows="3"
+                        <label for="campo-vinculos">Vínculos</label>
+                        <textarea id="campo-vinculos" name="vinculos" class="form-control" rows="3"
                                   placeholder="¿Qué conecta a tu personaje con el mundo?">{{ old('vinculos', $personaje->vinculos) }}</textarea>
                     </div>
                     <div class="form-group">
-                        <label>Defectos</label>
-                        <textarea name="defectos" class="form-control" rows="3"
+                        <label for="campo-defectos">Defectos</label>
+                        <textarea id="campo-defectos" name="defectos" class="form-control" rows="3"
                                   placeholder="¿Cuál es la debilidad de tu personaje?">{{ old('defectos', $personaje->defectos) }}</textarea>
                     </div>
                 </div>
@@ -567,15 +567,15 @@
                 <div class="form-row-3">
                     @foreach(['edad' => 'Edad', 'altura' => 'Altura', 'peso' => 'Peso', 'ojos' => 'Ojos', 'piel' => 'Piel', 'pelo' => 'Pelo'] as $campo => $etiq)
                     <div class="form-group">
-                        <label>{{ $etiq }}</label>
-                        <input type="text" name="{{ $campo }}" class="form-control"
+                        <label for="campo-{{ $campo }}">{{ $etiq }}</label>
+                        <input id="campo-{{ $campo }}" type="text" name="{{ $campo }}" class="form-control"
                                value="{{ old($campo, $personaje->$campo) }}">
                     </div>
                     @endforeach
                 </div>
                 <div class="form-group">
-                    <label>Idiomas que habla</label>
-                    <input type="text" name="idiomas" class="form-control"
+                    <label for="campo-idiomas">Idiomas que habla</label>
+                    <input id="campo-idiomas" type="text" name="idiomas" class="form-control"
                            placeholder="Común, Élfico, Enano..."
                            value="{{ old('idiomas', $personaje->idiomas) }}">
                 </div>
@@ -653,8 +653,8 @@
                     @foreach(['cobre' => ['🟤', 'Cobre'], 'plata' => ['⚪', 'Plata'], 'electrum' => ['🟡', 'Electrum'], 'oro' => ['🟠', 'Oro'], 'platino' => ['⚫', 'Platino']] as $tipo => [$sim, $etiq])
                     <div class="moneda-field">
                         <span class="simbolo">{{ $sim }}</span>
-                        <label>{{ $etiq }}</label>
-                        <input type="number" name="monedas_{{ $tipo }}"
+                        <label for="campo-monedas_{{ $tipo }}">{{ $etiq }}</label>
+                        <input id="campo-monedas_{{ $tipo }}" type="number" name="monedas_{{ $tipo }}"
                                value="{{ old('monedas_' . $tipo, $est ? ($est->{'monedas_' . $tipo} ?? 0) : 0) }}" min="0">
                     </div>
                     @endforeach
