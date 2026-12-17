@@ -63,6 +63,14 @@ class CabecerasSeguridad
             }
         }
 
+        // El botón «Abrir en el Gestor de batalla» es un formulario que redirige a la app: sin su origen aquí,
+        // el navegador bloquea la redirección (form-action también se aplica a los destinos de redirección).
+        $formularios = ["'self'"];
+        $gestor = parse_url((string) config('services.gestor.url'));
+        if (($gestor['scheme'] ?? '') === 'https' && ! empty($gestor['host'])) {
+            $formularios[] = 'https://'.$gestor['host'].(isset($gestor['port']) ? ':'.$gestor['port'] : '');
+        }
+
         return implode('; ', [
             "default-src 'self'",
             "script-src 'self'".($scriptsEnLinea ? " 'unsafe-inline'" : ''),
@@ -74,7 +82,7 @@ class CabecerasSeguridad
             "worker-src 'self' blob:",
             "object-src 'none'",
             "base-uri 'self'",
-            "form-action 'self'",
+            'form-action '.implode(' ', $formularios),
             "frame-ancestors 'none'",
         ]);
     }
