@@ -120,6 +120,8 @@
                         <button type="button" class="pj-punto" data-pj-punto="{{ $i }}" aria-label="{{ $p->nombre }}"></button>
                     @endforeach
                 </div>
+                {{-- WCAG 2.2.2: el avance automático se puede detener (también en móvil, donde no hay :hover) --}}
+                <button type="button" class="btn btn-secundario btn-sm pj-pausa" data-pj-pausa aria-pressed="false">Pausar el carrusel</button>
                 <p class="sr-only" aria-live="polite" data-pj-anuncio></p>
             </section>
         @endif

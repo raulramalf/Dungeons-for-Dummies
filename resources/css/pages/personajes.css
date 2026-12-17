@@ -523,3 +523,8 @@
 .pj-carpetas .en-fol-nombre { font-size: 0.95rem; }
 .pj-carpetas .en-fol-n { font-size: 0.72rem; }
 .pj-carpetas .en-fol.en-soltar-aqui { border-radius: 18px; }
+
+.pj-pausa {
+    display: block;
+    margin: 0.8rem auto 0;
+}
