@@ -24,6 +24,7 @@
 {{-- ======================= BARRA LATERAL (escritorio) ======================= --}}
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-logo">
+        <x-acebo class="acebo--sidebar" />
         <a href="{{ url('/') }}" class="marca-logo" aria-label="Dungeons for Dummies, ir al inicio">
             <x-logo-mark />
             <span class="marca-texto">
@@ -60,6 +61,7 @@
             <a href="{{ route('legal.aviso') }}">Aviso legal</a>
             <a href="{{ route('legal.privacidad') }}">Privacidad</a>
             <a href="{{ route('legal.cookies') }}">Cookies</a>
+            <x-navidad-boton />
         </nav>
     </div>
 </aside>

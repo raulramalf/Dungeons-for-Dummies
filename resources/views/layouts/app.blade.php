@@ -5,7 +5,7 @@
     $descripcion  = html_entity_decode(trim($__env->yieldContent('descripcion')), ENT_QUOTES) ?: null;
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ \App\Support\Tema::actual() }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ \App\Support\Tema::actual() }}"@if (\App\Support\Navidad::activa()) data-navidad @endif>
 <head>
     @include('partials.head', ['tituloPagina' => $tituloPagina] + ($descripcion ? ['descripcion' => $descripcion] : []))
 </head>
@@ -16,6 +16,7 @@
 
     <main class="main-content" id="contenido" tabindex="-1">
         <div class="page-header @hasSection('cabecera-oculta') page-header--oculta @endif">
+            <x-guirnalda class="guirnalda--cabecera" bombillas="14" />
             <h1>@yield('titulo')</h1>
             @hasSection('acciones')
                 <div class="page-acciones">@yield('acciones')</div>
@@ -27,6 +28,7 @@
 
     <x-toasts />
     <x-aviso-cookies />
+    <x-navidad />
 
     @stack('scripts')
 </body>

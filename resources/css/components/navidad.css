@@ -1,0 +1,135 @@
+/* ============================================================================
+   NAVIDAD (components/navidad*, guirnalda, acebo; js/navidad.js)
+   Nieve leve, guirnaldas de luces, acebo y nieve acumulada. Solo en temporada.
+   Todo es decorativo: sin clics (pointer-events: none) y oculto a lectores.
+   ============================================================================ */
+.nieve {
+    position: fixed;
+    inset: 0;
+    z-index: 1080; /* sobre el contenido, bajo toasts y el aviso de cookies */
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.nieve[hidden] { display: none; }
+
+/* ---------- Guirnalda de luces ---------- */
+.guirnalda {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 34px;
+    pointer-events: none;
+    z-index: 2;
+}
+.guirnalda svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.guirnalda-cable { fill: none; stroke: #2b3a2a; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.guirnalda-luces {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+/* Cada bombilla cuelga del punto más bajo de su tramo de cable */
+.bombilla {
+    --color: #e0414a;
+    position: absolute;
+    top: 11px;
+    left: calc((var(--i) + 0.5) / var(--n) * 100%);
+    width: 8px;
+    height: 12px;
+    margin-left: -4px;
+    border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+    background: radial-gradient(circle at 40% 35%, #fff8 0 1.5px, transparent 2.5px), var(--color);
+    box-shadow: 0 0 6px 1px color-mix(in srgb, var(--color) 70%, transparent);
+    animation: bombilla-brillo 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.6s);
+}
+/* Casquillo */
+.bombilla::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 1px;
+    background: #6b6450;
+}
+.bombilla--verde { --color: #4fa86f; }
+.bombilla--dorada { --color: #f0c75e; }
+.bombilla--azul { --color: #6aa8e8; }
+
+@keyframes bombilla-brillo {
+    0%, 100% { opacity: 1; box-shadow: 0 0 8px 2px color-mix(in srgb, var(--color) 75%, transparent); }
+    50% { opacity: 0.55; box-shadow: 0 0 2px 0 color-mix(in srgb, var(--color) 40%, transparent); }
+}
+
+/* Dónde va cada guirnalda */
+.sidebar-logo,
+.page-header,
+.auth-card { position: relative; }
+.guirnalda--cabecera { top: -18px; opacity: 0.9; }
+.guirnalda--auth { top: 2px; left: 12px; right: 12px; }
+html[data-navidad] .page-header { padding-top: 14px; }
+
+/* ---------- Acebo ---------- */
+.acebo {
+    position: absolute;
+    width: 46px;
+    height: 34px;
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
+}
+.acebo-hoja { fill: #2f7a45; stroke: #1d4d2b; stroke-width: 1; }
+.acebo-hoja--b { fill: #38894f; }
+.acebo-nervio { fill: none; stroke: #1d4d2b; stroke-width: 1; }
+.acebo-baya { fill: #c8202a; }
+.acebo-brillo { fill: #fff; opacity: 0.7; }
+.acebo--sidebar { right: 10px; bottom: -14px; }
+.acebo--auth-izq { left: -14px; top: -12px; transform: rotate(-24deg); }
+.acebo--auth-der { right: -14px; top: -12px; transform: scaleX(-1) rotate(-24deg); }
+
+/* ---------- Nieve acumulada ---------- */
+/* Montoncito de nieve en el pie de la barra lateral y en el borde inferior de la tarjeta de acceso */
+html[data-navidad] .sidebar-footer,
+html[data-navidad] .auth-card { position: relative; }
+html[data-navidad] .sidebar-footer::before,
+html[data-navidad] .auth-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 16px;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 34px 12px at 20px 16px, #fff 70%, transparent 72%) 0 0 / 52px 16px repeat-x,
+        radial-gradient(ellipse 24px 9px at 46px 16px, #f1f4fa 70%, transparent 72%) 0 0 / 52px 16px repeat-x;
+    opacity: 0.16;
+}
+html[data-navidad] .sidebar-footer::before { top: -16px; }
+html[data-navidad] .auth-card::after { bottom: 0; border-radius: 0 0 var(--r-lg) var(--r-lg); opacity: 0.12; }
+
+@media (prefers-reduced-motion: reduce) {
+    .bombilla { animation: none; }
+}
+
+/* ---------- Botón para apagar/encender la nieve ---------- */
+.navidad-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 24px;
+    padding: 0.1rem 0.5rem;
+    font: inherit;
+    font-size: 0.8rem;
+    color: inherit;
+    background: none;
+    border: 1px solid var(--b-medio);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.navidad-boton[aria-pressed="false"] { opacity: 0.7; text-decoration: line-through; }

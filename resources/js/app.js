@@ -12,3 +12,4 @@ import "./modal.js";
 import "./tabs.js";
 import "./datepicker.js";
 import "./aviso-cookies.js";
+import "./navidad.js";

@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Decoración de Navidad (nieve y guirnaldas). Por defecto se activa sola del 1 de diciembre
+ * al 6 de enero; NAVIDAD=on la fuerza y NAVIDAD=off la apaga.
+ */
+class Navidad
+{
+    public static function activa(): bool
+    {
+        return match (strtolower((string) config('app.navidad', 'auto'))) {
+            'on', '1', 'true' => true,
+            'off', '0', 'false' => false,
+            default => self::enTemporada(now()),
+        };
+    }
+
+    public static function enTemporada(\DateTimeInterface $fecha): bool
+    {
+        $mes = (int) $fecha->format('n');
+        $dia = (int) $fecha->format('j');
+
+        return $mes === 12 || ($mes === 1 && $dia <= 6);
+    }
+}
