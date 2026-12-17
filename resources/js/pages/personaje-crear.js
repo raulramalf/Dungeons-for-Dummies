@@ -535,6 +535,65 @@ function iniciar() {
         }
     });
 
+    /* ----------------------------------------------------------------- borrador */
+    // Autoguardado: el asistente no crea nada en el servidor hasta el final, así que el borrador
+    // vive en este navegador (localStorage) y se recupera si se cierra o se recarga la página.
+    const CLAVE_BORRADOR = "dfd-borrador-personaje";
+    const CAMPOS_BORRADOR = ["nombre", "nivel", "alineamiento", "avatar", "raza_id", "clase_id", "trasfondo_id", "historia", ...CLAVES];
+    const avisoBorrador = $("[data-borrador]", raiz);
+    const textoBorrador = $("[data-borrador-texto]", avisoBorrador);
+    const campo = (n) => form.elements[n];
+
+    function leerBorrador() {
+        try {
+            const b = JSON.parse(localStorage.getItem(CLAVE_BORRADOR) || "null");
+            return b && typeof b === "object" && b.valores ? b : null;
+        } catch { return null; }
+    }
+    function borrarBorrador() {
+        try { localStorage.removeItem(CLAVE_BORRADOR); } catch { /* sin almacenamiento */ }
+    }
+    function mostrarBorrador(texto) {
+        textoBorrador.textContent = texto;
+        avisoBorrador.hidden = false;
+    }
+
+    let temporizadorBorrador = null;
+    function guardarBorrador() {
+        const valores = {};
+        for (const n of CAMPOS_BORRADOR) if (campo(n)) valores[n] = campo(n).value;
+        valores.subclase_id = $("[data-subclase]", raiz).value;
+        // Un formulario sin tocar no es un borrador
+        const vacio = !valores.nombre?.trim() && !valores.raza_id && !valores.clase_id && !valores.trasfondo_id && !valores.historia?.trim();
+        if (vacio) return borrarBorrador();
+        try {
+            localStorage.setItem(CLAVE_BORRADOR, JSON.stringify({ valores, paso: estado.paso, hora: new Date().toISOString() }));
+            mostrarBorrador("Borrador guardado en este dispositivo a las " + new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }));
+        } catch { /* sin almacenamiento: el asistente funciona igual */ }
+    }
+    function programarBorrador() {
+        clearTimeout(temporizadorBorrador);
+        temporizadorBorrador = setTimeout(guardarBorrador, 800);
+    }
+    form.addEventListener("input", programarBorrador);
+    form.addEventListener("change", programarBorrador);
+    $("[data-adelante]", raiz).addEventListener("click", programarBorrador);
+    $("[data-atras]", raiz).addEventListener("click", programarBorrador);
+    // Al enviar o cancelar ya no hace falta (si el servidor devuelve errores, devuelve también lo escrito)
+    form.addEventListener("submit", () => { clearTimeout(temporizadorBorrador); borrarBorrador(); });
+    $("[data-cancelar]", raiz)?.addEventListener("click", () => { clearTimeout(temporizadorBorrador); borrarBorrador(); });
+    $("[data-borrador-descartar]", raiz).addEventListener("click", () => { borrarBorrador(); location.reload(); });
+
+    // Si el servidor no devuelve valores (no venimos de un error de validación), se recupera el borrador
+    let borradorRecuperado = null;
+    if (!nombreIn.value && !campo("raza_id").value && !campo("clase_id").value) {
+        const b = leerBorrador();
+        if (b) {
+            borradorRecuperado = b;
+            for (const n of CAMPOS_BORRADOR) if (campo(n) && b.valores[n] != null) campo(n).value = b.valores[n];
+        }
+    }
+
     /* ------------------------------------------------------------------ inicio */
     const hayValoresPrevios = CLAVES.some((k) => parseInt($(`[data-stat="${k}"] [data-final-input]`, raiz).value, 10) !== 10);
 
@@ -561,4 +620,14 @@ function iniciar() {
     raiz.classList.add("pc--js");
     irA(0);
     selAlin.dispatchEvent(new Event("change"));
+
+    if (borradorRecuperado) {
+        const sub = $("[data-subclase]", raiz);
+        if (borradorRecuperado.valores.subclase_id && [...sub.options].some((o) => o.value === borradorRecuperado.valores.subclase_id)) {
+            sub.value = borradorRecuperado.valores.subclase_id;
+            sub.dispatchEvent(new Event("change"));
+        }
+        irA(Math.min(Number(borradorRecuperado.paso) || 0, ULTIMO));
+        mostrarBorrador("Hemos recuperado tu borrador");
+    }
 }

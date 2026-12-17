@@ -110,3 +110,9 @@
 .pc-vivo-dato { display: flex; justify-content: space-between; padding: 0.2rem 0; border-bottom: 1px solid var(--b-neutro); }
 .pc-vivo-dato dt { color: var(--t-tenue); }
 .pc-vivo-dato dd { margin: 0; }
+
+/* Aviso del autoguardado (borrador en el navegador) */
+.pc-borrador { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; font-size: 0.85rem; color: var(--t-secundario); }
+.pc-borrador[hidden] { display: none; }
+.pc-borrador::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c-oro); flex: none; }
+.pc-borrador-descartar { background: none; border: 0; padding: 0; color: var(--c-oro-claro); font: inherit; text-decoration: underline; cursor: pointer; }

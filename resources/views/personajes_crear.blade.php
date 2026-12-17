@@ -167,6 +167,11 @@
 
             <p class="pc-error" data-error role="alert" hidden></p>
 
+            <p class="pc-borrador" data-borrador role="status" aria-live="polite" hidden>
+                <span data-borrador-texto></span>
+                <button type="button" class="pc-borrador-descartar" data-borrador-descartar>Empezar de cero</button>
+            </p>
+
             <div class="pc-nav">
                 <a href="{{ route('personajes.index') }}" class="btn btn-secundario" data-cancelar>@include('partials.icon', ['name' => 'x', 'class' => 'icon-sm']) Cancelar</a>
                 <span class="pc-nav-grupo">
