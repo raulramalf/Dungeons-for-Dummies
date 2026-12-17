@@ -208,6 +208,9 @@ Route::middleware("auth")->group(function () {
         "campana.show",
     );
     Route::patch("/campanyas/{id}", [CampanaController::class, "update"]);
+    // Abrir la app «Gestor de batalla» con esta campaña (solo su DM): única forma de entrar a la app.
+    Route::post("/campanyas/{id}/gestor", [\App\Http\Controllers\GestorController::class, "abrir"])
+        ->whereNumber("id")->middleware("throttle:20,1")->name("campana.gestor");
     Route::delete("/campanyas/{id}", [CampanaController::class, "destroy"]);
     // Carpetas de enemigos de una campaña (solo su máster)
     Route::controller(\App\Http\Controllers\CarpetaCampanaController::class)->prefix("/campanyas/{id}")->group(function () {

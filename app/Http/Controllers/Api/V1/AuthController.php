@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Hash;
 class AuthController extends Controller
 {
     /** Los tokens caducan: si se pierde una tablet, el acceso no es eterno. */
-    private const DIAS_VALIDEZ = 30;
+    public const DIAS_VALIDEZ = 30;
 
     public function login(Request $request): JsonResponse
     {
