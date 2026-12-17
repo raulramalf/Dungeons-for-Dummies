@@ -163,9 +163,9 @@ táctiles de 44 px y la app es instalable (manifiesto PWA + iconos en `public/ic
   `CREATE DATABASE dungeons_test`). Cubren autenticación y restablecer contraseña (con `Usuario`), perfil,
   avatares y la Taberna (paginación, guarda anti N+1, saneado de etiquetas y escapado). Los 3 tests de
   verificación de correo se omiten a propósito: `Usuario` no implementa `MustVerifyEmail`.
-  Faltan tests de autorización de campañas/fichas (ver «Seguridad pendiente» abajo).
-- **Seguridad pendiente**: `CampanaController::show` y `PersonajeController::json` no comprueban que el usuario
-  sea DM/miembro/dueño, y `EquipoController::store` no comprueba que el personaje sea suyo.
+  La matriz de autorización de campañas y personajes tiene tests propios.
+- **Seguridad pendiente**: ver `docs/auditoria/INFORME.md`, apartado «Pendiente» (contraste del tema
+  cobre, datos legales, `'unsafe-inline'` en la CSP y comprobaciones a hacer en una preview).
 - Las plantillas de ficha PDF (`views/personajes/ficha_pdf_*.blade.php`) mantienen su CSS en línea a
   propósito: las renderiza DomPDF en servidor, que no ejecuta Vite.
 
