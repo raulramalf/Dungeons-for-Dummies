@@ -4,8 +4,7 @@
     <p class="legal-fecha">Versión {{ config('legal.version_privacidad') }}</p>
 
     <h2>Responsable</h2>
-    <p>@include('legal._dato', ['clave' => 'titular', 'etiqueta' => 'nombre del titular'])
-        (NIF/NIE @include('legal._dato', ['clave' => 'nif', 'etiqueta' => 'NIF o NIE'])).
+    <p>@include('legal._dato', ['clave' => 'titular', 'etiqueta' => 'nombre del titular'])@if (config('legal.nif')) (NIF/NIE {{ config('legal.nif') }})@endif.
         Contacto: @include('legal._dato', ['clave' => 'email', 'etiqueta' => 'correo de contacto']).</p>
 
     <h2>Qué datos tratamos</h2>

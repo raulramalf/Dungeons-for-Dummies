@@ -4,8 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Campana;
 use App\Models\Clase;
-use App\Models\Raza;
 use App\Models\Personaje;
+use App\Models\Raza;
 use App\Models\Usuario;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -33,7 +33,9 @@ class RgpdTest extends TestCase
         foreach (['/aviso-legal', '/privacidad', '/cookies'] as $ruta) {
             $this->get($ruta)->assertOk();
         }
-        $this->get('/aviso-legal')->assertSee('[COMPLETAR: NIF o NIE]');
+        $this->get('/aviso-legal')->assertSee('[COMPLETAR: nombre del titular]')->assertDontSee('NIF/NIE');
+        config(['legal.nif' => '00000000T']);
+        $this->get('/aviso-legal')->assertSee('NIF/NIE: 00000000T');
         config(['legal.titular' => 'Persona Titular']);
         $this->get('/aviso-legal')->assertSee('Persona Titular')->assertDontSee('[COMPLETAR: nombre del titular]');
         $this->get('/login')->assertSee(route('legal.privacidad'));
