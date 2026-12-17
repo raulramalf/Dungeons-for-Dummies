@@ -1,6 +1,6 @@
 @php($tituloPagina = $attributes->get('titulo', 'Acceso'))
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ \App\Support\Tema::actual() }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ \App\Support\Tema::actual() }}"@if (\App\Support\Navidad::activa()) data-navidad @endif>
 <head>
     @push('head')
         @vite(['resources/css/pages/auth.css', 'resources/css/pages/legal.css'])
@@ -26,10 +26,12 @@
             <a href="{{ route('legal.aviso') }}">Aviso legal</a>
             <a href="{{ route('legal.privacidad') }}">Privacidad</a>
             <a href="{{ route('legal.cookies') }}">Cookies</a>
+            <x-navidad-boton />
         </nav>
     </main>
 
     <x-toasts />
     <x-aviso-cookies />
+    <x-navidad />
 </body>
 </html>

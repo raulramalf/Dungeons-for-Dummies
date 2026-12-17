@@ -1,0 +1,28 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Support\Navidad;
+use Carbon\Carbon;
+use Tests\TestCase;
+
+class NavidadTest extends TestCase
+{
+    public function test_la_temporada_va_del_1_de_diciembre_al_6_de_enero(): void
+    {
+        $this->assertTrue(Navidad::enTemporada(Carbon::parse('2026-12-01')));
+        $this->assertTrue(Navidad::enTemporada(Carbon::parse('2026-12-25')));
+        $this->assertTrue(Navidad::enTemporada(Carbon::parse('2027-01-06')));
+        $this->assertFalse(Navidad::enTemporada(Carbon::parse('2027-01-07')));
+        $this->assertFalse(Navidad::enTemporada(Carbon::parse('2026-11-30')));
+    }
+
+    public function test_la_decoracion_se_puede_forzar_o_apagar(): void
+    {
+        config(['app.navidad' => 'on']);
+        $this->get('/login')->assertSee('data-navidad', false)->assertSee('data-nieve-boton', false);
+
+        config(['app.navidad' => 'off']);
+        $this->get('/login')->assertDontSee('data-navidad', false)->assertDontSee('data-nieve', false);
+    }
+}

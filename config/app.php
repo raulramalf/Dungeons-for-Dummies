@@ -15,6 +15,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // Decoración de Navidad: auto (1 dic – 6 ene), on u off. Ver App\Support\Navidad.
+    'navidad' => env('NAVIDAD', 'auto'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

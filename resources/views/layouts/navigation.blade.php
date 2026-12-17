@@ -60,6 +60,7 @@
             <a href="{{ route('legal.aviso') }}">Aviso legal</a>
             <a href="{{ route('legal.privacidad') }}">Privacidad</a>
             <a href="{{ route('legal.cookies') }}">Cookies</a>
+            <x-navidad-boton />
         </nav>
     </div>
 </aside>
