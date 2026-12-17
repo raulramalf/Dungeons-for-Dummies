@@ -2,15 +2,18 @@
 
 namespace Tests\Feature;
 
-use App\Models\CarpetaEnemigo;
 use App\Models\Campana;
+use App\Models\CarpetaEnemigo;
 use App\Models\Clase;
 use App\Models\Enemigo;
 use App\Models\Personaje;
 use App\Models\Raza;
 use App\Models\Sesion;
 use App\Models\Usuario;
+use App\Support\Avatar;
+use App\Support\VersionRecurso;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class NuevasFuncionesTest extends TestCase
@@ -237,18 +240,18 @@ class NuevasFuncionesTest extends TestCase
 
     public function test_el_avatar_subido_que_ya_no_existe_cae_al_marcador(): void
     {
-        \Illuminate\Support\Facades\Storage::fake('public');
-        \Illuminate\Support\Facades\Storage::disk('public')->put('avatares/existe.png', 'x');
+        Storage::fake('public');
+        Storage::disk('public')->put('avatares/existe.png', 'x');
 
-        $this->assertStringStartsWith('data:image/svg+xml', \App\Support\Avatar::url('avatares/perdido.png', 'Ana'));
-        $this->assertStringContainsString('avatares/existe.png', \App\Support\Avatar::url('avatares/existe.png', 'Ana'));
-        $this->assertSame('https://x.test/a.png', \App\Support\Avatar::url('https://x.test/a.png', 'Ana'));
+        $this->assertStringStartsWith('data:image/svg+xml', Avatar::url('avatares/perdido.png', 'Ana'));
+        $this->assertStringContainsString('avatares/existe.png', Avatar::url('avatares/existe.png', 'Ana'));
+        $this->assertSame('https://x.test/a.png', Avatar::url('https://x.test/a.png', 'Ana'));
     }
 
     public function test_la_ruta_de_archivos_sirve_subidas_y_rechaza_rutas_raras(): void
     {
-        \Illuminate\Support\Facades\Storage::fake('public');
-        \Illuminate\Support\Facades\Storage::disk('public')->put('avatares/a.png', 'contenido');
+        Storage::fake('public');
+        Storage::disk('public')->put('avatares/a.png', 'contenido');
 
         $this->get('/archivos/avatares/a.png')->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
         $this->get('/archivos/avatares/no-existe.png')->assertOk()->assertHeader('X-Archivo-Perdido', '1')
@@ -258,20 +261,20 @@ class NuevasFuncionesTest extends TestCase
 
     public function test_el_comando_sube_las_imagenes_conservando_las_rutas(): void
     {
-        \Illuminate\Support\Facades\Storage::fake('public');
-        $dir = sys_get_temp_dir() . '/subida-' . uniqid();
-        mkdir($dir . '/avatares', 0777, true);
-        file_put_contents($dir . '/avatares/a.png', 'x');
-        file_put_contents($dir . '/avatares/notas.txt', 'x');
+        Storage::fake('public');
+        $dir = sys_get_temp_dir().'/subida-'.uniqid();
+        mkdir($dir.'/avatares', 0777, true);
+        file_put_contents($dir.'/avatares/a.png', 'x');
+        file_put_contents($dir.'/avatares/notas.txt', 'x');
 
         $this->artisan('archivos:subir', ['carpeta' => $dir])->assertSuccessful();
 
-        \Illuminate\Support\Facades\Storage::disk('public')->assertExists('avatares/a.png');
-        \Illuminate\Support\Facades\Storage::disk('public')->assertMissing('avatares/notas.txt');
+        Storage::disk('public')->assertExists('avatares/a.png');
+        Storage::disk('public')->assertMissing('avatares/notas.txt');
 
-        unlink($dir . '/avatares/a.png');
-        unlink($dir . '/avatares/notas.txt');
-        rmdir($dir . '/avatares');
+        unlink($dir.'/avatares/a.png');
+        unlink($dir.'/avatares/notas.txt');
+        rmdir($dir.'/avatares');
         rmdir($dir);
     }
 
@@ -297,7 +300,28 @@ class NuevasFuncionesTest extends TestCase
 
         $html = $this->get('/personajes')->assertOk()->getContent();
 
-        $this->assertMatchesRegularExpression('#/build/assets/[^"\']+\.css\?v=\d+#', $html);
+        $this->assertMatchesRegularExpression('#/build/assets/[^"\']+\.css\?v=[0-9a-f]{12}#', $html);
+    }
+
+    public function test_la_version_de_los_recursos_cambia_con_el_contenido_y_no_con_la_fecha(): void
+    {
+        // En Vercel todos los archivos tienen la misma fecha: la versión debe salir del contenido
+        $dir = public_path('build/prueba-version');
+        @mkdir($dir, 0777, true);
+        $a = "$dir/a.js";
+        $b = "$dir/b.js";
+        file_put_contents($a, 'uno');
+        file_put_contents($b, 'dos');
+        touch($a, 1540000000);
+        touch($b, 1540000000);
+
+        $vA = VersionRecurso::url('build/prueba-version/a.js');
+        $vB = VersionRecurso::url('build/prueba-version/b.js');
+        @unlink($a);
+        @unlink($b);
+        @rmdir($dir);
+
+        $this->assertNotSame(explode('?v=', $vA)[1] ?? null, explode('?v=', $vB)[1] ?? null);
     }
 
     public function test_el_tema_por_defecto_es_burdeos_y_se_puede_cambiar_desde_el_perfil(): void
