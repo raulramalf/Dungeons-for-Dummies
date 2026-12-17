@@ -1,0 +1,90 @@
+@extends('layouts.app')
+
+@section('titulo', 'Lotería')
+@section('descripcion', 'Tragaperras de dados para conseguir marcos para tu perfil y tus personajes.')
+
+@push('head')
+    @vite(['resources/css/pages/loteria.css', 'resources/js/pages/loteria.js'])
+@endpush
+
+@section('contenido')
+<x-bg-media nombre="homebrew-fondo" velo="0.7" :video="false" />
+<div class="contenedor lot">
+    <p class="lot-intro">Tira de la palanca: según los dados que salgan conseguirás un marco de una rareza u otra.
+        Los redondos serán para tu perfil y los rectangulares para tus personajes.</p>
+
+    <section class="lot-maquina" data-loteria data-url="{{ route('admin.loteria.tirar') }}" aria-labelledby="lot-titulo">
+        <h2 id="lot-titulo" class="lot-cartel"><span>La Tragaperras del Dragón</span></h2>
+
+        <div class="lot-mueble">
+            <span class="lot-baliza" aria-hidden="true"><span></span></span>
+            <span class="lot-tapa lot-tapa--izq" aria-hidden="true"></span>
+            <div class="lot-ventana" data-ventana>
+                @php($nombres = array_keys(\App\Support\Loteria::DADOS))
+                @for ($r = 0; $r < 3; $r++)
+                    <div class="lot-rodillo" data-rodillo>
+                        <div class="lot-tira" data-tira>
+                            @foreach ([($r + 1) % 6, ($r * 2 + 5) % 6, ($r + 3) % 6] as $i)
+                                @include('loteria._dado', ['dado' => $nombres[$i]])
+                            @endforeach
+                        </div>
+                        <span class="lot-etiqueta" data-etiqueta>{{ $nombres[($r * 2 + 5) % 6] }}</span>
+                    </div>
+                @endfor
+                <canvas class="lot-3d" data-dados3d aria-hidden="true"></canvas>
+                <span class="lot-linea" aria-hidden="true"></span>
+            </div>
+            <span class="lot-tapa lot-tapa--der" aria-hidden="true"></span>
+            <button type="button" class="lot-brazo" data-tirar-palanca tabindex="-1" aria-hidden="true">
+                <span class="lot-brazo-palo"><span class="lot-brazo-bola"></span></span>
+            </button>
+        </div>
+
+        <div class="lot-panel">
+            <p class="lot-resultado" data-resultado aria-live="polite">¡Prueba suerte!</p>
+            <p class="lot-restantes" data-restantes>
+                @if ($restantes === null)
+                    Tiradas ilimitadas (modo pruebas)
+                @else
+                    Te quedan <strong>{{ $restantes }}</strong> tiradas hoy
+                @endif
+            </p>
+        </div>
+
+        <button type="button" class="lot-palanca" data-tirar @disabled($restantes === 0) aria-describedby="lot-ayuda">
+            <span class="lot-palanca-bola" aria-hidden="true"></span>
+            <span class="lot-palanca-texto">Tirar</span>
+        </button>
+        <p id="lot-ayuda" class="sr-only">Gira los tres rodillos de dados.</p>
+    </section>
+
+    <div class="lot-columnas">
+        <section class="tarjeta lot-reglas" aria-labelledby="lot-reglas-titulo">
+            <h2 id="lot-reglas-titulo" class="seccion-titulo">Qué toca</h2>
+            <ul>
+                <li class="rareza--ultrararo"><span class="lot-chip">Ultrararo</span> tres d20</li>
+                <li class="rareza--legendario"><span class="lot-chip">Legendario</span> tres dados iguales</li>
+                <li class="rareza--epico"><span class="lot-chip">Épico</span> pareja de d20 o de d12</li>
+                <li class="rareza--raro"><span class="lot-chip">Raro</span> cualquier otra pareja</li>
+                <li class="rareza--comun"><span class="lot-chip">Común</span> tres dados distintos</li>
+            </ul>
+        </section>
+
+        <section class="tarjeta lot-historial" aria-labelledby="lot-hist-titulo">
+            <h2 id="lot-hist-titulo" class="seccion-titulo">Tus últimas tiradas</h2>
+            <ol data-historial>
+                @forelse ($historial as $t)
+                    <li class="rareza--{{ $t->rareza }}"><span class="lot-chip">{{ \App\Support\Loteria::RAREZAS[$t->rareza]['nombre'] }}</span> {{ implode(' · ', $t->dados) }}</li>
+                @empty
+                    <li class="lot-vacio" data-vacio>Aún no has tirado.</li>
+                @endforelse
+            </ol>
+        </section>
+    </div>
+
+    {{-- Plantillas de los dados para los rodillos --}}
+    @foreach (array_keys(\App\Support\Loteria::DADOS) as $dado)
+        <template data-dado="{{ $dado }}">@include('loteria._dado', ['dado' => $dado])</template>
+    @endforeach
+</div>
+@endsection

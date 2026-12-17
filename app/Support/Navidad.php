@@ -16,6 +16,11 @@ class Navidad
 
     public static function temporada(): bool
     {
+        // Fuera de la aplicación (tests unitarios sin arrancar Laravel) no hay decoración.
+        if (! app()->bound('config')) {
+            return false;
+        }
+
         return match (strtolower((string) config('app.navidad', 'auto'))) {
             'on', '1', 'true' => true,
             'off', '0', 'false' => false,
