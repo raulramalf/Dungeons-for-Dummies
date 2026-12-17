@@ -464,7 +464,7 @@
                         {{ $c->nombre }}
                         <span class="desc-conjuro-meta">{{ $c->nivel == 0 ? 'Truco' : 'Nivel ' . $c->nivel }} · {{ $c->escuela }}{{ ($c->duracion ?? null) ? ' · Duración: ' . $c->duracion : '' }}</span>
                     </div>
-                        <div class="desc-conjuro-texto">{!! $c->descripcion !!}</div>                    @if($c->a_niveles_superiores)
+                        <div class="desc-conjuro-texto">{!! \App\Support\HtmlSeguro::limpiar($c->descripcion) !!}</div>                    @if($c->a_niveles_superiores)
                     <div class="desc-conjuro-texto"><strong>A niveles superiores.</strong> {{ $c->a_niveles_superiores }}</div>
                     @endif
                 </div>
@@ -491,7 +491,7 @@
                     <div class="desc-conjuro-texto"><strong>Prerrequisitos.</strong> {{ implode(', ', $dote->prerequisitos) }}</div>
                 @endif
                 @if($dote->descripcion)
-                    <div class="desc-conjuro-texto">{!! $dote->descripcion !!}</div>
+                    <div class="desc-conjuro-texto">{!! \App\Support\HtmlSeguro::limpiar($dote->descripcion) !!}</div>
                 @endif
                 @if($dote->beneficios && count($dote->beneficios) > 0)
                     <div class="desc-conjuro-texto" style="margin-top:3px">
