@@ -30,5 +30,6 @@
     </main>
 
     <x-toasts />
+    <x-aviso-cookies />
 </body>
 </html>
