@@ -214,18 +214,24 @@ html[data-navidad] .auth-page::before {
 }
 
 /* ---------- Gorro de Papá Noel sobre las fotos de perfil ---------- */
-.con-gorro { position: relative; display: inline-flex; flex-shrink: 0; align-self: flex-start; }
+/* El gorro va POR ENCIMA de la foto (apenas la roza), así que el envoltorio reserva su altura arriba */
+.con-gorro { position: relative; display: inline-flex; flex-shrink: 0; align-self: flex-start; margin-top: 0.54em; }
 .con-gorro > img { display: block; }
 .gorro {
     position: absolute;
-    top: -33%;
-    left: 6%;
-    width: 68%;
+    bottom: 86%;
+    left: -8%;
+    width: 62%;
     pointer-events: none;
-    z-index: 2;
-    transform: scaleX(-1) rotate(-6deg);
+    z-index: 4;
+    transform: scaleX(-1) rotate(24deg);
+    transform-origin: 60% 100%;
     filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
 }
+.con-gorro:has(> .avatar-lg--sm) { margin-top: 46px; }
+.con-gorro:has(> .avatar-lg:not(.avatar-lg--sm)) { margin-top: 42px; }
+.con-gorro:has(> .tb-avatar) { margin-top: 25px; }
+.con-gorro:has(> .tb-autor-foto) { margin-top: 15px; }
 .gorro-tela { fill: #d3262f; }
 .gorro-sombra { fill: #a51a22; }
 .gorro-borde { fill: #f8f6f0; stroke: #d9d5c9; stroke-width: 1; }

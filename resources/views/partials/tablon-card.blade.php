@@ -77,7 +77,7 @@
         <h2 class="tb-nombre">{{ $x->nombre }}</h2>
         <p class="tb-resumen">{{ $resumen }}</p>
         <div class="tb-fila">
-            <p class="tb-autor tb-autor--foto"><img class="tb-autor-foto" src="{{ $p->usuario->avatar_url }}" alt="Foto de {{ $p->usuario->nombre }}" title="Ver foto" width="28" height="28" loading="lazy" data-lightbox> {{ $p->usuario->nombre }}</p>
+            <p class="tb-autor tb-autor--foto"><x-gorro><img class="tb-autor-foto" src="{{ $p->usuario->avatar_url }}" alt="Foto de {{ $p->usuario->nombre }}" title="Ver foto" width="28" height="28" loading="lazy" data-lightbox></x-gorro> {{ $p->usuario->nombre }}</p>
             @include('partials.tablon-like')
         </div>
     </div>
@@ -97,7 +97,7 @@
                     @endif
                     <div>
                         <p class="tb-resumen">{{ \App\Models\Publicacion::TIPOS[$tipo][1] }} · {{ $resumen }}</p>
-                        <p class="tb-autor tb-autor--foto"><img class="tb-autor-foto" src="{{ $p->usuario->avatar_url }}" alt="Foto de {{ $p->usuario->nombre }}" title="Ver foto" width="28" height="28" loading="lazy" data-lightbox> Publicado por {{ $p->usuario->nombre }} · {{ $p->created_at->diffForHumans() }}</p>
+                        <p class="tb-autor tb-autor--foto"><x-gorro><img class="tb-autor-foto" src="{{ $p->usuario->avatar_url }}" alt="Foto de {{ $p->usuario->nombre }}" title="Ver foto" width="28" height="28" loading="lazy" data-lightbox></x-gorro> Publicado por {{ $p->usuario->nombre }} · {{ $p->created_at->diffForHumans() }}</p>
             @if ($hb)
                 @include('homebrew._detalle', ['tipo' => $tipo, 'x' => $x, 'sinImagen' => true])
             @elseif ($tipo === 'objeto')
