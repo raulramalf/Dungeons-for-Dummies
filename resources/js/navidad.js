@@ -24,10 +24,10 @@ function iniciarNieve(canvas) {
         return {
             x: Math.random() * ancho,
             y: enCualquierAltura ? Math.random() * alto : -6,
-            r: chispa ? 0.7 + Math.random() * 0.9 : 0.8 + Math.random() * 1.8,
+            r: chispa ? 0.9 + Math.random() * 1.1 : 1 + Math.random() * 2.2,
             v: chispa ? 6 + Math.random() * 10 : 12 + Math.random() * 22, // px/s: caída lenta
             deriva: Math.random() * Math.PI * 2,
-            a: chispa ? 0.35 + Math.random() * 0.35 : 0.25 + Math.random() * 0.4,
+            a: chispa ? 0.45 + Math.random() * 0.4 : 0.4 + Math.random() * 0.45,
             fase: Math.random() * Math.PI * 2,
             chispa,
         };
@@ -40,16 +40,11 @@ function iniciarNieve(canvas) {
         canvas.width = Math.round(ancho * dpr);
         canvas.height = Math.round(alto * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const n = Math.max(18, Math.min(60, Math.round((ancho * alto) / 28000)));
+        const n = Math.max(30, Math.min(110, Math.round((ancho * alto) / 15000)));
         copos = Array.from({ length: n }, () => nuevo(true));
     };
 
-    const pintar = (t) => {
-        if (!animando) return;
-        frame = requestAnimationFrame(pintar);
-        const dt = Math.min(0.1, (t - (ultimo || t)) / 1000);
-        if (t - ultimo < 33) return; // ~30 fps es de sobra
-        ultimo = t;
+    const dibujar = (dt) => {
         ctx.clearRect(0, 0, ancho, alto);
         for (const c of copos) {
             c.deriva += dt * 0.6;
@@ -75,8 +70,20 @@ function iniciarNieve(canvas) {
         ctx.shadowBlur = 0;
     };
 
+    const pintar = (t) => {
+        if (!animando) return;
+        frame = requestAnimationFrame(pintar);
+        const dt = Math.min(0.1, (t - (ultimo || t)) / 1000);
+        if (t - ultimo < 33) return; // ~30 fps es de sobra
+        ultimo = t;
+        dibujar(dt);
+    };
+
     medir();
-    window.addEventListener("resize", medir);
+    window.addEventListener("resize", () => {
+        medir();
+        if (!animando && !canvas.hidden) dibujar(0);
+    });
     return {
         on() {
             if (animando) return;
@@ -84,6 +91,13 @@ function iniciarNieve(canvas) {
             animando = true;
             ultimo = 0;
             frame = requestAnimationFrame(pintar);
+        },
+        // Con «reducir movimiento»: nieve quieta (un solo dibujo, sin animación)
+        quieta() {
+            animando = false;
+            cancelAnimationFrame(frame);
+            canvas.hidden = false;
+            dibujar(0);
         },
         off() {
             animando = false;
@@ -108,7 +122,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!nieve) return;
     const movimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
     const aplicar = () => {
-        if (!movimiento.matches && !document.hidden) nieve.on();
+        if (movimiento.matches) nieve.quieta();
+        else if (!document.hidden) nieve.on();
         else nieve.off();
     };
     document.addEventListener("visibilitychange", aplicar);

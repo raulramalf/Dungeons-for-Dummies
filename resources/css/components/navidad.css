@@ -126,12 +126,41 @@ html[data-navidad] .auth-card { margin-top: 70px; padding-top: calc(clamp(1.5rem
 html[data-navidad] .tarjeta:not(.tema-tarjeta):not(.tb-post),
 html[data-navidad] .auth-card {
     background-image:
-        radial-gradient(circle at 0 0, color-mix(in srgb, var(--inv-escarcha) 16%, transparent), transparent 46px),
-        radial-gradient(circle at 100% 0, color-mix(in srgb, var(--inv-escarcha) 12%, transparent), transparent 38px),
-        radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--inv-escarcha) 9%, transparent), transparent 34px);
+        radial-gradient(circle at 0 0, color-mix(in srgb, var(--inv-escarcha) 26%, transparent), transparent 64px),
+        radial-gradient(circle at 100% 0, color-mix(in srgb, var(--inv-escarcha) 20%, transparent), transparent 52px),
+        radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--inv-escarcha) 14%, transparent), transparent 44px);
     background-repeat: no-repeat;
 }
-html[data-navidad] .tarjeta:not(.tema-tarjeta):not(.tb-post) { border-top-color: color-mix(in srgb, var(--inv-escarcha) 22%, var(--b-sutil)); }
+html[data-navidad] .tarjeta:not(.tema-tarjeta):not(.tb-post) { border-top-color: color-mix(in srgb, var(--inv-escarcha) 38%, var(--b-sutil)); }
+
+/* ---------- Escarcha en las esquinas de la pantalla ---------- */
+html[data-navidad] body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1079; /* bajo la nieve */
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 260px 200px at 0 0, color-mix(in srgb, var(--inv-escarcha) 30%, transparent), transparent 70%),
+        radial-gradient(ellipse 260px 200px at 100% 0, color-mix(in srgb, var(--inv-escarcha) 26%, transparent), transparent 70%),
+        radial-gradient(ellipse 300px 160px at 0 100%, color-mix(in srgb, var(--inv-escarcha) 14%, transparent), transparent 70%),
+        radial-gradient(ellipse 300px 160px at 100% 100%, color-mix(in srgb, var(--inv-escarcha) 14%, transparent), transparent 70%);
+}
+
+/* ---------- Ramita de acebo junto al título de cada página ---------- */
+html[data-navidad] .page-header h1 { position: relative; }
+html[data-navidad] .page-header h1::before {
+    content: "";
+    position: absolute;
+    top: -0.7em;
+    left: -1.05em;
+    width: 1.5em;
+    height: 1.1em;
+    pointer-events: none;
+    transform: rotate(-24deg);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M30 30c-6-2-10-8-20-6 3-3 2-7 6-8-2-3 0-6 3-6 0 3 4 3 4 6 3-1 5 2 4 5 3 1 4 5 3 9z' fill='%232d5a3d' stroke='%231f3a2b'/%3E%3Cpath d='M34 30c6-2 10-8 20-6-3-3-2-7-6-8 2-3 0-6-3-6 0 3-4 3-4 6-3-1-5 2-4 5-3 1-4 5-3 9z' fill='%2335694a' stroke='%231f3a2b'/%3E%3Ccircle cx='28' cy='33' r='4' fill='%23b8343a'/%3E%3Ccircle cx='36' cy='33' r='4' fill='%23b8343a'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23b8343a'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
 
 /* ---------- Sellos de lacre en avisos destacados ---------- */
 html[data-navidad] .alerta { position: relative; }
