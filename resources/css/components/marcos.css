@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Marcos de la lotería alrededor de fotos (perfil) e imágenes de personaje.
+   Los SVG miden 300 × 300 (perfil) y 300 × 380 (personaje); el hueco de la
+   foto ocupa 160 × 160 y 160 × 220, así que el marco sobresale un 43,75 % del
+   ancho por cada lado (y 80/160 y 80/220 por arriba y abajo).
+   ========================================================================== */
+.con-marco {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    isolation: isolate;
+}
+.con-marco > img:first-child,
+.con-marco > :first-child { display: block; }
+.marco-img {
+    position: absolute;
+    z-index: 2;
+    left: -43.75%;
+    width: 187.5%;
+    max-width: none;
+    pointer-events: none;
+    user-select: none;
+}
+.con-marco--perfil .marco-img { top: -43.75%; height: 187.5%; }
+.con-marco--perfil > :first-child { border-radius: 50%; border: 0; box-shadow: none; }
+.con-marco--personaje .marco-img { top: -36.36%; height: 172.73%; }
+.con-marco--personaje > :first-child { aspect-ratio: 160 / 220; height: auto; border-radius: 6%; border: 0; box-shadow: none; object-fit: cover; }
+
+/* Espacio para que el marco no pise lo que hay alrededor */
+.perfil-avatar .con-marco { margin: 30px; }
+.tb-post .con-marco { margin: 14px 18px; }
+.ficha-header .con-marco { margin: 52px 60px; }
+
+/* ---------- Selector de marcos (perfil y personaje) ---------- */
+.marcos-selector { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 0.75rem; }
+.marcos-opcion { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.6rem 0.4rem; border-radius: var(--r-md, 10px); border: 1px solid color-mix(in srgb, var(--t-principal) 14%, transparent); background: color-mix(in srgb, var(--c-superficie) 70%, transparent); cursor: pointer; text-align: center; font-size: 0.78rem; line-height: 1.2; }
+.marcos-opcion:hover { border-color: var(--c-oro); }
+.marcos-opcion:has(input:checked) { border-color: var(--c-oro); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-oro) 45%, transparent); }
+.marcos-opcion:has(input:focus-visible) { outline: 2px solid var(--c-oro); outline-offset: 2px; }
+.marcos-opcion input { position: absolute; opacity: 0; pointer-events: none; }
+.marcos-opcion img { width: 80px; height: 80px; object-fit: contain; }
+.marcos-opcion--personaje img { height: 101px; }
+.marcos-ninguno { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--t-principal) 30%, transparent); color: var(--t-tenue); font-size: 1.4rem; }
+.marcos-opcion--personaje .marcos-ninguno { height: 101px; border-radius: 10px; }
+.marcos-rareza { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--r-color, var(--t-tenue)); }
+.rareza--comun { --r-color: #4fb06a; }
+.rareza--raro { --r-color: #4a8fe8; }
+.rareza--epico { --r-color: #b07cff; }
+.rareza--legendario { --r-color: #e8b83e; }
+.rareza--ultrararo { --r-color: #ff4a3a; }
+

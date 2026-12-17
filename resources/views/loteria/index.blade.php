@@ -64,6 +64,21 @@
         <p id="lot-ayuda" class="sr-only">Gira los tres rodillos de dados.</p>
     </section>
 
+    {{-- Premio de la última tirada: se rellena desde JS --}}
+    <section class="tarjeta lot-premio" data-premio hidden aria-live="polite" aria-labelledby="lot-premio-titulo">
+        <div class="lot-premio-muestra" data-premio-muestra>
+            <span class="lot-premio-foto" data-premio-foto style="background-image:url('{{ str_replace(["'", '\\'], ['%27', '%5C'], auth()->user()->avatar_url) }}')"></span>
+            <img class="lot-premio-marco" data-premio-img src="data:," alt="">
+        </div>
+        <div class="lot-premio-texto">
+            <p class="lot-chip" data-premio-rareza></p>
+            <h2 id="lot-premio-titulo" class="lot-premio-nombre" data-premio-nombre></h2>
+            <p class="lot-premio-estado" data-premio-estado></p>
+            <p class="lot-premio-tipo" data-premio-tipo></p>
+            <a class="btn btn-primario btn-sm" data-premio-usar href="{{ route('perfil.index') }}" data-perfil="{{ route('perfil.index') }}#titulo-marcos-perfil" data-personajes="{{ route('personajes.index') }}"></a>
+        </div>
+    </section>
+
     <div class="lot-columnas">
         <section class="tarjeta lot-reglas" aria-labelledby="lot-reglas-titulo">
             <h2 id="lot-reglas-titulo" class="seccion-titulo">Qué toca</h2>
@@ -80,13 +95,40 @@
             <h2 id="lot-hist-titulo" class="seccion-titulo">Tus últimas tiradas</h2>
             <ol data-historial>
                 @forelse ($historial as $t)
-                    <li class="rareza--{{ $t->rareza }}"><span class="lot-chip">{{ \App\Support\Loteria::RAREZAS[$t->rareza]['nombre'] }}</span> {{ implode(' · ', $t->dados) }}</li>
+                    <li class="rareza--{{ $t->rareza }}"><span class="lot-chip">{{ \App\Support\Loteria::RAREZAS[$t->rareza]['nombre'] }}</span> {{ \App\Support\Marcos::buscar($t->marco)['nombre'] ?? implode(' · ', $t->dados) }}</li>
                 @empty
                     <li class="lot-vacio" data-vacio>Aún no has tirado.</li>
                 @endforelse
             </ol>
         </section>
     </div>
+
+    {{-- Colección: los 120 marcos, los conseguidos con su imagen --}}
+    @php($porRareza = collect($catalogo)->groupBy('rareza'))
+    <section class="tarjeta lot-coleccion" aria-labelledby="lot-col-titulo" data-coleccion>
+        <h2 id="lot-col-titulo" class="seccion-titulo">Tu colección <span class="lot-col-total"><span data-col-total>{{ count($coleccion) }}</span> / {{ count($catalogo) }}</span></h2>
+        <p class="tema-ayuda">Los redondos son para tu foto de perfil y los rectangulares para tus personajes. Póntelos en <a href="{{ route('perfil.index') }}">tu perfil</a> o al editar un personaje.</p>
+        @foreach (array_reverse(\App\Support\Loteria::RAREZAS, true) as $clave => $info)
+            @php($lista = $porRareza[$clave] ?? collect())
+            <h3 class="lot-col-rareza rareza--{{ $clave }}"><span class="lot-chip">{{ $info['nombre'] }}</span>
+                <span data-col-cuenta="{{ $clave }}">{{ $lista->filter(fn ($m) => isset($coleccion[$m['id']]))->count() }}</span> / {{ $lista->count() }}</h3>
+            <ul class="lot-col-lista">
+                @foreach ($lista as $m)
+                    @php($veces = $coleccion[$m['id']] ?? 0)
+                    <li class="lot-col-marco lot-col-marco--{{ $m['tipo'] }} rareza--{{ $clave }} {{ $veces ? 'tengo' : '' }}" data-col-marco="{{ $m['id'] }}" data-src="{{ asset($m['archivo']) }}" data-nombre="{{ $m['nombre'] }}">
+                        @if ($veces)
+                            <img src="{{ asset($m['archivo']) }}" alt="" loading="lazy" decoding="async">
+                            <span class="lot-col-nombre">{{ $m['nombre'] }}</span>
+                            @if ($veces > 1)<span class="lot-col-veces" title="Te ha tocado {{ $veces }} veces">×{{ $veces }}</span>@endif
+                        @else
+                            <span class="lot-col-hueco" aria-hidden="true">?</span>
+                            <span class="lot-col-nombre">Sin descubrir</span>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        @endforeach
+    </section>
 
     {{-- Plantillas de los dados para los rodillos --}}
     @foreach (array_keys(\App\Support\Loteria::DADOS) as $dado)

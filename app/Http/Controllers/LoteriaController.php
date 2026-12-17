@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MarcoUsuario;
 use App\Models\TiradaLoteria;
 use App\Support\Loteria;
+use App\Support\Marcos;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -17,6 +19,8 @@ class LoteriaController extends Controller
         return view('loteria.index', [
             'restantes' => Loteria::restantes($request->user()),
             'historial' => TiradaLoteria::where('usuario_id', $request->user()->id)->latest('id')->limit(8)->get(),
+            'coleccion' => $request->user()->marcos()->pluck('veces', 'marco')->all(),
+            'catalogo' => Marcos::todos(),
         ]);
     }
 
@@ -34,9 +38,18 @@ class LoteriaController extends Controller
 
             $dados = Loteria::girar();
             $rareza = Loteria::rareza($dados);
-            TiradaLoteria::create(['usuario_id' => $usuario->id, 'dados' => $dados, 'rareza' => $rareza]);
+            $marco = Marcos::aleatorio($rareza);
+            $nuevo = false;
+            if ($marco) {
+                $fila = MarcoUsuario::firstOrNew(['usuario_id' => $usuario->id, 'marco' => $marco['id']]);
+                $nuevo = ! $fila->exists;
+                $fila->veces = $nuevo ? 1 : $fila->veces + 1;
+                $fila->save();
+            }
+            TiradaLoteria::create(['usuario_id' => $usuario->id, 'dados' => $dados, 'rareza' => $rareza, 'marco' => $marco['id'] ?? null]);
 
             return response()->json([
+                'marco' => $marco ? Marcos::publico($marco) + ['nuevo' => $nuevo] : null,
                 'dados' => $dados,
                 'rareza' => $rareza,
                 'nombre' => Loteria::RAREZAS[$rareza]['nombre'],

@@ -63,6 +63,53 @@ function girarRodillo(rodillo, final, vueltas, duracion, nombres, sinMovimiento)
     });
 }
 
+/** Enseña el marco que ha tocado y lo marca en la colección. */
+function mostrarPremio(marco, nombreRareza, reducir) {
+    const premio = document.querySelector("[data-premio]");
+    if (!premio) return;
+    const $ = (sel) => premio.querySelector(sel);
+    premio.className = `tarjeta lot-premio rareza--${marco.rareza}`;
+    $("[data-premio-muestra]").classList.toggle("es-personaje", marco.tipo === "personaje");
+    $("[data-premio-img]").src = marco.url;
+    $("[data-premio-rareza]").textContent = nombreRareza;
+    $("[data-premio-nombre]").textContent = marco.nombre;
+    const estado = $("[data-premio-estado]");
+    estado.textContent = marco.nuevo ? "¡Nuevo en tu colección!" : "Repetido: ya lo tenías.";
+    estado.classList.toggle("nuevo", marco.nuevo);
+    $("[data-premio-tipo]").textContent = marco.tipo === "perfil" ? "Marco redondo para tu foto de perfil." : "Marco rectangular para un personaje.";
+    const usar = $("[data-premio-usar]");
+    usar.href = marco.tipo === "perfil" ? usar.dataset.perfil : usar.dataset.personajes;
+    usar.textContent = marco.tipo === "perfil" ? "Ponerlo en mi perfil" : "Elegir personaje";
+    premio.hidden = false;
+    void premio.offsetWidth;
+    premio.classList.add("aparece");
+    if (!reducir) premio.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    const celda = document.querySelector(`[data-col-marco="${CSS.escape(marco.id)}"]`);
+    if (!celda) return;
+    if (!celda.classList.contains("tengo")) {
+        celda.classList.add("tengo");
+        celda.replaceChildren(
+            Object.assign(document.createElement("img"), { src: celda.dataset.src, alt: "", decoding: "async" }),
+            Object.assign(document.createElement("span"), { className: "lot-col-nombre", textContent: celda.dataset.nombre }),
+        );
+        const cuenta = document.querySelector(`[data-col-cuenta="${marco.rareza}"]`);
+        const total = document.querySelector("[data-col-total]");
+        if (cuenta) cuenta.textContent = String(Number(cuenta.textContent) + 1);
+        if (total) total.textContent = String(Number(total.textContent) + 1);
+    } else {
+        let veces = celda.querySelector(".lot-col-veces");
+        if (!veces) {
+            veces = Object.assign(document.createElement("span"), { className: "lot-col-veces", textContent: "×1" });
+            celda.append(veces);
+        }
+        veces.textContent = `×${Number(veces.textContent.slice(1)) + 1}`;
+    }
+    celda.classList.remove("recien");
+    void celda.offsetWidth;
+    celda.classList.add("recien");
+}
+
 function iniciar(maquina) {
     const boton = maquina.querySelector("[data-tirar]");
     const brazo = maquina.querySelector("[data-tirar-palanca]");
@@ -146,6 +193,7 @@ function iniciar(maquina) {
         if (!reducir.matches && datos.rareza !== "comun") chispas(maquina, datos.rareza === "ultrararo" ? 48 : 26);
         resultado.innerHTML = "";
         resultado.append("¡Marco ", Object.assign(document.createElement("strong"), { textContent: datos.nombre }), "!");
+        if (datos.marco) mostrarPremio(datos.marco, datos.nombre, reducir.matches);
 
         if (datos.restantes === null) restantes.textContent = "Tiradas ilimitadas (modo pruebas)";
         else {
@@ -156,7 +204,7 @@ function iniciar(maquina) {
             historial.querySelector("[data-vacio]")?.remove();
             const li = document.createElement("li");
             li.className = `rareza--${datos.rareza}`;
-            li.append(Object.assign(document.createElement("span"), { className: "lot-chip", textContent: datos.nombre }), ` ${datos.dados.join(" · ")}`);
+            li.append(Object.assign(document.createElement("span"), { className: "lot-chip", textContent: datos.nombre }), ` ${datos.marco?.nombre ?? datos.dados.join(" · ")}`);
             historial.prepend(li);
             while (historial.children.length > 8) historial.lastElementChild.remove();
         }

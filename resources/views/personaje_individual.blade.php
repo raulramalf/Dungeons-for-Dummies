@@ -44,8 +44,8 @@
 
     {{-- CABECERA --}}
     <div class="ficha-header">
-        <img class="ficha-avatar" src="{{ $personaje->avatar_url }}" alt="{{ $personaje->nombre }}"
-            data-lightbox>
+        <x-marco :id="$personaje->marco" :gorro="false"><img class="ficha-avatar" src="{{ $personaje->avatar_url }}" alt="{{ $personaje->nombre }}"
+            data-lightbox></x-marco>
 
         <div class="ficha-titulo">
             <h1>{{ $personaje->nombre }}</h1>
