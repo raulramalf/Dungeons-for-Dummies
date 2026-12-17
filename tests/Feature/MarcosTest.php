@@ -10,6 +10,7 @@ use App\Models\TiradaLoteria;
 use App\Models\Usuario;
 use App\Support\Marcos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class MarcosTest extends TestCase
@@ -117,5 +118,18 @@ class MarcosTest extends TestCase
     {
         $u = Usuario::factory()->create();
         $this->actingAs($u)->get('/perfil')->assertOk()->assertDontSee('Marco de tu foto');
+    }
+
+    public function test_sin_la_migracion_de_marcos_las_paginas_no_fallan(): void
+    {
+        Schema::drop('marcos_usuario');
+        Marcos::reiniciar();
+        $u = Usuario::factory()->create(['rol' => 'admin']);
+        $pj = $this->personaje($u);
+
+        $this->actingAs($u)->get('/perfil')->assertOk();
+        $this->actingAs($u)->get("/personajes/{$pj->id}/editar")->assertOk();
+        $this->actingAs($u)->get('/admin/loteria')->assertOk();
+        $this->actingAs($u)->postJson('/admin/loteria/tirar')->assertOk()->assertJsonPath('marco', null);
     }
 }

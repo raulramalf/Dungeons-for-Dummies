@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Usuario;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Catálogo de marcos de la lotería, leído de public/images/marcos/marcos.json
@@ -12,6 +13,8 @@ class Marcos
 {
     /** @var array<string, array{id: string, rareza: string, tipo: string, nombre: string, archivo: string, animado: bool}>|null */
     private static ?array $catalogo = null;
+
+    private static bool $hayTabla = false;
 
     /** @return array<string, array{id: string, rareza: string, tipo: string, nombre: string, archivo: string, animado: bool}> */
     public static function todos(): array
@@ -23,6 +26,23 @@ class Marcos
         }
 
         return self::$catalogo;
+    }
+
+    /**
+     * ¿Está creada la tabla de la colección? Si falta la migración, las páginas
+     * funcionan igual (sin marcos) en vez de dar error 500.
+     */
+    public static function disponible(): bool
+    {
+        // Solo se recuerda el «sí»: tras migrar, un proceso que siga vivo lo nota.
+        return self::$hayTabla = self::$hayTabla || Schema::hasTable('marcos_usuario');
+    }
+
+    /** Olvida lo recordado (para los tests). */
+    public static function reiniciar(): void
+    {
+        self::$catalogo = null;
+        self::$hayTabla = false;
     }
 
     public static function buscar(?string $id): ?array
@@ -64,6 +84,9 @@ class Marcos
      */
     public static function deUsuario(Usuario $usuario, string $tipo): array
     {
+        if (! self::disponible()) {
+            return [];
+        }
         $orden = array_flip(array_reverse(array_keys(Loteria::RAREZAS)));
 
         return collect($usuario->marcos()->pluck('marco'))
