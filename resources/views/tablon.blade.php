@@ -29,7 +29,7 @@
                 @include('partials.tablon-card')
             @endforeach
         </ul>
-        {{ $publicaciones->links() }}
+        {{ $publicaciones->links('partials.paginacion') }}
     @endif
 </div>
 @endsection
