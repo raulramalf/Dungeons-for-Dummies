@@ -26,6 +26,7 @@
     </main>
 
     <x-toasts />
+    <x-aviso-cookies />
 
     @stack('scripts')
 </body>

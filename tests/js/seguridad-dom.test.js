@@ -45,3 +45,23 @@ describe("confirmar", () => {
         await expect(promesa).resolves.toBe(false);
     });
 });
+
+describe("aviso de cookies", () => {
+    it("se muestra hasta aceptarlo y no vuelve a salir", async () => {
+        localStorage.clear();
+        document.body.insertAdjacentHTML(
+            "beforeend",
+            '<section data-aviso-cookies hidden><button data-aviso-cookies-aceptar>Aceptar</button></section>',
+        );
+        await import("../../resources/js/aviso-cookies.js");
+        document.dispatchEvent(new Event("DOMContentLoaded"));
+        const aviso = document.querySelector("[data-aviso-cookies]");
+        expect(aviso.hidden).toBe(false);
+        aviso.querySelector("button").click();
+        expect(aviso.hidden).toBe(true);
+        expect(localStorage.getItem("aviso-cookies-aceptado")).not.toBeNull();
+        aviso.hidden = true;
+        document.dispatchEvent(new Event("DOMContentLoaded"));
+        expect(aviso.hidden).toBe(true);
+    });
+});
