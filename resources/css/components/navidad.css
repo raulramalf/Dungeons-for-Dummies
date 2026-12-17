@@ -134,10 +134,8 @@ html[data-navidad] .auth-card {
 html[data-navidad] .tarjeta:not(.tema-tarjeta):not(.tb-post) { border-top-color: color-mix(in srgb, var(--inv-escarcha) 22%, var(--b-sutil)); }
 
 /* ---------- Sellos de lacre en avisos destacados ---------- */
-html[data-navidad] .alerta,
-.sello-lacre { position: relative; }
-html[data-navidad] .alerta::after,
-.sello-lacre::after {
+html[data-navidad] .alerta { position: relative; }
+html[data-navidad] .alerta::after {
     content: "";
     position: absolute;
     top: -9px;
@@ -152,52 +150,7 @@ html[data-navidad] .alerta::after,
     pointer-events: none;
 }
 
-/* ---------- Aviso de taberna: cuenta atrás ---------- */
-.invierno-aviso {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    margin: 0 0 1.2rem;
-    padding: 0.65rem 2.6rem 0.65rem 1rem;
-    border: 1px solid color-mix(in srgb, var(--inv-oro) 45%, transparent);
-    border-left: 3px solid var(--inv-lacre-claro);
-    border-radius: var(--r-md);
-    background: linear-gradient(90deg, color-mix(in srgb, var(--inv-pino) 55%, transparent), color-mix(in srgb, var(--c-fondo-alt) 80%, transparent));
-    font-size: 0.92rem;
-}
-.invierno-aviso[hidden] { display: none; }
-.invierno-aviso p { margin: 0; }
-.invierno-aviso-titulo {
-    display: block;
-    font-family: var(--f-titulo);
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--c-oro-claro);
-}
-.invierno-aviso strong { color: var(--c-oro-claro); }
-.invierno-aviso-cerrar {
-    position: absolute;
-    top: 50%;
-    right: 0.5rem;
-    width: 28px;
-    height: 28px;
-    margin-top: -14px;
-    border: 0;
-    border-radius: 50%;
-    background: none;
-    color: inherit;
-    font-size: 1.2rem;
-    line-height: 1;
-    cursor: pointer;
-}
-.invierno-aviso-cerrar:hover { background: color-mix(in srgb, var(--inv-escarcha) 12%, transparent); }
-
-/* ---------- Dado d20: borde escarchado y destello dorado en el 20 natural ---------- */
-html[data-navidad] #d20-canvas-wrapper {
-    border-radius: 50%;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--inv-escarcha) 35%, transparent), 0 0 14px 2px color-mix(in srgb, var(--inv-escarcha) 16%, transparent);
-}
+/* ---------- Dado d20: destello dorado en el 20 natural ---------- */
 html[data-navidad] #d20-crit-overlay.show:not(.fail) {
     background: radial-gradient(circle at 50% 50%, rgba(255, 196, 90, 0.38), rgba(120, 70, 10, 0.25) 35%, rgba(0, 0, 0, 0.6) 70%);
     animation: invierno-destello-20 1.4s ease-out;
@@ -248,5 +201,3 @@ html[data-navidad] .auth-page::before {
 .gorro-sombra { fill: #a51a22; }
 .gorro-borde { fill: #f8f6f0; stroke: #d9d5c9; stroke-width: 1; }
 
-/* El sello del aviso de taberna deja sitio al botón de cerrar */
-.invierno-aviso.sello-lacre::after { right: 46px; }

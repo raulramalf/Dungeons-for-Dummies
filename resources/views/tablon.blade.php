@@ -11,7 +11,6 @@
 <x-bg-media nombre="tablon-fondo" velo="0.7" :video="false" />
 
 <div class="contenedor tb">
-    <x-cuenta-atras-invierno />
     <p class="tb-intro">Lo que otros aventureros han clavado en el tablón. Guárdate una copia o publica lo tuyo desde Homebrew, el Bestiario o tus personajes.</p>
 
     <nav class="tb-filtros" aria-label="Filtrar por tipo">

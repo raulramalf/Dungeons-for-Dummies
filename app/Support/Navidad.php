@@ -2,8 +2,6 @@
 
 namespace App\Support;
 
-use Carbon\CarbonImmutable;
-
 /**
  * Decoración «Solsticio de Invierno» (nieve, escarcha, lacre…). Toda vive en
  * components/navidad*, css/components/navidad.css y js/navidad.js.
@@ -36,27 +34,5 @@ class Navidad
         $dia = (int) $fecha->format('j');
 
         return $mes === 12 || ($mes === 1 && $dia <= 6);
-    }
-
-    /**
-     * Próxima sesión especial (Nochebuena o Reyes) a partir de $ahora, o null si ya pasaron.
-     *
-     * @return array{nombre: string, fecha: CarbonImmutable}|null
-     */
-    public static function proximaSesionEspecial(?\DateTimeInterface $ahora = null): ?array
-    {
-        $ahora = CarbonImmutable::instance($ahora ?? now())->startOfDay();
-        $anio = (int) $ahora->format('Y');
-        $mes = (int) $ahora->format('n');
-        $candidatas = $mes === 12
-            ? [['Navidad', $ahora->setDate($anio, 12, 24)], ['Reyes', $ahora->setDate($anio + 1, 1, 6)]]
-            : [['Reyes', $ahora->setDate($anio, 1, 6)]];
-        foreach ($candidatas as [$nombre, $fecha]) {
-            if ($fecha->greaterThanOrEqualTo($ahora)) {
-                return ['nombre' => $nombre, 'fecha' => $fecha];
-            }
-        }
-
-        return null;
     }
 }

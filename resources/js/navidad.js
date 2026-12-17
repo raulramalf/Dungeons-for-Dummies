@@ -1,6 +1,5 @@
 /* =====================================================================
-   SOLSTICIO DE INVIERNO: nieve con chispas arcanas, interruptor «Modo Invierno»
-   y aviso con cuenta atrás. Solo actúa si el servidor pintó la decoración.
+   SOLSTICIO DE INVIERNO: nieve con chispas arcanas, interruptor «Modo Invierno». Solo actúa si el servidor pintó la decoración.
    Respeta «reducir movimiento» y se pausa con la pestaña oculta.
    ===================================================================== */
 const COOKIE = "modo_invierno";
@@ -95,24 +94,6 @@ function iniciarNieve(canvas) {
     };
 }
 
-function iniciarAviso(aviso) {
-    const clave = `invierno-aviso:${aviso.dataset.inviernoAviso}`;
-    try {
-        if (localStorage.getItem(clave) === "cerrado") return;
-    } catch {
-        /* sin almacenamiento: se muestra */
-    }
-    aviso.hidden = false;
-    aviso.querySelector("[data-invierno-aviso-cerrar]")?.addEventListener("click", () => {
-        aviso.hidden = true;
-        try {
-            localStorage.setItem(clave, "cerrado");
-        } catch {
-            /* solo en esta visita */
-        }
-    });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-invierno-boton]").forEach((b) =>
         b.addEventListener("click", () => {
@@ -120,8 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
             window.location.reload();
         }),
     );
-
-    document.querySelectorAll("[data-invierno-aviso]").forEach(iniciarAviso);
 
     const canvas = document.querySelector("[data-nieve]");
     if (!canvas) return;

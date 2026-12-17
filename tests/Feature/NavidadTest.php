@@ -36,18 +36,4 @@ class NavidadTest extends TestCase
             ->assertSee('aria-pressed="false"', false)
             ->assertSee('OFF', false);
     }
-
-    public function test_cuenta_atras_a_la_proxima_sesion_especial(): void
-    {
-        $navidad = Navidad::proximaSesionEspecial(Carbon::parse('2026-12-17 18:00'));
-        $this->assertSame('Navidad', $navidad['nombre']);
-        $this->assertSame('2026-12-24', $navidad['fecha']->toDateString());
-
-        $reyes = Navidad::proximaSesionEspecial(Carbon::parse('2026-12-28'));
-        $this->assertSame('Reyes', $reyes['nombre']);
-        $this->assertSame('2027-01-06', $reyes['fecha']->toDateString());
-
-        $this->assertSame('Reyes', Navidad::proximaSesionEspecial(Carbon::parse('2027-01-06'))['nombre']);
-        $this->assertNull(Navidad::proximaSesionEspecial(Carbon::parse('2027-01-07')));
-    }
 }
