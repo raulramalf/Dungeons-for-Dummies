@@ -11,6 +11,9 @@
     <x-bg-media nombre="castillo-fondo" :video="false" velo="0.78" />
 
     <main class="auth-card{{ $attributes->get('ancho') ? ' auth-card--ancho' : '' }}">
+        <x-guirnalda class="guirnalda--auth" bombillas="10" />
+        <x-acebo class="acebo--auth-izq" />
+        <x-acebo class="acebo--auth-der" />
         <a href="{{ url('/') }}" class="marca-logo auth-logo" aria-label="Dungeons for Dummies, ir al inicio">
             <x-logo-mark />
             <span class="marca-texto">
