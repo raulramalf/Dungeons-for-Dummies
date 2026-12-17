@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LoteriaController;
 use App\Http\Controllers\ArchivoController;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\ProfileController;
@@ -312,6 +313,9 @@ Route::middleware("auth")->prefix("homebrew")->name("homebrew.")->group(function
 // ==========================================
 Route::middleware(["auth", "admin"])->prefix("admin")->name("admin.")->group(function () {
     Route::resource("clases", AdminClaseController::class)->except(["show"]);
+    // Lotería de marcos: tragaperras de dados (de momento solo admins)
+    Route::get("loteria", [LoteriaController::class, "index"])->name("loteria");
+    Route::post("loteria/tirar", [LoteriaController::class, "tirar"])->middleware("throttle:30,1")->name("loteria.tirar");
 });
 
 // Archivos subidos servidos desde el bucket (público: los avatares salen hasta en el feed).

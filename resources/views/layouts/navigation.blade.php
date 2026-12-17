@@ -14,6 +14,7 @@
     ];
     if (auth()->user()?->esAdmin()) {
         $nav[] = ['url' => url('/admin/clases'), 'icono' => 'settings', 'texto' => 'Clases', 'activo' => request()->is('admin/clases*')];
+        $nav[] = ['url' => url('/admin/loteria'), 'icono' => 'gem', 'texto' => 'Lotería', 'activo' => request()->is('admin/loteria*')];
     }
     $principales = array_slice($nav, 0, 4);   // barra inferior
     $secundarios = array_slice($nav, 4);      // hoja "Más"

@@ -1,0 +1,130 @@
+/* Tragaperras de dados: el servidor decide el resultado y aquí solo se anima. */
+const VUELTAS = [18, 24, 30]; // dados que pasan por cada rodillo antes de pararse
+const DURACION = [1500, 2000, 2500]; // ms; se paran de izquierda a derecha
+
+function dado(nombre) {
+    const plantilla = document.querySelector(`template[data-dado="${nombre}"]`);
+    return plantilla.content.firstElementChild.cloneNode(true);
+}
+
+function dadoAlAzar(nombres) {
+    return nombres[Math.floor(Math.random() * nombres.length)];
+}
+
+function chispas(maquina, n = 26) {
+    const caja = maquina.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+        const c = document.createElement("span");
+        c.className = "lot-chispa";
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 80 + Math.random() * 160;
+        c.style.left = `${caja.width / 2}px`;
+        c.style.top = `${caja.height * 0.42}px`;
+        c.style.setProperty("--dx", `${Math.cos(ang) * dist}px`);
+        c.style.setProperty("--dy", `${Math.sin(ang) * dist}px`);
+        maquina.append(c);
+        setTimeout(() => c.remove(), 1100);
+    }
+}
+
+/** Gira un rodillo y lo deja en `final`. Devuelve una promesa que se cumple al pararse. */
+function girarRodillo(rodillo, final, vueltas, duracion, nombres, sinMovimiento) {
+    const tira = rodillo.querySelector("[data-tira]");
+    const actual = tira.lastElementChild;
+    tira.replaceChildren(actual);
+    for (let i = 0; i < vueltas; i++) tira.append(dado(dadoAlAzar(nombres)));
+    tira.append(dado(final));
+    const alto = rodillo.clientHeight;
+    const destino = -(tira.children.length - 1) * alto;
+
+    if (sinMovimiento) {
+        tira.replaceChildren(dado(final));
+        tira.style.transform = "";
+        return Promise.resolve();
+    }
+    rodillo.classList.add("girando");
+    const anim = tira.animate(
+        [
+            { transform: "translateY(0)" },
+            { transform: `translateY(${destino + alto * 0.18}px)`, offset: 0.92 },
+            { transform: `translateY(${destino}px)` },
+        ],
+        { duration: duracion, easing: "cubic-bezier(.15,.65,.25,1)", fill: "forwards" },
+    );
+    return anim.finished.then(() => {
+        rodillo.classList.remove("girando");
+        anim.cancel();
+        tira.replaceChildren(dado(final));
+    });
+}
+
+function iniciar(maquina) {
+    const boton = maquina.querySelector("[data-tirar]");
+    const rodillos = [...maquina.querySelectorAll("[data-rodillo]")];
+    const resultado = maquina.querySelector("[data-resultado]");
+    const restantes = maquina.querySelector("[data-restantes]");
+    const historial = document.querySelector("[data-historial]");
+    const nombres = [...document.querySelectorAll("template[data-dado]")].map((t) => t.dataset.dado);
+    const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const token = document.querySelector('meta[name="csrf-token"]')?.content;
+    let ocupado = false;
+
+    boton.addEventListener("click", async () => {
+        if (ocupado) return;
+        ocupado = true;
+        boton.disabled = true;
+        boton.classList.add("pulsada");
+        setTimeout(() => boton.classList.remove("pulsada"), 180);
+        maquina.classList.remove("premio", ...[...maquina.classList].filter((c) => c.startsWith("rareza--")));
+        rodillos.forEach((r) => r.classList.remove("ganador"));
+        resultado.textContent = "Girando…";
+
+        let datos;
+        try {
+            const r = await fetch(maquina.dataset.url, {
+                method: "POST",
+                headers: { "X-CSRF-TOKEN": token, Accept: "application/json" },
+            });
+            datos = await r.json();
+            if (!r.ok) throw new Error(datos.mensaje || "No se pudo tirar.");
+        } catch (e) {
+            resultado.textContent = e.message || "No se pudo tirar. Inténtalo de nuevo.";
+            ocupado = false;
+            boton.disabled = datos?.restantes === 0;
+            return;
+        }
+
+        await Promise.all(
+            rodillos.map((r, i) => girarRodillo(r, datos.dados[i], VUELTAS[i], DURACION[i], nombres, reducir.matches)),
+        );
+
+        // Premio: color de la rareza, rodillos ganadores y chispas
+        maquina.classList.add(`rareza--${datos.rareza}`, "premio");
+        const repetido = datos.dados.find((d, i) => datos.dados.indexOf(d) !== i);
+        rodillos.forEach((r, i) => {
+            if (repetido && datos.dados[i] === repetido) r.classList.add("ganador");
+        });
+        if (!reducir.matches && datos.rareza !== "comun") chispas(maquina, datos.rareza === "ultrararo" ? 48 : 26);
+        resultado.innerHTML = "";
+        resultado.append("¡Marco ", Object.assign(document.createElement("strong"), { textContent: datos.nombre }), "!");
+
+        if (datos.restantes === null) restantes.textContent = "Tiradas ilimitadas (modo pruebas)";
+        else {
+            restantes.replaceChildren("Te quedan ", Object.assign(document.createElement("strong"), { textContent: String(datos.restantes) }), " tiradas hoy");
+        }
+
+        if (historial) {
+            historial.querySelector("[data-vacio]")?.remove();
+            const li = document.createElement("li");
+            li.className = `rareza--${datos.rareza}`;
+            li.append(Object.assign(document.createElement("span"), { className: "lot-chip", textContent: datos.nombre }), ` ${datos.dados.join(" · ")}`);
+            historial.prepend(li);
+            while (historial.children.length > 8) historial.lastElementChild.remove();
+        }
+
+        ocupado = false;
+        boton.disabled = datos.restantes === 0;
+    });
+}
+
+document.querySelectorAll("[data-loteria]").forEach(iniciar);
