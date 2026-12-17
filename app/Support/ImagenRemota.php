@@ -42,15 +42,34 @@ class ImagenRemota
             return ['error' => 'La dirección no resuelve a un servidor público.', 'estado' => 422];
         }
 
+        // Sin la opción «stream»: con Guzzle 8 el manejador de flujo no admite opciones de cURL (CURLOPT_RESOLVE),
+        // y la petición fallaba siempre. El tope de tamaño se aplica mientras descarga, con «progress».
+        $ip = str_contains($ips[0], ':') ? "[{$ips[0]}]" : $ips[0];
         try {
             $resp = Http::timeout(8)->connectTimeout(4)->withoutRedirecting()
-                ->withHeaders(['Accept' => 'image/png,image/jpeg,image/webp,image/gif', 'User-Agent' => 'GestorDeBatalla/1.0'])
-                ->withOptions(['stream' => true, 'curl' => [CURLOPT_RESOLVE => ["{$host}:{$puerto}:" . (str_contains($ips[0], ':') ? "[{$ips[0]}]" : $ips[0])]]])
+                ->withHeaders([
+                    'Accept' => 'image/png,image/jpeg,image/webp,image/gif,image/*;q=0.8',
+                    'User-Agent' => 'Mozilla/5.0 (compatible; GestorDeBatalla/1.0; +https://dungeons-for-dummies.vercel.app)',
+                ])
+                ->withOptions([
+                    'curl' => [CURLOPT_RESOLVE => ["{$host}:{$puerto}:{$ip}"]],
+                    'progress' => function ($total, $bajado) {
+                        if ($total > self::MAX_BYTES || $bajado > self::MAX_BYTES) {
+                            throw new \RuntimeException('demasiado grande');
+                        }
+                    },
+                ])
                 ->get($url);
-        } catch (\Throwable) {
-            return ['error' => 'No se pudo descargar la imagen.', 'estado' => 502];
+        } catch (\Throwable $e) {
+            $grande = str_contains($e->getMessage(), 'demasiado grande');
+            return $grande
+                ? ['error' => 'La imagen pesa demasiado (máximo 5 MB).', 'estado' => 413]
+                : ['error' => 'No se pudo descargar la imagen.', 'estado' => 502];
         }
 
+        if ($resp->status() >= 300 && $resp->status() < 400) {
+            return ['error' => 'La imagen redirige a otra dirección (' . $resp->status() . '); usa la dirección final.', 'estado' => 502];
+        }
         if (! $resp->successful()) {
             return ['error' => 'La imagen respondió con error ' . $resp->status() . '.', 'estado' => 502];
         }
@@ -59,13 +78,9 @@ class ImagenRemota
             return ['error' => 'No es una imagen válida (PNG, JPG, WebP o GIF).', 'estado' => 415];
         }
 
-        $cuerpo = '';
-        $flujo = $resp->toPsrResponse()->getBody();
-        while (! $flujo->eof()) {
-            $cuerpo .= $flujo->read(65536);
-            if (strlen($cuerpo) > self::MAX_BYTES) {
-                return ['error' => 'La imagen pesa demasiado (máximo 5 MB).', 'estado' => 413];
-            }
+        $cuerpo = $resp->body();
+        if (strlen($cuerpo) > self::MAX_BYTES) {
+            return ['error' => 'La imagen pesa demasiado (máximo 5 MB).', 'estado' => 413];
         }
         if ($cuerpo === '') {
             return ['error' => 'La imagen está vacía.', 'estado' => 502];
