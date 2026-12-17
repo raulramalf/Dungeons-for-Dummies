@@ -71,9 +71,11 @@
 .sidebar-logo,
 .page-header,
 .auth-card { position: relative; }
-.guirnalda--cabecera { top: -18px; opacity: 0.9; }
+.main-content { position: relative; }
+/* De borde a borde del contenido (de la barra lateral al borde derecho de la ventana) */
+.guirnalda--cabecera { top: 0; left: 0; right: 0; opacity: 0.9; }
 .guirnalda--auth { top: 2px; left: 12px; right: 12px; }
-html[data-navidad] .page-header { padding-top: 14px; }
+html[data-navidad] .page-header { padding-top: 10px; }
 
 /* ---------- Acebo ---------- */
 .acebo {
@@ -133,3 +135,107 @@ html[data-navidad] .auth-card::after { bottom: 0; border-radius: 0 0 var(--r-lg)
     cursor: pointer;
 }
 .navidad-boton[aria-pressed="false"] { opacity: 0.7; text-decoration: line-through; }
+
+/* Con la barra superior fija (móvil y tableta), la guirnalda va justo debajo */
+@media (max-width: 1024px) {
+    .guirnalda--cabecera { top: calc(var(--topbar-h) + var(--safe-t)); }
+}
+
+/* ---------- Bolas colgando de la guirnalda de la cabecera ---------- */
+.bolas {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+.bola {
+    --color: #c8202a;
+    position: absolute;
+    left: var(--x);
+    top: 8px;
+    width: 1px;
+    height: var(--largo);
+    background: rgba(240, 199, 94, 0.55); /* hilo */
+    transform-origin: top center;
+    animation: bola-vaiven 5s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -1.3s);
+}
+/* La bola */
+.bola::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    bottom: -16px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 2px, transparent 4px),
+        radial-gradient(circle at 50% 55%, var(--color), color-mix(in srgb, var(--color) 55%, #000));
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+/* Casquillo */
+.bola::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    bottom: -2px;
+    width: 7px;
+    height: 4px;
+    border-radius: 1px;
+    background: #b89b55;
+    z-index: 1;
+}
+.bola--dorada { --color: #e0b54a; }
+.bola--verde { --color: #3f9a5c; }
+.bola--azul { --color: #4d8fd6; }
+
+@keyframes bola-vaiven {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+}
+
+/* En pantallas pequeñas no caben sin tapar el contenido */
+@media (max-width: 1024px) {
+    .bolas { display: none; }
+}
+
+/* ---------- Arbolito con regalos (pie de la barra lateral) ---------- */
+.arbolito {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+    margin: -6px auto 6px;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+.arbolito-luz { animation: arbolito-luz 2.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.45s); }
+.arbolito-estrella { transform-origin: 30px 7px; animation: arbolito-estrella 3s ease-in-out infinite alternate; }
+@keyframes arbolito-luz { 50% { opacity: 0.35; } }
+@keyframes arbolito-estrella { from { opacity: 0.75; } to { opacity: 1; filter: drop-shadow(0 0 3px #f0c75e); } }
+
+/* ---------- Estrellas que titilan en la tarjeta de acceso ---------- */
+html[data-navidad] .auth-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1; /* sobre el fondo (bg-media está en -2) y bajo la tarjeta */
+    background:
+        radial-gradient(circle, #fff8 0 1px, transparent 1.6px),
+        radial-gradient(circle, #fff6 0 1px, transparent 1.6px),
+        radial-gradient(circle, #fff7 0 1.2px, transparent 1.8px);
+    background-size: 220px 180px, 310px 260px, 170px 230px;
+    background-position: 0 0, 60px 40px, 120px 90px;
+    opacity: 0.5;
+    animation: estrellas 6s ease-in-out infinite alternate;
+}
+@keyframes estrellas { from { opacity: 0.25; } to { opacity: 0.6; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .bola, .arbolito-luz, .arbolito-estrella, html[data-navidad] .auth-page::before { animation: none; }
+}

@@ -44,6 +44,7 @@
     </nav>
 
     <div class="sidebar-footer">
+        <x-arbolito />
         @auth
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
