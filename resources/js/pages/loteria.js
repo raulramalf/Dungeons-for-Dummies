@@ -121,7 +121,7 @@ function iniciar(maquina) {
             return;
         }
 
-        dados3d?.calmar();
+        dados3d?.calmar?.();
         rodillos.forEach((_, i) => dados3d?.ocultar(i));
         await Promise.all(
             rodillos.map((r, i) =>
