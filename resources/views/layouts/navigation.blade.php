@@ -24,7 +24,6 @@
 {{-- ======================= BARRA LATERAL (escritorio) ======================= --}}
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-logo">
-        <x-acebo class="acebo--sidebar" />
         <a href="{{ url('/') }}" class="marca-logo" aria-label="Dungeons for Dummies, ir al inicio">
             <x-logo-mark />
             <span class="marca-texto">
@@ -44,12 +43,6 @@
     </nav>
 
     <div class="sidebar-footer">
-        @if (\App\Support\Navidad::activa())
-            <div class="navidad-escena">
-                <x-arbolito />
-                <x-muneco-nieve class="muneco--sidebar" />
-            </div>
-        @endif
         @auth
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
