@@ -25,7 +25,7 @@ class LoteriaTest extends TestCase
         $this->assertSame(0, TiradaLoteria::count());
 
         $this->get('/inicio')->assertDontSee('/admin/loteria', false);
-        $this->actingAs($this->admin())->get('/admin/loteria')->assertOk()->assertSee('La Tragaperras del Dragón');
+        $this->actingAs($this->admin())->get('/admin/loteria')->assertOk()->assertSee('Dados del Destino');
     }
 
     public function test_la_tirada_la_decide_el_servidor_y_se_guarda(): void
@@ -64,5 +64,30 @@ class LoteriaTest extends TestCase
         $this->assertSame('epico', Loteria::rareza(['d12', 'd12', 'd8']));
         $this->assertSame('raro', Loteria::rareza(['d8', 'd4', 'd8']));
         $this->assertSame('comun', Loteria::rareza(['d4', 'd6', 'd8']));
+    }
+
+    public function test_los_dados_generados_dan_la_rareza_sorteada(): void
+    {
+        foreach (array_keys(Loteria::RAREZAS) as $rareza) {
+            for ($i = 0; $i < 200; $i++) {
+                $dados = Loteria::dadosPara($rareza);
+                $this->assertCount(3, $dados);
+                $this->assertSame($rareza, Loteria::rareza($dados), implode(',', $dados));
+            }
+        }
+    }
+
+    public function test_las_rarezas_altas_son_dificiles(): void
+    {
+        $cuenta = array_fill_keys(array_keys(Loteria::RAREZAS), 0);
+        $n = 20000;
+        for ($i = 0; $i < $n; $i++) {
+            $cuenta[Loteria::sortearRareza()]++;
+        }
+        $this->assertEqualsWithDelta(0.70, $cuenta['comun'] / $n, 0.02);
+        $this->assertEqualsWithDelta(0.20, $cuenta['raro'] / $n, 0.02);
+        $this->assertLessThan(0.1, $cuenta['epico'] / $n);
+        $this->assertLessThan(0.035, $cuenta['legendario'] / $n);
+        $this->assertLessThan(0.012, $cuenta['ultrararo'] / $n);
     }
 }

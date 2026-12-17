@@ -121,6 +121,7 @@ function iniciar(maquina) {
             return;
         }
 
+        dados3d?.calmar();
         rodillos.forEach((_, i) => dados3d?.ocultar(i));
         await Promise.all(
             rodillos.map((r, i) =>
@@ -137,6 +138,11 @@ function iniciar(maquina) {
         rodillos.forEach((r, i) => {
             if (repetido && datos.dados[i] === repetido) r.classList.add("ganador");
         });
+        if (datos.rareza !== "comun") {
+            const ganadores = datos.dados.map((d, i) => (d === repetido ? i : -1)).filter((i) => i >= 0);
+            const color = getComputedStyle(maquina).getPropertyValue("--rareza").trim() || "gold";
+            setTimeout(() => dados3d?.celebrar(ganadores, color), reducir.matches ? 0 : 950);
+        }
         if (!reducir.matches && datos.rareza !== "comun") chispas(maquina, datos.rareza === "ultrararo" ? 48 : 26);
         resultado.innerHTML = "";
         resultado.append("¡Marco ", Object.assign(document.createElement("strong"), { textContent: datos.nombre }), "!");
