@@ -20,9 +20,7 @@ class PasswordController extends Controller
             'password' => ['required', Password::defaults(), 'confirmed'],
         ]);
 
-        $request->user()->update([
-            'password' => Hash::make($validated['password']),
-        ]);
+        \App\Support\CambioContrasena::aplicar($request->user(), $validated['password'], $request);
 
         return back()->with('status', 'password-updated');
     }

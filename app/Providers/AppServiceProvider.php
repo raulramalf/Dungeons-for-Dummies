@@ -32,6 +32,15 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by(strtolower(is_string($correo) ? $correo : '').'|'.$r->ip());
         });
 
+        // Contraseñas: mínimo 10 caracteres y máximo 72 (bcrypt ignora lo que pase de 72 bytes). En producción además
+        // se rechazan las que aparecen en filtraciones (Have I Been Pwned, k-anonimato: solo viajan 5 caracteres del
+        // hash SHA-1). Si el servicio no responde, Laravel deja pasar la contraseña en vez de bloquear el registro.
+        \Illuminate\Validation\Rules\Password::defaults(function () {
+            $regla = \Illuminate\Validation\Rules\Password::min(10)->max(72);
+
+            return $this->app->isProduction() ? $regla->uncompromised() : $regla;
+        });
+
         // Límites de la web. Se guardan en cache.limiter (base de datos), no en la caché general: en Vercel
         // CACHE_STORE=array se vacía en cada petición. Las claves usan el usuario cuando hay sesión y la IP si no.
         $porUsuario = fn (Request $r) => $r->user()?->getAuthIdentifier() ?? $r->ip();
