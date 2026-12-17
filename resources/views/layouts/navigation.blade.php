@@ -56,6 +56,11 @@
                 <a href="{{ route('register') }}" class="btn btn-secundario">Crear cuenta</a>
             </div>
         @endauth
+        <nav class="sidebar-legal" aria-label="Información legal">
+            <a href="{{ route('legal.aviso') }}">Aviso legal</a>
+            <a href="{{ route('legal.privacidad') }}">Privacidad</a>
+            <a href="{{ route('legal.cookies') }}">Cookies</a>
+        </nav>
     </div>
 </aside>
 

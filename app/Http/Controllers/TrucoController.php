@@ -42,6 +42,8 @@ class TrucoController extends Controller
         if ($personaje->usuario_id !== auth()->id()) {
             abort(403);
         }
+        // El conjuro tiene que ser de ese personaje: si no, se podría borrar el de otro por su id
+        abort_unless((int) $truco->personaje_id === (int) $personaje->id, 404);
 
         $truco->delete();
 

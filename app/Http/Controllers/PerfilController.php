@@ -60,9 +60,7 @@ class PerfilController extends Controller
             'password'         => ['required', 'confirmed', Password::defaults()],
         ]);
 
-        Auth::user()->update([
-            'password' => Hash::make($request->password),
-        ]);
+        \App\Support\CambioContrasena::aplicar(Auth::user(), $request->password, $request);
 
         return redirect('/perfil')->with('success', 'Contraseña actualizada correctamente.');
     }

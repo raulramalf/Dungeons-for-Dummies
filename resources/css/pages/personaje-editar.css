@@ -449,7 +449,7 @@ select.form-control option { background: #1a0808; color: var(--t-realce); }
 .equipo-inputs .checks { grid-column: 1 / -1; display: flex; gap: 1.5rem; }
 
 .btn-add-equipo {
-    background: #404834;
+    background: #2a3828; /* 4,9:1 con el verde del texto (antes #404834: 3,8:1) */
     color: var(--c-verde-claro);
     border: none;
     padding: 0.6rem 1.5rem;
@@ -462,7 +462,7 @@ select.form-control option { background: #1a0808; color: var(--t-realce); }
     font-weight: 600;
 }
 
-.btn-add-equipo:hover { background: #2a3828; }
+.btn-add-equipo:hover { background: #1f2a1e; }
 
 /* =============================================
    MONEDAS

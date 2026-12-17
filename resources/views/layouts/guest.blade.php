@@ -3,14 +3,14 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ \App\Support\Tema::actual() }}">
 <head>
     @push('head')
-        @vite('resources/css/pages/auth.css')
+        @vite(['resources/css/pages/auth.css', 'resources/css/pages/legal.css'])
     @endpush
     @include('partials.head', ['tituloPagina' => $tituloPagina])
 </head>
 <body class="auth-page">
     <x-bg-media nombre="castillo-fondo" :video="false" velo="0.78" />
 
-    <main class="auth-card">
+    <main class="auth-card{{ $attributes->get('ancho') ? ' auth-card--ancho' : '' }}">
         <a href="{{ url('/') }}" class="marca-logo auth-logo" aria-label="Dungeons for Dummies, ir al inicio">
             <x-logo-mark />
             <span class="marca-texto">
@@ -21,6 +21,12 @@
         <p class="auth-lema">Tu compañero de aventuras</p>
 
         {{ $slot }}
+
+        <nav class="legal-enlaces" aria-label="Información legal">
+            <a href="{{ route('legal.aviso') }}">Aviso legal</a>
+            <a href="{{ route('legal.privacidad') }}">Privacidad</a>
+            <a href="{{ route('legal.cookies') }}">Cookies</a>
+        </nav>
     </main>
 
     <x-toasts />

@@ -28,3 +28,5 @@ Homestead.yaml
 Thumbs.db
 node_modules/
 vendor/
+/test-results
+/playwright-report

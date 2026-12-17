@@ -167,9 +167,19 @@ if (raiz && contenedor && conmutador) {
     const quieto = matchMedia("(prefers-reduced-motion: reduce)");
     const conRaton = matchMedia("(hover: hover)");
     let reloj = 0;
+    let pausado = false;
+    const botonPausa = raiz.querySelector("[data-pj-pausa]");
+    if (botonPausa) {
+        botonPausa.hidden = total < 2 || quieto.matches;
+        botonPausa.addEventListener("click", () => {
+            pausado = !pausado;
+            botonPausa.setAttribute("aria-pressed", String(pausado));
+            botonPausa.textContent = pausado ? "Reanudar el carrusel" : "Pausar el carrusel";
+        });
+    }
 
     const ocupado = () =>
-        quieto.matches || document.hidden || raiz.hidden || inicioX !== null ||
+        pausado || quieto.matches || document.hidden || raiz.hidden || inicioX !== null ||
         (conRaton.matches && escena.matches(":hover")) ||
         raiz.matches(":focus-visible") || raiz.querySelector(":focus-visible") ||
         document.querySelector("dialog[open]");

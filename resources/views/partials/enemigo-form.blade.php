@@ -130,7 +130,14 @@
         </label>
         <input type="hidden" name="encuadre[x]" value="50">
         <input type="hidden" name="encuadre[y]" value="20">
-        <p class="campo-ayuda">Arrastra la imagen para elegir qué se ve en la carta.</p>
+        {{-- WCAG 2.5.7: alternativa al arrastre con un solo toque --}}
+        <div class="en-encuadre-flechas" role="group" aria-label="Mover la imagen">
+            <button type="button" class="btn btn-secundario btn-sm" data-encuadre-paso="-5,0" aria-label="Mover a la izquierda">←</button>
+            <button type="button" class="btn btn-secundario btn-sm" data-encuadre-paso="0,-5" aria-label="Mover arriba">↑</button>
+            <button type="button" class="btn btn-secundario btn-sm" data-encuadre-paso="0,5" aria-label="Mover abajo">↓</button>
+            <button type="button" class="btn btn-secundario btn-sm" data-encuadre-paso="5,0" aria-label="Mover a la derecha">→</button>
+        </div>
+        <p class="campo-ayuda">Arrastra la imagen, usa las flechas del teclado o estos botones para elegir qué se ve en la carta.</p>
     </div>
     <label class="subir-archivo" for="{{ $p }}-imagen">
         @include('partials.icon', ['name' => 'image'])

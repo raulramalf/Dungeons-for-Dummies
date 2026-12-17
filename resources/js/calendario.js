@@ -103,12 +103,6 @@ export function iniciarCalendario(raiz) {
             const hayPendiente = delDia?.some((x) => !x.finalizada);
             const celda = el("button", "cal-celda");
             celda.type = "button";
-            celda.setAttribute(
-                "aria-label",
-                delDia
-                    ? `${dia} de ${MESES[month]}: ${delDia.length} sesión(es). ${delDia.map((x) => x.campana).join(", ")}`
-                    : `${dia} de ${MESES[month]}${pasado ? "" : ": asignar a una campaña"}`,
-            );
             celda.addEventListener("click", () => mostrarDia(k));
             if (delDia) celda.classList.add("cal-con-sesion");
             if (delDia && !hayPendiente) celda.classList.add("cal-finalizada");
@@ -119,12 +113,28 @@ export function iniciarCalendario(raiz) {
                 celda.setAttribute("aria-current", "date");
             }
             celda.append(el("span", "cal-numero", dia));
+            // Nombre accesible = texto visible + detalle oculto (WCAG 2.5.3, sin aria-label que lo contradiga)
+            const detalle = delDia
+                ? ` de ${MESES[month]}: ${delDia.length} sesión(es)${hayPendiente ? "" : ", finalizada"}. `
+                : ` de ${MESES[month]}${pasado ? "" : ": asignar a una campaña"}`;
+            celda.append(el("span", "sr-only", detalle));
+            // Con varias sesiones, el resto de campañas también se lee
+            if (delDia?.length > 1) celda.append(el("span", "sr-only", delDia.slice(1).map((x) => x.campana).join(", ") + ". "));
 
             if (delDia) {
-                celda.append(el("span", "cal-campana-label", delDia[0].campana));
-                if (!hayPendiente) celda.append(el("span", "cal-fin-marca", "✓"));
+                const etiqueta = el("span", "cal-campana-label", delDia[0].campana);
+                celda.append(etiqueta);
+                if (!hayPendiente) {
+                    const marca = el("span", "cal-fin-marca", "✓");
+                    marca.setAttribute("aria-hidden", "true");
+                    celda.append(marca);
+                }
                 celda.append(el("span", "cal-punto"));
-                if (delDia.length > 1) celda.append(el("span", "cal-mas", `+${delDia.length - 1}`));
+                if (delDia.length > 1) {
+                    const mas = el("span", "cal-mas", `+${delDia.length - 1}`);
+                    mas.setAttribute("aria-hidden", "true");
+                    celda.append(mas);
+                }
             }
             grid.append(celda);
         }

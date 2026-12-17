@@ -18,6 +18,14 @@ return [
     'default' => env('CACHE_STORE', 'database'),
 
     /*
+    | Almacén de los limitadores de intentos (login, registro, throttle:...). Va aparte de la caché
+    | general porque en Vercel CACHE_STORE=array se vacía en cada petición y, con él, ningún límite
+    | funcionaría. La tabla `cache` la crea la migración 0001_01_01_000001.
+    */
+
+    'limiter' => env('CACHE_LIMITER', 'database'),
+
+    /*
     |--------------------------------------------------------------------------
     | Cache Stores
     |--------------------------------------------------------------------------

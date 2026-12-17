@@ -187,7 +187,23 @@ function escribirConfig() {
     JSON.stringify(
       {
         version: 3,
-        routes: [{ handle: 'filesystem' }, { src: '/(.*)', dest: '/index' }],
+        routes: [
+          // Cabeceras de los archivos estáticos (las dinámicas las pone el middleware CabecerasSeguridad).
+          // HSTS ya lo añade Vercel. Los recursos de Vite van sin hash (con ?v=), de ahí la caché de un día.
+          {
+            src: '/(.*)',
+            headers: {
+              'X-Content-Type-Options': 'nosniff',
+              'Referrer-Policy': 'strict-origin-when-cross-origin',
+              'X-Frame-Options': 'DENY',
+            },
+            continue: true,
+          },
+          { src: '/build/(.*)', headers: { 'Cache-Control': 'public, max-age=86400' }, continue: true },
+          { src: '/videos/(.*)', headers: { 'Cache-Control': 'public, max-age=2592000' }, continue: true },
+          { handle: 'filesystem' },
+          { src: '/(.*)', dest: '/index' },
+        ],
       },
       null,
       2,

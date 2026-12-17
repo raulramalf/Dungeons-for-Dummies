@@ -28,3 +28,7 @@ la sesión por cookie de la web **no** vale para la API. Todas las respuestas so
 - Las campañas ajenas responden 404 (no se revela que existen) tanto al leer como al escribir.
 - El resumen de una sesión tiene un tope de 60 000 caracteres.
 - Tests: `tests/Feature/ApiBatallaTest.php`.
+- Límites de peticiones (respuesta `429 Too Many Requests` con cabecera `Retry-After`): login 5/min por correo + IP;
+  emparejamiento y respuestas de sala 20/min; unirse a una sala 12/min; consultar el estado de una solicitud 90/min;
+  el resto de rutas autenticadas 120/min. Los contadores se guardan en la base de datos (`cache.limiter`), porque en
+  Vercel la caché general es `array` y se vacía en cada petición: hasta este cambio los límites no se aplicaban en producción.

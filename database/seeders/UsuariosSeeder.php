@@ -26,10 +26,12 @@ class UsuariosSeeder extends Seeder
             ['Jugador 1', 'jugador@dnd.com', 'jugador'],
         ] as [$nombre, $email, $rol]) {
             // withTrashed: una cuenta borrada (borrado lógico) sigue ocupando su correo único
-            Usuario::withTrashed()->firstOrCreate(
+            $usuario = Usuario::withTrashed()->firstOrCreate(
                 ['email' => $email],
-                ['nombre' => $nombre, 'password' => bcrypt('password'), 'rol' => $rol],
+                ['nombre' => $nombre, 'password' => bcrypt('password')],
             );
+            // rol no es asignable en masa (ver Usuario::$fillable)
+            $usuario->forceFill(['rol' => $rol])->save();
         }
     }
 }

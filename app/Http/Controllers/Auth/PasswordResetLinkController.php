@@ -37,9 +37,12 @@ class PasswordResetLinkController extends Controller
             $request->only('email')
         );
 
-        return $status == Password::RESET_LINK_SENT
-                    ? back()->with('status', __($status))
-                    : back()->withInput($request->only('email'))
-                        ->withErrors(['email' => __($status)]);
+        // Misma respuesta exista o no el correo (y aunque esté en espera por "throttled"): así no se puede
+        // averiguar qué correos tienen cuenta. Si el envío falla, queda en el log.
+        if ($status !== Password::RESET_LINK_SENT && $status !== Password::INVALID_USER && $status !== Password::RESET_THROTTLED) {
+            report(new \RuntimeException('Enlace de recuperación no enviado: '.$status));
+        }
+
+        return back()->with('status', 'Si ese correo tiene una cuenta, te hemos enviado un enlace para restablecer la contraseña.');
     }
 }

@@ -37,7 +37,7 @@ class CampanaController extends Controller
     {
         $request->validate([
             'nombre'       => ['required', 'string', 'max:255'],
-            'descripcion'  => ['nullable', 'string'],
+            'descripcion'  => ['nullable', 'string', 'max:5000'],
             'ambientacion' => ['nullable', 'string', 'max:255'],
             'nivel_inicial'=> ['required', 'integer', 'min:1', 'max:20'],
             'nivel_maximo' => ['nullable', 'integer', 'min:1', 'max:20'],
@@ -74,6 +74,9 @@ class CampanaController extends Controller
             ])
             ->firstOrFail();
 
+        // Solo su máster y sus jugadores. 404 y no 403: no se revela qué campañas existen.
+        abort_unless(Auth::user()->can('view', $campana), 404);
+
         $esDM = $campana->dungeon_master_id === Auth::id();
         $enemigos = $esDM ? Enemigo::where('usuario_id', Auth::id())->get() : collect();
         
@@ -96,7 +99,7 @@ class CampanaController extends Controller
 
         $request->validate([
             'nombre'       => ['required', 'string', 'max:255'],
-            'descripcion'  => ['nullable', 'string'],
+            'descripcion'  => ['nullable', 'string', 'max:5000'],
             'ambientacion' => ['nullable', 'string', 'max:255'],
             'nivel_inicial'=> ['required', 'integer', 'min:1', 'max:20'],
             'nivel_maximo' => ['nullable', 'integer', 'min:1', 'max:20'],
@@ -124,8 +127,9 @@ class CampanaController extends Controller
     public function unirse(Request $request)
     {
         $request->validate([
-            'codigo_invitacion' => ['required', 'string', 'max:6'],
-            'personaje_id'      => ['nullable', 'exists:personajes,id'],
+            'codigo_invitacion' => ['required', 'string', 'max:8'],
+            // Solo un personaje propio
+            'personaje_id'      => ['nullable', \Illuminate\Validation\Rule::exists('personajes', 'id')->where('usuario_id', Auth::id())],
         ]);
 
         $campana = Campana::where('codigo_invitacion', strtoupper(trim($request->codigo_invitacion)))
@@ -198,7 +202,8 @@ class CampanaController extends Controller
             'numero_sesion' => ['required', 'integer', 'min:1'],
             'fecha_sesion'  => ['nullable', 'date_format:Y-m-d'],
             'hora_sesion'   => ['nullable', 'date_format:H:i'],
-            'duracion_minutos' => ['nullable', 'integer', 'min:0'],
+            'duracion_minutos' => ['nullable', 'integer', 'min:0', 'max:1440'],
+            'resumen'       => ['nullable', 'string', 'max:60000'],
         ]);
 
         $fecha = Sesion::combinarFechaHora($request->fecha_sesion, $request->hora_sesion);
@@ -228,7 +233,8 @@ class CampanaController extends Controller
             'numero_sesion' => ['required', 'integer', 'min:1'],
             'fecha_sesion'  => ['nullable', 'date_format:Y-m-d'],
             'hora_sesion'   => ['nullable', 'date_format:H:i'],
-            'duracion_minutos' => ['nullable', 'integer', 'min:0'],
+            'duracion_minutos' => ['nullable', 'integer', 'min:0', 'max:1440'],
+            'resumen'       => ['nullable', 'string', 'max:60000'],
         ]);
 
         $fecha = Sesion::combinarFechaHora($request->fecha_sesion, $request->hora_sesion);
@@ -294,6 +300,10 @@ class CampanaController extends Controller
                         ->firstOrFail();
 
         $campana->usuarios()->detach($usuario_id);
+        // Sus personajes salen también: si no, seguirían en la campaña sin que su dueño pudiera verla
+        $campana->personajes()->detach(
+            \App\Models\Personaje::where('usuario_id', $usuario_id)->pluck('id')
+        );
 
         return back()->with('success', 'Jugador expulsado de la campaña.');
     }
@@ -302,8 +312,11 @@ class CampanaController extends Controller
     {
         $campana = Campana::findOrFail($id);
 
+        // Solo un jugador de la campaña, y solo con un personaje propio
+        abort_unless(Auth::user()->can('view', $campana), 404);
+
         $request->validate([
-            'personaje_id' => ['required', 'exists:personajes,id'],
+            'personaje_id' => ['required', \Illuminate\Validation\Rule::exists('personajes', 'id')->where('usuario_id', Auth::id())],
         ]);
 
         $campana->personajes()->syncWithoutDetaching([
@@ -332,7 +345,7 @@ class CampanaController extends Controller
 
     $request->validate([
         'titulo'    => ['required', 'string', 'max:255'],
-        'contenido' => ['required', 'string'],
+        'contenido' => ['required', 'string', 'max:20000'],
     ]);
 
     $campana->notas()->create([
@@ -363,7 +376,7 @@ class CampanaController extends Controller
 
         $request->validate([
             'titulo'    => ['required', 'string', 'max:255'],
-            'contenido' => ['required', 'string'],
+            'contenido' => ['required', 'string', 'max:20000'],
         ]);
 
         $campana->notas()->findOrFail($nota_id)->update([

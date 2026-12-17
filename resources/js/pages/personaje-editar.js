@@ -217,7 +217,7 @@ function renderDoteChips() {
     cont.innerHTML = doteSeleccionados.map(id => {
         const row = document.querySelector(`#doteLista .conjuro-row[data-id="${id}"]`);
         const nombre = row ? row.dataset.nombreMostrar : id;
-        return `<span class="conjuro-chip">${nombre}<button type="button" onclick="quitarDoteChip(${id})">✕</button></span>`;
+        return `<span class="conjuro-chip">${esc(nombre)}<button type="button" onclick="quitarDoteChip(${id})" aria-label="Quitar ${esc(nombre)}">✕</button></span>`;
     }).join('');
 }
 

@@ -232,3 +232,15 @@
     font-size: 0.85rem;
     color: var(--t-secundario);
 }
+
+/* Tus datos: separa el borrado de cuenta de la descarga */
+.perfil-borrar {
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--b-sutil);
+}
+
+.campo-ayuda a {
+    color: inherit;
+    text-decoration: underline;
+}

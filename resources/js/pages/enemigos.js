@@ -334,6 +334,15 @@ document.addEventListener("keydown", (e) => {
     ponerEncuadre(caja, { ...actual, x: entre(actual.x + paso[0]), y: entre(actual.y + paso[1]) });
 });
 
+document.addEventListener("click", (e) => {
+    const boton = e.target.closest?.("[data-encuadre-paso]");
+    if (!boton) return;
+    const [dx, dy] = boton.dataset.encuadrePaso.split(",").map(Number);
+    const caja = boton.closest("[data-encuadre]");
+    const actual = leerEncuadre(caja);
+    ponerEncuadre(caja, { ...actual, x: entre(actual.x + dx), y: entre(actual.y + dy) });
+});
+
 /* ----- Vista previa de la imagen seleccionada ----- */
 document.addEventListener("change", (e) => {
     const input = e.target.closest("input[data-archivo-preview]");

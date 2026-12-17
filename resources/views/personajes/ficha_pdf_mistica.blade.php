@@ -308,7 +308,7 @@
                     @if($c?->tiempo_lanzamiento) · Lanzamiento: {{ $c->tiempo_lanzamiento }} @endif
                 </div>
                 @if($c?->descripcion ?? $truco->descripcion)
-                    <div class="entrada-desc">{!! $c->descripcion ?? $truco->descripcion !!}</div>
+                    <div class="entrada-desc">{!! \App\Support\HtmlSeguro::limpiar($c->descripcion ?? $truco->descripcion) !!}</div>
                 @endif
             </div>
         @endforeach
@@ -325,7 +325,7 @@
         <div class="entrada">
             <div class="entrada-nombre">{{ $dote->nombre }}</div>
             @if($dote->categoria)<div class="entrada-meta">{{ $dote->categoria }}</div>@endif
-            @if($dote->descripcion)<div class="entrada-desc">{!! $dote->descripcion !!}</div>@endif
+            @if($dote->descripcion)<div class="entrada-desc">{!! \App\Support\HtmlSeguro::limpiar($dote->descripcion) !!}</div>@endif
         </div>
     @endforeach
 </div>
