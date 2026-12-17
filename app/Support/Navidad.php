@@ -3,18 +3,29 @@
 namespace App\Support;
 
 /**
- * Decoración de Navidad (nieve y guirnaldas). Por defecto se activa sola del 1 de diciembre
- * al 6 de enero; NAVIDAD=on la fuerza y NAVIDAD=off la apaga.
+ * Decoración «Solsticio de Invierno» (nieve, escarcha, lacre…). Toda vive en
+ * components/navidad*, css/components/navidad.css y js/navidad.js.
+ *
+ * - temporada(): del 1 de diciembre al 6 de enero; NAVIDAD=on la fuerza y NAVIDAD=off la quita
+ *   de golpe (también el interruptor).
+ * - activa(): temporada y el usuario no la ha apagado con «Modo Invierno» (cookie modo_invierno).
  */
 class Navidad
 {
-    public static function activa(): bool
+    public const COOKIE = 'modo_invierno';
+
+    public static function temporada(): bool
     {
         return match (strtolower((string) config('app.navidad', 'auto'))) {
             'on', '1', 'true' => true,
             'off', '0', 'false' => false,
             default => self::enTemporada(now()),
         };
+    }
+
+    public static function activa(): bool
+    {
+        return self::temporada() && request()->cookie(self::COOKIE) !== 'off';
     }
 
     public static function enTemporada(\DateTimeInterface $fecha): bool

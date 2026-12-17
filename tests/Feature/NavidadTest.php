@@ -20,9 +20,20 @@ class NavidadTest extends TestCase
     public function test_la_decoracion_se_puede_forzar_o_apagar(): void
     {
         config(['app.navidad' => 'on']);
-        $this->get('/login')->assertSee('data-navidad', false)->assertSee('data-nieve-boton', false);
+        $this->get('/login')->assertSee('data-navidad', false)->assertSee('data-invierno-boton', false)->assertSee('Modo Invierno', false);
 
         config(['app.navidad' => 'off']);
-        $this->get('/login')->assertDontSee('data-navidad', false)->assertDontSee('data-nieve', false);
+        $this->get('/login')->assertDontSee('data-navidad', false)->assertDontSee('data-nieve', false)->assertDontSee('Modo Invierno', false);
+    }
+
+    public function test_el_usuario_puede_apagar_el_modo_invierno_y_se_recuerda(): void
+    {
+        config(['app.navidad' => 'on']);
+        $respuesta = $this->withUnencryptedCookie(Navidad::COOKIE, 'off')->get('/login');
+        $respuesta->assertDontSee('data-navidad', false)
+            ->assertDontSee('data-nieve', false)
+            ->assertSee('data-invierno-boton', false)
+            ->assertSee('aria-pressed="false"', false)
+            ->assertSee('OFF', false);
     }
 }

@@ -18,6 +18,7 @@
         @endif
         <a href="{{ url('/') }}" class="marca-logo auth-logo" aria-label="Dungeons for Dummies, ir al inicio">
             <x-logo-mark />
+            <x-acebo class="acebo--logo" />
             <span class="marca-texto">
                 <span class="marca">Dungeons</span>
                 <span class="sub">for Dummies</span>
