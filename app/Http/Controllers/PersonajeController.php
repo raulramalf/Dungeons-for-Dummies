@@ -687,23 +687,16 @@ class PersonajeController extends Controller
             "dotes",
         ])->findOrFail($id);
 
+        // Lo ve su dueño o, dentro de una campaña en la que esté, su máster y sus jugadores.
+        // 404 y no 403: no se revela qué personajes existen.
+        $campana = request()->filled("campana_id")
+            ? \App\Models\Campana::find(request()->integer("campana_id"))
+            : null;
+        $politica = new \App\Policies\PersonajePolicy();
+        abort_unless($politica->viewInCampana(auth()->user(), $personaje, $campana), 404);
+
         $ataques = json_decode($personaje->ataques ?? "[]", true) ?? [];
-
-        // Determinar si la historia es visible
-        $campanaId = request("campana_id");
-        $historiaVisible = true; // por defecto visible (vista propia o sin contexto de campaña)
-
-        if ($campanaId && $personaje->usuario_id !== auth()->id()) {
-            // Comprobar si el usuario actual es DM de la campaña
-            $campana = \App\Models\Campana::find($campanaId);
-            $esDM = $campana && $campana->dungeon_master_id === auth()->id();
-
-            if (!$esDM) {
-                $pivot = $personaje->campanas->where("id", $campanaId)->first()
-                    ?->pivot;
-                $historiaVisible = $pivot?->historia_visible ?? false;
-            }
-        }
+        $historiaVisible = $politica->verHistoria(auth()->user(), $personaje, $campana);
 
         return response()->json([
             "nombre" => $personaje->nombre,
