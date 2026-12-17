@@ -37,7 +37,7 @@ class CampanaController extends Controller
     {
         $request->validate([
             'nombre'       => ['required', 'string', 'max:255'],
-            'descripcion'  => ['nullable', 'string'],
+            'descripcion'  => ['nullable', 'string', 'max:5000'],
             'ambientacion' => ['nullable', 'string', 'max:255'],
             'nivel_inicial'=> ['required', 'integer', 'min:1', 'max:20'],
             'nivel_maximo' => ['nullable', 'integer', 'min:1', 'max:20'],
@@ -99,7 +99,7 @@ class CampanaController extends Controller
 
         $request->validate([
             'nombre'       => ['required', 'string', 'max:255'],
-            'descripcion'  => ['nullable', 'string'],
+            'descripcion'  => ['nullable', 'string', 'max:5000'],
             'ambientacion' => ['nullable', 'string', 'max:255'],
             'nivel_inicial'=> ['required', 'integer', 'min:1', 'max:20'],
             'nivel_maximo' => ['nullable', 'integer', 'min:1', 'max:20'],
@@ -202,7 +202,8 @@ class CampanaController extends Controller
             'numero_sesion' => ['required', 'integer', 'min:1'],
             'fecha_sesion'  => ['nullable', 'date_format:Y-m-d'],
             'hora_sesion'   => ['nullable', 'date_format:H:i'],
-            'duracion_minutos' => ['nullable', 'integer', 'min:0'],
+            'duracion_minutos' => ['nullable', 'integer', 'min:0', 'max:1440'],
+            'resumen'       => ['nullable', 'string', 'max:60000'],
         ]);
 
         $fecha = Sesion::combinarFechaHora($request->fecha_sesion, $request->hora_sesion);
@@ -232,7 +233,8 @@ class CampanaController extends Controller
             'numero_sesion' => ['required', 'integer', 'min:1'],
             'fecha_sesion'  => ['nullable', 'date_format:Y-m-d'],
             'hora_sesion'   => ['nullable', 'date_format:H:i'],
-            'duracion_minutos' => ['nullable', 'integer', 'min:0'],
+            'duracion_minutos' => ['nullable', 'integer', 'min:0', 'max:1440'],
+            'resumen'       => ['nullable', 'string', 'max:60000'],
         ]);
 
         $fecha = Sesion::combinarFechaHora($request->fecha_sesion, $request->hora_sesion);
@@ -343,7 +345,7 @@ class CampanaController extends Controller
 
     $request->validate([
         'titulo'    => ['required', 'string', 'max:255'],
-        'contenido' => ['required', 'string'],
+        'contenido' => ['required', 'string', 'max:20000'],
     ]);
 
     $campana->notas()->create([
@@ -374,7 +376,7 @@ class CampanaController extends Controller
 
         $request->validate([
             'titulo'    => ['required', 'string', 'max:255'],
-            'contenido' => ['required', 'string'],
+            'contenido' => ['required', 'string', 'max:20000'],
         ]);
 
         $campana->notas()->findOrFail($nota_id)->update([

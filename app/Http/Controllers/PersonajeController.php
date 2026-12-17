@@ -145,7 +145,7 @@ class PersonajeController extends Controller
             "trasfondo_id" => "nullable|exists:trasfondos,id",
             "alineamiento" => "nullable|string|max:50",
             "avatar" => "nullable|url|max:500",
-            "historia" => "nullable|string",
+            "historia" => "nullable|string|max:20000",
             "fuerza" => "required|integer|min:1|max:30",
             "destreza" => "required|integer|min:1|max:30",
             "constitucion" => "required|integer|min:1|max:30",
@@ -381,13 +381,13 @@ class PersonajeController extends Controller
             "trasfondo_id" => "nullable|exists:trasfondos,id",
             "alineamiento" => "nullable|string|max:50",
             "avatar" => "nullable|url|max:500",
-            "historia" => "nullable|string",
+            "historia" => "nullable|string|max:20000",
             "dotes_nuevos" => "nullable|json",
             // Rasgos de personalidad
-            "rasgos_personalidad" => "nullable|string",
-            "ideales" => "nullable|string",
-            "vinculos" => "nullable|string",
-            "defectos" => "nullable|string",
+            "rasgos_personalidad" => "nullable|string|max:5000",
+            "ideales" => "nullable|string|max:5000",
+            "vinculos" => "nullable|string|max:5000",
+            "defectos" => "nullable|string|max:5000",
             // Apariencia
             "edad" => "nullable|string|max:50",
             "altura" => "nullable|string|max:50",
@@ -421,7 +421,7 @@ class PersonajeController extends Controller
             // Competencias (JSON)
             "competencias_habilidades" => "nullable|json",
             "competencias_salvaciones" => "nullable|json",
-            "idiomas" => "nullable|string",
+            "idiomas" => "nullable|string|max:1000",
             // Ataques (JSON)
             "ataques" => "nullable|json",
             // Conjuros nuevos seleccionados desde el catálogo (JSON con ids)

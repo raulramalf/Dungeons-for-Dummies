@@ -28,17 +28,18 @@ class EnemigoController extends Controller
             'nombre'              => ['required', 'string', 'max:255'],
             'tipo'                => ['required', 'string', 'max:255'],
             'tamaño'              => ['required', 'string', 'max:255'],
-            'clase_de_desafio'    => ['required', 'numeric'],
-            'puntos_de_experiencia' => ['required', 'integer'],
-            'clase_de_armadura'   => ['required', 'integer'],
-            'puntos_de_golpe'     => ['required', 'string'],
-            'velocidad'           => ['required', 'string'],
-            'fuerza'              => ['required', 'integer'],
-            'destreza'            => ['required', 'integer'],
-            'constitucion'        => ['required', 'integer'],
-            'inteligencia'        => ['required', 'integer'],
-            'sabiduria'           => ['required', 'integer'],
-            'carisma'             => ['required', 'integer'],
+            'clase_de_desafio'    => ['required', 'numeric', 'between:0,30'],
+            'puntos_de_experiencia' => ['required', 'integer', 'between:0,1000000'],
+            'clase_de_armadura'   => ['required', 'integer', 'between:0,99'],
+            'puntos_de_golpe'     => ['required', 'string', 'max:255'],
+            'velocidad'           => ['required', 'string', 'max:255'],
+            'fuerza'              => ['required', 'integer', 'between:1,30'],
+            'destreza'            => ['required', 'integer', 'between:1,30'],
+            'constitucion'        => ['required', 'integer', 'between:1,30'],
+            'inteligencia'        => ['required', 'integer', 'between:1,30'],
+            'sabiduria'           => ['required', 'integer', 'between:1,30'],
+            'carisma'             => ['required', 'integer', 'between:1,30'],
+            ...self::reglasTextoLibre(),
             'carpeta_id'          => ['nullable', Rule::exists('carpetas_enemigos', 'id')->where('usuario_id', Auth::id())],
             'imagen'              => ['nullable', 'file', 'mimes:jpg,jpeg,png,gif,webp', 'max:2048'],
             'encuadre'              => ['nullable', 'array:x,y,zoom'],
@@ -144,17 +145,18 @@ class EnemigoController extends Controller
             'nombre'                => ['required', 'string', 'max:255'],
             'tipo'                  => ['required', 'string', 'max:255'],
             'tamaño'                => ['required', 'string', 'max:255'],
-            'clase_de_desafio'      => ['required', 'numeric'],
-            'puntos_de_experiencia' => ['required', 'integer'],
-            'clase_de_armadura'     => ['required', 'integer'],
-            'puntos_de_golpe'       => ['required', 'string'],
-            'velocidad'             => ['required', 'string'],
-            'fuerza'                => ['required', 'integer'],
-            'destreza'              => ['required', 'integer'],
-            'constitucion'          => ['required', 'integer'],
-            'inteligencia'          => ['required', 'integer'],
-            'sabiduria'             => ['required', 'integer'],
-            'carisma'               => ['required', 'integer'],
+            'clase_de_desafio'      => ['required', 'numeric', 'between:0,30'],
+            'puntos_de_experiencia' => ['required', 'integer', 'between:0,1000000'],
+            'clase_de_armadura'     => ['required', 'integer', 'between:0,99'],
+            'puntos_de_golpe'       => ['required', 'string', 'max:255'],
+            'velocidad'             => ['required', 'string', 'max:255'],
+            'fuerza'                => ['required', 'integer', 'between:1,30'],
+            'destreza'              => ['required', 'integer', 'between:1,30'],
+            'constitucion'          => ['required', 'integer', 'between:1,30'],
+            'inteligencia'          => ['required', 'integer', 'between:1,30'],
+            'sabiduria'             => ['required', 'integer', 'between:1,30'],
+            'carisma'               => ['required', 'integer', 'between:1,30'],
+            ...self::reglasTextoLibre(),
             'carpeta_id'            => ['nullable', Rule::exists('carpetas_enemigos', 'id')->where('usuario_id', Auth::id())],
             'imagen'                => ['nullable', 'file', 'mimes:jpg,jpeg,png,gif,webp', 'max:2048'],
             'encuadre'              => ['nullable', 'array:x,y,zoom'],
@@ -204,5 +206,20 @@ class EnemigoController extends Controller
         ]);
 
         return redirect('/enemigos')->with('success', 'Enemigo actualizado correctamente.');
+    }
+
+    /**
+     * Campos de texto libre del enemigo que antes no se validaban. Las columnas son longText:
+     * sin tope, un formulario manipulado podía guardar megas por campo y llenar la base gratuita.
+     */
+    private static function reglasTextoLibre(): array
+    {
+        $cortos = ['alineamiento', 'tipo_armadura'];
+        $largos = ['descripcion', 'velocidades_especiales', 'tiradas_salvacion', 'competencias', 'resistencias',
+            'inmunidades_daño', 'vulnerabilidades', 'inmunidades_condicion', 'sentidos', 'idiomas',
+            'rasgos_especiales', 'acciones', 'acciones_adicionales', 'reacciones', 'acciones_legendarias'];
+
+        return array_fill_keys($cortos, ['nullable', 'string', 'max:255'])
+            + array_fill_keys($largos, ['nullable', 'string', 'max:10000']);
     }
 }
