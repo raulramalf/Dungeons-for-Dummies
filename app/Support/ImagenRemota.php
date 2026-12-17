@@ -101,15 +101,13 @@ class ImagenRemota
      */
     public static function esPublica(string $ip): bool
     {
-        if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-            return false;
-        }
-
-        $bin = inet_pton($ip);
+        $bin = @inet_pton($ip);
         if ($bin === false) {
             return false;
         }
 
+        // Primero la IPv4 incrustada en una IPv6: PHP 8.3 da por buenas ::ffff:10.0.0.1 y similares, y PHP 8.5
+        // rechaza todas (también las públicas). Mirando la IPv4 de dentro, el resultado es el mismo en ambas.
         if (strlen($bin) === 16) {
             // IPv4 incrustada: se comprueba la IPv4 de dentro
             $incrustada = match (true) {
@@ -123,6 +121,13 @@ class ImagenRemota
                 return self::esPublica(inet_ntop($incrustada));
             }
 
+        }
+
+        if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return false;
+        }
+
+        if (strlen($bin) === 16) {
             return ! self::enAlgunaRed($bin, ['ff00::/8', '2001:db8::/32', '2001::/32', '100::/64']);
         }
 
