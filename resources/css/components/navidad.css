@@ -109,7 +109,7 @@ html[data-navidad] .auth-card::after {
         radial-gradient(ellipse 24px 9px at 46px 16px, #f1f4fa 70%, transparent 72%) 0 0 / 52px 16px repeat-x;
     opacity: 0.16;
 }
-html[data-navidad] .auth-card::after { bottom: 0; border-radius: 0 0 var(--r-lg) var(--r-lg); opacity: 0.12; }
+html[data-navidad] .auth-card::after { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
     .bombilla { animation: none; }
@@ -173,26 +173,15 @@ html[data-navidad] .auth-card::after { bottom: 0; border-radius: 0 0 var(--r-lg)
 .adorno--colgante { transform-origin: top center; animation: adorno-aparecer 1.2s ease-out both, adorno-vaiven 5s ease-in-out 1.2s infinite alternate; }
 
 /* App: bolas colgando del cable de luces, esquina superior derecha */
-.adorno--bolas-app { top: 2px; right: 18px; width: 84px; --retraso: 2s; }
+.adorno--bolas-app { top: 10px; right: 22px; width: 76px; --retraso: 2s; }
 html[data-navidad] .page-header { padding-right: 110px; }
 
-/* Acceso: la guirnalda se apoya sobre el borde superior de la tarjeta */
-html[data-navidad] .auth-card { margin-top: 130px; padding-top: calc(clamp(1.5rem, 6vw, 2.4rem) + 74px); }
-.adorno--guirnalda-auth { top: -128px; left: -34px; right: -34px; --retraso: 0.5s; }
-.adorno--guirnalda-auth img { filter: brightness(0.86) saturate(0.9) sepia(0.1) drop-shadow(0 10px 10px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 22px rgba(255, 150, 60, 0.22)); }
-/* Estrella en lo alto de la guirnalda, con brillo que late */
-.adorno--estrella-auth { top: -160px; left: 50%; width: 62px; margin-left: -31px; z-index: 4; --retraso: 3s; }
-.adorno--estrella-auth img { animation: estrella-latido 3.2s ease-in-out infinite; }
-/* Bolas colgando del extremo derecho de la guirnalda */
-.adorno--bolas-auth { top: 70px; right: -40px; width: 78px; z-index: 2; --retraso: 4s; }
-/* Regalo y bola apoyados en la nieve, abajo a la izquierda */
-.adorno--regalo-auth { bottom: -16px; left: -46px; width: 74px; --retraso: 5s; }
-.adorno--bola-auth { bottom: -12px; left: 18px; width: 38px; --retraso: 6s; }
-.adorno-sombra--auth {
-    position: absolute; bottom: -20px; left: -56px; width: 130px; height: 18px;
-    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 70%);
-    pointer-events: none; z-index: 2;
-}
+/* Acceso: guirnalda centrada sobre el borde superior de la tarjeta,
+   mitad fuera y mitad dentro; regalo y bola apoyados en la esquina. */
+html[data-navidad] .auth-card { margin-top: 70px; padding-top: calc(clamp(1.5rem, 6vw, 2.4rem) + 44px); }
+.adorno--guirnalda-auth { top: -74px; left: 50%; width: 330px; margin-left: -165px; --retraso: 0.5s; }
+.adorno--regalo-auth { bottom: -14px; left: -30px; width: 66px; z-index: 4; --retraso: 4s; }
+.adorno--bola-auth { bottom: -10px; left: 28px; width: 32px; z-index: 4; --retraso: 6s; }
 
 @keyframes adorno-aparecer { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @keyframes adorno-vaiven { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
@@ -207,10 +196,9 @@ html[data-navidad] .auth-card { margin-top: 130px; padding-top: calc(clamp(1.5re
     html[data-navidad] .page-header { padding-right: 0; }
 }
 @media (max-width: 760px) {
-    .adorno--bolas-auth, .adorno--regalo-auth, .adorno--bola-auth, .adorno-sombra--auth { display: none; }
-    html[data-navidad] .auth-card { margin-top: 96px; padding-top: calc(clamp(1.5rem, 6vw, 2.4rem) + 56px); }
-    .adorno--guirnalda-auth { top: -96px; left: -12px; right: -12px; }
-    .adorno--estrella-auth { top: -122px; width: 46px; margin-left: -23px; }
+    .adorno--regalo-auth, .adorno--bola-auth { display: none; }
+    html[data-navidad] .auth-card { margin-top: 60px; padding-top: calc(clamp(1.5rem, 6vw, 2.4rem) + 36px); }
+    .adorno--guirnalda-auth { top: -62px; width: 270px; margin-left: -135px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .adorno, .adorno::after, .adorno img { animation: none !important; }
