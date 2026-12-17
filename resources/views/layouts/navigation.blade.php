@@ -44,7 +44,12 @@
     </nav>
 
     <div class="sidebar-footer">
-        <x-arbolito />
+        @if (\App\Support\Navidad::activa())
+            <div class="navidad-escena">
+                <x-arbolito />
+                <x-muneco-nieve class="muneco--sidebar" />
+            </div>
+        @endif
         @auth
             <form method="POST" action="{{ route('logout') }}">
                 @csrf

@@ -14,6 +14,7 @@
         <x-guirnalda class="guirnalda--auth" bombillas="10" />
         <x-acebo class="acebo--auth-izq" />
         <x-acebo class="acebo--auth-der" />
+        <x-muneco-nieve class="muneco--auth" />
         <a href="{{ url('/') }}" class="marca-logo auth-logo" aria-label="Dungeons for Dummies, ir al inicio">
             <x-logo-mark />
             <span class="marca-texto">
