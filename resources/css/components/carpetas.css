@@ -51,7 +51,24 @@
 .en-vista-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
 .en-vista-titulo { font-size: 1.3rem; letter-spacing: 1px; margin-bottom: 0.8rem; overflow-wrap: anywhere; }
 .en-vista-cab .en-vista-titulo { margin: 0; }
-.en-vista-acciones { display: flex; gap: 0.2rem; margin-left: auto; }
+.en-vista-acciones { display: flex; align-items: center; gap: 0.5rem; }
+/* Junto al nombre y con cuadro visible, para que se vean como botones */
+.en-vista-acciones form { display: contents; }
+.en-vista-acciones .btn-icono {
+    width: 38px; height: 38px;
+    color: var(--t-principal);
+    background: color-mix(in srgb, var(--c-superficie-2) 85%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c-oro) 45%, transparent);
+}
+.en-vista-acciones .btn-icono:hover,
+.en-vista-acciones .btn-icono:focus-visible {
+    color: var(--c-oro-claro);
+    background: color-mix(in srgb, var(--c-oro) 18%, var(--c-superficie-2));
+    border-color: var(--c-oro);
+}
+.en-vista-acciones .btn-icono-peligro { border-color: color-mix(in srgb, var(--c-rojo) 55%, transparent); }
+.en-vista-acciones .btn-icono-peligro:hover,
+.en-vista-acciones .btn-icono-peligro:focus-visible { color: var(--t-sobre-acento); background: var(--c-rojo); border-color: var(--c-rojo); }
 .en-boss.en-boss--inline { position: static; }
 .en-destinos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
 .en-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; font-size: 0.85rem; color: var(--t-secundario); text-decoration: none; border: 1px dashed var(--c-oro); border-radius: var(--r-md); }
