@@ -71,7 +71,6 @@
 .sidebar-logo,
 .page-header,
 .auth-card { position: relative; }
-.guirnalda--sidebar { top: -2px; }
 .guirnalda--cabecera { top: -18px; opacity: 0.9; }
 .guirnalda--auth { top: 2px; left: 12px; right: 12px; }
 html[data-navidad] .page-header { padding-top: 14px; }
