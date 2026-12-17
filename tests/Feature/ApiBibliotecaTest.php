@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Campana;
 use App\Models\Usuario;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 /** Biblioteca del DM: carpetas y elementos guardados desde la app, cada uno solo para su dueño. */
@@ -22,6 +23,13 @@ class ApiBibliotecaTest extends TestCase
     private function datos(string $extra = ''): string
     {
         return json_encode(['app' => 'dfd-battle', 'version' => 1, 'scope' => 'all', 'images' => [], 'nota' => $extra]);
+    }
+
+    public function test_sin_migrar_avisa_en_vez_de_dar_error_500(): void
+    {
+        [, $h] = $this->dm();
+        Schema::drop('biblioteca_elementos');
+        $this->withHeaders($h)->getJson('/api/v1/biblioteca')->assertStatus(503)->assertJsonPath('message', fn ($m) => str_contains($m, 'php artisan migrate'));
     }
 
     public function test_sin_sesion_no_hay_biblioteca(): void

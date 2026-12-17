@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 
 /**
@@ -81,6 +82,10 @@ class BibliotecaController extends Controller
 
     public function index(Request $request): JsonResponse
     {
+        // Si la web se actualizó pero no se migró la base de datos, se dice claramente en vez de dar un error 500.
+        if (! Schema::hasTable('biblioteca_elementos') || ! Schema::hasTable('biblioteca_carpetas')) {
+            return response()->json(['message' => 'La biblioteca aún no está activada en la web: falta ejecutar «php artisan migrate» en su base de datos.'], 503);
+        }
         $uid = $request->user()->id;
         $campanas = Campana::where('dungeon_master_id', $uid)->orderBy('nombre')->get(['id', 'nombre']);
         $nombres = $campanas->mapWithKeys(fn (Campana $c) => [$c->id => $c->nombre])->all();
