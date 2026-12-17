@@ -52,9 +52,10 @@
             <p class="campo-ayuda">Lo que marques como global le aparece a todo el mundo.</p>
             @php
                 $deTodos = collect($todos)->flatMap(fn ($lista, $tipo) => $lista->map(fn ($x) => [$tipo, $x]));
-                [$aceptado, $sinAceptar] = $deTodos->partition(fn ($par) => $par[1]->estado === 'global');
+                [$aceptado, $resto] = $deTodos->partition(fn ($par) => $par[1]->estado === 'global');
+                [$copias, $sinAceptar] = $resto->partition(fn ($par) => $par[1]->copia_de_global ?? false);
             @endphp
-            @foreach (['Sin aceptar' => $sinAceptar, 'Aceptado' => $aceptado] as $titulo => $grupo)
+            @foreach (['Sin aceptar' => $sinAceptar, 'Aceptado' => $aceptado, 'Copias de algo ya aceptado' => $copias] as $titulo => $grupo)
                 <details class="hb-grupo">
                     <summary>{{ $titulo }} <span class="hb-estado">{{ $grupo->count() }}</span></summary>
                     <div class="hb-grupo-cuerpo">

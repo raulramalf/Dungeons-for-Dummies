@@ -53,7 +53,7 @@ class HomebrewController extends Controller
 
         // Los administradores ven todo el homebrew para poder publicarlo a toda la web
         $todos = fn (string $modelo) => Auth::user()->esAdmin()
-            ? $modelo::whereNotNull('estado')->with('campana')->orderBy('nombre')->get()
+            ? $this->marcarCopiasDeGlobal($modelo::whereNotNull('estado')->with('campana')->orderBy('nombre')->get())
             : collect();
 
         $porTipo = fn (\Closure $lista) => array_map($lista, self::TIPOS);
@@ -67,6 +67,25 @@ class HomebrewController extends Controller
             'pendientes' => $porTipo($pendientes),
             'campanas' => Raza::campanasDe($yo)->orderBy('nombre')->pluck('nombre', 'id'),
         ]);
+    }
+
+    /**
+     * Lo que alguien se guarda del Tablón y no toca es una copia idéntica de algo que un admin ya aceptó:
+     * no hay nada que aceptar. Se marca (copia_de_global) para no mezclarlo con lo pendiente.
+     */
+    private function marcarCopiasDeGlobal($lista)
+    {
+        $firma = fn ($x) => md5(json_encode(array_diff_key(
+            $x->getAttributes(),
+            array_flip(['id', 'estado', 'campana_id', 'creada_por', 'clase_id', 'imagen', 'created_at', 'updated_at']),
+        )));
+        $globales = $lista->where('estado', 'global')->map($firma)->flip();
+
+        foreach ($lista as $x) {
+            $x->copia_de_global = $x->estado !== 'global' && $globales->has($firma($x));
+        }
+
+        return $lista;
     }
 
     public function create(Request $request, string $tipo)
