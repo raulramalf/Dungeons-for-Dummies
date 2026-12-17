@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BestiarioController;
+use App\Http\Controllers\Api\V1\BibliotecaController;
 use App\Http\Controllers\Api\V1\CampanaController;
 use App\Http\Controllers\Api\V1\CronicaController;
 use App\Http\Controllers\Api\V1\EmparejamientoController;
@@ -52,6 +53,16 @@ Route::prefix('v1')->group(function () {
 
         // Imágenes externas (avatares de personajes, sin CORS) que el servidor descarga con defensas SSRF.
         Route::get('imagen', ImagenController::class)->middleware('throttle:60,1');
+
+        // Biblioteca del DM: carpetas y elementos (partidas, mapas, encuentros, escenas) guardados desde la app.
+        Route::get('biblioteca', [BibliotecaController::class, 'index']);
+        Route::post('biblioteca/carpetas', [BibliotecaController::class, 'crearCarpeta']);
+        Route::put('biblioteca/carpetas/{id}', [BibliotecaController::class, 'editarCarpeta'])->whereNumber('id');
+        Route::delete('biblioteca/carpetas/{id}', [BibliotecaController::class, 'borrarCarpeta'])->whereNumber('id');
+        Route::post('biblioteca/elementos', [BibliotecaController::class, 'guardar']);
+        Route::get('biblioteca/elementos/{id}', [BibliotecaController::class, 'mostrar'])->whereNumber('id');
+        Route::put('biblioteca/elementos/{id}', [BibliotecaController::class, 'editar'])->whereNumber('id');
+        Route::delete('biblioteca/elementos/{id}', [BibliotecaController::class, 'borrar'])->whereNumber('id');
 
         Route::get('campanas', [CampanaController::class, 'index']);
         Route::get('campanas/{id}', [CampanaController::class, 'show'])->whereNumber('id');
