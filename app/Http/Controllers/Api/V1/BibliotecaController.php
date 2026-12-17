@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 
 /**
@@ -24,6 +25,22 @@ class BibliotecaController extends Controller
     public const MAX_ELEMENTOS = 300;
 
     public const MAX_CARPETAS = 100;
+
+    /** Miniatura: una imagen pequeña (≈ 320 px) en data URL. */
+    public const MAX_MINIATURA = 120_000;
+
+    private ?bool $conMiniatura = null;
+
+    /** La columna llega con una migración aparte: sin ella, todo sigue funcionando sin miniaturas. */
+    private function conMiniatura(): bool
+    {
+        return $this->conMiniatura ??= Schema::hasColumn('biblioteca_elementos', 'miniatura');
+    }
+
+    private function miniaturaValida(mixed $m): bool
+    {
+        return $m === null || (is_string($m) && preg_match('#^data:image/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$#', $m) === 1);
+    }
 
     private function carpeta(int $uid, int $id): ?object
     {
@@ -62,6 +79,7 @@ class BibliotecaController extends Controller
             'tamano' => (int) $e->tamano,
             'creado' => $e->created_at,
             'actualizado' => $e->updated_at,
+            'miniatura' => $e->miniatura ?? null,
         ];
     }
 
@@ -81,12 +99,19 @@ class BibliotecaController extends Controller
 
     public function index(Request $request): JsonResponse
     {
+        // Si la web se actualizó pero no se migró la base de datos, se dice claramente en vez de dar un error 500.
+        if (! Schema::hasTable('biblioteca_elementos') || ! Schema::hasTable('biblioteca_carpetas')) {
+            return response()->json(['message' => 'La biblioteca aún no está activada en la web: falta ejecutar «php artisan migrate» en su base de datos.'], 503);
+        }
         $uid = $request->user()->id;
         $campanas = Campana::where('dungeon_master_id', $uid)->orderBy('nombre')->get(['id', 'nombre']);
         $nombres = $campanas->mapWithKeys(fn (Campana $c) => [$c->id => $c->nombre])->all();
         $carpetas = DB::table('biblioteca_carpetas')->where('usuario_id', $uid)->orderBy('nombre')->get();
-        $elementos = DB::table('biblioteca_elementos')->where('usuario_id', $uid)
-            ->orderByDesc('updated_at')->get(['id', 'carpeta_id', 'tipo', 'nombre', 'resumen', 'tamano', 'created_at', 'updated_at']);
+        $columnas = ['id', 'carpeta_id', 'tipo', 'nombre', 'resumen', 'tamano', 'created_at', 'updated_at'];
+        if ($this->conMiniatura()) {
+            $columnas[] = 'miniatura';
+        }
+        $elementos = DB::table('biblioteca_elementos')->where('usuario_id', $uid)->orderByDesc('updated_at')->get($columnas);
 
         return response()->json([
             'carpetas' => $carpetas->map(fn ($c) => self::carpetaJson($c, $nombres))->values(),
@@ -176,7 +201,11 @@ class BibliotecaController extends Controller
             'resumen' => ['nullable', 'string', 'max:200'],
             'carpeta_id' => ['nullable', 'integer'],
             'datos' => ['required', 'string', 'max:'.self::MAX_DATOS],
+            'miniatura' => ['nullable', 'string', 'max:'.self::MAX_MINIATURA],
         ]);
+        if (! $this->miniaturaValida($v['miniatura'] ?? null)) {
+            return response()->json(['message' => 'La miniatura no es una imagen válida.'], 422);
+        }
         if (! $this->carpetaPropia($uid, $v['carpeta_id'] ?? null)) {
             return $this->noEncontrado('Carpeta');
         }
@@ -186,7 +215,7 @@ class BibliotecaController extends Controller
         if (DB::table('biblioteca_elementos')->where('usuario_id', $uid)->count() >= self::MAX_ELEMENTOS) {
             return response()->json(['message' => 'Has llegado al máximo de '.self::MAX_ELEMENTOS.' elementos. Borra alguno.'], 422);
         }
-        $id = DB::table('biblioteca_elementos')->insertGetId([
+        $fila = [
             'usuario_id' => $uid,
             'carpeta_id' => $v['carpeta_id'] ?? null,
             'tipo' => $v['tipo'],
@@ -196,7 +225,11 @@ class BibliotecaController extends Controller
             'datos' => $v['datos'],
             'created_at' => now(),
             'updated_at' => now(),
-        ]);
+        ];
+        if ($this->conMiniatura()) {
+            $fila['miniatura'] = $v['miniatura'] ?? null;
+        }
+        $id = DB::table('biblioteca_elementos')->insertGetId($fila);
 
         return response()->json(['elemento' => self::elementoJson($this->elemento($uid, $id))], 201);
     }
@@ -223,7 +256,11 @@ class BibliotecaController extends Controller
             'resumen' => ['sometimes', 'nullable', 'string', 'max:200'],
             'carpeta_id' => ['sometimes', 'nullable', 'integer'],
             'datos' => ['sometimes', 'required', 'string', 'max:'.self::MAX_DATOS],
+            'miniatura' => ['sometimes', 'nullable', 'string', 'max:'.self::MAX_MINIATURA],
         ]);
+        if (array_key_exists('miniatura', $v) && ! $this->miniaturaValida($v['miniatura'])) {
+            return response()->json(['message' => 'La miniatura no es una imagen válida.'], 422);
+        }
         if (array_key_exists('carpeta_id', $v) && ! $this->carpetaPropia($uid, $v['carpeta_id'])) {
             return $this->noEncontrado('Carpeta');
         }
@@ -235,6 +272,9 @@ class BibliotecaController extends Controller
             if (array_key_exists($k, $v)) {
                 $cambios[$k] = is_string($v[$k]) ? trim($v[$k]) : $v[$k];
             }
+        }
+        if (array_key_exists('miniatura', $v) && $this->conMiniatura()) {
+            $cambios['miniatura'] = $v['miniatura'];
         }
         if (array_key_exists('datos', $v)) {
             $cambios['datos'] = $v['datos'];

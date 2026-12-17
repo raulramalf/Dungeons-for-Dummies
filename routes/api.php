@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\CampanaController;
 use App\Http\Controllers\Api\V1\CronicaController;
 use App\Http\Controllers\Api\V1\EmparejamientoController;
 use App\Http\Controllers\Api\V1\ImagenController;
+use App\Http\Controllers\Api\V1\LanzamientoController;
 use App\Http\Controllers\Api\V1\PersonajeEstadoController;
 use App\Http\Controllers\Api\V1\PersonajesController;
 use App\Http\Controllers\Api\V1\SalaController;
@@ -22,6 +23,9 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->group(function () {
     // Login con límite de intentos (por correo + IP) para frenar la fuerza bruta.
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:api-login');
+
+    // Entrar a la app desde una campaña: canjea el código de un solo uso que crea la web (botón «Abrir en el Gestor de batalla»).
+    Route::post('lanzar', LanzamientoController::class)->middleware('throttle:20,1');
 
     // Otro dispositivo (tele, portátil): recoge la oferta del código y deja su respuesta. Sin sesión: el código
     // (8 caracteres, de un solo uso y válido 10 minutos) es la llave, y el límite frena los intentos a ciegas.
