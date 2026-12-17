@@ -24,6 +24,12 @@ const paginas = [
  * servidores normales se mantiene el hash (caché larga y cambio de versión automático).
  */
 const sinHash = process.env.SIN_HASH === '1';
+/*
+ * Las páginas se versionan con ?v=, pero los chunks que cargan (import dinámico, como los
+ * dados 3D) no: con nombre fijo, el navegador seguía usando el de un despliegue anterior.
+ * Se les añade el commit, que es el mismo en las dos compilaciones de Vercel.
+ */
+const version = (process.env.VERCEL_GIT_COMMIT_SHA || process.env.BUILD_ID || 'local').slice(0, 8);
 
 export default defineConfig({
     plugins: [
@@ -39,7 +45,7 @@ export default defineConfig({
             ? {
                   output: {
                       entryFileNames: 'assets/[name].js',
-                      chunkFileNames: 'assets/[name].js',
+                      chunkFileNames: `assets/[name]-${version}.js`,
                       assetFileNames: 'assets/[name][extname]',
                   },
               }
