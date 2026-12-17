@@ -40,6 +40,7 @@ class ArchivoController extends Controller
                 'Content-Type' => 'image/svg+xml',
                 'Cache-Control' => 'private, max-age=300', // depende de la paleta (cookie)
                 'X-Archivo-Perdido' => '1',
+                'X-Content-Type-Options' => 'nosniff',
             ]);
         }
 
