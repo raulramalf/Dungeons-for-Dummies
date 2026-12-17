@@ -2,6 +2,11 @@
 
 return [
 
+    // App «Gestor de batalla» (repositorio aparte): el DM la abre desde una de sus campañas.
+    'gestor' => [
+        'url' => rtrim((string) env('GESTOR_URL', 'https://dungeons-for-dummies-dm-batle-manag.vercel.app'), '/'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services
@@ -35,7 +40,7 @@ return [
         ],
     ],
     'dnd_api' => [
-    'url' => env('DND_API_URL'),
+        'url' => env('DND_API_URL'),
 
     ],
 

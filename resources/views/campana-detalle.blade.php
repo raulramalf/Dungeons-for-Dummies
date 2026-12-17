@@ -42,6 +42,13 @@
 
         <div class="cd-cab-acciones">
             @if ($esDM)
+                {{-- Única forma de entrar a la app de combate: abre con la sesión ya iniciada y esta campaña. --}}
+                <form method="POST" action="{{ route('campana.gestor', $campana->id) }}" target="_blank">
+                    @csrf
+                    <button type="submit" class="btn btn-primario btn-sm" title="Abre la app de combate con esta campaña, ya con tu sesión iniciada">
+                        @include('partials.icon', ['name' => 'swords', 'class' => 'icon-sm']) Abrir en el Gestor de batalla
+                    </button>
+                </form>
                 <div class="cd-modo" role="group" aria-label="Modo de la página">
                     <button type="button" class="cd-modo-btn" data-modo-btn="ver" aria-pressed="true">
                         @include('partials.icon', ['name' => 'eye', 'class' => 'icon-sm']) Ver
