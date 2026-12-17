@@ -16,6 +16,7 @@ class AsignacionMasivaTest extends TestCase
         $this->post('/register', [
             'nombre' => 'Pícaro', 'email' => 'picaro@example.com',
             'password' => 'Una-clave-larga-123', 'password_confirmation' => 'Una-clave-larga-123',
+            'acepto_privacidad' => '1', 'edad_minima' => '1',
             'rol' => 'admin', 'email_verified_at' => now()->toDateTimeString(),
         ]);
 
