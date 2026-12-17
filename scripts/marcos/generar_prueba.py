@@ -11,9 +11,7 @@ import math
 import os
 import sys
 
-SALIDA = sys.argv[1]
 C = 120
-os.makedirs(SALIDA, exist_ok=True)
 
 
 def f(x):
@@ -1106,19 +1104,24 @@ def r_fenix():
     return svg_r(defs, "\n".join(p), "Marco ultrararo de personaje: Fénix Infernal (animado)")
 
 
-for viejo in os.listdir(SALIDA):
-    if viejo.endswith(".svg"):
-        os.remove(os.path.join(SALIDA, viejo))
-NOMBRES_COMUN = ("Madera y hiedra", "Plata rúnica", "Espinas", "Laurel", "Brasas")
-for i, (base, nombre) in enumerate(zip((base_madera, base_plata, base_espinas, base_laurel, base_fuego), NOMBRES_COMUN), 1):
-    with open(os.path.join(SALIDA, f"perfil-comun-{i}.svg"), "w", encoding="utf-8") as fh:
-        fh.write(a_verde(base(), f"Marco común: {nombre}"))
-for nombre, fn in (("raro", raro), ("epico", epico), ("legendario", legendario), ("ultrararo", ultrararo)):
-    with open(os.path.join(SALIDA, f"perfil-{nombre}.svg"), "w", encoding="utf-8") as fh:
-        fh.write(fn())
-print("ok")
-with open(os.path.join(SALIDA, "personaje-comun-1.svg"), "w", encoding="utf-8") as fh:
-    fh.write(a_verde(r_madera(), "Marco común de personaje: madera y hiedra"))
-for nombre, fn in (("raro", r_escarcha), ("epico", r_abismo), ("legendario", r_dragon), ("ultrararo", r_fenix)):
-    with open(os.path.join(SALIDA, f"personaje-{nombre}.svg"), "w", encoding="utf-8") as fh:
-        fh.write(fn())
+def main(SALIDA):
+    os.makedirs(SALIDA, exist_ok=True)
+    for viejo in os.listdir(SALIDA):
+        if viejo.endswith(".svg"):
+            os.remove(os.path.join(SALIDA, viejo))
+    NOMBRES_COMUN = ("Madera y hiedra", "Plata rúnica", "Espinas", "Laurel", "Brasas")
+    for i, (base, nombre) in enumerate(zip((base_madera, base_plata, base_espinas, base_laurel, base_fuego), NOMBRES_COMUN), 1):
+        with open(os.path.join(SALIDA, f"perfil-comun-{i}.svg"), "w", encoding="utf-8") as fh:
+            fh.write(a_verde(base(), f"Marco común: {nombre}"))
+    for nombre, fn in (("raro", raro), ("epico", epico), ("legendario", legendario), ("ultrararo", ultrararo)):
+        with open(os.path.join(SALIDA, f"perfil-{nombre}.svg"), "w", encoding="utf-8") as fh:
+            fh.write(fn())
+    with open(os.path.join(SALIDA, "personaje-comun-1.svg"), "w", encoding="utf-8") as fh:
+        fh.write(a_verde(r_madera(), "Marco común de personaje: madera y hiedra"))
+    for nombre, fn in (("raro", r_escarcha), ("epico", r_abismo), ("legendario", r_dragon), ("ultrararo", r_fenix)):
+        with open(os.path.join(SALIDA, f"personaje-{nombre}.svg"), "w", encoding="utf-8") as fh:
+            fh.write(fn())
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
