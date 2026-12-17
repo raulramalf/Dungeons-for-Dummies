@@ -18,16 +18,30 @@
     --cromo-3: color-mix(in srgb, var(--c-oro) 25%, #4a4c55);
     --cromo: linear-gradient(180deg, var(--cromo-1), var(--cromo-2) 22%, var(--cromo-1) 48%, var(--cromo-3) 78%, var(--cromo-2));
     --s: clamp(64px, 15vw, 104px); /* alto de cada símbolo: se ven tres por rodillo */
+    --madera: color-mix(in srgb, var(--c-fondo-alt) 55%, #2a170c);
+    --oro-a: var(--c-oro-claro);
+    --oro-b: color-mix(in srgb, var(--c-oro) 70%, #3a2508);
     position: relative;
-    max-width: 700px;
-    margin: 0 auto 2rem;
-    padding: 1.4rem clamp(1.4rem, 4vw, 2.2rem) 1.8rem;
-    border-radius: 26px;
+    isolation: isolate;
+    max-width: 720px;
+    margin: 3.4rem auto 2rem;
+    padding: 2rem clamp(1.6rem, 4.5vw, 2.6rem) 2rem;
+    border-radius: 34px 34px 22px 22px;
     background:
-        radial-gradient(120% 70% at 50% 0, color-mix(in srgb, var(--c-rojo) 30%, transparent), transparent 60%),
-        linear-gradient(170deg, color-mix(in srgb, var(--c-superficie) 85%, #000), var(--c-fondo-alt));
-    border: 1px solid color-mix(in srgb, var(--c-oro) 45%, transparent);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 color-mix(in srgb, var(--c-oro-claro) 30%, transparent);
+        radial-gradient(110% 60% at 50% 0, color-mix(in srgb, var(--c-rojo) 26%, transparent), transparent 62%),
+        radial-gradient(70% 50% at 50% 100%, color-mix(in srgb, var(--rareza) 14%, transparent), transparent 70%),
+        repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.018) 0 3px, transparent 3px 9px),
+        linear-gradient(175deg, color-mix(in srgb, var(--madera) 80%, #000), var(--madera) 45%, color-mix(in srgb, var(--madera) 60%, #000));
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    box-shadow:
+        0 0 0 3px var(--oro-b),
+        0 0 0 5px color-mix(in srgb, var(--oro-a) 70%, transparent),
+        0 0 0 9px color-mix(in srgb, var(--madera) 70%, #000),
+        0 0 0 11px var(--oro-b),
+        0 30px 70px rgba(0, 0, 0, 0.7),
+        inset 0 2px 0 color-mix(in srgb, var(--oro-a) 35%, transparent),
+        inset 0 0 40px rgba(0, 0, 0, 0.55);
 }
 .lot-cartel {
     position: relative;
@@ -88,8 +102,8 @@
     animation: lot-columna 3s linear infinite;
     pointer-events: none;
 }
-.lot-columna--izq { left: 8px; }
-.lot-columna--der { right: 8px; }
+.lot-columna--izq { left: 20px; }
+.lot-columna--der { right: 20px; }
 .lot-maquina.girando .lot-columna { animation-duration: 0.7s; opacity: 0.9; }
 @keyframes lot-columna { to { background-position: 0 -300%; } }
 
@@ -410,3 +424,37 @@
     .lot-chispa { display: none; }
 }
 .lot-prob { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 0.85rem; color: var(--t-secundario); }
+
+/* ---------- Marco exterior trabajado ---------- */
+.lot-marco { position: absolute; inset: 6px; z-index: -1; pointer-events: none; border-radius: 28px 28px 18px 18px; border: 1px solid color-mix(in srgb, var(--c-oro) 35%, transparent); }
+.lot-marco::before, .lot-marco::after {
+    /* Remaches dorados a lo largo de los laterales */
+    content: "";
+    position: absolute;
+    top: 70px;
+    bottom: 70px;
+    width: 8px;
+    background: radial-gradient(circle at 50% 50%, var(--oro-a) 0 2px, var(--oro-b) 2.5px 3.2px, transparent 3.6px) 0 0 / 8px 34px repeat-y;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7));
+}
+.lot-marco::before { left: 4px; }
+.lot-marco::after { right: 4px; }
+.lot-esquina { position: absolute; width: 62px; height: 62px; fill: none; stroke: var(--c-oro); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--c-oro) 45%, transparent)) drop-shadow(0 1px 1px #000); }
+.lot-esquina circle { fill: var(--oro-a); stroke: var(--oro-b); stroke-width: 1.5; }
+.lot-esquina--si { top: 4px; left: 4px; }
+.lot-esquina--sd { top: 4px; right: 4px; transform: scaleX(-1); }
+.lot-esquina--ii { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.lot-esquina--id { bottom: 4px; right: 4px; transform: scale(-1); }
+/* Escudo con un d20 coronando la máquina */
+.lot-escudo { position: absolute; top: -46px; left: 50%; z-index: 2; width: 64px; height: 64px; margin-left: -32px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7)); }
+.lot-escudo svg { width: 100%; height: 100%; }
+.lot-escudo-fondo { fill: var(--madera); stroke: var(--c-oro); stroke-width: 3; }
+.lot-escudo-d20 { fill: none; stroke: var(--oro-a); stroke-width: 2; stroke-linejoin: round; }
+.lot-maquina.premio .lot-escudo-d20 { stroke: var(--rareza); filter: drop-shadow(0 0 6px var(--rareza)); }
+.lot-nombre { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.lot-nombre small { font-size: 0.55em; letter-spacing: 0.32em; text-transform: uppercase; color: color-mix(in srgb, var(--c-oro-claro) 70%, var(--t-secundario)); }
+.lot-cartel { padding-top: 1.4rem; }
+@media (max-width: 520px) {
+    .lot-esquina { width: 40px; height: 40px; }
+    .lot-marco::before, .lot-marco::after { display: none; }
+}
