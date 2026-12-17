@@ -1,0 +1,74 @@
+/* Páginas legales (aviso legal, privacidad, cookies) y enlaces del pie de las páginas de acceso. */
+.auth-card--ancho {
+    max-width: 760px;
+}
+
+.legal-texto {
+    text-align: left;
+    line-height: 1.6;
+    color: var(--t-principal);
+}
+
+.legal-texto h1 {
+    margin-bottom: 0.4rem;
+    font-size: 1.5rem;
+}
+
+.legal-texto h2 {
+    margin: 1.6rem 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+.legal-texto p,
+.legal-texto li {
+    margin-bottom: 0.6rem;
+}
+
+.legal-texto ul {
+    padding-left: 1.2rem;
+    list-style: disc;
+}
+
+.legal-texto table {
+    width: 100%;
+    margin: 0.6rem 0 1rem;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.legal-texto th,
+.legal-texto td {
+    padding: 0.45rem 0.5rem;
+    border-bottom: 1px solid var(--b-sutil);
+    text-align: left;
+    vertical-align: top;
+}
+
+.legal-texto a {
+    color: var(--c-oro-claro);
+    text-decoration: underline;
+}
+
+.legal-fecha {
+    color: var(--t-tenue);
+    font-size: 0.9rem;
+}
+
+.legal-pendiente {
+    color: var(--c-peligro);
+    font-weight: 600;
+}
+
+.legal-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1rem;
+    margin-top: 1.2rem;
+    font-size: 0.85rem;
+}
+
+.legal-enlaces a {
+    color: var(--t-secundario);
+    text-decoration: underline;
+}

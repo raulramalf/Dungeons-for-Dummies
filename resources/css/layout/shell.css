@@ -161,6 +161,19 @@
     border-top: 1px solid var(--b-sutil);
 }
 
+.sidebar-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.8rem;
+    margin-top: 0.7rem;
+    font-size: 0.78rem;
+}
+
+.sidebar-legal a {
+    color: var(--t-tenue);
+    text-decoration: underline;
+}
+
 .sidebar-usuario {
     display: flex;
     align-items: center;
