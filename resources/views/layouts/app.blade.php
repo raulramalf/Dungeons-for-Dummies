@@ -16,6 +16,9 @@
 
     <main class="main-content" id="contenido" tabindex="-1">
         <x-guirnalda class="guirnalda--cabecera" bombillas="18" />
+        @if (\App\Support\Navidad::activa())
+            <img class="adorno adorno--bolas-app" src="{{ asset('images/navidad/bolas-colgando.png') }}" alt="" width="240" height="350" aria-hidden="true">
+        @endif
         <div class="page-header @hasSection('cabecera-oculta') page-header--oculta @endif">
             <h1>@yield('titulo')</h1>
             @hasSection('acciones')

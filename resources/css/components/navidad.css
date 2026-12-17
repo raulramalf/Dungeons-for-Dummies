@@ -137,6 +137,36 @@ html[data-navidad] .auth-card::after { bottom: 0; border-radius: 0 0 var(--r-lg)
     .guirnalda--cabecera { top: calc(var(--topbar-h) + var(--safe-t) + 4px); }
 }
 
+/* ---------- Adornos en imagen (public/images/navidad) ---------- */
+.adorno { position: absolute; height: auto; pointer-events: none; user-select: none; z-index: 3; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
+
+/* App: bolas colgando en la esquina superior derecha (solo pantallas grandes) */
+.adorno--bolas-app { top: 10px; right: 14px; width: 92px; transform-origin: top center; animation: adorno-vaiven 6s ease-in-out infinite alternate; }
+html[data-navidad] .page-header { padding-right: 120px; }
+
+/* Acceso: guirnalda sobre la tarjeta y adornos alrededor */
+.adorno--guirnalda-auth { top: -44px; left: -26px; width: calc(100% + 52px); }
+html[data-navidad] .auth-card { margin-top: 36px; }
+.adorno--bolas-auth { top: 10px; right: -110px; width: 96px; transform-origin: top center; animation: adorno-vaiven 6s ease-in-out infinite alternate; }
+.adorno--estrella-auth { top: 40px; left: -96px; width: 70px; transform-origin: top center; animation: adorno-vaiven 7s ease-in-out infinite alternate-reverse; }
+.adorno--regalo-auth { bottom: 0; left: -104px; width: 78px; }
+.adorno--bola-auth { bottom: 2px; left: -38px; width: 44px; }
+
+@keyframes adorno-vaiven { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+
+@media (max-width: 1024px) {
+    .adorno--bolas-app { display: none; }
+    html[data-navidad] .page-header { padding-right: 0; }
+}
+@media (max-width: 760px) {
+    .adorno--bolas-auth, .adorno--estrella-auth, .adorno--regalo-auth, .adorno--bola-auth { display: none; }
+    .adorno--guirnalda-auth { top: -30px; left: -10px; width: calc(100% + 20px); }
+    html[data-navidad] .auth-card { margin-top: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .adorno { animation: none; }
+}
+
 /* ---------- Muñecos de nieve ---------- */
 .muneco { display: block; pointer-events: none; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); }
 /* Asomando por la esquina inferior derecha de la tarjeta de acceso */
