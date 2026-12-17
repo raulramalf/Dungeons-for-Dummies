@@ -11,10 +11,11 @@
     <x-bg-media nombre="castillo-fondo" :video="false" velo="0.78" />
 
     <main class="auth-card{{ $attributes->get('ancho') ? ' auth-card--ancho' : '' }}">
-        <x-guirnalda class="guirnalda--auth" bombillas="10" />
-        <x-acebo class="acebo--auth-izq" />
-        <x-acebo class="acebo--auth-der" />
-        <x-muneco-nieve class="muneco--auth" />
+        @if (\App\Support\Navidad::activa())
+            <x-adorno class="adorno--guirnalda-auth" img="guirnalda.png" ancho="880" alto="363" />
+            <x-adorno class="adorno--regalo-auth" img="regalo.png" ancho="160" alto="171" />
+            <x-adorno class="adorno--bola-auth" img="bola.png" ancho="160" alto="216" />
+        @endif
         <a href="{{ url('/') }}" class="marca-logo auth-logo" aria-label="Dungeons for Dummies, ir al inicio">
             <x-logo-mark />
             <span class="marca-texto">

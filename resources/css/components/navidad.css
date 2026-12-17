@@ -38,9 +38,9 @@
     position: absolute;
     top: 11px;
     left: calc((var(--i) + 0.5) / var(--n) * 100%);
-    width: 8px;
-    height: 12px;
-    margin-left: -4px;
+    width: 10px;
+    height: 15px;
+    margin-left: -5px;
     border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
     background: radial-gradient(circle at 40% 35%, #fff8 0 1.5px, transparent 2.5px), var(--color);
     box-shadow: 0 0 6px 1px color-mix(in srgb, var(--color) 70%, transparent);
@@ -52,7 +52,7 @@
     content: "";
     position: absolute;
     top: -3px;
-    left: 2px;
+    left: 3px;
     width: 4px;
     height: 4px;
     border-radius: 1px;
@@ -64,7 +64,7 @@
 
 @keyframes bombilla-brillo {
     0%, 100% { opacity: 1; box-shadow: 0 0 8px 2px color-mix(in srgb, var(--color) 75%, transparent); }
-    50% { opacity: 0.55; box-shadow: 0 0 2px 0 color-mix(in srgb, var(--color) 40%, transparent); }
+    50% { opacity: 0.7; box-shadow: 0 0 2px 0 color-mix(in srgb, var(--color) 40%, transparent); }
 }
 
 /* Dónde va cada guirnalda */
@@ -73,9 +73,9 @@
 .auth-card { position: relative; }
 .main-content { position: relative; }
 /* De borde a borde del contenido (de la barra lateral al borde derecho de la ventana) */
-.guirnalda--cabecera { top: 0; left: 0; right: 0; opacity: 0.9; }
+.guirnalda--cabecera { top: 8px; left: 0; right: 0; }
 .guirnalda--auth { top: 2px; left: 12px; right: 12px; }
-html[data-navidad] .page-header { padding-top: 10px; }
+html[data-navidad] .page-header { padding-top: 34px; }
 
 /* ---------- Acebo ---------- */
 .acebo {
@@ -91,15 +91,12 @@ html[data-navidad] .page-header { padding-top: 10px; }
 .acebo-nervio { fill: none; stroke: #1d4d2b; stroke-width: 1; }
 .acebo-baya { fill: #c8202a; }
 .acebo-brillo { fill: #fff; opacity: 0.7; }
-.acebo--sidebar { right: 10px; bottom: -14px; }
 .acebo--auth-izq { left: -14px; top: -12px; transform: rotate(-24deg); }
 .acebo--auth-der { right: -14px; top: -12px; transform: scaleX(-1) rotate(-24deg); }
 
 /* ---------- Nieve acumulada ---------- */
 /* Montoncito de nieve en el pie de la barra lateral y en el borde inferior de la tarjeta de acceso */
-html[data-navidad] .sidebar-footer,
 html[data-navidad] .auth-card { position: relative; }
-html[data-navidad] .sidebar-footer::before,
 html[data-navidad] .auth-card::after {
     content: "";
     position: absolute;
@@ -112,8 +109,7 @@ html[data-navidad] .auth-card::after {
         radial-gradient(ellipse 24px 9px at 46px 16px, #f1f4fa 70%, transparent 72%) 0 0 / 52px 16px repeat-x;
     opacity: 0.16;
 }
-html[data-navidad] .sidebar-footer::before { top: -16px; }
-html[data-navidad] .auth-card::after { bottom: 0; border-radius: 0 0 var(--r-lg) var(--r-lg); opacity: 0.12; }
+html[data-navidad] .auth-card::after { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
     .bombilla { animation: none; }
@@ -138,29 +134,79 @@ html[data-navidad] .auth-card::after { bottom: 0; border-radius: 0 0 var(--r-lg)
 
 /* Con la barra superior fija (móvil y tableta), la guirnalda va justo debajo */
 @media (max-width: 1024px) {
-    .guirnalda--cabecera { top: calc(var(--topbar-h) + var(--safe-t)); }
+    .guirnalda--cabecera { top: calc(var(--topbar-h) + var(--safe-t) + 4px); }
 }
 
-/* ---------- Arbolito con regalos (pie de la barra lateral) ---------- */
-.arbolito {
+/* ---------- Adornos en imagen (public/images/navidad) ----------
+   Se tiñen un poco hacia la luz cálida de las velas, llevan sombra de
+   contacto y un destello que recorre el adorno de vez en cuando. */
+.adorno {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    z-index: 3;
+    animation: adorno-aparecer 1.2s ease-out both;
+}
+.adorno img {
     display: block;
     width: 100%;
-    max-width: 180px;
     height: auto;
-    margin: -6px auto 6px;
-    pointer-events: none;
-    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+    filter: brightness(0.9) saturate(0.92) sepia(0.08)
+        drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 0 14px rgba(255, 150, 60, 0.18));
 }
-.arbolito-luz { animation: arbolito-luz 2.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.45s); }
-.arbolito-estrella { transform-origin: 30px 7px; animation: arbolito-estrella 3s ease-in-out infinite alternate; }
-@keyframes arbolito-luz { 50% { opacity: 0.35; } }
-@keyframes arbolito-estrella { from { opacity: 0.75; } to { opacity: 1; filter: drop-shadow(0 0 3px #f0c75e); } }
+/* Destello: degradado que barre el adorno recortado con su propia silueta */
+.adorno::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 38%, rgba(255, 244, 214, 0.55) 50%, transparent 62%) no-repeat;
+    background-size: 260% 100%;
+    background-position: 160% 0;
+    -webkit-mask: var(--adorno-img) center / 100% 100% no-repeat;
+    mask: var(--adorno-img) center / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    animation: adorno-destello 7s ease-in-out infinite;
+    animation-delay: var(--retraso, 1s);
+}
+.adorno--colgante { transform-origin: top center; animation: adorno-aparecer 1.2s ease-out both, adorno-vaiven 5s ease-in-out 1.2s infinite alternate; }
+
+/* App: bolas colgando del cable de luces, esquina superior derecha */
+.adorno--bolas-app { top: 10px; right: 22px; width: 76px; --retraso: 2s; }
+html[data-navidad] .page-header { padding-right: 110px; }
+
+/* Acceso: guirnalda centrada sobre el borde superior de la tarjeta,
+   mitad fuera y mitad dentro; regalo y bola apoyados en la esquina. */
+html[data-navidad] .auth-card { margin-top: 70px; padding-top: calc(clamp(1.5rem, 6vw, 2.4rem) + 44px); }
+.adorno--guirnalda-auth { top: -74px; left: 50%; width: 330px; margin-left: -165px; --retraso: 0.5s; }
+.adorno--regalo-auth { bottom: -14px; left: -30px; width: 66px; z-index: 4; --retraso: 4s; }
+.adorno--bola-auth { bottom: -10px; left: 28px; width: 32px; z-index: 4; --retraso: 6s; }
+
+@keyframes adorno-aparecer { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes adorno-vaiven { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes adorno-destello { 0%, 70% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+@keyframes estrella-latido {
+    0%, 100% { filter: brightness(0.95) drop-shadow(0 0 6px rgba(255, 210, 110, 0.45)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
+    50% { filter: brightness(1.08) drop-shadow(0 0 18px rgba(255, 210, 110, 0.85)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
+}
+
+@media (max-width: 1024px) {
+    .adorno--bolas-app { display: none; }
+    html[data-navidad] .page-header { padding-right: 0; }
+}
+@media (max-width: 760px) {
+    .adorno--regalo-auth, .adorno--bola-auth { display: none; }
+    html[data-navidad] .auth-card { margin-top: 60px; padding-top: calc(clamp(1.5rem, 6vw, 2.4rem) + 36px); }
+    .adorno--guirnalda-auth { top: -62px; width: 270px; margin-left: -135px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .adorno, .adorno::after, .adorno img { animation: none !important; }
+    .adorno::after { display: none; }
+}
 
 /* ---------- Muñecos de nieve ---------- */
 .muneco { display: block; pointer-events: none; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); }
-.navidad-escena { display: flex; align-items: flex-end; justify-content: center; gap: 2px; margin: -6px 0 6px; }
-.navidad-escena .arbolito { margin: 0; max-width: 150px; flex: 1 1 auto; }
-.muneco--sidebar { width: 40px; height: 54px; flex: none; }
 /* Asomando por la esquina inferior derecha de la tarjeta de acceso */
 .muneco--auth { position: absolute; right: -26px; bottom: -6px; width: 54px; height: 72px; z-index: 3; }
 @media (max-width: 560px) {
@@ -186,7 +232,7 @@ html[data-navidad] .auth-page::before {
 @keyframes estrellas { from { opacity: 0.25; } to { opacity: 0.6; } }
 
 @media (prefers-reduced-motion: reduce) {
-    .arbolito-luz, .arbolito-estrella, html[data-navidad] .auth-page::before { animation: none; }
+    html[data-navidad] .auth-page::before { animation: none; }
 }
 
 /* ---------- Gorro de Papá Noel sobre las fotos de perfil ---------- */
