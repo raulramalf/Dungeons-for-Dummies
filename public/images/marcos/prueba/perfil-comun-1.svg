@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 300 300" width="300" height="300" role="img" aria-label="Marco común: madera tallada con hiedra">
-<title>Marco común: madera tallada con hiedra</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 300 300" width="300" height="300" role="img" aria-label="Marco común: Madera y hiedra">
+<title>Marco común: Madera y hiedra</title>
 <defs>
 <filter id="relieve" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
   <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/>
@@ -18,7 +18,15 @@
 <filter id="vetas" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .04" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .03  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
 <linearGradient id="hj" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1f6b2c"/><stop offset=".6" stop-color="#4fb06a"/><stop offset="1" stop-color="#a6e8a0"/></linearGradient>
 <radialGradient id="bronce" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe2b0"/><stop offset=".4" stop-color="#b8834a"/><stop offset="1" stop-color="#4a2c12"/></radialGradient>
-<radialGradient id="g" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#eaffea"/><stop offset=".5" stop-color="#6fd38a"/><stop offset="1" stop-color="#1d6b33"/></radialGradient></defs>
+<radialGradient id="g" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#eaffea"/><stop offset=".5" stop-color="#6fd38a"/><stop offset="1" stop-color="#1d6b33"/></radialGradient><filter id="verde" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values=".33 .5 .17 0 0  .33 .5 .17 0 0  .33 .5 .17 0 0  0 0 0 1 0"/>
+  <feComponentTransfer>
+    <feFuncR type="table" tableValues=".02 .1 .3 .85"/>
+    <feFuncG type="table" tableValues=".07 .32 .66 .98"/>
+    <feFuncB type="table" tableValues=".04 .14 .36 .84"/>
+  </feComponentTransfer>
+</filter></defs>
+<g filter="url(#verde)">
 <g filter="url(#relieve)"><path fill-rule="evenodd" fill="url(#madera)"  d="M18 120a102 102 0 1 0 204 0a102 102 0 1 0 -204 0ZM40 120a80 80 0 1 0 160 0a80 80 0 1 0 -160 0Z"/></g>
 <g filter="url(#vetas)"><path fill-rule="evenodd" fill="#000"  d="M19 120a101 101 0 1 0 202 0a101 101 0 1 0 -202 0ZM39 120a81 81 0 1 0 162 0a81 81 0 1 0 -162 0Z"/></g>
 <circle cx="120" cy="120" r="80.6" fill="none" stroke="#1a0e06" stroke-width="1.4" />
@@ -70,4 +78,6 @@
 <path transform="translate(64.63 46.53) rotate(315)" d="M0 0q4 -6 1 -9t-3 -1" fill="none" stroke="#5f9a3e" stroke-width="1.1" stroke-linecap="round"/>
 <g transform="translate(120 19) rotate(0)" filter="url(#relieve)"><circle r="9.4" fill="url(#bronce)"/><path transform="rotate(45)" d="M-2.2 -10Q0 -13 2.2 -10L1.2 -4H-1.2Z" fill="url(#bronce)"/><path transform="rotate(135)" d="M-2.2 -10Q0 -13 2.2 -10L1.2 -4H-1.2Z" fill="url(#bronce)"/><path transform="rotate(225)" d="M-2.2 -10Q0 -13 2.2 -10L1.2 -4H-1.2Z" fill="url(#bronce)"/><path transform="rotate(315)" d="M-2.2 -10Q0 -13 2.2 -10L1.2 -4H-1.2Z" fill="url(#bronce)"/></g>
 <g transform="translate(120 19) rotate(0)"><circle r="8.1" fill="#4fb06a" opacity=".45" filter="url(#halo)"/><polygon points="5.54,2.3 2.3,5.54 -2.3,5.54 -5.54,2.3 -5.54,-2.3 -2.3,-5.54 2.3,-5.54 5.54,-2.3" fill="#1d5a2c" stroke="#000" stroke-opacity=".6" stroke-width=".8"/><polygon points="5.54,2.3 2.3,5.54 1.15,2.77 2.77,1.15" fill="#c8f5cf" opacity=".9"/><polygon points="2.3,5.54 -2.3,5.54 -1.15,2.77 1.15,2.77" fill="#4fb06a" opacity=".9"/><polygon points="-2.3,5.54 -5.54,2.3 -2.77,1.15 -1.15,2.77" fill="#1d5a2c" opacity=".9"/><polygon points="-5.54,2.3 -5.54,-2.3 -2.77,-1.15 -2.77,1.15" fill="#4fb06a" opacity=".9"/><polygon points="-5.54,-2.3 -2.3,-5.54 -1.15,-2.77 -2.77,-1.15" fill="#c8f5cf" opacity=".9"/><polygon points="-2.3,-5.54 2.3,-5.54 1.15,-2.77 -1.15,-2.77" fill="#4fb06a" opacity=".9"/><polygon points="2.3,-5.54 5.54,-2.3 2.77,-1.15 1.15,-2.77" fill="#1d5a2c" opacity=".9"/><polygon points="5.54,-2.3 5.54,2.3 2.77,1.15 2.77,-1.15" fill="#4fb06a" opacity=".9"/><polygon points="2.77,1.15 1.15,2.77 -1.15,2.77 -2.77,1.15 -2.77,-1.15 -1.15,-2.77 1.15,-2.77 2.77,-1.15" fill="url(#g)"/><path d="M-1.5 -1.92L0.3 -2.52L-0.3 -0.6Z" fill="#fff" opacity=".85"/></g>
+
+</g>
 </svg>

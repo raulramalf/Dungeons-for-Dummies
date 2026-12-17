@@ -122,7 +122,7 @@ def svg(defs, cuerpo, titulo):
 # =========================================================================
 # COMÚN (verde): madera tallada con hiedra y remaches de bronce
 # =========================================================================
-def comun():
+def base_madera():
     defs = filtros("#ffeccc") + '''
 <radialGradient id="madera" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#3a2414"/><stop offset=".86" stop-color="#7a5230"/><stop offset=".93" stop-color="#5a3a22"/><stop offset="1" stop-color="#2a180c"/></radialGradient>
 <filter id="vetas" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .04" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .03  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
@@ -160,7 +160,7 @@ def comun():
 # =========================================================================
 # RARO (azul): plata azulada grabada, runas y cuatro zafiros engastados
 # =========================================================================
-def raro():
+def base_plata():
     defs = filtros("#eaf2ff", 235) + '''
 <linearGradient id="plata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f6ff"/><stop offset=".25" stop-color="#9fb8e6"/><stop offset=".5" stop-color="#4d6fae"/><stop offset=".75" stop-color="#b6c9ee"/><stop offset="1" stop-color="#2a4478"/></linearGradient>
 <linearGradient id="banda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2550"/><stop offset="1" stop-color="#061532"/></linearGradient>
@@ -194,7 +194,7 @@ def raro():
 # =========================================================================
 # ÉPICO (morado): espinas de obsidiana trenzadas y racimo de amatistas
 # =========================================================================
-def epico():
+def base_espinas():
     defs = filtros("#f0dcff", 210) + '''
 <linearGradient id="rama" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e4a90"/><stop offset=".45" stop-color="#2e1640"/><stop offset="1" stop-color="#110618"/></linearGradient>
 <linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf2ff"/><stop offset=".35" stop-color="#c79bff"/><stop offset=".7" stop-color="#7a36d6"/><stop offset="1" stop-color="#3a0f80"/></linearGradient>
@@ -238,7 +238,7 @@ def epico():
 # =========================================================================
 # LEGENDARIO (dorado): oro labrado, laurel, corona con gemas, d20 y cinta
 # =========================================================================
-def legendario():
+def base_laurel():
     defs = filtros("#fff6d8", 225) + '''
 <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".22" stop-color="#f1c74e"/><stop offset=".5" stop-color="#9c6a12"/><stop offset=".75" stop-color="#f6d77a"/><stop offset="1" stop-color="#6b4508"/></linearGradient>
 <linearGradient id="hoja" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7a4e08"/><stop offset=".55" stop-color="#e2b13e"/><stop offset="1" stop-color="#fff0b0"/></linearGradient>
@@ -302,7 +302,7 @@ def legendario():
 # ULTRARARO (rojo): todo animado. Fuego que ondea, runas que giran,
 # escamas que laten, brasas que suben, cuernos y un rubí que palpita.
 # =========================================================================
-def ultrararo():
+def base_fuego():
     defs = filtros("#ffd8c8", 225) + '''
 <radialGradient id="fuego" cx=".5" cy=".5" r=".5"><stop offset=".66" stop-color="#ffe9a0"/><stop offset=".74" stop-color="#ff9a2a"/><stop offset=".86" stop-color="#d7261e"/><stop offset="1" stop-color="#4a0606" stop-opacity="0"/></radialGradient>
 <linearGradient id="esc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc0a8"/><stop offset=".35" stop-color="#d0302a"/><stop offset="1" stop-color="#3a0606"/></linearGradient>
@@ -370,7 +370,388 @@ def ultrararo():
     return svg(defs, "\n".join(p), "Marco ultrararo: anillo de fuego con runas, cuernos y rubí (animado)")
 
 
-for nombre, fn in (("comun", comun), ("raro", raro), ("epico", epico), ("legendario", legendario), ("ultrararo", ultrararo)):
+# =========================================================================
+# COMÚN: los cinco diseños base pasados a verde (duotono que respeta luces y sombras)
+# =========================================================================
+VERDE = '''<filter id="verde" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values=".33 .5 .17 0 0  .33 .5 .17 0 0  .33 .5 .17 0 0  0 0 0 1 0"/>
+  <feComponentTransfer>
+    <feFuncR type="table" tableValues=".02 .1 .3 .85"/>
+    <feFuncG type="table" tableValues=".07 .32 .66 .98"/>
+    <feFuncB type="table" tableValues=".04 .14 .36 .84"/>
+  </feComponentTransfer>
+</filter>'''
+
+
+def a_verde(svg_texto, titulo):
+    cabeza, resto = svg_texto.split("<defs>", 1)
+    defs, cuerpo = resto.split("</defs>", 1)
+    cuerpo = cuerpo.replace("</svg>", "")
+    cabeza = cabeza.split("<title>")[0].replace(cabeza.split('aria-label="')[1].split('"')[0], titulo)
+    cuerpo = cuerpo.replace(">LEGENDARIO<", ">✦ ✦ ✦<")
+    return f'{cabeza}<title>{titulo}</title>\n<defs>{defs}{VERDE}</defs>\n<g filter="url(#verde)">{cuerpo}</g>\n</svg>\n'
+
+
+# ---------- utilidades para formas orgánicas ----------
+def cinta(espina, w0, w1, cierre=True):
+    """Polígono que sigue una espina de puntos y se estrecha de w0 a w1."""
+    n = len(espina)
+    izq, der = [], []
+    for i, (x, y) in enumerate(espina):
+        xa, ya = espina[max(i - 1, 0)]
+        xb, yb = espina[min(i + 1, n - 1)]
+        dx, dy = xb - xa, yb - ya
+        L = math.hypot(dx, dy) or 1
+        nx, ny = -dy / L, dx / L
+        w = (w0 + (w1 - w0) * i / (n - 1)) / 2
+        izq.append((x + nx * w, y + ny * w))
+        der.append((x - nx * w, y - ny * w))
+    pts = izq + der[::-1]
+    return "M" + "L".join(f"{f(a)} {f(b)}" for a, b in pts) + ("Z" if cierre else "")
+
+
+def pluma(largo, ancho):
+    return (f"M0 0C{f(ancho)} {f(-largo * .2)} {f(ancho * .8)} {f(-largo * .75)} 0 {f(-largo)}"
+            f"C{f(-ancho * .8)} {f(-largo * .75)} {f(-ancho)} {f(-largo * .2)} 0 0Z")
+
+
+def centelleo(x, y, t, dur, begin=0, color="#fff"):
+    return (f'<path transform="translate({f(x)} {f(y)})" d="M0 -{f(t * 2)}Q.5 -.5 {f(t * 2)} 0Q.5 .5 0 {f(t * 2)}Q-.5 .5 -{f(t * 2)} 0Q-.5 -.5 0 -{f(t * 2)}Z" fill="{color}" opacity="0">'
+            f'<animate attributeName="opacity" values="0;1;0" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/></path>')
+
+
+# =========================================================================
+# RARO (azul): Corona de Escarcha. Plata con nudo trenzado, coronada de
+# esquirlas de hielo, copo de nieve con zafiro y escarcha que centellea.
+# =========================================================================
+def raro():
+    defs = filtros("#eef6ff", 230) + '''
+<linearGradient id="plata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#a9c2ec"/><stop offset=".5" stop-color="#4b6daa"/><stop offset=".75" stop-color="#c3d5f4"/><stop offset="1" stop-color="#22396a"/></linearGradient>
+<linearGradient id="hielo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1b4fa8" stop-opacity=".95"/><stop offset=".5" stop-color="#6fb8ff" stop-opacity=".85"/><stop offset="1" stop-color="#f2fbff"/></linearGradient>
+<linearGradient id="hielo2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0c2e6e" stop-opacity=".9"/><stop offset="1" stop-color="#bfe4ff" stop-opacity=".9"/></linearGradient>
+<radialGradient id="g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#8fd0ff"/><stop offset="1" stop-color="#0a2f80"/></radialGradient>
+<radialGradient id="plataG" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#a9bde6"/><stop offset="1" stop-color="#2c4478"/></radialGradient>
+<radialGradient id="aura" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#7fc4ff" stop-opacity="0"/><stop offset=".8" stop-color="#7fc4ff" stop-opacity=".35"/><stop offset="1" stop-color="#7fc4ff" stop-opacity="0"/></radialGradient>
+<filter id="escarcha" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -1.3"/><feComposite in2="SourceGraphic" operator="in"/></filter>'''
+    p = [f'<circle cx="{C}" cy="{C}" r="146" fill="url(#aura)"/>']
+    # Esquirlas de hielo detrás (dos coronas desfasadas, más largas arriba)
+    for capa, (r0, n, larg, fase) in enumerate(((98, 26, 30, 0), (100, 26, 22, 360 / 52))):
+        es = []
+        for i in range(n):
+            a = i * 360 / n + fase
+            arriba = math.cos(math.radians(a))  # 1 arriba, -1 abajo
+            L = larg * (0.75 + 0.55 * max(arriba, 0) ** 2) * (1 + 0.18 * math.sin(i * 2.3))
+            w = 5.5 + (i % 3)
+            inc = math.sin(i * 1.7) * 6
+            es.append(f'<g {en(r0, a, a + inc)}><path d="M{-w} 2L{f(-w * .45)} {f(-L * .8)}L0 {f(-L)}L{f(w * .4)} {f(-L * .72)}L{w} 2Z" fill="url(#{"hielo" if capa else "hielo2"})"/>'
+                      f'<path d="M0 {f(-L)}L{f(-w * .15)} 2M{f(-w * .45)} {f(-L * .8)}L{f(w * .4)} {f(-L * .72)}" stroke="#fff" stroke-opacity=".55" stroke-width=".7" fill="none"/></g>')
+        p.append(f'<g filter="url(#relieve)">{"".join(es)}</g>')
+    # Aro de plata con nudo trenzado
+    p.append(f'<g filter="url(#relieve)">{corona(80, 100, "url(#plata)")}</g>')
+    p.append(corona(84, 96, "#0b1f45"))
+    for fase, color in ((0, "#cfe0ff"), (180, "#8fb0e8")):
+        pts = [polar(90 + 4.2 * math.sin(math.radians(i * 12 + fase)), i) for i in range(0, 361, 2)]
+        d = "M" + "L".join(f"{f(x)} {f(y)}" for x, y in pts) + "Z"
+        p.append(f'<path d="{d}" fill="none" stroke="#061230" stroke-width="4.4"/><path d="{d}" fill="none" stroke="{color}" stroke-width="2.4"/>')
+    # Pasos «por debajo» del nudo: cortes oscuros alternos
+    for i in range(60):
+        if i % 2:
+            continue
+        a = i * 6 + 3
+        p.append(f'<path {en(90, a)} d="M-1.3 -3.8V3.8" stroke="#061230" stroke-width="2.2"/>')
+    p.append(f'<g filter="url(#escarcha)" opacity=".55">{corona(80, 100, "#fff")}</g>')
+    p.append(anillo(80.6, 1.2, "#e6f0ff"))
+    p.append(anillo(99.4, 1.2, "#e6f0ff"))
+    # Cuatro zafiros menores engastados
+    for a in (60, 120, 240, 300):
+        x, y = polar(90, a)
+        p.append(engaste(x, y, 5.5, "url(#plataG)", a) + gema(x, y, 5.5, "#cfeaff", "#3b8be8", "#0b2a6e", a, "g"))
+    # Copo de nieve de plata arriba con zafiro grande
+    cx, cy = polar(104, 0)
+    rama = "M0 0V-24M0 -9L-6 -15M0 -9L6 -15M0 -16L-4.5 -20.5M0 -16L4.5 -20.5"
+    copo = "".join(f'<path transform="rotate({k * 60})" d="{rama}" fill="none" stroke="url(#plata)" stroke-width="3" stroke-linecap="round"/>' for k in range(6))
+    p.append(f'<g transform="translate({f(cx)} {f(cy)})"><circle r="26" fill="#9fd4ff" opacity=".35" filter="url(#halo)"/>'
+             f'<g filter="url(#relieve)">{copo}</g>'
+             '<animateTransform attributeName="transform" type="rotate" additive="sum" values="0;8;0" dur="9s" repeatCount="indefinite"/></g>')
+    p.append(engaste(cx, cy, 9.5, "url(#plataG)") + gema(cx, cy, 9.5, "#e0f2ff", "#3b8be8", "#0b2a6e", 0, "g"))
+    # Lágrimas de hielo colgando abajo
+    for k, a in enumerate((165, 180, 195)):
+        x, y = polar(100, a)
+        L = 16 if a == 180 else 11
+        p.append(f'<path transform="translate({f(x)} {f(y)})" d="M-3.5 0Q-3 {f(L * .6)} 0 {L}Q3 {f(L * .6)} 3.5 0Z" fill="url(#hielo)" stroke="#e6f6ff" stroke-width=".6"/>')
+    # Escarcha que centellea
+    for i in range(16):
+        a = (i * 67) % 360
+        x, y = polar(104 + (i % 4) * 9, a)
+        p.append(centelleo(x, y, 1.6 + (i % 3) * .6, 2.2 + (i % 4) * .4, -i * .37, "#eaf6ff"))
+    return svg(defs, "\n".join(p), "Marco raro: Corona de Escarcha")
+
+
+# =========================================================================
+# ÉPICO (morado): Ojo del Abismo. Tentáculos que se mecen, dos círculos
+# arcanos que giran en sentidos opuestos y un ojo que parpadea.
+# =========================================================================
+def epico():
+    defs = filtros("#f2e2ff", 215) + '''
+<linearGradient id="tent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b07ae8"/><stop offset=".5" stop-color="#4a1d7a"/><stop offset="1" stop-color="#1a0630"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c2f5"/><stop offset=".3" stop-color="#7a52b0"/><stop offset=".6" stop-color="#2a1048"/><stop offset=".85" stop-color="#9a70d0"/><stop offset="1" stop-color="#1a0630"/></linearGradient>
+<radialGradient id="iris" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6a0"/><stop offset=".35" stop-color="#f0a020"/><stop offset=".7" stop-color="#a02aa0"/><stop offset="1" stop-color="#2a0640"/></radialGradient>
+<radialGradient id="vacio" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#2a0a4a" stop-opacity="0"/><stop offset=".72" stop-color="#5a1fa0" stop-opacity=".55"/><stop offset="1" stop-color="#140428" stop-opacity="0"/></radialGradient>
+<radialGradient id="g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#d0a0ff"/><stop offset="1" stop-color="#4a128c"/></radialGradient>
+<path id="pistaA" d="M120 120m-90 0a90 90 0 1 1 180 0a90 90 0 1 1 -180 0"/>
+<path id="pistaB" d="M120 120m-121 0a121 121 0 1 0 242 0a121 121 0 1 0 -242 0"/>
+<filter id="humo" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="11"><animate attributeName="baseFrequency" values=".022;.03;.022" dur="8s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="22"/></filter>'''
+    p = [f'<g filter="url(#humo)"><circle cx="{C}" cy="{C}" r="145" fill="url(#vacio)"/></g>']
+    # Círculo arcano exterior (gira hacia la izquierda)
+    p.append('<g opacity=".85"><animateTransform attributeName="transform" type="rotate" from="360 120 120" to="0 120 120" dur="60s" repeatCount="indefinite"/>'
+             + anillo(121, .8, "#c79bff", 'opacity=".7"') + anillo(128, .6, "#c79bff", 'opacity=".5" stroke-dasharray="1 4"')
+             + '<text font-family="Georgia,serif" font-size="7.5" letter-spacing="4" fill="#d8b8ff"><textPath href="#pistaB">✦ ᛟ ✧ ᛞ ✦ ᛉ ✧ ᛗ ✦ ᛇ ✧ ᚾ ✦ ᛒ ✧ ᛜ ✦ ᛟ ✧ ᛞ ✦ ᛉ ✧ ᛗ ✦ ᛇ ✧ ᚾ ✦ ᛒ ✧ ᛜ</textPath></text></g>')
+    # Tentáculos que salen de detrás del aro hacia fuera y enroscan la punta
+    for k in range(6):
+        a0 = k * 60 + 30
+        lado = 1 if k % 2 else -1
+        local = []
+        for i in range(22):  # tramo que sale hacia fuera, ondulando
+            t = i / 21
+            local.append((lado * 5 * math.sin(t * math.pi * 1.3), -30 * t))
+        cx_, cy_ = lado * 11, -30
+        for i in range(1, 46):  # espiral de la punta
+            t = i / 45
+            phi = math.pi + lado * t * math.pi * 2.6 if lado > 0 else -lado * t * math.pi * 2.6
+            rad = 11 * (1 - .78 * t)
+            ang = (math.pi - t * math.pi * 2.6) if lado < 0 else (math.pi + t * math.pi * 2.6)
+            if lado < 0:
+                local.append((cx_ - rad * math.cos(math.pi + t * math.pi * 2.6) * -1 * -1, cy_ + rad * math.sin(math.pi + t * math.pi * 2.6)))
+            else:
+                local.append((cx_ + rad * math.cos(ang), cy_ + rad * math.sin(ang)))
+        if lado < 0:
+            local = [(-x if j >= 22 else x, y) for j, (x, y) in enumerate(local)]
+        d = cinta(local, 13, 1)
+        ventosas = "".join(
+            f'<circle cx="{f(local[i][0] + 3.2 * (1 - i / 70))}" cy="{f(local[i][1])}" r="{f(2 * (1 - i / 75))}" fill="#e6c8ff" stroke="#3a0f60" stroke-width=".5" opacity=".9"/>'
+            for i in range(2, 40, 3))
+        x0, y0 = polar(91, a0)
+        dur = 4.5 + k * .6
+        p.append(f'<g transform="translate({f(x0)} {f(y0)}) rotate({a0}) scale(1.18)">'
+                 f'<animateTransform attributeName="transform" type="rotate" additive="sum" values="0;{7 * lado};0" dur="{dur:.1f}s" repeatCount="indefinite"/>'
+                 f'<g filter="url(#relieve)"><path d="{d}" fill="url(#tent)"/></g>{ventosas}</g>')
+    # Aro de metal arcano en relieve con círculo de runas que gira
+    p.append(f'<g filter="url(#relieve)">{corona(80, 99, "url(#metal)")}</g>')
+    p.append(corona(84, 95, "#12041f"))
+    p.append('<g><animateTransform attributeName="transform" type="rotate" from="0 120 120" to="360 120 120" dur="30s" repeatCount="indefinite"/>'
+             '<text font-family="Georgia,serif" font-size="8.4" font-weight="700" letter-spacing="2.6" fill="#d9a8ff"><textPath href="#pistaA">ᛉᛟᛞ ✧ ᚦᛁᚾ ✧ ᛇᛒᛗ ✧ ᚨᛚᛜ ✧ ᛉᛟᛞ ✧ ᚦᛁᚾ ✧ ᛇᛒᛗ ✧ ᚨᛚᛜ ✧</textPath></text>'
+             '<animate attributeName="opacity" values="1;.5;1" dur="3s" repeatCount="indefinite"/></g>')
+    p.append(anillo(80.6, 1.4, "#c79bff"))
+    p.append(anillo(98.6, 1.2, "#c79bff", 'opacity=".8"'))
+    # Ojo del abismo arriba, con párpado que parpadea
+    ex, ey = polar(106, 0)
+    p.append(f'<g transform="translate({f(ex)} {f(ey)})">'
+             '<circle r="30" fill="#a070e8" opacity=".4" filter="url(#halo)"><animate attributeName="opacity" values=".4;.15;.4" dur="3s" repeatCount="indefinite"/></circle>'
+             '<g filter="url(#relieve)"><path d="M-30 0Q-15 -21 0 -22Q15 -21 30 0Q15 21 0 22Q-15 21 -30 0Z" fill="url(#metal)"/></g>'
+             '<path d="M-24 0Q-12 -15 0 -15Q12 -15 24 0Q12 15 0 15Q-12 15 -24 0Z" fill="#f3e8ff"/>'
+             '<circle r="11" fill="url(#iris)"><animateTransform attributeName="transform" type="translate" values="0 0;-5 1;0 0;5 -1;0 0" dur="7s" repeatCount="indefinite"/></circle>'
+             '<ellipse rx="2.4" ry="9" fill="#0a0012"><animateTransform attributeName="transform" type="translate" values="0 0;-5 1;0 0;5 -1;0 0" dur="7s" repeatCount="indefinite"/></ellipse>'
+             '<path d="M-4 -7Q-1 -9 2 -7" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/>'
+             '<path d="M-24 0Q-12 -15 0 -15Q12 -15 24 0Q12 15 0 15Q-12 15 -24 0Z" fill="#3a1060" transform="scale(1 0)">'
+             '<animateTransform attributeName="transform" type="scale" values="1 0;1 0;1 1;1 0;1 0" keyTimes="0;.86;.9;.94;1" dur="5s" repeatCount="indefinite"/></path></g>')
+    # Gemas del vacío que se encienden por turnos
+    for k, a in enumerate((90, 180, 270)):
+        x, y = polar(89.5, a)
+        p.append(engaste(x, y, 6.5, "url(#metal)", a)
+                 + f'<g><animate attributeName="opacity" values=".6;1;.6" dur="2.7s" begin="{k * .9}s" repeatCount="indefinite"/>'
+                 + gema(x, y, 6.5, "#f0dcff", "#a070e8", "#3a0f80", a, "g") + "</g>")
+    # Motas arcanas
+    for i in range(12):
+        a = (i * 71) % 360
+        x, y = polar(108 + (i % 3) * 10, a)
+        p.append(centelleo(x, y, 1.6, 2.6 + (i % 3) * .5, -i * .4, "#e6c8ff"))
+    return svg(defs, "\n".join(p), "Marco épico: Ojo del Abismo")
+
+
+# =========================================================================
+# LEGENDARIO (dorado): Dragón del Tesoro. Un dragón de oro enroscado al aro,
+# alas abiertas, ojos que brillan, montón de monedas y destellos.
+# =========================================================================
+def legendario():
+    defs = filtros("#fff4d0", 225) + '''
+<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".22" stop-color="#f1c74e"/><stop offset=".5" stop-color="#9c6a12"/><stop offset=".75" stop-color="#f6d77a"/><stop offset="1" stop-color="#6b4508"/></linearGradient>
+<linearGradient id="cuerpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".35" stop-color="#e0a92e"/><stop offset=".75" stop-color="#8a5a0a"/><stop offset="1" stop-color="#4a2c04"/></linearGradient>
+<linearGradient id="membrana" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5a1408"/><stop offset=".55" stop-color="#b8341a"/><stop offset="1" stop-color="#f08a3a"/></linearGradient>
+<radialGradient id="ojo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#7fffd0"/><stop offset="1" stop-color="#0a8a5a"/></radialGradient>
+<radialGradient id="g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ff7a7a"/><stop offset="1" stop-color="#7a0010"/></radialGradient>
+<radialGradient id="ge" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#7fe0a0"/><stop offset="1" stop-color="#0a5a2a"/></radialGradient>
+<radialGradient id="moneda" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#e8b83e"/><stop offset="1" stop-color="#7a4e08"/></radialGradient>
+<linearGradient id="reflejo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="brillo"><rect x="-30" y="-30" width="300" height="300" fill="#000"/><circle cx="120" cy="120" r="90" fill="none" stroke="#fff" stroke-width="22"/></mask>'''
+    p = [anillo(100, 50, "#ffcf5a", 'opacity=".22" filter="url(#halo)"')]
+    # Alas detrás, arriba a cada lado
+    for lado in (1, -1):
+        ala = ("M0 0C8 -30 30 -58 64 -70C58 -56 60 -46 70 -40C58 -36 54 -26 60 -16C48 -16 42 -8 44 2C34 -2 24 0 18 8Z")
+        nervios = "M0 0C14 -26 36 -52 64 -70M4 -2C22 -20 46 -36 70 -40M8 0C28 -10 46 -14 60 -16M12 4C24 0 34 0 44 2"
+        p.append(f'<g transform="translate({f(C + lado * 46)} {f(C - 70)}) scale({lado} 1)">'
+                 '<animateTransform attributeName="transform" type="rotate" additive="sum" values="0;-5;0" dur="4s" repeatCount="indefinite"/>'
+                 f'<g filter="url(#relieve)"><path d="{ala}" fill="url(#membrana)"/></g>'
+                 f'<path d="{nervios}" fill="none" stroke="url(#oro)" stroke-width="2.4" stroke-linecap="round"/></g>')
+    # Aro de oro
+    p.append(f'<g filter="url(#relieve)">{corona(80, 98, "url(#oro)")}</g>')
+    p.append(corona(85, 93, "#3a2404"))
+    for i in range(40):
+        x, y = polar(89, i * 9)
+        p.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="2.3" fill="url(#oro)"/>')
+    # Cuerpo del dragón enroscado (de la cabeza, arriba, da la vuelta hasta la cola)
+    espina = []
+    for i in range(160):
+        t = i / 159
+        ang = -10 - 320 * t
+        r = 100 + 7 * math.sin(t * math.pi * 6)
+        espina.append(polar(r, ang))
+    cuerpo = cinta(espina, 17, 2.5)
+    p.append(f'<g filter="url(#relieve)"><path d="{cuerpo}" fill="url(#cuerpo)"/></g>')
+    # Escamas y crestas
+    esc = []
+    for i in range(3, 150, 3):
+        x, y = espina[i]
+        xa, ya = espina[i - 1]
+        rot = math.degrees(math.atan2(y - ya, x - xa))
+        w = 7.5 * (1 - i / 175)
+        esc.append(f'<path transform="translate({f(x)} {f(y)}) rotate({f(rot)})" d="M{f(-w * .6)} {f(-w)}Q{f(w * .5)} 0 {f(-w * .6)} {f(w)}" fill="none" stroke="#5a3a06" stroke-width=".9" opacity=".75"/>')
+        if i % 6 == 0:
+            cx_, cy_ = C, C
+            # cresta hacia fuera del aro
+            ox, oy = x - cx_, y - cy_
+            L = math.hypot(ox, oy)
+            ux, uy = ox / L, oy / L
+            h = 7 * (1 - i / 170)
+            bx, by = x + ux * w * .9, y + uy * w * .9
+            esc.append(f'<path d="M{f(bx - uy * 3)} {f(by + ux * 3)}L{f(bx + ux * h)} {f(by + uy * h)}L{f(bx + uy * 3)} {f(by - ux * 3)}Z" fill="#b8341a" stroke="#3a1004" stroke-width=".6"/>')
+    p.append("".join(esc))
+    # Cabeza del dragón arriba, mirando a la derecha
+    hx, hy = polar(101, -6)
+    p.append(f'<g transform="translate({f(hx)} {f(hy)}) rotate(-4)"><g filter="url(#relieve)">'
+             '<path d="M-8 -9C4 -16 18 -14 30 -8L40 -4L41 1L30 3C24 8 16 12 4 12C-4 11 -10 6 -10 0Z" fill="url(#cuerpo)"/>'
+             '<path d="M2 -12Q-6 -28 -20 -36Q-6 -30 8 -14Z" fill="url(#oro)"/><path d="M10 -13Q6 -26 -2 -36Q10 -28 16 -13Z" fill="url(#oro)"/>'
+             '<path d="M28 3L39 2L36 9Q30 10 22 7Z" fill="#8a5a0a"/></g>'
+             '<path d="M24 3L26 7L28 3M30 3L32 6L33 2.5" fill="#fff6e0"/>'
+             '<circle cx="38" cy="-3" r="1.2" fill="#3a1004"/>'
+             '<circle cx="16" cy="-5" r="6" fill="#7fffd0" opacity=".55" filter="url(#halo2)"><animate attributeName="opacity" values=".55;.15;.55" dur="2.2s" repeatCount="indefinite"/></circle>'
+             '<ellipse cx="16" cy="-5" rx="4.2" ry="3" fill="url(#ojo)"/><ellipse cx="16.5" cy="-5" rx=".9" ry="2.6" fill="#032a1a"/>'
+             '<path d="M-6 -6Q-14 -8 -20 -4M-4 4Q-12 6 -18 10" stroke="#8a5a0a" stroke-width="1.4" fill="none"/></g>')
+    # Montón de monedas abajo con una gema
+    monedas = []
+    for i, (dx, dy, r) in enumerate(((-30, 6, 7), (-18, 10, 7.5), (-6, 13, 8), (6, 13, 8), (18, 10, 7.5), (30, 6, 7), (-24, -2, 6.5), (-11, 2, 7), (2, 4, 7.5), (14, 2, 7), (26, -2, 6.5), (-15, -7, 6), (-2, -5, 6.5), (11, -6, 6))):
+        bx, by = C + dx, C + 110 + dy
+        monedas.append(f'<ellipse cx="{f(bx)}" cy="{f(by)}" rx="{r}" ry="{f(r * .45)}" fill="url(#moneda)" stroke="#5a3a06" stroke-width=".7"/>'
+                       f'<ellipse cx="{f(bx)}" cy="{f(by - .6)}" rx="{f(r * .55)}" ry="{f(r * .22)}" fill="none" stroke="#fff3b8" stroke-width=".6" opacity=".7"/>')
+    p.append(f'<g filter="url(#relieve)">{"".join(monedas)}</g>')
+    p.append(gema(C, C + 101, 7, "#ffd0d0", "#e0444c", "#6a0010", 0, "g"))
+    # Gemas verdes engastadas a los lados
+    for a in (90, 270):
+        x, y = polar(89, a)
+        p.append(engaste(x, y, 5.5, "url(#oro)", a) + gema(x, y, 5.5, "#d8ffe4", "#3ac070", "#0a4a24", a, "ge"))
+    # Reflejo que recorre el oro
+    p.append('<g mask="url(#brillo)"><rect x="-120" y="-30" width="70" height="300" fill="url(#reflejo)" transform="skewX(-22)">'
+             '<animate attributeName="x" values="-120;340" dur="5s" repeatCount="indefinite"/></rect></g>')
+    for i in range(14):
+        a = (i * 49) % 360
+        x, y = polar(112 + (i % 3) * 10, a)
+        p.append(centelleo(x, y, 2 + (i % 3) * .8, 2.4 + (i % 4) * .4, -i * .33, "#fff6d0"))
+    return svg(defs, "\n".join(p), "Marco legendario: Dragón del Tesoro")
+
+
+# =========================================================================
+# ULTRARARO (rojo, todo animado): Fénix Infernal. Alas de fuego que baten,
+# aro de lava agrietada que bulle, dos círculos rúnicos que giran, cola de
+# plumas, orbes de fuego en órbita, brasas y un rubí coronado que palpita.
+# =========================================================================
+def ultrararo():
+    defs = filtros("#ffd8c0", 225) + '''
+<linearGradient id="plumaG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7a0a06"/><stop offset=".35" stop-color="#e0301e"/><stop offset=".7" stop-color="#ff9a2a"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
+<linearGradient id="plumaG2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4a0404"/><stop offset=".5" stop-color="#b81a14"/><stop offset="1" stop-color="#ff7a2a"/></linearGradient>
+<radialGradient id="lava" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#2a0404"/><stop offset=".9" stop-color="#5a0a06"/><stop offset="1" stop-color="#1a0202"/></radialGradient>
+<radialGradient id="calor" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#ff7a1a" stop-opacity="0"/><stop offset=".72" stop-color="#ff5a1a" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a0a" stop-opacity="0"/></radialGradient>
+<radialGradient id="orbe" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd27a"/><stop offset=".7" stop-color="#ff5a1a"/><stop offset="1" stop-color="#ff2a0a" stop-opacity="0"/></radialGradient>
+<linearGradient id="negro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a1410"/><stop offset=".5" stop-color="#1a0404"/><stop offset="1" stop-color="#3a0a08"/></linearGradient>
+<radialGradient id="g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff6a6a"/><stop offset="1" stop-color="#5a0008"/></radialGradient>
+<filter id="grietas" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="turbulence" baseFrequency=".09" numOctaves="2" seed="5" result="t"><animate attributeName="baseFrequency" values=".09;.1;.09" dur="4s" repeatCount="indefinite"/></feTurbulence>
+  <feColorMatrix in="t" values="0 0 0 0 1  0 0 0 0 .55  0 0 0 0 .1  -9 0 0 0 1.6"/>
+  <feComposite in2="SourceGraphic" operator="in"/>
+</filter>
+<filter id="llama" x="-25%" y="-25%" width="150%" height="150%">
+  <feTurbulence type="fractalNoise" baseFrequency=".03 .1" numOctaves="3" seed="4" result="r"><animate attributeName="seed" values="1;2;3;4;5;6;7;8" dur="1s" repeatCount="indefinite"/></feTurbulence>
+  <feDisplacementMap in="SourceGraphic" in2="r" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<path id="pistaA" d="M120 120m-88.5 0a88.5 88.5 0 1 1 177 0a88.5 88.5 0 1 1 -177 0"/>
+<path id="pistaB" d="M120 120m-112 0a112 112 0 1 0 224 0a112 112 0 1 0 -224 0"/>'''
+    p = [f'<circle cx="{C}" cy="{C}" r="148" fill="url(#calor)"><animate attributeName="opacity" values="1;.6;1" dur="2s" repeatCount="indefinite"/></circle>']
+    # Alas de fénix: tres hileras de plumas que baten
+    for lado in (1, -1):
+        filas = []
+        for fila, (n, L0, ancho, grad, r0) in enumerate(((9, 78, 10, "plumaG2", 0), (8, 60, 9, "plumaG", 4), (7, 38, 8, "plumaG", 8))):
+            for k in range(n):
+                ang = -8 + k * (98 / (n - 1))
+                L = L0 * (1 - .25 * abs(k - n * .35) / n)
+                filas.append(f'<path transform="rotate({f(ang)}) translate(0 {-r0})" d="{pluma(L, ancho)}" fill="url(#{grad})" stroke="#3a0404" stroke-width=".7"/>'
+                             f'<path transform="rotate({f(ang)}) translate(0 {-r0})" d="M0 0V{f(-L * .92)}" stroke="#ffd27a" stroke-opacity=".55" stroke-width=".7"/>')
+        p.append(f'<g transform="translate({f(C + lado * 62)} {f(C - 52)}) scale({lado} 1) rotate(18)">'
+                 '<animateTransform attributeName="transform" type="rotate" additive="sum" values="0;-11;0" keyTimes="0;.45;1" dur="2.2s" repeatCount="indefinite"/>'
+                 f'<g filter="url(#llama)">{"".join(filas)}</g></g>')
+    # Cola de plumas abajo que se mece
+    cola = []
+    for k, (ang, L) in enumerate(((-26, 52), (-13, 64), (0, 74), (13, 64), (26, 52))):
+        cola.append(f'<path transform="rotate({180 + ang})" d="{pluma(L, 9)}" fill="url(#plumaG)" stroke="#3a0404" stroke-width=".7"/>')
+    p.append(f'<g transform="translate({C} {C + 92})"><animateTransform attributeName="transform" type="rotate" additive="sum" values="-4;4;-4" dur="3s" repeatCount="indefinite"/>'
+             f'<g filter="url(#llama)">{"".join(cola)}</g></g>')
+    # Círculo rúnico exterior (gira al revés)
+    p.append('<g><animateTransform attributeName="transform" type="rotate" from="360 120 120" to="0 120 120" dur="40s" repeatCount="indefinite"/>'
+             + anillo(112, .8, "#ffb46a", 'opacity=".6" stroke-dasharray="3 3"')
+             + '<text font-family="Georgia,serif" font-size="8" letter-spacing="3.5" fill="#ffcf8a" opacity=".9"><textPath href="#pistaB">ᚠ ✶ ᚢ ✶ ᚦ ✶ ᚨ ✶ ᚱ ✶ ᚲ ✶ ᚷ ✶ ᚹ ✶ ᚺ ✶ ᚾ ✶ ᛁ ✶ ᛃ ✶ ᛇ ✶ ᛈ ✶ ᛉ ✶ ᛊ ✶ ᛏ ✶ ᛒ ✶ ᛖ ✶ ᛗ ✶</textPath></text></g>')
+    # Aro de lava agrietada que bulle
+    p.append(f'<g filter="url(#relieve)">{corona(80, 98, "url(#lava)")}</g>')
+    p.append(f'<g filter="url(#grietas)">{corona(80.5, 97.5, "#fff")}</g>')
+    p.append(corona(84, 93, "#140202", 'opacity=".85"'))
+    p.append('<g><animateTransform attributeName="transform" type="rotate" from="0 120 120" to="360 120 120" dur="20s" repeatCount="indefinite"/>'
+             '<text font-family="Georgia,serif" font-size="8.2" font-weight="700" letter-spacing="2.8" fill="#ffb46a"><textPath href="#pistaA">ᚠᚢᚦᚨᚱᚲ ✶ ᚷᚹᚺᚾᛁᛃ ✶ ᛇᛈᛉᛊᛏᛒ ✶ ᛖᛗᛚᛜᛞᛟ ✶ ᚠᚢᚦᚨᚱᚲ ✶ ᚷᚹᚺᚾᛁᛃ ✶</textPath></text>'
+             '<animate attributeName="opacity" values="1;.5;1" dur="1.6s" repeatCount="indefinite"/></g>')
+    p.append(anillo(80.6, 1.8, "#ffb46a"))
+    p.append(anillo(97.4, 1.6, "#ffb46a"))
+    # Orbes de fuego en órbita
+    for k in range(3):
+        x, y = polar(104, k * 120)
+        p.append(f'<g><animateTransform attributeName="transform" type="rotate" from="{k * 120} 120 120" to="{k * 120 + 360} 120 120" dur="9s" repeatCount="indefinite"/>'
+                 f'<circle cx="{C}" cy="{C - 104}" r="7" fill="url(#orbe)"><animate attributeName="r" values="6;8.5;6" dur="1s" repeatCount="indefinite"/></circle></g>')
+    # Corona de fuego y rubí arriba
+    rx, ry = polar(100, 0)
+    p.append(f'<g transform="translate({f(rx)} {f(ry)})"><g filter="url(#llama)">'
+             + "".join(f'<path transform="rotate({a})" d="{pluma(L, 6)}" fill="url(#plumaG)"/>' for a, L in ((-34, 22), (-17, 30), (0, 38), (17, 30), (34, 22)))
+             + '</g><g filter="url(#relieve)"><path d="M-20 4L-16 -8L-8 -2L0 -12L8 -2L16 -8L20 4Z" fill="url(#negro)"/></g></g>')
+    p.append(f'<circle cx="{f(rx)}" cy="{f(ry)}" r="18" fill="#ff3a2a" filter="url(#halo)"><animate attributeName="opacity" values=".85;.25;.85" dur="1.6s" repeatCount="indefinite"/>'
+             '<animate attributeName="r" values="15;21;15" dur="1.6s" repeatCount="indefinite"/></circle>')
+    p.append(engaste(rx, ry, 10, "url(#negro)") + gema(rx, ry, 10, "#ffd0c8", "#e0242c", "#5a0008", 0, "g"))
+    # Gemas que se encienden por turnos
+    for k, a in enumerate((60, 120, 240, 300)):
+        x, y = polar(88.5, a)
+        p.append(engaste(x, y, 5, "url(#negro)", a) + f'<g><animate attributeName="opacity" values=".5;1;.5" dur="2s" begin="{k * .5}s" repeatCount="indefinite"/>'
+                 + gema(x, y, 5, "#ffd0c8", "#e0242c", "#5a0008", a, "g", False) + "</g>")
+    # Brasas que suben
+    for i in range(22):
+        a = (i * 47) % 360
+        x, y = polar(100 + (i % 4) * 8, a)
+        dur = 1.6 + (i % 5) * .35
+        p.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{1 + (i % 3) * .55:.1f}" fill="#ffd27a">'
+                 f'<animate attributeName="cy" values="{f(y)};{f(y - 34)}" dur="{dur:.2f}s" begin="{-i * .27:.2f}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values="0;1;0" dur="{dur:.2f}s" begin="{-i * .27:.2f}s" repeatCount="indefinite"/></circle>')
+    return svg(defs, "\n".join(p), "Marco ultrararo: Fénix Infernal (animado)")
+
+
+for viejo in os.listdir(SALIDA):
+    if viejo.endswith(".svg"):
+        os.remove(os.path.join(SALIDA, viejo))
+NOMBRES_COMUN = ("Madera y hiedra", "Plata rúnica", "Espinas", "Laurel", "Brasas")
+for i, (base, nombre) in enumerate(zip((base_madera, base_plata, base_espinas, base_laurel, base_fuego), NOMBRES_COMUN), 1):
+    with open(os.path.join(SALIDA, f"perfil-comun-{i}.svg"), "w", encoding="utf-8") as fh:
+        fh.write(a_verde(base(), f"Marco común: {nombre}"))
+for nombre, fn in (("raro", raro), ("epico", epico), ("legendario", legendario), ("ultrararo", ultrararo)):
     with open(os.path.join(SALIDA, f"perfil-{nombre}.svg"), "w", encoding="utf-8") as fh:
         fh.write(fn())
 print("ok")
