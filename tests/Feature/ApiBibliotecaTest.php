@@ -32,6 +32,28 @@ class ApiBibliotecaTest extends TestCase
         $this->withHeaders($h)->getJson('/api/v1/biblioteca')->assertStatus(503)->assertJsonPath('message', fn ($m) => str_contains($m, 'php artisan migrate'));
     }
 
+    public function test_la_miniatura_se_guarda_se_lista_y_se_valida(): void
+    {
+        [, $h] = $this->dm();
+        $mini = 'data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAwA0JaQAA3AA/vuUAAA=';
+        $id = $this->withHeaders($h)->postJson('/api/v1/biblioteca/elementos', ['tipo' => 'mapa', 'nombre' => 'Cueva', 'datos' => $this->datos(), 'miniatura' => $mini])
+            ->assertCreated()->assertJsonPath('elemento.miniatura', $mini)->json('elemento.id');
+        $this->withHeaders($h)->getJson('/api/v1/biblioteca')->assertOk()->assertJsonPath('elementos.0.miniatura', $mini);
+        $this->withHeaders($h)->putJson("/api/v1/biblioteca/elementos/$id", ['miniatura' => null])->assertOk()->assertJsonPath('elemento.miniatura', null);
+        // Nada que no sea una imagen en data URL.
+        $this->withHeaders($h)->putJson("/api/v1/biblioteca/elementos/$id", ['miniatura' => 'javascript:alert(1)'])->assertStatus(422);
+        $this->withHeaders($h)->postJson('/api/v1/biblioteca/elementos', ['tipo' => 'mapa', 'nombre' => 'x', 'datos' => $this->datos(), 'miniatura' => 'data:image/svg+xml;base64,PHN2Zz4='])->assertStatus(422);
+    }
+
+    public function test_sin_la_columna_de_miniatura_todo_sigue_funcionando(): void
+    {
+        [, $h] = $this->dm();
+        Schema::table('biblioteca_elementos', fn ($t) => $t->dropColumn('miniatura'));
+        $this->withHeaders($h)->postJson('/api/v1/biblioteca/elementos', ['tipo' => 'mapa', 'nombre' => 'Cueva', 'datos' => $this->datos(), 'miniatura' => 'data:image/png;base64,AAAA'])
+            ->assertCreated()->assertJsonPath('elemento.miniatura', null);
+        $this->withHeaders($h)->getJson('/api/v1/biblioteca')->assertOk()->assertJsonCount(1, 'elementos');
+    }
+
     public function test_sin_sesion_no_hay_biblioteca(): void
     {
         $this->getJson('/api/v1/biblioteca')->assertUnauthorized();
