@@ -4,8 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Campana;
 use App\Models\Clase;
-use App\Models\Raza;
 use App\Models\Personaje;
+use App\Models\Raza;
 use App\Models\Usuario;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
