@@ -138,7 +138,9 @@ module.exports = async function handler(req, res) {
 
   const cabeceras = {};
   for (const [nombre, valor] of Object.entries(req.headers)) {
-    if (!SALTO_A_SALTO.has(nombre)) cabeceras[nombre] = valor;
+    // httpoxy: en `php -S` la cabecera Proxy llega como HTTP_PROXY y Guzzle podría usarla de proxy saliente
+    // (peticiones firmadas al bucket, avatares remotos). Nadie la necesita: se descarta.
+    if (!SALTO_A_SALTO.has(nombre) && nombre !== 'proxy') cabeceras[nombre] = valor;
   }
 
   const proxy = http.request(
