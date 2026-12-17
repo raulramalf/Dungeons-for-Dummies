@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['admin' => \App\Http\Middleware\SoloAdmin::class]);
+        // CSP, nosniff, Referrer-Policy... en todas las respuestas (web y API)
+        $middleware->append(\App\Http\Middleware\CabecerasSeguridad::class);
 
         // Detrás de un proxy/CDN (p. ej. Vercel) la petición llega a la app por HTTP
         // interno: sin esto asset()/url() generan http:// y el navegador bloquea el

@@ -74,6 +74,8 @@ async function arrancarPhp() {
 
   const args = [];
   if (usaPhpEmpaquetado) args.push('-c', path.join(PHP_DIR, 'php.ini'));
+  // Sin «X-Powered-By: PHP/x.y.z» ni errores en pantalla (el modo DIAGNOSTICO los activa a mano)
+  args.push('-d', 'expose_php=0', '-d', 'display_errors=0', '-d', 'log_errors=1');
   args.push('-S', `127.0.0.1:${port}`, '-t', USER_DIR, ENTRYPOINT);
 
   const env = { ...process.env };
