@@ -2,11 +2,14 @@
 
 namespace App\Providers;
 
+use App\Database\NeonPostgresConnector;
+use App\Support\VersionRecurso;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -16,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         // PostgreSQL con soporte para Neon aunque la libpq de PHP no envíe SNI (Vercel, Windows).
-        $this->app->bind('db.connector.pgsql', \App\Database\NeonPostgresConnector::class);
+        $this->app->bind('db.connector.pgsql', NeonPostgresConnector::class);
     }
 
     /**
@@ -35,8 +38,8 @@ class AppServiceProvider extends ServiceProvider
         // Contraseñas: mínimo 10 caracteres y máximo 72 (bcrypt ignora lo que pase de 72 bytes). En producción además
         // se rechazan las que aparecen en filtraciones (Have I Been Pwned, k-anonimato: solo viajan 5 caracteres del
         // hash SHA-1). Si el servicio no responde, Laravel deja pasar la contraseña en vez de bloquear el registro.
-        \Illuminate\Validation\Rules\Password::defaults(function () {
-            $regla = \Illuminate\Validation\Rules\Password::min(10)->max(72);
+        Password::defaults(function () {
+            $regla = Password::min(10)->max(72);
 
             return $this->app->isProduction() ? $regla->uncompromised() : $regla;
         });
@@ -63,13 +66,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('pdf', fn (Request $r) => Limit::perMinute(10)->by('pdf|'.$porUsuario($r)));
 
         // En Vercel el CSS/JS se publican sin hash en el nombre (SIN_HASH=1), así que el navegador puede seguir
-        // usando una versión antigua tras un despliegue. Se añade ?v=<fecha del archivo> a cada recurso de Vite:
-        // la URL cambia con cada despliegue y se descarga siempre la versión nueva.
-        Vite::createAssetPathsUsing(function (string $path, ?bool $secure = null): string {
-            $url = asset($path, $secure);
-            $fichero = public_path($path);
-
-            return is_file($fichero) ? $url . '?v=' . filemtime($fichero) : $url;
-        });
+        // usando una versión antigua tras un despliegue. Se añade ?v=<huella del contenido> a cada recurso de Vite:
+        // la URL cambia cuando cambia el archivo y se descarga siempre la versión nueva. No sirve la fecha del
+        // archivo: Vercel publica todos los archivos con la misma fecha fija, así que ?v= nunca cambiaba.
+        Vite::createAssetPathsUsing(fn (string $path, ?bool $secure = null): string => VersionRecurso::url($path, $secure));
     }
 }
