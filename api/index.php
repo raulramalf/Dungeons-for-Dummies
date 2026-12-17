@@ -53,9 +53,28 @@ foreach (['app/public', 'framework/cache/data', 'framework/sessions', 'framework
  * MODO DIAGNÓSTICO: define DIAGNOSTICO=1 en las variables de entorno de Vercel,
  * redespliega y abre la web. Comprueba lo imprescindible y, si todo está, arranca
  * Laravel con APP_DEBUG=true para ver el error real en pantalla en vez de un 500
- * genérico. Quita la variable cuando termines: muestra detalles internos.
+ * genérico. Quita la variable cuando termines: muestra detalles internos (trazas, APP_KEY...).
+ *
+ * En producción (VERCEL_ENV=production) no basta con la variable: hace falta además
+ * DIAGNOSTICO_CLAVE (una cadena larga aleatoria) y mandarla en la petición, en la cabecera
+ * X-Diagnostico o como ?diagnostico=CLAVE. Así, si la variable se queda puesta, el resto
+ * de visitantes sigue viendo el error genérico. En los previews basta con DIAGNOSTICO=1.
  */
-if (getenv('DIAGNOSTICO') === '1') {
+function diagnosticoActivo(): bool
+{
+    if (getenv('DIAGNOSTICO') !== '1') {
+        return false;
+    }
+    if (getenv('VERCEL_ENV') !== 'production') {
+        return true;
+    }
+    $clave = (string) getenv('DIAGNOSTICO_CLAVE');
+    $dada = (string) ($_SERVER['HTTP_X_DIAGNOSTICO'] ?? $_GET['diagnostico'] ?? '');
+
+    return strlen($clave) >= 16 && hash_equals($clave, $dada);
+}
+
+if (diagnosticoActivo()) {
     ini_set('display_errors', '1');
     error_reporting(E_ALL);
 

@@ -80,7 +80,9 @@ Vercel **no ejecuta migraciones**: lánzalas tú contra esa base desde local
 **Si ves un 500:** casi siempre falta `APP_KEY` (o la base de datos no es alcanzable). Para ver el error real sin
 mirar logs, define `DIAGNOSTICO=1` en Vercel, redespliega y abre la web: `api/index.php` comprueba lo imprescindible
 (`vendor/`, `public/build/manifest.json`, `APP_KEY`, `/tmp` escribible) y, si está todo, arranca Laravel con
-`APP_DEBUG=true`. **Quita la variable al terminar** (muestra detalles internos). El log de *Build* y el de
+`APP_DEBUG=true`. En *Production* hace falta además `DIAGNOSTICO_CLAVE` (16 caracteres o más, aleatoria) y abrir la
+web con la cabecera `X-Diagnostico: <clave>` o con `?diagnostico=<clave>`; sin la clave se sigue viendo el error genérico.
+En los *preview* basta con `DIAGNOSTICO=1`. **Quita las variables al terminar** (muestra detalles internos). El log de *Build* y el de
 *Functions* de Vercel también indican qué falta.
 
 ## Estructura del frontend
