@@ -34,3 +34,8 @@
 .hb-intro { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.2rem; line-height: 1.6; background: color-mix(in srgb, var(--c-oro) 22%, #14110d); border: 1px solid var(--c-oro); border-left-width: 5px; }
 .hb-intro ul { padding-left: 1.2rem; }
 .hb-intro a { color: var(--c-oro-claro); }
+
+/* WCAG 1.4.1: los enlaces dentro del texto se distinguen por algo más que el color */
+.hb-intro a {
+    text-decoration: underline;
+}
