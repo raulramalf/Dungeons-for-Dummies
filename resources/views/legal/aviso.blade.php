@@ -7,8 +7,9 @@
     <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información (LSSI-CE):</p>
     <ul>
         <li>Titular: @include('legal._dato', ['clave' => 'titular', 'etiqueta' => 'nombre del titular'])</li>
-        <li>NIF/NIE: @include('legal._dato', ['clave' => 'nif', 'etiqueta' => 'NIF o NIE'])</li>
-        <li>Domicilio: @include('legal._dato', ['clave' => 'domicilio', 'etiqueta' => 'domicilio'])</li>
+        {{-- NIF y domicilio son opcionales: solo se muestran si están definidos --}}
+        @if (config('legal.nif'))<li>NIF/NIE: {{ config('legal.nif') }}</li>@endif
+        @if (config('legal.domicilio'))<li>Domicilio: {{ config('legal.domicilio') }}</li>@endif
         <li>Correo de contacto: @include('legal._dato', ['clave' => 'email', 'etiqueta' => 'correo de contacto'])</li>
         <li>Sitio web: {{ config('legal.dominio') }}</li>
     </ul>

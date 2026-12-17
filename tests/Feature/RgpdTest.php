@@ -33,7 +33,9 @@ class RgpdTest extends TestCase
         foreach (['/aviso-legal', '/privacidad', '/cookies'] as $ruta) {
             $this->get($ruta)->assertOk();
         }
-        $this->get('/aviso-legal')->assertSee('[COMPLETAR: NIF o NIE]');
+        $this->get('/aviso-legal')->assertSee('[COMPLETAR: nombre del titular]')->assertDontSee('NIF/NIE');
+        config(['legal.nif' => '00000000T']);
+        $this->get('/aviso-legal')->assertSee('NIF/NIE: 00000000T');
         config(['legal.titular' => 'Persona Titular']);
         $this->get('/aviso-legal')->assertSee('Persona Titular')->assertDontSee('[COMPLETAR: nombre del titular]');
         $this->get('/login')->assertSee(route('legal.privacidad'));
