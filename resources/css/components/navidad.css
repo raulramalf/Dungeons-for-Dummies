@@ -141,68 +141,6 @@ html[data-navidad] .auth-card::after { bottom: 0; border-radius: 0 0 var(--r-lg)
     .guirnalda--cabecera { top: calc(var(--topbar-h) + var(--safe-t)); }
 }
 
-/* ---------- Bolas colgando de la guirnalda de la cabecera ---------- */
-.bolas {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 0;
-    pointer-events: none;
-    z-index: 2;
-}
-.bola {
-    --color: #c8202a;
-    position: absolute;
-    left: var(--x);
-    top: 8px;
-    width: 1px;
-    height: var(--largo);
-    background: rgba(240, 199, 94, 0.55); /* hilo */
-    transform-origin: top center;
-    animation: bola-vaiven 5s ease-in-out infinite alternate;
-    animation-delay: calc(var(--i) * -1.3s);
-}
-/* La bola */
-.bola::after {
-    content: "";
-    position: absolute;
-    left: -8px;
-    bottom: -16px;
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    background:
-        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 2px, transparent 4px),
-        radial-gradient(circle at 50% 55%, var(--color), color-mix(in srgb, var(--color) 55%, #000));
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-}
-/* Casquillo */
-.bola::before {
-    content: "";
-    position: absolute;
-    left: -3px;
-    bottom: -2px;
-    width: 7px;
-    height: 4px;
-    border-radius: 1px;
-    background: #b89b55;
-    z-index: 1;
-}
-.bola--dorada { --color: #e0b54a; }
-.bola--verde { --color: #3f9a5c; }
-.bola--azul { --color: #4d8fd6; }
-
-@keyframes bola-vaiven {
-    from { transform: rotate(-3deg); }
-    to { transform: rotate(3deg); }
-}
-
-/* En pantallas pequeñas no caben sin tapar el contenido */
-@media (max-width: 1024px) {
-    .bolas { display: none; }
-}
-
 /* ---------- Arbolito con regalos (pie de la barra lateral) ---------- */
 .arbolito {
     display: block;
@@ -237,5 +175,5 @@ html[data-navidad] .auth-page::before {
 @keyframes estrellas { from { opacity: 0.25; } to { opacity: 0.6; } }
 
 @media (prefers-reduced-motion: reduce) {
-    .bola, .arbolito-luz, .arbolito-estrella, html[data-navidad] .auth-page::before { animation: none; }
+    .arbolito-luz, .arbolito-estrella, html[data-navidad] .auth-page::before { animation: none; }
 }

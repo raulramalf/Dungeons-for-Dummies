@@ -16,7 +16,6 @@
 
     <main class="main-content" id="contenido" tabindex="-1">
         <x-guirnalda class="guirnalda--cabecera" bombillas="18" />
-        <x-bolas />
         <div class="page-header @hasSection('cabecera-oculta') page-header--oculta @endif">
             <h1>@yield('titulo')</h1>
             @hasSection('acciones')
