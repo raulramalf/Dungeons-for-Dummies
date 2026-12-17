@@ -88,6 +88,6 @@ class LoteriaTest extends TestCase
         $this->assertEqualsWithDelta(0.20, $cuenta['raro'] / $n, 0.02);
         $this->assertLessThan(0.1, $cuenta['epico'] / $n);
         $this->assertLessThan(0.035, $cuenta['legendario'] / $n);
-        $this->assertLessThan(0.012, $cuenta['ultrararo'] / $n);
+        $this->assertLessThan(0.004, $cuenta['ultrararo'] / $n);
     }
 }
