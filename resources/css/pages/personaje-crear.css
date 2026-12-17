@@ -8,7 +8,7 @@
 .pc-pasos { display: none; list-style: none; gap: 0.4rem; margin-bottom: 1.4rem; overflow-x: auto; scrollbar-width: none; }
 .pc--js .pc-pasos { display: flex; }
 .pc-pasos li { flex: 1 0 auto; }
-.pc-paso-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 44px; padding: 0 0.8rem; font: inherit; font-size: 0.85rem; color: var(--t-tenue); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--b-neutro); border-radius: var(--r-md); cursor: pointer; white-space: nowrap; transition: all var(--dur); }
+.pc-paso-btn { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 44px; padding: 0 0.8rem; font: inherit; font-size: 0.85rem; color: var(--t-tenue); background: color-mix(in srgb, var(--c-superficie) 88%, transparent); border: 1px solid var(--b-neutro); border-radius: var(--r-md); cursor: pointer; white-space: nowrap; transition: all var(--dur); }
 .pc-paso-n { display: grid; place-items: center; width: 24px; height: 24px; font-size: 0.78rem; border-radius: 50%; border: 1px solid currentColor; }
 .pc-pasos .hecho .pc-paso-btn { color: var(--c-verde-claro); }
 .pc-pasos .activo .pc-paso-btn { color: var(--t-sobre-acento); background: var(--c-rojo); border-color: var(--c-rojo); }
@@ -18,7 +18,7 @@
 .pc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 1.5rem; align-items: start; }
 @media (max-width: 960px) { .pc-layout { grid-template-columns: 1fr; } .pc-vivo { order: -1; position: static !important; } }
 
-.pc-form { padding: clamp(1rem, 3vw, 1.8rem); background: rgba(255, 255, 255, 0.02); border: 1px solid var(--b-sutil); border-radius: var(--r-lg); }
+.pc-form { padding: clamp(1rem, 3vw, 1.8rem); background: color-mix(in srgb, var(--c-superficie) 92%, transparent); border: 1px solid var(--b-neutro); border-radius: var(--r-lg); box-shadow: var(--sombra-md); }
 .pc-seccion[hidden] { display: none; }
 .pc-seccion h3 { margin-bottom: 0.3rem; font-size: 1.15rem; }
 .pc--js .pc-seccion + .pc-seccion { margin-top: 0; }
