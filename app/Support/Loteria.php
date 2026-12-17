@@ -23,23 +23,94 @@ class Loteria
         'ultrararo' => ['nombre' => 'Ultrararo', 'color' => 'rojo'],
     ];
 
-    /** @return list<string> tres dados */
+    /**
+     * Probabilidad de cada rareza, sobre 10 000 tiradas (se puede cambiar en config/loteria.php).
+     * Común 70 % · Raro 20 % · Épico 7,5 % · Legendario 2 % · Ultrararo 0,5 %.
+     */
+    public const PROBABILIDADES = ['comun' => 7000, 'raro' => 2000, 'epico' => 750, 'legendario' => 200, 'ultrararo' => 50];
+
+    /** @return array<string, int> */
+    public static function probabilidades(): array
+    {
+        $config = config('loteria.probabilidades');
+
+        return is_array($config) && $config !== [] ? $config : self::PROBABILIDADES;
+    }
+
+    /** Probabilidad de una rareza en texto, p. ej. «7,5 %». */
+    public static function porcentaje(string $rareza): string
+    {
+        $pesos = self::probabilidades();
+        $total = array_sum($pesos) ?: 1;
+        $valor = round(($pesos[$rareza] ?? 0) * 100 / $total, 1);
+
+        return str_replace('.', ',', rtrim(rtrim(number_format($valor, 1, '.', ''), '0'), '.')).' %';
+    }
+
+    /** @return list<string> tres dados: primero se sortea la rareza y luego unos dados que la den */
     public static function girar(): array
     {
-        return [self::dadoAlAzar(), self::dadoAlAzar(), self::dadoAlAzar()];
+        return self::dadosPara(self::sortearRareza());
+    }
+
+    public static function sortearRareza(): string
+    {
+        return self::elegir(self::probabilidades());
+    }
+
+    /**
+     * Tres dados que dan exactamente la rareza pedida (ver rareza()).
+     *
+     * @return list<string>
+     */
+    public static function dadosPara(string $rareza): array
+    {
+        $bajos = array_diff_key(self::DADOS, ['d12' => 0, 'd20' => 0]);
+        switch ($rareza) {
+            case 'ultrararo':
+                return ['d20', 'd20', 'd20'];
+            case 'legendario':
+                $d = self::elegir(array_diff_key(self::DADOS, ['d20' => 0]));
+
+                return [$d, $d, $d];
+            case 'epico':
+            case 'raro':
+                $par = self::elegir($rareza === 'epico' ? ['d20' => 1, 'd12' => 2] : $bajos);
+                $suelto = self::elegir(array_diff_key(self::DADOS, [$par => 0]));
+                $dados = [$par, $par];
+                array_splice($dados, random_int(0, 2), 0, [$suelto]);
+
+                return $dados;
+            default: // común: tres distintos
+                $pesos = self::DADOS;
+                $dados = [];
+                for ($i = 0; $i < 3; $i++) {
+                    $d = self::elegir($pesos);
+                    unset($pesos[$d]);
+                    $dados[] = $d;
+                }
+
+                return $dados;
+        }
     }
 
     public static function dadoAlAzar(): string
     {
-        $tirada = random_int(1, array_sum(self::DADOS));
-        foreach (self::DADOS as $dado => $peso) {
+        return self::elegir(self::DADOS);
+    }
+
+    /** @param  array<string, int>  $pesos */
+    private static function elegir(array $pesos): string
+    {
+        $tirada = random_int(1, array_sum($pesos));
+        foreach ($pesos as $clave => $peso) {
             $tirada -= $peso;
             if ($tirada <= 0) {
-                return $dado;
+                return (string) $clave;
             }
         }
 
-        return array_key_first(self::DADOS);
+        return (string) array_key_first($pesos);
     }
 
     /**
