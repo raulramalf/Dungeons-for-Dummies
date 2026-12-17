@@ -121,7 +121,7 @@ class HomebrewTest extends TestCase
         $this->assertFalse($this->ve($otro, 'Goblin'));
     }
 
-    public function test_una_copia_del_tablon_de_algo_ya_global_no_sale_como_pendiente_para_el_admin(): void
+    public function test_una_copia_del_tablon_de_algo_ya_global_no_sale_para_el_admin_hasta_que_la_edita(): void
     {
         [$autor, $otro, $admin] = Usuario::factory()->count(3)->create()->all();
         $admin->forceFill(['rol' => 'admin'])->save();
@@ -133,9 +133,9 @@ class HomebrewTest extends TestCase
         \App\Support\GuardarPublicacion::para($original->fresh(), $otro->id);
 
         $pagina = $this->actingAs($admin)->get('/homebrew')->assertOk();
-        $pagina->assertSee('Copias de algo ya aceptado');
+        $pagina->assertDontSee('Copias de algo ya aceptado');
         $this->assertMatchesRegularExpression('/Sin aceptar <span class="hb-estado">0<\/span>/', $pagina->getContent());
-        $this->assertMatchesRegularExpression('/Copias de algo ya aceptado <span class="hb-estado">1<\/span>/', $pagina->getContent());
+        $this->assertMatchesRegularExpression('/Aceptado <span class="hb-estado">1<\/span>/', $pagina->getContent());
 
         // Si la cambia, ya es otra cosa y sí hay que revisarla
         $copia = Raza::where('creada_por', $otro->id)->where('nombre', 'Goblin')->firstOrFail();
