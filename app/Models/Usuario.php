@@ -14,20 +14,26 @@ class Usuario extends Authenticatable
 
     protected $table = 'usuarios';
 
-   protected $fillable = [
+    /**
+     * Solo lo que el propio usuario puede cambiar. `rol`, `email_verified_at` y `remember_token`
+     * quedan fuera a propósito: así un `create()`/`fill()` con datos de la petición nunca puede
+     * convertir a nadie en admin. Se asignan a mano (`$usuario->rol = ...`) o con forceFill().
+     */
+    protected $fillable = [
         'nombre',
         'email',
-        'email_verified_at',
         'password',
-        'rol',
         'avatar',
         'ultimo_acceso',
-        'remember_token',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
+        'email',
+        'rol',
+        'email_verified_at',
+        'deleted_at',
     ];
 
     protected function casts(): array
