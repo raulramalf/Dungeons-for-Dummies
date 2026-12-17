@@ -2,7 +2,7 @@
    PALETAS SELECCIONABLES DESDE EL PERFIL
    Importado desde app.css tras tokens.css. Usa los mismos nombres de token que
    resources/css/base/tokens.css. El tema se elige en el perfil y se aplica con
-   data-theme="taberna|chimenea|tesoro|cobre" en <html>.
+   data-theme="taberna|chimenea|arcano|pergamino|navidad" en <html>.
    ("burdeos" es el tema por defecto, definido en :root.)
    ============================================================================ */
 
@@ -49,32 +49,7 @@
     --t-sidebar: #c2ac96;
     --brillo-ambiente: rgba(217,130,43,.25);
     --r-base: 16px;
-}
-/* Sacadas de las imágenes de fondo: la chimenea de inicio, el fuego del dragón y la madera de las tabernas */
-:root[data-theme="tesoro"] {
-    --c-fondo: #120e07;
-    --c-fondo-alt: #0c0904;
-    --c-superficie: #1f1a0f;
-    --c-superficie-2: #2a2314;
-    --c-superficie-3: #3a311c;
-    --c-rojo: #d6a62c;
-    --c-rojo-osc: #b4891c;
-    --c-rojo-claro: #f1cd6a;
-    --c-oro: #e6bd55;
-    --c-oro-claro: #ffdf8a;
-    --c-naranja: #d9772f;
-    --c-naranja-osc: #e8904a;
-    --t-principal: #f6efdd;
-    --t-secundario: #c9bc9c;
-    --t-tenue: #a39777;
-    --c-verde-claro: #8fbf7a;
-    --c-arcano-claro: #8fb4ff;
-    --t-sobre-acento: #1b1302;
-    --c-peligro: #ea5a5f;
-    --t-sidebar: #bdb091;
-    --brillo-ambiente: color-mix(in srgb, #d6a62c 24%, transparent);
-    --velo-fondo: 16 11 4; /* tinte del velo sobre las imágenes de fondo */
-    --r-base: 10px;
+    --d20-numero: #2a1507; /* marrón muy oscuro: contrasta con el ámbar del dado */
 }
 :root[data-theme="chimenea"] {
     --c-fondo: #0e0e10;
@@ -100,56 +75,151 @@
     --brillo-ambiente: color-mix(in srgb, #c2461b 24%, transparent);
     --velo-fondo: 10 10 12; /* tinte del velo sobre las imágenes de fondo */
     --r-base: 6px;
+    /* Dado de piedra con los números al rojo vivo */
+    --d20-acento: #7b7b88;
+    --d20-base: #3f3f48;
+    --d20-calida: #a8a8b6;
+    --d20-numero: #ff8a2b;
 }
-:root[data-theme="cobre"] {
-    --c-fondo: #140d0b;
-    --c-fondo-alt: #0e0807;
-    --c-superficie: #221714;
-    --c-superficie-2: #2d1f1b;
-    --c-superficie-3: #3e2c26;
-    --c-rojo: #b4623f;
-    --c-rojo-osc: #964e2f;
-    --c-rojo-claro: #eaa183;
-    --c-oro: #d3a467;
-    --c-oro-claro: #efcb94;
-    --c-naranja: #d9925a;
-    --c-naranja-osc: #e6a672;
-    --t-principal: #f5ebe4;
-    --t-secundario: #c7b2a7;
-    --t-tenue: #a38f85;
-    --c-verde-claro: #8fbf7a;
+
+/* Arcano: noche violeta, distinta del resto de paletas cálidas */
+:root[data-theme="arcano"] {
+    --c-fondo: #0e0a1d;
+    --c-fondo-alt: #090614;
+    --c-superficie: #191232;
+    --c-superficie-2: #221a42;
+    --c-superficie-3: #2d2356;
+    --c-rojo: #7c4ddb;
+    --c-rojo-osc: #6438bd;
+    --c-rojo-claro: #b79bff;
+    --c-oro: #d4b04c;
+    --c-oro-claro: #efd78e;
+    --c-naranja: #c46bd0;
+    --c-naranja-osc: #d68be0;
+    --t-principal: #f1eefb;
+    --t-secundario: #bdb6d9;
+    --t-tenue: #9a92be;
+    --c-verde-claro: #86d3a8;
     --c-arcano-claro: #8fb4ff;
     --t-sobre-acento: #fff;
-    --c-peligro: #ea5a5f;
-    --t-sidebar: #bba79d;
-    --brillo-ambiente: color-mix(in srgb, #b4623f 24%, transparent);
-    --velo-fondo: 20 10 8; /* tinte del velo sobre las imágenes de fondo */
+    --c-peligro: #ff6b86;
+    --t-sidebar: #b5add4;
+    --brillo-ambiente: color-mix(in srgb, #7c4ddb 24%, transparent);
+    --velo-fondo: 10 6 24;
     --r-base: 14px;
 }
 
-/* Navidad: verde pino, rojo acebo y dorado */
+/* Pergamino: el tema claro (papel envejecido, tinta sepia y lacre) */
+:root[data-theme="pergamino"] {
+    color-scheme: light;
+    --c-fondo: #e2d3b0;
+    --c-fondo-alt: #dccdaa;
+    --c-superficie: #eee2c6;
+    --c-superficie-2: #e6d8b8;
+    --c-superficie-3: #d9c69b;
+    --c-rojo: #7d1f24;
+    --c-rojo-osc: #621519;
+    --c-rojo-claro: #8c2227;
+    --c-oro: #a67c1a;
+    --c-oro-claro: #8a6410;
+    --c-naranja: #9c3f1c;
+    --c-naranja-osc: #7e3016;
+    --c-verde: #46703a;
+    --c-verde-claro: #46703a;
+    --c-arcano: #2e4a86;
+    --c-arcano-claro: #2e4a86;
+    --t-principal: #2a1b12;
+    --t-secundario: #5e4836;
+    --t-tenue: #6f5a46;
+    --t-realce: #1a0f08;
+    --t-sobre-acento: #fff;
+    --c-peligro: #a52a2e;
+    --t-sidebar: #d6c1b3;
+    --c-capa: #3a2412;
+    --k-capa: 0.16;
+    --brillo-ambiente: rgba(166, 124, 26, 0.2);
+    --velo-fondo: 226 211 176;
+    --r-base: 8px;
+    /* Dado de hueso con los números en lacre */
+    --d20-acento: #ece0bf;
+    --d20-base: #d6c59a;
+    --d20-calida: #fff4d8;
+    --d20-numero: #7d1f24;
+}
+/* Las fotos de fondo se tapan con un velo de papel; barras y fichas mantienen la paleta oscura */
+:root[data-theme="pergamino"] { --bg-media-velo: 0.9; }
+:root[data-theme="pergamino"] .sidebar,
+:root[data-theme="pergamino"] .topbar,
+:root[data-theme="pergamino"] .bottomnav,
+:root[data-theme="pergamino"] .ficha-wrapper,
+:root[data-theme="pergamino"] .edit-wrapper {
+    color-scheme: dark;
+    color: #f4ebe5;
+    --c-fondo: #14040a;
+    --c-fondo-alt: #0e0206;
+    --c-superficie: #220a11;
+    --c-superficie-2: #2c0f18;
+    --c-superficie-3: #3a1520;
+    --c-rojo: #c8202a;
+    --c-rojo-osc: #a21820;
+    --c-rojo-claro: #f2767b;
+    --c-oro: #c9a227;
+    --c-oro-claro: #ecca62;
+    --c-naranja: #d46043;
+    --c-naranja-osc: #b84a30;
+    --c-verde-claro: #7fb069;
+    --c-arcano-claro: #7a95cc;
+    --t-principal: #f4ebe5;
+    --t-secundario: #bcaea6;
+    --t-tenue: #9d8e85;
+    --t-realce: #fff;
+    --c-capa: #000;
+    --k-capa: 1;
+}
+
+/* Navidad: verde pino vivo, rojo acebo y dorado */
 :root[data-theme="navidad"] {
-    --c-fondo: #07140d;
-    --c-fondo-alt: #040e08;
-    --c-superficie: #0f2418;
-    --c-superficie-2: #163020;
-    --c-superficie-3: #1f4029;
-    --c-rojo: #c0392b;
-    --c-rojo-osc: #a02a1f;
-    --c-rojo-claro: #f0847a;
-    --c-oro: #d9b44a;
-    --c-oro-claro: #f3d98b;
-    --c-naranja: #d9772f;
-    --c-naranja-osc: #e8904a;
-    --t-principal: #f3efe6;
-    --t-secundario: #b9c4b5;
-    --t-tenue: #93a08f;
+    --c-fondo: #0b2216;
+    --c-fondo-alt: #06160e;
+    --c-superficie: #143824;
+    --c-superficie-2: #1b4a31;
+    --c-superficie-3: #245f40;
+    --c-rojo: #e0432f;
+    --c-rojo-osc: #b8301f;
+    --c-rojo-claro: #ff9d8a;
+    --c-oro: #f0c75a;
+    --c-oro-claro: #fbe6a2;
+    --c-naranja: #e08a3a;
+    --c-naranja-osc: #f0a45c;
+    --t-principal: #fbf7ec;
+    --t-secundario: #c5dcc9;
+    --t-tenue: #9bbba2;
     --c-verde-claro: #8fcf8a;
     --c-arcano-claro: #8fb4ff;
     --t-sobre-acento: #fff;
     --c-peligro: #ea5a5f;
-    --t-sidebar: #a9b8a6;
-    --brillo-ambiente: color-mix(in srgb, #c0392b 22%, transparent);
-    --velo-fondo: 4 14 8; /* tinte del velo sobre las imágenes de fondo */
+    --t-sidebar: #c5dcc9;
+    --brillo-ambiente: color-mix(in srgb, #e0432f 22%, transparent);
+    --velo-fondo: 8 26 16;
+    --d20-acento: #2f9a5a; /* el dado de Navidad es verde pino con los números rojos */
+    --d20-base: #1b6b3d;
+    --d20-calida: #8fe0a8;
+    --d20-numero: #c4262b; /* rojo Papá Noel, algo más vivo para que destaque sobre el verde… */
+    --d20-contorno: #4a0a0e; /* …con un filo granate oscuro (no blanco) */
     --r-base: 12px;
+}
+
+/* Pergamino: lo que se pinta sobre las fotos de fondo lleva tinta oscura y un halo de papel */
+:root[data-theme="pergamino"] .bg-media::after {
+    background: rgb(var(--velo-fondo) / max(var(--bg-media-velo, 0.62), 0.9));
+}
+:root[data-theme="pergamino"] .hero-titulo {
+    color: var(--t-realce);
+    text-shadow: 0 2px 18px rgba(246, 236, 212, 0.95), 0 0 6px rgba(246, 236, 212, 0.8);
+}
+:root[data-theme="pergamino"] .hero-sub,
+:root[data-theme="pergamino"] .tb-intro,
+:root[data-theme="pergamino"] .page-header + .tb-intro {
+    color: var(--t-realce);
+    text-shadow: 0 1px 8px rgba(246, 236, 212, 0.95);
 }

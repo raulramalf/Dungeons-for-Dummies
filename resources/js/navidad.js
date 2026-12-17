@@ -130,3 +130,82 @@ document.addEventListener("DOMContentLoaded", () => {
     movimiento.addEventListener?.("change", aplicar);
     aplicar();
 });
+
+/* ---------- Destellos al pulsar y salpicado de nieve/confeti del d20 ---------- */
+const decoracionActiva = () =>
+    document.documentElement.hasAttribute("data-navidad") &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function lanzarParticulas(x, y, n, crear, alcance, duracion) {
+    for (let i = 0; i < n; i++) {
+        const el = crear(i);
+        const ang = Math.random() * Math.PI * 2;
+        const dist = alcance * (0.4 + Math.random() * 0.6);
+        const dx = Math.cos(ang) * dist;
+        const dy = Math.sin(ang) * dist;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+        const anim = el.animate(
+            [
+                { transform: "translate(-50%, -50%) scale(0.4) rotate(0deg)", opacity: 1 },
+                { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + alcance * 0.35}px)) scale(1) rotate(${Math.random() * 360}deg)`, opacity: 0 },
+            ],
+            { duration: duracion * (0.7 + Math.random() * 0.5), easing: "cubic-bezier(.2,.7,.3,1)" },
+        );
+        anim.onfinish = () => el.remove();
+    }
+}
+
+const SIMBOLOS = ["✦", "❄", "✧", "❅"];
+const COLORES = ["#f3d58a", "#eef4f8", "#ff8a8a", "#bfe3ff"];
+
+document.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !decoracionActiva()) return;
+    lanzarParticulas(
+        e.clientX,
+        e.clientY,
+        7,
+        () => {
+            const el = document.createElement("span");
+            el.className = "destello-nav";
+            el.textContent = SIMBOLOS[Math.floor(Math.random() * SIMBOLOS.length)];
+            el.style.fontSize = `${9 + Math.random() * 9}px`;
+            el.style.color = COLORES[Math.floor(Math.random() * COLORES.length)];
+            return el;
+        },
+        34,
+        700,
+    );
+});
+
+/** Nieve alrededor del d20; con un 20, confeti rojo y dorado. */
+export function salpicarD20(container, resultado) {
+    if (!decoracionActiva()) return;
+    const r = container.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const alcance = Math.min(r.width, r.height) * 0.6;
+    lanzarParticulas(
+        x,
+        y,
+        resultado === 20 ? 46 : 22,
+        (i) => {
+            const el = document.createElement("span");
+            if (resultado === 20 && i % 2 === 0) {
+                el.className = "confeti-nav";
+                el.style.width = `${5 + Math.random() * 4}px`;
+                el.style.height = `${8 + Math.random() * 5}px`;
+                el.style.background = ["#d3262f", "#e6c25a", "#f8f6f0", "#2d7a4a"][i % 4];
+            } else {
+                el.className = "destello-nav";
+                el.textContent = "❄";
+                el.style.fontSize = `${10 + Math.random() * 10}px`;
+                el.style.color = "#eef4f8";
+            }
+            return el;
+        },
+        alcance,
+        resultado === 20 ? 1400 : 1000,
+    );
+}

@@ -582,6 +582,7 @@
             </details>
 
             {{-- BOTONES --}}
+            <div class="guardado-estado" id="estadoGuardado" data-estado="limpio" role="status" aria-live="polite" hidden></div>
             <div class="form-actions">
                 <a href="{{ route('personajes.show', $personaje) }}" class="btn-cancel">@include('partials.icon', ['name' => 'x', 'class' => 'icon-sm']) Cancelar</a>
                 <button type="submit" class="btn-save">@include('partials.icon', ['name' => 'check', 'class' => 'icon-sm']) Guardar Personaje</button>

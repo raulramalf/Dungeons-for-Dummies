@@ -656,3 +656,18 @@
         font-size: 0.6rem;
     }
 }
+
+/* Aviso con acción «Deshacer» */
+.toast-accion {
+    flex-shrink: 0;
+    padding: 0.3rem 0.8rem;
+    font-family: var(--f-titulo);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--t-sobre-acento);
+    background: var(--c-rojo);
+    border: 0;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+}
+.toast-accion:hover { background: var(--c-rojo-osc); }

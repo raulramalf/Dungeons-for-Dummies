@@ -7,6 +7,7 @@ import "./comprimir-imagenes.js";
 import "./ui.js";
 import "./bg-media.js";
 import "./confirm.js";
+import "./deshacer.js";
 import "./lightbox.js";
 import "./modal.js";
 import "./tabs.js";

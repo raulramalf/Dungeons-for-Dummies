@@ -324,27 +324,51 @@ class NuevasFuncionesTest extends TestCase
         $this->assertNotSame(explode('?v=', $vA)[1] ?? null, explode('?v=', $vB)[1] ?? null);
     }
 
+    public function test_en_navidad_el_tema_por_defecto_es_navidad_salvo_que_se_elija_otro(): void
+    {
+        config(['app.navidad' => 'on']);
+        $usuario = Usuario::factory()->create();
+
+        $this->actingAs($usuario)->get('/perfil')->assertSee('data-theme="navidad"', false);
+        $this->actingAs($usuario)->withCookie('tema', 'taberna')->get('/perfil')->assertSee('data-theme="taberna"', false);
+    }
+
+    public function test_sin_elegir_paleta_se_marca_para_la_deteccion_automatica_claro_oscuro(): void
+    {
+        $usuario = Usuario::factory()->create();
+
+        config(['app.navidad' => 'off']);
+        $this->actingAs($usuario)->get('/perfil')->assertSee('data-tema-auto', false);
+        $this->actingAs($usuario)->withCookie('tema', 'taberna')->get('/perfil')->assertDontSee('data-tema-auto', false);
+
+        // En Navidad manda el tema navideño, no el del sistema
+        config(['app.navidad' => 'on']);
+        $this->actingAs($usuario)->get('/perfil')->assertDontSee('data-tema-auto', false);
+    }
+
     public function test_el_tema_por_defecto_es_burdeos_y_se_puede_cambiar_desde_el_perfil(): void
     {
+        config(['app.navidad' => 'off']);
         $usuario = Usuario::factory()->create();
 
         $this->actingAs($usuario)->get('/perfil')
             ->assertOk()
             ->assertSee('data-theme="burdeos"', false)
             ->assertSee('Piedra y lumbre')
-            ->assertSee('Tesoro del dragón');
+            ->assertSee('Noche arcana');
 
-        $this->actingAs($usuario)->post('/perfil/tema', ['tema' => 'tesoro'])
+        $this->actingAs($usuario)->post('/perfil/tema', ['tema' => 'arcano'])
             ->assertRedirect('/perfil')
-            ->assertCookie('tema', 'tesoro');
+            ->assertCookie('tema', 'arcano');
 
         // El cliente de pruebas cifra las cookies como el navegador real: la siguiente página usa ese tema
-        $this->actingAs($usuario)->withCookie('tema', 'tesoro')->get('/perfil')
-            ->assertSee('data-theme="tesoro"', false);
+        $this->actingAs($usuario)->withCookie('tema', 'arcano')->get('/perfil')
+            ->assertSee('data-theme="arcano"', false);
     }
 
     public function test_un_tema_desconocido_se_rechaza_y_una_cookie_manipulada_usa_burdeos(): void
     {
+        config(['app.navidad' => 'off']);
         $usuario = Usuario::factory()->create();
 
         $this->actingAs($usuario)->from('/perfil')->post('/perfil/tema', ['tema' => 'rosa-chicle'])

@@ -42,9 +42,11 @@ class CampanaController extends Controller
             'nivel_inicial'=> ['required', 'integer', 'min:1', 'max:20'],
             'nivel_maximo' => ['nullable', 'integer', 'min:1', 'max:20'],
             'estado'       => ['required', 'in:activa,pausada,finalizada'],
+            'tema'         => ['nullable', \Illuminate\Validation\Rule::in(\App\Support\Tema::claves())],
         ]);
 
         Campana::create([
+            'tema'              => $request->tema ?: null,
             'dungeon_master_id' => Auth::id(),
             'nombre'            => $request->nombre,
             'descripcion'       => $request->descripcion,
@@ -77,6 +79,11 @@ class CampanaController extends Controller
         // Solo su máster y sus jugadores. 404 y no 403: no se revela qué campañas existen.
         abort_unless(Auth::user()->can('view', $campana), 404);
 
+        // La paleta de la campaña manda sobre la de cada persona mientras se está dentro de ella
+        if ($campana->tema) {
+            request()->attributes->set('tema_campana', $campana->tema);
+        }
+
         $esDM = $campana->dungeon_master_id === Auth::id();
         $enemigos = $esDM ? Enemigo::where('usuario_id', Auth::id())->get() : collect();
         
@@ -104,12 +111,13 @@ class CampanaController extends Controller
             'nivel_inicial'=> ['required', 'integer', 'min:1', 'max:20'],
             'nivel_maximo' => ['nullable', 'integer', 'min:1', 'max:20'],
             'estado'       => ['required', 'in:activa,pausada,finalizada'],
+            'tema'         => ['nullable', \Illuminate\Validation\Rule::in(\App\Support\Tema::claves())],
         ]);
 
         $campana->update($request->only([
             'nombre', 'descripcion', 'ambientacion',
             'estado', 'nivel_inicial', 'nivel_maximo',
-        ]));
+        ]) + ['tema' => $request->tema ?: null]);
 
         return redirect('/campanyas')->with('success', 'Campaña actualizada correctamente.');
     }

@@ -676,3 +676,26 @@ details.seccion > summary.seccion-titulo:hover { color: var(--t-principal); }
         min-height: 40px;
     }
 }
+
+/* Etiqueta de autoguardado, siempre visible mientras se edita */
+.guardado-estado {
+    position: fixed;
+    right: 1rem;
+    bottom: 5.2rem;
+    z-index: 40;
+    max-width: min(92vw, 22rem);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.82rem;
+    color: var(--t-principal);
+    background: var(--c-superficie-2);
+    border: 1px solid var(--b-medio);
+    border-radius: 999px;
+    box-shadow: var(--sombra-md);
+    pointer-events: none;
+}
+.guardado-estado[hidden] { display: none; }
+.guardado-estado[data-estado="guardando"] { color: var(--t-secundario); }
+.guardado-estado[data-estado="guardado"] { border-color: var(--c-verde-claro); color: var(--c-verde-claro); }
+.guardado-estado[data-estado="pendiente"] { border-color: var(--c-oro); }
+.guardado-estado[data-estado="error"] { border-color: var(--c-peligro); color: var(--c-peligro); }
+@media (min-width: 1025px) { .guardado-estado { bottom: 1.2rem; } }

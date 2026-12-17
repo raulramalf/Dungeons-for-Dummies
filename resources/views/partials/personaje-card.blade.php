@@ -24,7 +24,7 @@
                             @endif
                             @include('partials.publicar', ['tipo' => 'personaje', 'cosa' => $p, 'soloIcono' => true])
                             <form action="{{ route('personajes.destroy', $p) }}" method="POST"
-                                  data-confirm="¿Eliminar a {{ $p->nombre }}? Esta acción no se puede deshacer.">
+                                  data-deshacer="{{ $p->nombre }}">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar a {{ $p->nombre }}" title="Eliminar">
                                     @include('partials.icon', ['name' => 'trash'])

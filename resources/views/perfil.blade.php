@@ -47,7 +47,7 @@
                 <legend class="sr-only">Paleta de colores</legend>
                 @php $temaActual = \App\Support\Tema::actual(); @endphp
                 @foreach (\App\Support\Tema::TEMAS as $clave => [$nombreTema, $descripcionTema, $colores])
-                    <label class="tema-opcion">
+                    <label class="tema-opcion{{ $clave === 'navidad' ? ' tema-opcion--navidad' : '' }}">
                         <input type="radio" name="tema" value="{{ $clave }}" @checked($temaActual === $clave) class="sr-only">
                         <span class="tema-muestra" aria-hidden="true" style="background: {{ $colores[0] }}">
                             <span class="tema-tarjeta" style="background: {{ $colores[1] }}">
@@ -55,7 +55,7 @@
                             </span>
                             <span class="tema-puntos"><i style="background: {{ $colores[2] }}"></i><i style="background: {{ $colores[3] }}"></i></span>
                         </span>
-                        <span class="tema-nombre">{{ $nombreTema }}@if ($clave === \App\Support\Tema::DEFECTO) <small>(por defecto)</small>@endif</span>
+                        <span class="tema-nombre">{{ $nombreTema }}</span>
                         <span class="tema-desc">{{ $descripcionTema }}</span>
                     </label>
                 @endforeach

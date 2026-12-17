@@ -7,6 +7,7 @@
    sin cambios de comportamiento. Añadidos: pausa fuera de pantalla, reposo a
    ~20 fps, respeto de "reducir movimiento" y degradación sin WebGL.
    ============================================================================ */
+import { salpicarD20 } from './navidad.js';
 import {
     AmbientLight,
     BufferAttribute,
@@ -33,9 +34,13 @@ import {
  * Colores de la paleta elegida (los tokens CSS del tema), como [r, g, b].
  * Se leen una vez al montar el dado; al cambiar de paleta la página se recarga.
  */
-function colorDe(token, respaldo) {
+function colorDe(token, respaldo, tokenAlternativo) {
+    const raiz = getComputedStyle(document.documentElement);
     const sonda = document.createElement('span');
-    sonda.style.color = getComputedStyle(document.documentElement).getPropertyValue(token).trim() || respaldo;
+    sonda.style.color =
+        raiz.getPropertyValue(token).trim() ||
+        (tokenAlternativo && raiz.getPropertyValue(tokenAlternativo).trim()) ||
+        respaldo;
     document.body.append(sonda);
     const [r, g, b] = getComputedStyle(sonda).color.match(/[\d.]+/g).map(Number);
     sonda.remove();
@@ -48,6 +53,7 @@ const hex = (c) => (c[0] << 16) | (c[1] << 8) | c[2];
 /** Muestra el resultado y, si es 1 o 20, el aviso a pantalla completa. */
 function mostrarResultado({ container, badge, critOverlay, critText }, resultado) {
     badge.textContent = resultado;
+    salpicarD20(container, resultado);
     container.classList.add('result-show');
     window.clearTimeout(container._badgeHideTimer);
     container._badgeHideTimer = window.setTimeout(() => {
@@ -113,11 +119,16 @@ export function iniciarD20(container) {
     // --- Colores de la paleta ---
     const NEGRO = [0, 0, 0];
     const BLANCO = [255, 255, 255];
-    const rojo = colorDe('--c-rojo', '#c8202a');
-    const base = mezclar(colorDe('--c-rojo-osc', '#a21820'), NEGRO, 0.1);
-    const oro = colorDe('--c-oro', '#c9a227');
+    // Una paleta puede dar al dado colores propios (--d20-*); si no, usa los de su acento
+    const rojo = colorDe('--d20-acento', '#c8202a', '--c-rojo');
+    const base = mezclar(colorDe('--d20-base', '#a21820', '--c-rojo-osc'), NEGRO, 0.1);
+    const oro = colorDe('--d20-numero', '#c9a227', '--c-oro');
+    const hayContorno = !!getComputedStyle(document.documentElement).getPropertyValue('--d20-contorno').trim();
+    const contorno = hayContorno ? colorDe('--d20-contorno', '#ffffff') : null;
+    const luz = (c) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+    const numeroOscuro = luz(oro) < 0.4; // número oscuro: el halo pasa a ser claro
     const oroClaro = colorDe('--c-oro-claro', '#ecca62');
-    const calida = colorDe('--c-rojo-claro', '#f2767b');
+    const calida = colorDe('--d20-calida', '#f2767b', '--c-rojo-claro');
 
     // --- Escena y cámara ---
     const scene = new Scene();
@@ -229,14 +240,24 @@ export function iniciarD20(container) {
         ctx.textBaseline = 'middle';
         ctx.font = `900 ${fontSize}px "Arial Black", "Impact", sans-serif`;
 
-        // Sombra de contraste
-        ctx.shadowColor = 'rgba(0,0,0,0.7)';
+        // Sombra de contraste (oscura si el número es claro; clara si es oscuro)
+        const halo = numeroOscuro ? '255,255,255' : '0,0,0';
+        ctx.shadowColor = `rgba(${halo},0.7)`;
         ctx.shadowBlur = SIZE * 0.02;
-        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        ctx.fillStyle = `rgba(${halo},${numeroOscuro ? 0.35 : 0.55})`;
         ctx.fillText(number.toString(), cx + SIZE * 0.008, cy + SIZE * 0.008);
 
-        // Número dorado oscuro
-        ctx.shadowColor = 'rgba(0,0,0,0.8)';
+        // Contorno opcional (p. ej. el rojo de Navidad sobre el verde necesita un filo claro)
+        if (contorno) {
+            ctx.shadowBlur = 0;
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = SIZE * 0.035;
+            ctx.strokeStyle = css(contorno);
+            ctx.strokeText(number.toString(), cx, cy);
+        }
+
+        // Número del color de la paleta
+        ctx.shadowColor = `rgba(${halo},0.8)`;
         ctx.shadowBlur = SIZE * 0.015;
         ctx.fillStyle = css(mezclar(oro, NEGRO, 0.06));
         ctx.fillText(number.toString(), cx, cy);

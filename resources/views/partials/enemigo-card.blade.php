@@ -45,7 +45,7 @@
             </button>
         </form>
         <form method="POST" action="/enemigos/{{ $enemigo->id }}"
-              data-confirm="¿Eliminar a {{ $enemigo->nombre }}? Esta acción no se puede deshacer.">
+              data-deshacer="{{ $enemigo->nombre }}">
             @csrf
             @method('DELETE')
             <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar a {{ $enemigo->nombre }}" title="Eliminar">

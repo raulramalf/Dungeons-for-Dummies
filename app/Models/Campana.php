@@ -14,7 +14,7 @@ class Campana extends Model
     protected $fillable = [
         'dungeon_master_id', 'nombre', 'descripcion', 'ambientacion',
         'estado', 'nivel_inicial', 'nivel_maximo', 'imagen', 'notas_dm',
-        'codigo_invitacion',
+        'codigo_invitacion', 'tema',
     ];
 
     protected $casts = [

@@ -108,7 +108,7 @@
                                 data-resumen="{{ $sesion->resumen }}"
                                 data-duracion="{{ $sesion->duracion_minutos }}"
                                 aria-label="Editar la sesión {{ $sesion->numero_sesion }}" title="Editar">@include('partials.icon', ['name' => 'edit'])</button>
-                        <form method="POST" action="/campanyas/{{ $campana->id }}/sesiones/{{ $sesion->id }}" data-confirm="¿Eliminar la sesión {{ $sesion->numero_sesion }}?">
+                        <form method="POST" action="/campanyas/{{ $campana->id }}/sesiones/{{ $sesion->id }}" data-deshacer="Sesión {{ $sesion->numero_sesion }}">
                             @csrf @method('DELETE')
                             <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar la sesión {{ $sesion->numero_sesion }}" title="Eliminar">@include('partials.icon', ['name' => 'trash'])</button>
                         </form>
@@ -314,7 +314,7 @@
                             data-contenido="{{ $nota->contenido }}"
                             data-visible="{{ $nota->visible_jugadores ? 'true' : 'false' }}"
                             aria-label="Editar la nota {{ $nota->titulo }}" title="Editar">@include('partials.icon', ['name' => 'edit'])</button>
-                    <form method="POST" action="/campanyas/{{ $campana->id }}/notas/{{ $nota->id }}" data-confirm="¿Eliminar la nota «{{ $nota->titulo }}»?">
+                    <form method="POST" action="/campanyas/{{ $campana->id }}/notas/{{ $nota->id }}" data-deshacer="{{ $nota->titulo }}">
                         @csrf @method('DELETE')
                         <button type="submit" class="btn-icono btn-icono-peligro" aria-label="Eliminar la nota {{ $nota->titulo }}" title="Eliminar">@include('partials.icon', ['name' => 'trash'])</button>
                     </form>
@@ -539,6 +539,16 @@
                         @endforeach
                     </select>
                 </div>
+            </div>
+            <div class="campo">
+                <label for="ec-tema">Paleta de la campaña</label>
+                <select name="tema" id="ec-tema" class="control">
+                    <option value="">La de cada jugador</option>
+                    @foreach (\App\Support\Tema::TEMAS as $clave => [$nombreTema])
+                        <option value="{{ $clave }}" @selected(old('tema', $campana->tema) === $clave)>{{ $nombreTema }}</option>
+                    @endforeach
+                </select>
+                <p class="campo-ayuda">Si eliges una, todos la ven mientras están dentro de esta campaña.</p>
             </div>
         </div>
         <footer class="modal-pie">

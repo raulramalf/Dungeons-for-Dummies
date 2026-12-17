@@ -200,6 +200,16 @@
                     </select>
                 </div>
             </div>
+            <div class="campo">
+                <label for="nc-tema">Paleta de la campaña</label>
+                <select name="tema" id="nc-tema" class="control">
+                    <option value="">La de cada jugador</option>
+                    @foreach (\App\Support\Tema::TEMAS as $clave => [$nombreTema])
+                        <option value="{{ $clave }}" @selected(old('tema', null) === $clave)>{{ $nombreTema }}</option>
+                    @endforeach
+                </select>
+                <p class="campo-ayuda">Si eliges una, todos la ven mientras están dentro de esta campaña.</p>
+            </div>
         </div>
 
         <footer class="modal-pie">

@@ -564,6 +564,11 @@ class PersonajeController extends Controller
             }
         }
 
+        // Autoguardado desde la ficha de edición: sin redirección ni mensaje flash
+        if ($request->expectsJson()) {
+            return response()->json(["ok" => true, "hora" => now()->format("H:i")]);
+        }
+
         return redirect()
             ->route("personajes.show", $personaje)
             ->with("success", "¡Personaje actualizado correctamente!");

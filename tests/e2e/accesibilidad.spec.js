@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // Escaneo WCAG 2.2 AA (axe) de las pantallas principales en cada tema.
-const TEMAS = ["burdeos", "taberna", "chimenea", "tesoro", "cobre"];
+const TEMAS = ["burdeos", "taberna", "chimenea", "arcano", "pergamino", "navidad"];
 const RUTAS = ["/inicio", "/personajes", "/campanas", "/bestiario", "/calendario", "/tablon", "/perfil"];
 const EMAIL = process.env.E2E_EMAIL ?? "admin@dnd.com";
 const CLAVE = process.env.E2E_PASSWORD ?? "password";
@@ -17,9 +17,6 @@ test.beforeEach(async ({ page }) => {
 
 for (const tema of TEMAS) {
     test(`sin infracciones WCAG AA — tema ${tema}`, async ({ page }) => {
-        // Cobre: acento #b4623f con texto blanco da 4,41:1 (< 4,5). Pendiente de decidir
-        // el ajuste de paleta; cuando se corrija, este test avisará y habrá que quitar la marca.
-        test.fail(tema === "cobre", "Contraste del acento de cobre pendiente (ver informe)");
         // El tema se elige como lo haría el usuario: con el formulario del perfil
         await page.goto("/perfil");
         await page.evaluate((t) => {

@@ -92,7 +92,7 @@
                 <a class="btn btn-primario btn-sm" href="{{ route('homebrew.create', $tipo) }}">{{ $tipo === 'conjuro' ? 'Nuevo hechizo' : 'Nueva '.$tipo }}</a>
             </div>
             @forelse ($lista as $x)
-                <div class="hb-fila">
+                <div class="hb-fila" data-deshacer-item>
                     @if ($x->estado === 'global' && ! auth()->user()->esAdmin())
                         <strong>{{ $x->nombre }}</strong>
                     @else
@@ -113,7 +113,7 @@
                     @endif
                     @include('partials.publicar', ['tipo' => $tipo, 'cosa' => $x])
                     @if ($x->estado !== 'global' || auth()->user()->esAdmin())
-                        <form method="POST" action="{{ route('homebrew.destroy', [$tipo, $x->id]) }}" data-confirm="¿Eliminar {{ $x->nombre }}?">
+                        <form method="POST" action="{{ route('homebrew.destroy', [$tipo, $x->id]) }}" data-deshacer="{{ $x->nombre }}">
                             @csrf @method('DELETE')
                             <button class="btn-icono btn-icono-peligro" aria-label="Eliminar {{ $x->nombre }}">@include('partials.icon', ['name' => 'trash'])</button>
                         </form>
@@ -131,7 +131,7 @@
             <a class="btn btn-primario btn-sm" href="{{ route('objetos.create') }}">Nuevo objeto</a>
         </div>
         @forelse ($objetos as $o)
-            <div class="hb-fila">
+            <div class="hb-fila" data-deshacer-item>
                 <span><a href="{{ route('objetos.edit', $o->id) }}"><strong>{{ $o->nombre }}</strong></a>
                     <small>{{ \App\Models\Objeto::TIPOS[$o->tipo] }}@if ($o->campanas->isNotEmpty()) · en {{ $o->campanas->pluck('nombre')->implode(', ') }}@endif</small></span>
                 @php $libres = $dirijo->except($o->campanas->pluck('id')->all()); @endphp
@@ -145,7 +145,7 @@
                 @endif
                 <a class="btn-icono" href="{{ route('objetos.edit', $o->id) }}" aria-label="Editar {{ $o->nombre }}" title="Editar">@include('partials.icon', ['name' => 'edit'])</a>
                 @include('partials.publicar', ['tipo' => 'objeto', 'cosa' => $o])
-                <form method="POST" action="{{ route('objetos.destroy', $o->id) }}" data-confirm="¿Eliminar {{ $o->nombre }}?">
+                <form method="POST" action="{{ route('objetos.destroy', $o->id) }}" data-deshacer="{{ $o->nombre }}">
                     @csrf @method('DELETE')
                     <button class="btn-icono btn-icono-peligro" aria-label="Eliminar {{ $o->nombre }}">@include('partials.icon', ['name' => 'trash'])</button>
                 </form>

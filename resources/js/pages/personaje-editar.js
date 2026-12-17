@@ -283,3 +283,96 @@ document.addEventListener('invalid', (e) => {
     const d = e.target.closest('details');
     if (d && !d.open) d.open = true;
 }, true);
+
+
+/* ===== Autoguardado visible =====
+   Guarda solo los campos de la ficha, unos segundos después de dejar de escribir, y lo dice en una
+   etiqueta fija. No sube imágenes ni añade conjuros/dotes nuevos (eso sigue siendo «Guardar Personaje»). */
+(function () {
+    const form = document.getElementById('formPersonaje');
+    const estado = document.getElementById('estadoGuardado');
+    if (!form || !estado || !window.fetch) return;
+
+    const ESPERA = 2500;
+    let timer = null;
+    let enVuelo = false;
+    let sucio = false;
+    let enviando = false;
+
+    const poner = (tipo, texto) => {
+        estado.hidden = false;
+        estado.dataset.estado = tipo;
+        estado.textContent = texto;
+    };
+
+    const hayImagenes = () => [...form.querySelectorAll('input[type="file"]')].some((i) => i.files && i.files.length);
+
+    function datos() {
+        const fd = new FormData(form);
+        ['ataque_nombre[]', 'ataque_bonif[]', 'ataque_dano[]', 'competencias_habilidades[]', 'competencias_salvaciones[]']
+            .forEach((k) => fd.delete(k));
+        fd.delete('imagenes_personaje[]');
+        fd.delete('imagenes_armas[]');
+        const val = (sel) => [...document.querySelectorAll(sel)].map((i) => i.value);
+        const nombres = val('input[name="ataque_nombre[]"]');
+        const bonifs = val('input[name="ataque_bonif[]"]');
+        const danos = val('input[name="ataque_dano[]"]');
+        fd.set('ataques', JSON.stringify(nombres.map((n, i) => ({ nombre: n, bonificador: bonifs[i], daño: danos[i] })).filter((a) => a.nombre)));
+        const marcados = (n) => [...document.querySelectorAll(`input[name="${n}[]"]:checked`)].map((c) => c.value);
+        fd.set('competencias_habilidades', JSON.stringify(marcados('competencias_habilidades')));
+        fd.set('competencias_salvaciones', JSON.stringify(marcados('competencias_salvaciones')));
+        fd.set('conjuros_nuevos', '[]');
+        fd.set('dotes_nuevos', '[]');
+        return fd;
+    }
+
+    async function guardar() {
+        clearTimeout(timer);
+        if (enviando) return;
+        if (hayImagenes()) return poner('pendiente', 'Hay imágenes por subir: pulsa «Guardar Personaje»');
+        if (enVuelo) { timer = setTimeout(guardar, 800); return; }
+        enVuelo = true;
+        poner('guardando', 'Guardando…');
+        try {
+            const r = await fetch(form.action, {
+                method: 'POST',
+                body: datos(),
+                headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                credentials: 'same-origin',
+            });
+            if (r.status === 422) {
+                const j = await r.json().catch(() => ({}));
+                const primero = Object.values(j.errors || {})[0]?.[0] || 'revisa los campos';
+                poner('error', 'No se pudo guardar: ' + primero);
+            } else if (!r.ok) {
+                poner('error', 'No se pudo guardar. Se reintentará al seguir editando.');
+            } else {
+                const j = await r.json().catch(() => ({}));
+                sucio = false;
+                poner('guardado', 'Guardado' + (j.hora ? ' a las ' + j.hora : ''));
+            }
+        } catch (e) {
+            poner('error', 'Sin conexión. Se reintentará al seguir editando.');
+        } finally {
+            enVuelo = false;
+        }
+    }
+
+    function marcar(e) {
+        if (e.target && e.target.type === 'file') {
+            return poner('pendiente', 'Hay imágenes por subir: pulsa «Guardar Personaje»');
+        }
+        if (e.target && e.target.closest && !e.target.closest('#formPersonaje')) return;
+        sucio = true;
+        poner('pendiente', 'Cambios sin guardar…');
+        clearTimeout(timer);
+        timer = setTimeout(guardar, ESPERA);
+    }
+
+    form.addEventListener('input', marcar);
+    form.addEventListener('change', marcar);
+    form.addEventListener('submit', () => { enviando = true; clearTimeout(timer); });
+    window.addEventListener('beforeunload', (e) => {
+        if (sucio && !enviando) { e.preventDefault(); e.returnValue = ''; }
+    });
+})();
