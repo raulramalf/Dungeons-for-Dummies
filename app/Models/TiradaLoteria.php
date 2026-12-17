@@ -9,7 +9,7 @@ class TiradaLoteria extends Model
 {
     protected $table = 'tiradas_loteria';
 
-    protected $fillable = ['usuario_id', 'dados', 'rareza'];
+    protected $fillable = ['usuario_id', 'dados', 'rareza', 'marco'];
 
     protected $casts = ['dados' => 'array'];
 

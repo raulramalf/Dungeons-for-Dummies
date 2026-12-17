@@ -13,6 +13,7 @@ use App\Http\Controllers\GestorController;
 use App\Http\Controllers\HomebrewController;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\LoteriaController;
+use App\Http\Controllers\MarcoController;
 use App\Http\Controllers\MisDatosController;
 use App\Http\Controllers\ObjetoController;
 use App\Http\Controllers\PerfilController;
@@ -189,6 +190,9 @@ Route::middleware('auth')->group(function () {
         PerfilController::class,
         'actualizarAvatar',
     ])->name('perfil.avatar');
+    // Marcos de la lotería: ponerlos en la foto de perfil o en un personaje
+    Route::post('/perfil/marco', [MarcoController::class, 'perfil'])->name('perfil.marco');
+    Route::post('/personajes/{personaje}/marco', [MarcoController::class, 'personaje'])->name('personajes.marco');
 
     // Profile de Breeze (inglés — no eliminar, lo usa auth)
     Route::get('/profile', [ProfileController::class, 'edit'])->name(
