@@ -31,8 +31,13 @@ class CampanaPolicy
         return (int) $campana->dungeon_master_id === (int) $usuario->id;
     }
 
+    /**
+     * Jugador unido con el código o, en datos antiguos, dueño de un personaje que está en la
+     * campaña sin figurar en campana_usuario (el máster lo ve en la lista y puede expulsarlo).
+     */
     public function esMiembro(Usuario $usuario, Campana $campana): bool
     {
-        return $campana->usuarios()->where('usuarios.id', $usuario->id)->exists();
+        return $campana->usuarios()->where('usuarios.id', $usuario->id)->exists()
+            || $campana->personajes()->where('personajes.usuario_id', $usuario->id)->exists();
     }
 }

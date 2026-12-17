@@ -68,6 +68,17 @@ class AutorizacionTest extends TestCase
         $this->actingAs($this->extrano)->get("/campanyas/{$this->campana->id}")->assertNotFound();
     }
 
+    public function test_el_dueno_de_un_personaje_de_la_campana_la_sigue_viendo(): void
+    {
+        // Datos antiguos: el personaje está en la campaña pero su dueño no figura como jugador
+        $antiguo = Usuario::factory()->create();
+        $pj = Personaje::create(['usuario_id' => $antiguo->id, 'nombre' => 'Veterano', 'nivel' => 1,
+            'raza_id' => $this->pjJugador->raza_id, 'clase_id' => $this->pjJugador->clase_id]);
+        $this->campana->personajes()->attach($pj->id, ['estado' => 'activo']);
+
+        $this->actingAs($antiguo)->get("/campanyas/{$this->campana->id}")->assertOk();
+    }
+
     // ----- A-02: ficha JSON de un personaje -----
 
     public function test_el_json_de_un_personaje_solo_lo_ven_su_dueno_y_su_campana(): void
