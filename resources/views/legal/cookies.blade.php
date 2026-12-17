@@ -6,7 +6,7 @@
     <p>Este sitio <strong>solo usa cookies técnicas</strong>, necesarias para que funcione o pedidas por ti. No hay
         cookies de analítica, publicidad ni de terceros, así que no hace falta pedir consentimiento
         (artículo 22.2 de la LSSI-CE). Aun así, la primera vez que entras te mostramos un aviso que informa de
-        ello. Las fuentes se sirven desde el propio sitio.</p>
+        ello y que puedes aceptar o rechazar; como no hay cookies opcionales, rechazar no desactiva nada. Las fuentes se sirven desde el propio sitio.</p>
 
     <h2>Cookies</h2>
     <table>
@@ -21,7 +21,7 @@
 
     <h2>Almacenamiento del navegador</h2>
     <p>Se guardan en tu navegador, sin enviarse al servidor: el estado del rastreador de combate, cómo prefieres ver la
-        lista de personajes y que ya aceptaste el aviso de cookies (<code>localStorage</code>), y el modo ver/editar y las carpetas abiertas de una campaña
+        lista de personajes y tu respuesta al aviso de cookies (<code>localStorage</code>), y el modo ver/editar y las carpetas abiertas de una campaña
         (<code>sessionStorage</code>, que se borra al cerrar la pestaña).</p>
 
     <h2>Cómo borrarlas</h2>

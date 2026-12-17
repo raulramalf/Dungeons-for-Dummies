@@ -47,21 +47,31 @@ describe("confirmar", () => {
 });
 
 describe("aviso de cookies", () => {
-    it("se muestra hasta aceptarlo y no vuelve a salir", async () => {
+    for (const respuesta of ["aceptado", "rechazado"]) {
+        it(`se muestra hasta pulsar ${respuesta} y no vuelve a salir`, async () => {
+            localStorage.clear();
+            document.querySelector("[data-aviso-cookies]")?.remove();
+            document.body.insertAdjacentHTML(
+                "beforeend",
+                '<section data-aviso-cookies hidden><button data-aviso-cookies-respuesta="rechazado">Rechazar</button><button data-aviso-cookies-respuesta="aceptado">Aceptar</button></section>',
+            );
+            await import("../../resources/js/aviso-cookies.js");
+            document.dispatchEvent(new Event("DOMContentLoaded"));
+            const aviso = document.querySelector("[data-aviso-cookies]");
+            expect(aviso.hidden).toBe(false);
+            aviso.querySelector(`[data-aviso-cookies-respuesta="${respuesta}"]`).click();
+            expect(aviso.hidden).toBe(true);
+            expect(localStorage.getItem("aviso-cookies")).toBe(respuesta);
+        });
+    }
+
+    it("respeta la aceptación guardada con la clave antigua", async () => {
         localStorage.clear();
-        document.body.insertAdjacentHTML(
-            "beforeend",
-            '<section data-aviso-cookies hidden><button data-aviso-cookies-aceptar>Aceptar</button></section>',
-        );
+        localStorage.setItem("aviso-cookies-aceptado", "2026-12-17");
+        document.querySelector("[data-aviso-cookies]")?.remove();
+        document.body.insertAdjacentHTML("beforeend", "<section data-aviso-cookies hidden></section>");
         await import("../../resources/js/aviso-cookies.js");
         document.dispatchEvent(new Event("DOMContentLoaded"));
-        const aviso = document.querySelector("[data-aviso-cookies]");
-        expect(aviso.hidden).toBe(false);
-        aviso.querySelector("button").click();
-        expect(aviso.hidden).toBe(true);
-        expect(localStorage.getItem("aviso-cookies-aceptado")).not.toBeNull();
-        aviso.hidden = true;
-        document.dispatchEvent(new Event("DOMContentLoaded"));
-        expect(aviso.hidden).toBe(true);
+        expect(document.querySelector("[data-aviso-cookies]").hidden).toBe(true);
     });
 });
