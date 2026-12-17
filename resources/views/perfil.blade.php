@@ -117,6 +117,27 @@
         </form>
     </section>
 
+    <section class="tarjeta" aria-labelledby="titulo-mis-datos">
+        <h2 class="seccion-titulo" id="titulo-mis-datos">Tus datos</h2>
+        <p class="campo-ayuda">Descarga todo lo que guarda tu cuenta en un archivo JSON, o borra la cuenta.
+            Más información en la <a href="{{ route('legal.privacidad') }}">política de privacidad</a>.</p>
+        <a href="{{ route('perfil.mis-datos') }}" class="btn btn-secundario perfil-boton" download>Descargar mis datos</a>
+
+        <form method="POST" action="{{ route('profile.destroy') }}" class="perfil-borrar"
+              data-confirm="¿Borrar tu cuenta para siempre? Se eliminarán tus personajes, campañas, publicaciones e imágenes. No se puede deshacer.">
+            @csrf
+            @method('DELETE')
+            <div class="campo">
+                <label for="password_borrar">Escribe tu contraseña para borrar la cuenta</label>
+                <input id="password_borrar" type="password" name="password" class="control" required autocomplete="current-password">
+                @foreach ($errors->userDeletion->get('password') as $mensaje)
+                    <span class="campo-error">{{ $mensaje }}</span>
+                @endforeach
+            </div>
+            <button type="submit" class="btn btn-peligro perfil-boton">Borrar mi cuenta</button>
+        </form>
+    </section>
+
     <form method="POST" action="{{ route('logout') }}">
         @csrf
         <button type="submit" class="btn btn-peligro perfil-boton">Cerrar sesión</button>

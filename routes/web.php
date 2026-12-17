@@ -104,6 +104,15 @@ Route::middleware("auth")->group(function () {
 });
 
 // ==========================================
+// PÁGINAS LEGALES (públicas) Y DATOS DE LA CUENTA
+// ==========================================
+Route::view("/aviso-legal", "legal.aviso")->name("legal.aviso");
+Route::view("/privacidad", "legal.privacidad")->name("legal.privacidad");
+Route::view("/cookies", "legal.cookies")->name("legal.cookies");
+Route::get("/perfil/mis-datos", \App\Http\Controllers\MisDatosController::class)
+    ->middleware(["auth", "throttle:6,1"])->name("perfil.mis-datos");
+
+// ==========================================
 // EL TABLÓN (lo que comparte la comunidad)
 // ==========================================
 Route::middleware("auth")->controller(\App\Http\Controllers\TablonController::class)->prefix("tablon")->name("tablon.")->group(function () {
