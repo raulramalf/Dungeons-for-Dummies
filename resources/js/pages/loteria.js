@@ -27,26 +27,31 @@ function chispas(maquina, n = 26) {
     }
 }
 
-/** Gira un rodillo y lo deja en `final`. Devuelve una promesa que se cumple al pararse. */
+/** Gira un rodillo y lo deja con `final` en el centro (y dos dados al azar arriba y abajo). */
 function girarRodillo(rodillo, final, vueltas, duracion, nombres, sinMovimiento) {
     const tira = rodillo.querySelector("[data-tira]");
-    const actual = tira.lastElementChild;
-    tira.replaceChildren(actual);
-    for (let i = 0; i < vueltas; i++) tira.append(dado(dadoAlAzar(nombres)));
-    tira.append(dado(final));
-    const alto = rodillo.clientHeight;
-    const destino = -(tira.children.length - 1) * alto;
-
+    const etiqueta = rodillo.querySelector("[data-etiqueta]");
+    const visibles = [...tira.children].slice(-3);
+    const ultimos = [dado(dadoAlAzar(nombres)), dado(final), dado(dadoAlAzar(nombres))];
+    const terminar = () => {
+        tira.replaceChildren(...ultimos.map((d) => d.cloneNode(true)));
+        if (etiqueta) etiqueta.textContent = final;
+    };
     if (sinMovimiento) {
-        tira.replaceChildren(dado(final));
-        tira.style.transform = "";
+        terminar();
         return Promise.resolve();
     }
+    tira.replaceChildren(...visibles);
+    for (let i = 0; i < vueltas; i++) tira.append(dado(dadoAlAzar(nombres)));
+    tira.append(...ultimos);
+    const s = rodillo.clientHeight / 3;
+    const destino = -(tira.children.length - 3) * s;
+
     rodillo.classList.add("girando");
     const anim = tira.animate(
         [
             { transform: "translateY(0)" },
-            { transform: `translateY(${destino + alto * 0.18}px)`, offset: 0.92 },
+            { transform: `translateY(${destino - s * 0.22}px)`, offset: 0.9 },
             { transform: `translateY(${destino}px)` },
         ],
         { duration: duracion, easing: "cubic-bezier(.15,.65,.25,1)", fill: "forwards" },
@@ -54,12 +59,15 @@ function girarRodillo(rodillo, final, vueltas, duracion, nombres, sinMovimiento)
     return anim.finished.then(() => {
         rodillo.classList.remove("girando");
         anim.cancel();
-        tira.replaceChildren(dado(final));
+        terminar();
     });
 }
 
 function iniciar(maquina) {
     const boton = maquina.querySelector("[data-tirar]");
+    const brazo = maquina.querySelector("[data-tirar-palanca]");
+    const ventana = maquina.querySelector("[data-ventana]");
+    const lienzo = maquina.querySelector("[data-dados3d]");
     const rodillos = [...maquina.querySelectorAll("[data-rodillo]")];
     const resultado = maquina.querySelector("[data-resultado]");
     const restantes = maquina.querySelector("[data-restantes]");
@@ -68,13 +76,31 @@ function iniciar(maquina) {
     const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
     const token = document.querySelector('meta[name="csrf-token"]')?.content;
     let ocupado = false;
+    let dados3d = null;
 
-    boton.addEventListener("click", async () => {
-        if (ocupado) return;
+    // Dados 3D del centro: three.js solo se descarga en esta página
+    import("../loteria-dados3d.js")
+        .then(({ crearDados3d }) => {
+            dados3d = crearDados3d(lienzo, rodillos);
+            if (!dados3d) return;
+            ventana.classList.add("con-3d");
+            rodillos.forEach((r, i) => dados3d.mostrar(i, r.querySelector("[data-etiqueta]").textContent.trim(), false));
+        })
+        .catch(() => {
+            /* sin 3D: se quedan los dados planos */
+        });
+
+    const tirar = async () => {
+        if (ocupado || boton.disabled) return;
         ocupado = true;
         boton.disabled = true;
         boton.classList.add("pulsada");
-        setTimeout(() => boton.classList.remove("pulsada"), 180);
+        brazo?.classList.add("tirada");
+        setTimeout(() => {
+            boton.classList.remove("pulsada");
+            brazo?.classList.remove("tirada");
+        }, 420);
+        maquina.classList.add("girando");
         maquina.classList.remove("premio", ...[...maquina.classList].filter((c) => c.startsWith("rareza--")));
         rodillos.forEach((r) => r.classList.remove("ganador"));
         resultado.textContent = "Girando…";
@@ -89,14 +115,21 @@ function iniciar(maquina) {
             if (!r.ok) throw new Error(datos.mensaje || "No se pudo tirar.");
         } catch (e) {
             resultado.textContent = e.message || "No se pudo tirar. Inténtalo de nuevo.";
+            maquina.classList.remove("girando");
             ocupado = false;
             boton.disabled = datos?.restantes === 0;
             return;
         }
 
+        rodillos.forEach((_, i) => dados3d?.ocultar(i));
         await Promise.all(
-            rodillos.map((r, i) => girarRodillo(r, datos.dados[i], VUELTAS[i], DURACION[i], nombres, reducir.matches)),
+            rodillos.map((r, i) =>
+                girarRodillo(r, datos.dados[i], VUELTAS[i], DURACION[i], nombres, reducir.matches).then(() =>
+                    dados3d?.mostrar(i, datos.dados[i]),
+                ),
+            ),
         );
+        maquina.classList.remove("girando");
 
         // Premio: color de la rareza, rodillos ganadores y chispas
         maquina.classList.add(`rareza--${datos.rareza}`, "premio");
@@ -124,7 +157,9 @@ function iniciar(maquina) {
 
         ocupado = false;
         boton.disabled = datos.restantes === 0;
-    });
+    };
+    boton.addEventListener("click", tirar);
+    brazo?.addEventListener("click", tirar);
 }
 
 document.querySelectorAll("[data-loteria]").forEach(iniciar);

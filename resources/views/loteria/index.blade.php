@@ -16,15 +16,28 @@
     <section class="lot-maquina" data-loteria data-url="{{ route('admin.loteria.tirar') }}" aria-labelledby="lot-titulo">
         <h2 id="lot-titulo" class="lot-cartel"><span>La Tragaperras del Dragón</span></h2>
 
-        <div class="lot-ventana">
-            @for ($r = 0; $r < 3; $r++)
-                <div class="lot-rodillo" data-rodillo>
-                    <div class="lot-tira" data-tira>
-                        @include('loteria._dado', ['dado' => array_keys(\App\Support\Loteria::DADOS)[($r * 2 + 5) % 6]])
+        <div class="lot-mueble">
+            <span class="lot-baliza" aria-hidden="true"><span></span></span>
+            <span class="lot-tapa lot-tapa--izq" aria-hidden="true"></span>
+            <div class="lot-ventana" data-ventana>
+                @php($nombres = array_keys(\App\Support\Loteria::DADOS))
+                @for ($r = 0; $r < 3; $r++)
+                    <div class="lot-rodillo" data-rodillo>
+                        <div class="lot-tira" data-tira>
+                            @foreach ([($r + 1) % 6, ($r * 2 + 5) % 6, ($r + 3) % 6] as $i)
+                                @include('loteria._dado', ['dado' => $nombres[$i]])
+                            @endforeach
+                        </div>
+                        <span class="lot-etiqueta" data-etiqueta>{{ $nombres[($r * 2 + 5) % 6] }}</span>
                     </div>
-                </div>
-            @endfor
-            <span class="lot-linea" aria-hidden="true"></span>
+                @endfor
+                <canvas class="lot-3d" data-dados3d aria-hidden="true"></canvas>
+                <span class="lot-linea" aria-hidden="true"></span>
+            </div>
+            <span class="lot-tapa lot-tapa--der" aria-hidden="true"></span>
+            <button type="button" class="lot-brazo" data-tirar-palanca tabindex="-1" aria-hidden="true">
+                <span class="lot-brazo-palo"><span class="lot-brazo-bola"></span></span>
+            </button>
         </div>
 
         <div class="lot-panel">
