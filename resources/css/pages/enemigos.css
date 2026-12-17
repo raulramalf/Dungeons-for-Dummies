@@ -316,3 +316,9 @@
 .en-encuadre-marco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .en-encuadre .en-encuadre-zoom { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem; font-size: 0.85rem; }
 .en-encuadre .en-encuadre-zoom input { flex: 1; accent-color: var(--c-rojo); }
+
+.en-encuadre-flechas {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+}
