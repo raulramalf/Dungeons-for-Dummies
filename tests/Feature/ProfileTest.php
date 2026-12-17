@@ -56,7 +56,7 @@ class ProfileTest extends TestCase
             ->assertRedirect('/');
 
         $this->assertGuest();
-        $this->assertSoftDeleted($usuario); // Usuario usa SoftDeletes
+        $this->assertDatabaseMissing('usuarios', ['id' => $usuario->id]); // supresión real (RGPD), no SoftDeletes
     }
 
     public function test_hay_que_dar_la_contrasena_correcta_para_borrar_la_cuenta(): void

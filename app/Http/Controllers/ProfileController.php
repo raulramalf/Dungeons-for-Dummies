@@ -48,7 +48,8 @@ class ProfileController extends Controller
 
         Auth::logout();
 
-        $user->delete();
+        // Supresión real (no SoftDeletes): datos, tokens y archivos del bucket. Ver App\Support\BorradoCuenta.
+        \App\Support\BorradoCuenta::ejecutar($user);
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
