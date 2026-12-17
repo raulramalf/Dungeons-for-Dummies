@@ -128,7 +128,8 @@ class CampanaController extends Controller
     {
         $request->validate([
             'codigo_invitacion' => ['required', 'string', 'max:6'],
-            'personaje_id'      => ['nullable', 'exists:personajes,id'],
+            // Solo un personaje propio
+            'personaje_id'      => ['nullable', \Illuminate\Validation\Rule::exists('personajes', 'id')->where('usuario_id', Auth::id())],
         ]);
 
         $campana = Campana::where('codigo_invitacion', strtoupper(trim($request->codigo_invitacion)))
@@ -297,6 +298,10 @@ class CampanaController extends Controller
                         ->firstOrFail();
 
         $campana->usuarios()->detach($usuario_id);
+        // Sus personajes salen también: si no, seguirían en la campaña sin que su dueño pudiera verla
+        $campana->personajes()->detach(
+            \App\Models\Personaje::where('usuario_id', $usuario_id)->pluck('id')
+        );
 
         return back()->with('success', 'Jugador expulsado de la campaña.');
     }
@@ -305,8 +310,11 @@ class CampanaController extends Controller
     {
         $campana = Campana::findOrFail($id);
 
+        // Solo un jugador de la campaña, y solo con un personaje propio
+        abort_unless(Auth::user()->can('view', $campana), 404);
+
         $request->validate([
-            'personaje_id' => ['required', 'exists:personajes,id'],
+            'personaje_id' => ['required', \Illuminate\Validation\Rule::exists('personajes', 'id')->where('usuario_id', Auth::id())],
         ]);
 
         $campana->personajes()->syncWithoutDetaching([
