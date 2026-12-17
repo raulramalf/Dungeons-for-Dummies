@@ -133,7 +133,7 @@
             <div class="campo">
                 <label for="codigo_invitacion">Código de invitación</label>
                 <input id="codigo_invitacion" type="text" name="codigo_invitacion" class="control control-codigo"
-                       placeholder="ABC123" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+                       placeholder="ABCD2345" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
                 @error('codigo_invitacion')
                     <span class="campo-error">{{ $message }}</span>
                 @enderror

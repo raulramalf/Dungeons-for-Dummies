@@ -58,4 +58,10 @@ class LimitesIntentosTest extends TestCase
         }
         $this->actingAs($usuario)->post('/unirse-campana', ['codigo_invitacion' => 'ZZZZZZ'])->assertStatus(429);
     }
+
+    public function test_los_codigos_nuevos_tienen_8_caracteres_sin_ambiguos(): void
+    {
+        $codigo = \App\Models\Campana::generarCodigo();
+        $this->assertMatchesRegularExpression('/^[A-HJKMNP-Z2-9]{8}$/', $codigo);
+    }
 }

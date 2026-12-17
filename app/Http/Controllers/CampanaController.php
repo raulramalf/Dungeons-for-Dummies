@@ -127,7 +127,7 @@ class CampanaController extends Controller
     public function unirse(Request $request)
     {
         $request->validate([
-            'codigo_invitacion' => ['required', 'string', 'max:6'],
+            'codigo_invitacion' => ['required', 'string', 'max:8'],
             // Solo un personaje propio
             'personaje_id'      => ['nullable', \Illuminate\Validation\Rule::exists('personajes', 'id')->where('usuario_id', Auth::id())],
         ]);

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Str;
 
 class Campana extends Model
 {
@@ -58,8 +57,14 @@ class Campana extends Model
 
     public static function generarCodigo(): string
     {
+        // 8 caracteres de un alfabeto sin confusiones (sin 0/O ni 1/I/L): 31^8 ≈ 8,5·10^11 combinaciones.
+        // Los códigos antiguos de 6 caracteres siguen valiendo.
+        $alfabeto = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
         do {
-            $codigo = strtoupper(Str::random(6));
+            $codigo = '';
+            for ($i = 0; $i < 8; $i++) {
+                $codigo .= $alfabeto[random_int(0, strlen($alfabeto) - 1)];
+            }
         } while (self::where('codigo_invitacion', $codigo)->exists());
 
         return $codigo;
