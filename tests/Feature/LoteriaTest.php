@@ -25,7 +25,7 @@ class LoteriaTest extends TestCase
         $this->assertSame(0, TiradaLoteria::count());
 
         $this->get('/inicio')->assertDontSee('/admin/loteria', false);
-        $this->actingAs($this->admin())->get('/admin/loteria')->assertOk()->assertSee('La Tragaperras del Dragón');
+        $this->actingAs($this->admin())->get('/admin/loteria')->assertOk()->assertSee('Dados del Destino');
     }
 
     public function test_la_tirada_la_decide_el_servidor_y_se_guarda(): void
