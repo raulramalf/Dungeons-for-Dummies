@@ -71,9 +71,11 @@
 .sidebar-logo,
 .page-header,
 .auth-card { position: relative; }
-.guirnalda--cabecera { top: -18px; opacity: 0.9; }
+.main-content { position: relative; }
+/* De borde a borde del contenido (de la barra lateral al borde derecho de la ventana) */
+.guirnalda--cabecera { top: 0; left: 0; right: 0; opacity: 0.9; }
 .guirnalda--auth { top: 2px; left: 12px; right: 12px; }
-html[data-navidad] .page-header { padding-top: 14px; }
+html[data-navidad] .page-header { padding-top: 10px; }
 
 /* ---------- Acebo ---------- */
 .acebo {
@@ -133,3 +135,56 @@ html[data-navidad] .auth-card::after { bottom: 0; border-radius: 0 0 var(--r-lg)
     cursor: pointer;
 }
 .navidad-boton[aria-pressed="false"] { opacity: 0.7; text-decoration: line-through; }
+
+/* Con la barra superior fija (móvil y tableta), la guirnalda va justo debajo */
+@media (max-width: 1024px) {
+    .guirnalda--cabecera { top: calc(var(--topbar-h) + var(--safe-t)); }
+}
+
+/* ---------- Arbolito con regalos (pie de la barra lateral) ---------- */
+.arbolito {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+    margin: -6px auto 6px;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+.arbolito-luz { animation: arbolito-luz 2.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.45s); }
+.arbolito-estrella { transform-origin: 30px 7px; animation: arbolito-estrella 3s ease-in-out infinite alternate; }
+@keyframes arbolito-luz { 50% { opacity: 0.35; } }
+@keyframes arbolito-estrella { from { opacity: 0.75; } to { opacity: 1; filter: drop-shadow(0 0 3px #f0c75e); } }
+
+/* ---------- Muñecos de nieve ---------- */
+.muneco { display: block; pointer-events: none; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); }
+.navidad-escena { display: flex; align-items: flex-end; justify-content: center; gap: 2px; margin: -6px 0 6px; }
+.navidad-escena .arbolito { margin: 0; max-width: 150px; flex: 1 1 auto; }
+.muneco--sidebar { width: 40px; height: 54px; flex: none; }
+/* Asomando por la esquina inferior derecha de la tarjeta de acceso */
+.muneco--auth { position: absolute; right: -26px; bottom: -6px; width: 54px; height: 72px; z-index: 3; }
+@media (max-width: 560px) {
+    .muneco--auth { right: -6px; bottom: -10px; width: 42px; height: 56px; }
+}
+
+/* ---------- Estrellas que titilan en la tarjeta de acceso ---------- */
+html[data-navidad] .auth-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1; /* sobre el fondo (bg-media está en -2) y bajo la tarjeta */
+    background:
+        radial-gradient(circle, #fff8 0 1px, transparent 1.6px),
+        radial-gradient(circle, #fff6 0 1px, transparent 1.6px),
+        radial-gradient(circle, #fff7 0 1.2px, transparent 1.8px);
+    background-size: 220px 180px, 310px 260px, 170px 230px;
+    background-position: 0 0, 60px 40px, 120px 90px;
+    opacity: 0.5;
+    animation: estrellas 6s ease-in-out infinite alternate;
+}
+@keyframes estrellas { from { opacity: 0.25; } to { opacity: 0.6; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .arbolito-luz, .arbolito-estrella, html[data-navidad] .auth-page::before { animation: none; }
+}
