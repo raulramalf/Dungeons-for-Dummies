@@ -60,7 +60,7 @@ Route::middleware("auth")->group(function () {
     Route::get("/personajes/{personaje}/exportar/descargar", [
         PersonajeController::class,
         "exportarFicha",
-    ])->name("personajes.exportar.descargar");
+    ])->middleware("throttle:pdf")->name("personajes.exportar.descargar");
     Route::put("/personajes/{personaje}", [
         PersonajeController::class,
         "update",
@@ -108,10 +108,10 @@ Route::middleware("auth")->group(function () {
 // ==========================================
 Route::middleware("auth")->controller(\App\Http\Controllers\TablonController::class)->prefix("tablon")->name("tablon.")->group(function () {
     Route::get("/", "index")->name("index");
-    Route::post("/", "publicar")->name("publicar");
+    Route::post("/", "publicar")->middleware("throttle:publicar")->name("publicar");
     Route::delete("/{publicacion}", "destroy")->name("destroy");
-    Route::post("/{publicacion}/like", "like")->name("like");
-    Route::post("/{publicacion}/guardar", "guardar")->name("guardar");
+    Route::post("/{publicacion}/like", "like")->middleware("throttle:reacciones")->name("like");
+    Route::post("/{publicacion}/guardar", "guardar")->middleware("throttle:reacciones")->name("guardar");
 });
 // La antigua Taberna
 Route::redirect("/feed", "/tablon");
@@ -163,7 +163,7 @@ Route::middleware("auth")->group(function () {
     Route::patch("/perfil/password", [
         PerfilController::class,
         "password",
-    ])->name("perfil.password");
+    ])->middleware("throttle:6,1")->name("perfil.password");
     Route::post("/perfil/tema", [PerfilController::class, "tema"])->name(
         "perfil.tema",
     );
@@ -192,7 +192,7 @@ Route::middleware("auth")->group(function () {
         "campanyas",
     );
     Route::post("/campanyas", [CampanaController::class, "store"]);
-    Route::post("/unirse-campana", [CampanaController::class, "unirse"])->name(
+    Route::post("/unirse-campana", [CampanaController::class, "unirse"])->middleware("throttle:unirse")->name(
         "campana.unirse",
     );
     Route::get("/campanyas/{id}", [CampanaController::class, "show"])->name(

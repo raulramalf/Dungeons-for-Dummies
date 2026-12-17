@@ -24,6 +24,7 @@ $predeterminadas = [
     'SESSION_DRIVER' => 'cookie',
     'SESSION_SECURE_COOKIE' => 'true',
     'CACHE_STORE' => 'array',
+    'CACHE_LIMITER' => 'database',
     'QUEUE_CONNECTION' => 'sync',
     'LARAVEL_STORAGE_PATH' => '/tmp/storage',
     'VIEW_COMPILED_PATH' => '/tmp/storage/framework/views',
