@@ -66,12 +66,17 @@ class FichaPdfTest extends TestCase
         $pj->raza->update(['rasgos' => ['Visión en la oscuridad']]);
         $pj = $pj->fresh()->load(['raza', 'clase', 'subclase', 'trasfondo', 'estadisticas', 'equipo', 'trucos.conjuro', 'dotes']);
 
-        $html = view('personajes.ficha_pdf_oficial', ['personaje' => $pj, 'tipo' => 'completa'])->render();
+        foreach (['oficial', 'mistica', 'clasica'] as $plantilla) {
+            $html = view("personajes.ficha_pdf_{$plantilla}", ['personaje' => $pj, 'tipo' => 'completa'])->render();
 
-        $this->assertStringContainsString('Rasgo nivel uno: Se ve.', $html);
-        $this->assertStringContainsString('Rasgo de subclase: También se ve.', $html);
-        $this->assertStringContainsString('Visión en la oscuridad', $html);
-        $this->assertStringNotContainsString('Rasgo nivel nueve', $html);
+            // Arriba solo el nombre; la explicación va en el recuadro final de descripciones
+            $this->assertStringContainsString('Rasgo nivel uno', $html);
+            $this->assertStringContainsString('Descripción de rasgos', $html);
+            $this->assertStringContainsString('Se ve.', $html);
+            $this->assertStringContainsString('También se ve.', $html);
+            $this->assertStringContainsString('Visión en la oscuridad', $html);
+            $this->assertStringNotContainsString('Rasgo nivel nueve', $html);
+        }
 
         // Y ya no hay un bloque de «Rasgos homebrew» en la vista del personaje
         $this->actingAs($u)->get("/personajes/{$pj->id}")->assertOk()->assertDontSee('Rasgos homebrew');
