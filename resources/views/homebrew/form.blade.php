@@ -144,7 +144,7 @@
         <h2 class="form-subtitulo">{{ $tipo === 'conjuro' ? 'Qué hace' : 'Opcional: cuando quieras' }}</h2>
         <div class="campo">
             <label for="descripcion">Descripción @if ($tipo === 'conjuro')<span class="req">*</span>@endif</label>
-            <textarea id="descripcion" name="descripcion" class="control" rows="3" maxlength="5000">{{ old('descripcion', $item->descripcion) }}</textarea>
+            <textarea id="descripcion" name="descripcion" class="control" data-rico rows="6" maxlength="20000">{{ old('descripcion', $item->descripcion) }}</textarea>
         </div>
         @if ($esRaza)
             <div class="campo">
@@ -195,7 +195,7 @@
                     <div class="campo"><label for="sub-nombre">Nombre <span class="req">*</span></label><input id="sub-nombre" name="sub_nombre" class="control" required maxlength="100" value="{{ $subclase?->nombre }}"></div>
                     <div class="campo"><label for="sub-nivel">Se elige en el nivel</label><input id="sub-nivel" type="number" name="sub_nivel" class="control" min="1" max="20" value="{{ $subclase->nivel_disponible ?? 3 }}"></div>
                 </div>
-                <div class="campo"><label for="sub-desc">Descripción</label><textarea id="sub-desc" name="sub_descripcion" class="control" rows="2">{{ $subclase?->descripcion }}</textarea></div>
+                <div class="campo"><label for="sub-desc">Descripción</label><textarea id="sub-desc" name="sub_descripcion" class="control" data-rico rows="5" maxlength="20000">{{ $subclase?->descripcion }}</textarea></div>
                 @include('homebrew._rasgos', ['filas' => $subclase->rasgos ?? [], 'conNivel' => true])
                 <button class="btn btn-primario">Guardar subclase</button>
             </form>

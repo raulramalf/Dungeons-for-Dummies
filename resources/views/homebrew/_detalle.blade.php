@@ -45,7 +45,7 @@
     </dl>
 
     @if ($x->descripcion)
-        <p class="hb-descripcion">{{ $x->descripcion }}</p>
+        <div class="hb-descripcion hb-rico">{!! \App\Support\HtmlSeguro::limpiar($x->descripcion) !!}</div>
     @endif
     @if ($tipo === 'conjuro' && $x->a_niveles_superiores)
         <p class="hb-descripcion"><strong>A niveles superiores:</strong> {{ $x->a_niveles_superiores }}</p>
@@ -58,7 +58,7 @@
                 @php $r = $rasgo($r); @endphp
                 <li>
                     <strong>{{ $r['nivel'] ? 'Nivel '.$r['nivel'].' · ' : '' }}{{ $r['nombre'] }}</strong>
-                    @if ($r['descripcion'])<p>{{ $r['descripcion'] }}</p>@endif
+                    @if ($r['descripcion'])<div class="hb-rico">{!! \App\Support\HtmlSeguro::limpiar($r['descripcion']) !!}</div>@endif
                 </li>
             @endforeach
         </ul>
@@ -70,7 +70,7 @@
             <ul class="hb-rasgos">
                 @foreach ($s->rasgos ?? [] as $r)
                     @php $r = $rasgo($r); @endphp
-                    <li><strong>{{ $r['nombre'] }}</strong>@if ($r['descripcion'])<p>{{ $r['descripcion'] }}</p>@endif</li>
+                    <li><strong>{{ $r['nombre'] }}</strong>@if ($r['descripcion'])<div class="hb-rico">{!! \App\Support\HtmlSeguro::limpiar($r['descripcion']) !!}</div>@endif</li>
                 @endforeach
             </ul>
         @endforeach

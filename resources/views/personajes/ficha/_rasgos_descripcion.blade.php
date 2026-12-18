@@ -10,7 +10,7 @@
         @foreach($rasgos as $r)
             <div class="f-item">
                 <div class="f-item-t">{{ $r['nombre'] }}@if($r['nivel'] && $r['nivel'] > 1)<span class="f-item-m">Nivel {{ $r['nivel'] }}</span>@endif</div>
-                <div class="f-item-x">{{ $r['descripcion'] }}</div>
+                <div class="f-item-x">{!! \App\Support\HtmlSeguro::limpiar($r['descripcion']) !!}</div>
             </div>
         @endforeach
     @endforeach

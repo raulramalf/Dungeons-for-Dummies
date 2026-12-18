@@ -37,7 +37,7 @@
         <div class="tb-post-cuerpo">
             <p class="tb-post-autor"><strong>{{ $p->usuario->nombre }}</strong> · {{ $p->created_at->diffForHumans() }} · <span class="tb-post-tipo">{{ \App\Models\Publicacion::TIPOS[$tipo][1] }}</span></p>
             <h2 class="tb-post-nombre">{{ $x->nombre }}</h2>
-            @if ($x->descripcion)<p class="tb-post-texto">{{ $x->descripcion }}</p>@endif
+            @if ($x->descripcion)<p class="tb-post-texto">{{ \App\Support\HtmlSeguro::texto($x->descripcion, 400) }}</p>@endif
             <ul class="tb-chips" role="list">
                 @if ($tipo === 'subclase')
                     <li>De {{ $x->clase->nombre ?? 'una clase' }}</li>

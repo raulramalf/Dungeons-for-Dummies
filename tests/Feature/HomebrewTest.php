@@ -157,4 +157,24 @@ class HomebrewTest extends TestCase
         $this->actingAs($fuera)->get('/personajes/crear')->assertOk()->assertDontSee('Inventor');
         $this->actingAs($fuera)->post('/personajes', ['clase_id' => $clase->id])->assertSessionHasErrors('clase_id');
     }
+
+    public function test_la_descripcion_admite_formato_y_tablas_pero_se_limpia(): void
+    {
+        $autor = \App\Models\Usuario::factory()->create();
+        $sucio = '<h2 onclick="x()">Título</h2><p style="color:red">Hola <strong>mundo</strong></p><table><tr><td colspan="2">A</td></tr></table><script>alert(1)</script><img src="file:///etc/passwd">';
+
+        $this->actingAs($autor)->post('/homebrew/raza', ['nombre' => 'Formateada', 'descripcion' => $sucio,
+            'rasgos' => [['nombre' => 'Rasgo', 'descripcion' => '<p></p>']]])->assertRedirect();
+        $raza = Raza::firstWhere('nombre', 'Formateada');
+
+        $html = \App\Support\HtmlSeguro::limpiar($raza->descripcion);
+        $this->assertStringContainsString('<h2>Título</h2>', $html);
+        $this->assertStringContainsString('<table>', $html);
+        $this->assertStringNotContainsString('onclick', $html);
+        $this->assertStringNotContainsString('<img', $html);
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertStringNotContainsString('colspan', $html);
+        $this->assertSame('', \App\Support\HtmlSeguro::guardar('<p></p>'));
+        $this->assertSame('Tom & Jerry', \App\Support\HtmlSeguro::guardar('Tom & Jerry'));
+    }
 }

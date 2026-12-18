@@ -211,7 +211,7 @@ class HomebrewController extends Controller
         $v = $request->validate([
             'subclase_id' => ['nullable', 'integer'],
             'sub_nombre' => ['required', 'string', 'max:100'],
-            'sub_descripcion' => ['nullable', 'string', 'max:5000'],
+            'sub_descripcion' => ['nullable', 'string', 'max:20000'],
             'sub_nivel' => ['required', 'integer', 'min:1', 'max:20'],
         ] + $this->reglasRasgos());
 
@@ -219,7 +219,7 @@ class HomebrewController extends Controller
         $sub->forceFill([
             'clase_id' => $clase->id,
             'nombre' => $v['sub_nombre'],
-            'descripcion' => $v['sub_descripcion'] ?? null,
+            'descripcion' => \App\Support\HtmlSeguro::guardar($v['sub_descripcion'] ?? '') ?: null,
             'nivel_disponible' => $v['sub_nivel'],
             'rasgos' => $this->rasgos($request),
         ])->save();
@@ -341,7 +341,7 @@ class HomebrewController extends Controller
             'rasgos' => ['nullable', 'array', 'max:60'],
             'rasgos.*.nivel' => ['nullable', 'integer', 'min:1', 'max:20'],
             'rasgos.*.nombre' => ['nullable', 'string', 'max:100'],
-            'rasgos.*.descripcion' => ['nullable', 'string', 'max:3000'],
+            'rasgos.*.descripcion' => ['nullable', 'string', 'max:20000'],
         ];
     }
 
@@ -353,7 +353,7 @@ class HomebrewController extends Controller
             ->map(fn ($r) => [
                 'nivel' => (int) ($r['nivel'] ?? 1) ?: 1,
                 'nombre' => trim($r['nombre']),
-                'descripcion' => trim((string) ($r['descripcion'] ?? '')),
+                'descripcion' => \App\Support\HtmlSeguro::guardar($r['descripcion'] ?? ''),
             ])
             ->sortBy('nivel')->values()->all();
     }
@@ -361,7 +361,7 @@ class HomebrewController extends Controller
     private function datos(Request $request, string $tipo, $marcadas = []): array
     {
         // Solo el nombre es imprescindible para guardar: el resto decide si sale del borrador
-        $comunes = ['nombre' => ['required', 'string', 'max:100'], 'descripcion' => ['nullable', 'string', 'max:5000']] + $this->reglasRasgos();
+        $comunes = ['nombre' => ['required', 'string', 'max:100'], 'descripcion' => ['nullable', 'string', 'max:20000']] + $this->reglasRasgos();
 
         if ($tipo === 'subclase') {
             $v = $request->validate($comunes + [
@@ -372,7 +372,7 @@ class HomebrewController extends Controller
             return [
                 'clase_id' => (int) $v['clase_id'],
                 'nombre' => trim($v['nombre']),
-                'descripcion' => $v['descripcion'] ?? null,
+                'descripcion' => \App\Support\HtmlSeguro::guardar($v['descripcion'] ?? '') ?: null,
                 'nivel_disponible' => $v['nivel_disponible'],
                 'rasgos' => $this->rasgos($request),
                 'edicion' => '5.5',
@@ -382,7 +382,7 @@ class HomebrewController extends Controller
         if ($tipo === 'conjuro') {
             $v = $request->validate([
                 'nombre' => ['required', 'string', 'max:100'],
-                'descripcion' => ['nullable', 'string', 'max:5000'],
+                'descripcion' => ['nullable', 'string', 'max:20000'],
                 'nivel' => ['required', 'integer', 'min:0', 'max:9'],
                 'escuela' => ['nullable', Rule::in(self::ESCUELAS)],
                 'tiempo_lanzamiento' => ['nullable', 'string', 'max:100'],
@@ -398,7 +398,7 @@ class HomebrewController extends Controller
 
             return [
                 'nombre' => trim($v['nombre']),
-                'descripcion' => $v['descripcion'] ?? '',
+                'descripcion' => \App\Support\HtmlSeguro::guardar($v['descripcion'] ?? ''),
                 'nivel' => (int) $v['nivel'],
                 'escuela' => $v['escuela'] ?? '',
                 'tiempo_lanzamiento' => $v['tiempo_lanzamiento'] ?? '',
@@ -423,7 +423,7 @@ class HomebrewController extends Controller
 
             return [
                 'nombre' => trim($v['nombre']),
-                'descripcion' => $v['descripcion'] ?? null,
+                'descripcion' => \App\Support\HtmlSeguro::guardar($v['descripcion'] ?? '') ?: null,
                 'tamaño' => $v['tamano'] ?? '',
                 'velocidad' => (float) ($v['velocidad'] ?? 0),
                 'idiomas' => array_values(array_filter(array_map('trim', explode(',', $v['idiomas'] ?? '')))),
@@ -443,7 +443,7 @@ class HomebrewController extends Controller
 
         return [
             'nombre' => trim($v['nombre']),
-            'descripcion' => $v['descripcion'] ?? null,
+            'descripcion' => \App\Support\HtmlSeguro::guardar($v['descripcion'] ?? '') ?: null,
             'dado_golpe' => $v['dado_golpe'] ?? '',
             'puntos_golpe_nivel_1' => (int) substr($v['dado_golpe'] ?? 'd0', 1),
             'habilidad_principal' => $v['habilidad_principal'] ?? null,

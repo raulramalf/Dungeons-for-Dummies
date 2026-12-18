@@ -39,3 +39,32 @@
 .hb-intro a {
     text-decoration: underline;
 }
+
+/* ----- Editor «tipo Word» y texto con formato ----- */
+.hb-rasgo .rico { grid-column: 1 / -1; }
+.rico { border: 1px solid var(--b-medio); border-radius: var(--r-md); background: var(--bg-input, transparent); overflow: hidden; }
+.rico:focus-within { border-color: var(--c-oro); }
+.rico-barra { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.4rem; border-bottom: 1px solid var(--b-medio); background: rgba(255, 255, 255, 0.04); }
+.rico-btn { min-width: 2.2rem; padding: 0.25rem 0.55rem; font: inherit; font-size: 0.8rem; color: inherit; background: transparent; border: 1px solid var(--b-medio); border-radius: var(--r-md); cursor: pointer; }
+.rico-btn:hover { border-color: var(--c-oro); }
+.rico-btn[aria-pressed="true"] { background: var(--c-oro); color: #1a1208; border-color: var(--c-oro); }
+.rico-btn[hidden] { display: none; }
+.rico-cuerpo { padding: 0.6rem 0.8rem; max-height: 28rem; overflow: auto; }
+.rico-contenido { min-height: 5.5rem; outline: none; }
+.rico-contenido > :first-child { margin-top: 0; }
+
+.rico-contenido, .hb-rico { line-height: 1.6; white-space: normal; overflow-wrap: anywhere; }
+.rico-contenido p, .hb-rico p { margin: 0 0 0.6rem; white-space: normal; }
+.rico-contenido h2, .hb-rico h2 { font-size: 1.15rem; margin: 0.8rem 0 0.4rem; }
+.rico-contenido h3, .hb-rico h3 { font-size: 1.02rem; margin: 0.7rem 0 0.3rem; }
+.rico-contenido h4, .hb-rico h4 { font-size: 0.95rem; margin: 0.6rem 0 0.3rem; }
+.rico-contenido ul, .hb-rico ul { list-style: disc; padding-left: 1.4rem; margin: 0 0 0.6rem; }
+.rico-contenido ol, .hb-rico ol { list-style: decimal; padding-left: 1.4rem; margin: 0 0 0.6rem; }
+.hb-rico li { padding: 0; border: 0; }
+.rico-contenido blockquote, .hb-rico blockquote { margin: 0 0 0.6rem; padding-left: 0.8rem; border-left: 3px solid var(--c-oro); opacity: 0.9; }
+.rico-contenido hr, .hb-rico hr { border: 0; border-top: 1px solid var(--b-medio); margin: 0.8rem 0; }
+.rico-contenido table, .hb-rico table { border-collapse: collapse; margin: 0 0 0.8rem; max-width: 100%; }
+.rico-contenido th, .rico-contenido td, .hb-rico th, .hb-rico td { border: 1px solid var(--b-medio); padding: 0.3rem 0.6rem; min-width: 3rem; vertical-align: top; text-align: left; }
+.rico-contenido th, .hb-rico th { background: rgba(255, 255, 255, 0.06); font-weight: 700; }
+.rico-contenido .selectedCell { background: rgba(200, 160, 60, 0.25); }
+.hb-rico { overflow-x: auto; }

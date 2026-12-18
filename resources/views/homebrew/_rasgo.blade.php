@@ -4,5 +4,5 @@
     @endif
     <input type="text" class="control hb-rnombre" name="rasgos[{{ $i }}][nombre]" maxlength="100" value="{{ $r['nombre'] ?? '' }}" placeholder="Nombre del rasgo" aria-label="Nombre del rasgo">
     <button type="button" class="btn-icono btn-icono-peligro" data-quitar-rasgo aria-label="Quitar rasgo">@include('partials.icon', ['name' => 'trash'])</button>
-    <textarea class="control" name="rasgos[{{ $i }}][descripcion]" rows="2" maxlength="3000" placeholder="Qué hace (con tus palabras)" aria-label="Descripción del rasgo">{{ $r['descripcion'] ?? '' }}</textarea>
+    <textarea class="control" data-rico name="rasgos[{{ $i }}][descripcion]" rows="4" maxlength="20000" placeholder="Qué hace (con tus palabras)" aria-label="Descripción del rasgo">{{ $r['descripcion'] ?? '' }}</textarea>
 </div>
