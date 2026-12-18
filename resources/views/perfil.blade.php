@@ -19,7 +19,7 @@
         <form method="POST" action="{{ route('perfil.avatar') }}" enctype="multipart/form-data" class="perfil-avatar-form">
             @csrf
             <label class="perfil-avatar" for="inputAvatar" title="Cambiar foto de perfil">
-                <x-marco :id="$usuario->marco_perfil"><img class="avatar-lg" src="{{ $usuario->avatar_url }}" alt="Tu foto de perfil" width="88" height="88"></x-marco>
+                <x-gorro><img class="avatar-lg" src="{{ $usuario->avatar_url }}" alt="Tu foto de perfil" width="88" height="88"></x-gorro>
                 <span class="perfil-avatar-editar" aria-hidden="true">@include('partials.icon', ['name' => 'edit', 'class' => 'icon-sm'])</span>
                 <span class="sr-only">Cambiar foto de perfil</span>
             </label>
@@ -64,13 +64,6 @@
             <button type="submit" class="btn btn-primario">Guardar paleta</button>
         </form>
     </section>
-
-    {{-- MARCO DE LA FOTO (marcos ganados en la lotería) --}}
-    @include('partials.marcos-selector', [
-        'accion' => route('perfil.marco'), 'tipo' => 'perfil', 'actual' => $usuario->marco_perfil,
-        'marcos' => \App\Support\Marcos::deUsuario($usuario, 'perfil'),
-        'titulo' => 'Marco de tu foto', 'ayuda' => 'Los marcos redondos que has ganado en la lotería. Se ven en tu perfil y en el Tablón.',
-    ])
 
     {{-- DATOS --}}
     <section class="tarjeta" aria-labelledby="titulo-datos">

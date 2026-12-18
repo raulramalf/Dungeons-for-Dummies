@@ -33,7 +33,7 @@
     {{-- No tienen ilustración: salen como una publicación escrita --}}
     <li class="tb-post tarjeta">
         <button type="button" class="tb-abrir" data-modal-abrir="tb-{{ $p->id }}" aria-label="Ver {{ $x->nombre }}" aria-haspopup="dialog"></button>
-        <x-marco :id="$p->usuario->marco_perfil"><img class="tb-avatar" src="{{ $p->usuario->avatar_url }}" alt="Foto de {{ $p->usuario->nombre }}" title="Ver foto" width="46" height="46" loading="lazy" data-lightbox></x-marco>
+        <x-gorro><img class="tb-avatar" src="{{ $p->usuario->avatar_url }}" alt="Foto de {{ $p->usuario->nombre }}" title="Ver foto" width="46" height="46" loading="lazy" data-lightbox></x-gorro>
         <div class="tb-post-cuerpo">
             <p class="tb-post-autor"><strong>{{ $p->usuario->nombre }}</strong> · {{ $p->created_at->diffForHumans() }} · <span class="tb-post-tipo">{{ \App\Models\Publicacion::TIPOS[$tipo][1] }}</span></p>
             <h2 class="tb-post-nombre">{{ $x->nombre }}</h2>

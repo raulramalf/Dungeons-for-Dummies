@@ -3,9 +3,7 @@
 namespace App\Models;
 
 use App\Support\Avatar;
-use App\Support\Marcos;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -79,19 +77,5 @@ class Usuario extends Authenticatable
     public function getAvatarUrlAttribute(): string
     {
         return Avatar::url($this->avatar, (string) $this->nombre);
-    }
-
-    /** Marcos de la lotería que tiene el usuario. */
-    public function marcos(): HasMany
-    {
-        return $this->hasMany(MarcoUsuario::class, 'usuario_id');
-    }
-
-    /** ¿Tiene ese marco y es del tipo pedido (perfil o personaje)? */
-    public function tieneMarco(string $marco, string $tipo): bool
-    {
-        $datos = Marcos::buscar($marco);
-
-        return $datos !== null && $datos['tipo'] === $tipo && $this->marcos()->where('marco', $marco)->exists();
     }
 }
