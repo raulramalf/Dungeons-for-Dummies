@@ -52,6 +52,31 @@ class FichaPdfTest extends TestCase
         $this->assertStringNotContainsString('<script>x()', $html);
     }
 
+    public function test_la_ficha_oficial_lleva_los_rasgos_de_clase_y_subclase_a_su_nivel(): void
+    {
+        $u = Usuario::factory()->create();
+        $pj = $this->personaje($u);
+        $pj->clase->update(['rasgos' => [
+            ['nombre' => 'Rasgo nivel uno', 'descripcion' => 'Se ve.', 'nivel' => 1],
+            ['nombre' => 'Rasgo nivel nueve', 'descripcion' => 'Aún no.', 'nivel' => 9],
+        ]]);
+        $sub = \App\Models\Subclase::create(['nombre' => 'Senda X', 'clase_id' => $pj->clase_id, 'nivel_disponible' => 3,
+            'rasgos' => [['nombre' => 'Rasgo de subclase', 'descripcion' => 'También se ve.']]]);
+        $pj->update(['subclase_id' => $sub->id]);
+        $pj->raza->update(['rasgos' => ['Visión en la oscuridad']]);
+        $pj = $pj->fresh()->load(['raza', 'clase', 'subclase', 'trasfondo', 'estadisticas', 'equipo', 'trucos.conjuro', 'dotes']);
+
+        $html = view('personajes.ficha_pdf_oficial', ['personaje' => $pj, 'tipo' => 'completa'])->render();
+
+        $this->assertStringContainsString('Rasgo nivel uno: Se ve.', $html);
+        $this->assertStringContainsString('Rasgo de subclase: También se ve.', $html);
+        $this->assertStringContainsString('Visión en la oscuridad', $html);
+        $this->assertStringNotContainsString('Rasgo nivel nueve', $html);
+
+        // Y ya no hay un bloque de «Rasgos homebrew» en la vista del personaje
+        $this->actingAs($u)->get("/personajes/{$pj->id}")->assertOk()->assertDontSee('Rasgos homebrew');
+    }
+
     public function test_se_descarga_el_pdf_y_un_extrano_no_puede(): void
     {
         $u = Usuario::factory()->create();

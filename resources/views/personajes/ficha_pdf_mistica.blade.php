@@ -350,6 +350,25 @@
 </div>
 @endif
 
+@php
+    $rasgosClase = collect($personaje->clase?->rasgos ?? [])
+        ->when($personaje->subclase && $personaje->nivel >= ($personaje->subclase->nivel_disponible ?? 1),
+            fn ($c) => $c->merge($personaje->subclase->rasgos ?? []))
+        ->filter(fn ($r) => is_array($r) ? (($r['nivel'] ?? 1) <= $personaje->nivel) : filled($r))
+        ->map(fn ($r) => is_array($r)
+            ? trim(($r['nombre'] ?? '').(filled($r['descripcion'] ?? null) ? ': '.$r['descripcion'] : ''))
+            : (string) $r)
+        ->filter();
+@endphp
+@if($rasgosClase->isNotEmpty())
+<div class="caja">
+    <div class="caja-titulo">Rasgos de Clase</div>
+    @foreach($rasgosClase as $rasgo)
+        <div class="caja-texto" style="margin-bottom:2px">• {{ \Illuminate\Support\Str::limit($rasgo, 230) }}</div>
+    @endforeach
+</div>
+@endif
+
 <div class="caja">
     <div class="caja-titulo">Rasgos</div>
     @if($personaje->raza && is_array($personaje->raza->rasgos) && count($personaje->raza->rasgos) > 0)

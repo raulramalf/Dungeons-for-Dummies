@@ -352,10 +352,26 @@
     </div>
 
     @unless($resumen)
-    {{-- RASGOS DE CLASE --}}
+    {{-- RASGOS DE CLASE (y de la subclase elegida), con los que ya tiene a su nivel --}}
+    @php
+        $rasgosClase = collect($personaje->clase?->rasgos ?? [])
+            ->when($personaje->subclase && $personaje->nivel >= ($personaje->subclase->nivel_disponible ?? 1),
+                fn ($c) => $c->merge($personaje->subclase->rasgos ?? []))
+            ->filter(fn ($r) => is_array($r) ? (($r['nivel'] ?? 1) <= $personaje->nivel) : filled($r))
+            ->map(fn ($r) => is_array($r)
+                ? trim(($r['nombre'] ?? '').(filled($r['descripcion'] ?? null) ? ': '.$r['descripcion'] : ''))
+                : (string) $r)
+            ->filter();
+    @endphp
     <div class="caja">
         <div class="caja-titulo">Rasgos de Clase</div>
-        <div class="lineas-vacias"><div></div><div></div><div></div></div>
+        @if($rasgosClase->isNotEmpty())
+            @foreach($rasgosClase as $rasgo)
+                <div style="font-size:7.8px;margin-bottom:2px">• {{ \Illuminate\Support\Str::limit($rasgo, 230) }}</div>
+            @endforeach
+        @else
+            <div class="lineas-vacias"><div></div><div></div><div></div></div>
+        @endif
     </div>
 
     {{-- ATRIBUTOS DE ESPECIE / DOTES --}}
@@ -365,7 +381,7 @@
                 <div class="caja-titulo">Atributos de Especie</div>
                 @if($personaje->raza && is_array($personaje->raza->rasgos) && count($personaje->raza->rasgos) > 0)
                     @foreach($personaje->raza->rasgos as $rasgo)
-                        <div style="font-size:7.8px;margin-bottom:2px">• {{ is_array($rasgo) ? ($rasgo['nombre'] ?? '') : $rasgo }}</div>
+                        <div style="font-size:7.8px;margin-bottom:2px">• {{ \Illuminate\Support\Str::limit(is_array($rasgo) ? ($rasgo['nombre'] ?? '') : $rasgo, 230) }}</div>
                     @endforeach
                 @else
                     <div class="lineas-vacias"><div></div><div></div></div>
