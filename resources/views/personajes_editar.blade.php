@@ -591,13 +591,6 @@
         </div>{{-- /.edit-body --}}
     </form>
 
-    {{-- ======= MARCO (marcos rectangulares ganados en la lotería) ======= --}}
-    @include('partials.marcos-selector', [
-        'accion' => route('personajes.marco', $personaje), 'tipo' => 'personaje', 'actual' => $personaje->marco,
-        'marcos' => \App\Support\Marcos::deUsuario(auth()->user(), 'personaje'),
-        'titulo' => 'Marco del personaje', 'ayuda' => 'Los marcos rectangulares que has ganado en la lotería. Se ven en la ficha del personaje.',
-    ])
-
     {{-- ======= EQUIPO (formulario separado) ======= --}}
     <div class="edit-body edit-body--sin-arriba">
         <details class="seccion" open>

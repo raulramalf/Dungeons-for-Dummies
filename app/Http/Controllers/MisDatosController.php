@@ -37,7 +37,6 @@ class MisDatosController extends Controller
                 'email' => $usuario->email,
                 'rol' => $usuario->rol,
                 'avatar' => $usuario->avatar,
-                'marco_perfil' => $usuario->marco_perfil,
                 'creada' => optional($usuario->created_at)->toIso8601String(),
                 'ultimo_acceso' => $usuario->ultimo_acceso,
                 'privacidad_version' => $usuario->privacidad_version,
