@@ -3,7 +3,7 @@
   "id": "comun-perfil-01",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Madera y Hiedra",
+  "nombre": "Aro del Herrero",
   "archivo": "images/marcos/comun/perfil-01.svg",
   "animado": false
  },
@@ -11,55 +11,55 @@
   "id": "comun-perfil-02",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Plata Rúnica",
+  "nombre": "Corteza de Abedul",
   "archivo": "images/marcos/comun/perfil-02.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-perfil-03",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Espinas",
+  "nombre": "Terracota del Alfarero",
   "archivo": "images/marcos/comun/perfil-03.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-perfil-04",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Laurel",
+  "nombre": "Cuerda de Marinero",
   "archivo": "images/marcos/comun/perfil-04.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-perfil-05",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Brasas",
+  "nombre": "Cobre Batido",
   "archivo": "images/marcos/comun/perfil-05.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-perfil-06",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Anillo de Jade",
+  "nombre": "Piedra del Camino",
   "archivo": "images/marcos/comun/perfil-06.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-perfil-07",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Hiedra del Bosque",
+  "nombre": "Cuero Curtido",
   "archivo": "images/marcos/comun/perfil-07.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-perfil-08",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Bronce Estriado",
+  "nombre": "Pizarra Rúnica",
   "archivo": "images/marcos/comun/perfil-08.svg",
   "animado": false
  },
@@ -67,7 +67,7 @@
   "id": "comun-perfil-09",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Corona de Musgo",
+  "nombre": "Hueso Tallado",
   "archivo": "images/marcos/comun/perfil-09.svg",
   "animado": false
  },
@@ -75,31 +75,31 @@
   "id": "comun-perfil-10",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Escudo del Guardabosques",
+  "nombre": "Mimbre Trenzado",
   "archivo": "images/marcos/comun/perfil-10.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-perfil-11",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Runas Verdes",
+  "nombre": "Hojalata del Calderero",
   "archivo": "images/marcos/comun/perfil-11.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-perfil-12",
   "rareza": "comun",
   "tipo": "perfil",
-  "nombre": "Trenza Élfica",
+  "nombre": "Arcilla Azul",
   "archivo": "images/marcos/comun/perfil-12.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-personaje-01",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Madera y Hiedra",
+  "nombre": "Aro del Herrero",
   "archivo": "images/marcos/comun/personaje-01.svg",
   "animado": false
  },
@@ -107,23 +107,23 @@
   "id": "comun-personaje-02",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Anillo de Jade",
+  "nombre": "Corteza de Abedul",
   "archivo": "images/marcos/comun/personaje-02.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-personaje-03",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Hiedra del Bosque",
+  "nombre": "Terracota del Alfarero",
   "archivo": "images/marcos/comun/personaje-03.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-personaje-04",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Bronce Estriado",
+  "nombre": "Cuerda de Marinero",
   "archivo": "images/marcos/comun/personaje-04.svg",
   "animado": false
  },
@@ -131,7 +131,7 @@
   "id": "comun-personaje-05",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Corona de Musgo",
+  "nombre": "Cobre Batido",
   "archivo": "images/marcos/comun/personaje-05.svg",
   "animado": false
  },
@@ -139,79 +139,79 @@
   "id": "comun-personaje-06",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Escudo del Guardabosques",
+  "nombre": "Piedra del Camino",
   "archivo": "images/marcos/comun/personaje-06.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-personaje-07",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Runas Verdes",
+  "nombre": "Cuero Curtido",
   "archivo": "images/marcos/comun/personaje-07.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-personaje-08",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Trenza Élfica",
+  "nombre": "Pizarra Rúnica",
   "archivo": "images/marcos/comun/personaje-08.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-personaje-09",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Explorador",
+  "nombre": "Hueso Tallado",
   "archivo": "images/marcos/comun/personaje-09.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-personaje-10",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Raíces Antiguas",
+  "nombre": "Mimbre Trenzado",
   "archivo": "images/marcos/comun/personaje-10.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-personaje-11",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Laurel de Jade",
+  "nombre": "Hojalata del Calderero",
   "archivo": "images/marcos/comun/personaje-11.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "comun-personaje-12",
   "rareza": "comun",
   "tipo": "personaje",
-  "nombre": "Luna del Druida",
+  "nombre": "Arcilla Azul",
   "archivo": "images/marcos/comun/personaje-12.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-perfil-01",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Corona de Escarcha",
+  "nombre": "Ojo de Buey del Corsario",
   "archivo": "images/marcos/raro/perfil-01.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-perfil-02",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Escarcha Profunda",
+  "nombre": "Vidriera de la Abadía",
   "archivo": "images/marcos/raro/perfil-02.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-perfil-03",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Zafiro Rúnico",
+  "nombre": "Telar de la Viuda",
   "archivo": "images/marcos/raro/perfil-03.svg",
   "animado": true
  },
@@ -219,47 +219,47 @@
   "id": "raro-perfil-04",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Guardián de Acero",
+  "nombre": "Jardín de Rosas",
   "archivo": "images/marcos/raro/perfil-04.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-perfil-05",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Cobalto Celeste",
+  "nombre": "Mosaico de Teselas",
   "archivo": "images/marcos/raro/perfil-05.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-perfil-06",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Alas de Grifo",
+  "nombre": "Engranajes del Gnomo",
   "archivo": "images/marcos/raro/perfil-06.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-perfil-07",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Ojo de la Tormenta",
+  "nombre": "Bosque de Setas",
   "archivo": "images/marcos/raro/perfil-07.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-perfil-08",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Cristal Glaciar",
+  "nombre": "Corona de Astas",
   "archivo": "images/marcos/raro/perfil-08.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-perfil-09",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Filigrana Marina",
+  "nombre": "Concha del Arrecife",
   "archivo": "images/marcos/raro/perfil-09.svg",
   "animado": true
  },
@@ -267,7 +267,7 @@
   "id": "raro-perfil-10",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Dado Celeste",
+  "nombre": "Escudo del Paladín",
   "archivo": "images/marcos/raro/perfil-10.svg",
   "animado": true
  },
@@ -275,7 +275,7 @@
   "id": "raro-perfil-11",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Corona Boreal",
+  "nombre": "Panal de la Reina",
   "archivo": "images/marcos/raro/perfil-11.svg",
   "animado": true
  },
@@ -283,31 +283,31 @@
   "id": "raro-perfil-12",
   "rareza": "raro",
   "tipo": "perfil",
-  "nombre": "Escamas de Leviatán",
+  "nombre": "Brújula del Cartógrafo",
   "archivo": "images/marcos/raro/perfil-12.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-personaje-01",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Corona de Escarcha",
+  "nombre": "Ojo de Buey del Corsario",
   "archivo": "images/marcos/raro/personaje-01.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-personaje-02",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Escarcha Profunda",
+  "nombre": "Vidriera de la Abadía",
   "archivo": "images/marcos/raro/personaje-02.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-personaje-03",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Zafiro Rúnico",
+  "nombre": "Telar de la Viuda",
   "archivo": "images/marcos/raro/personaje-03.svg",
   "animado": true
  },
@@ -315,47 +315,47 @@
   "id": "raro-personaje-04",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Guardián de Acero",
+  "nombre": "Jardín de Rosas",
   "archivo": "images/marcos/raro/personaje-04.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-personaje-05",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Cobalto Celeste",
+  "nombre": "Mosaico de Teselas",
   "archivo": "images/marcos/raro/personaje-05.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-personaje-06",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Alas de Grifo",
+  "nombre": "Engranajes del Gnomo",
   "archivo": "images/marcos/raro/personaje-06.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-personaje-07",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Ojo de la Tormenta",
+  "nombre": "Bosque de Setas",
   "archivo": "images/marcos/raro/personaje-07.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-personaje-08",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Cristal Glaciar",
+  "nombre": "Corona de Astas",
   "archivo": "images/marcos/raro/personaje-08.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "raro-personaje-09",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Filigrana Marina",
+  "nombre": "Concha del Arrecife",
   "archivo": "images/marcos/raro/personaje-09.svg",
   "animado": true
  },
@@ -363,7 +363,7 @@
   "id": "raro-personaje-10",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Dado Celeste",
+  "nombre": "Escudo del Paladín",
   "archivo": "images/marcos/raro/personaje-10.svg",
   "animado": true
  },
@@ -371,7 +371,7 @@
   "id": "raro-personaje-11",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Corona Boreal",
+  "nombre": "Panal de la Reina",
   "archivo": "images/marcos/raro/personaje-11.svg",
   "animado": true
  },
@@ -379,15 +379,15 @@
   "id": "raro-personaje-12",
   "rareza": "raro",
   "tipo": "personaje",
-  "nombre": "Escamas de Leviatán",
+  "nombre": "Brújula del Cartógrafo",
   "archivo": "images/marcos/raro/personaje-12.svg",
-  "animado": true
+  "animado": false
  },
  {
   "id": "epico-perfil-01",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Ojo del Abismo",
+  "nombre": "Círculo del Invocador",
   "archivo": "images/marcos/epico/perfil-01.svg",
   "animado": true
  },
@@ -395,7 +395,7 @@
   "id": "epico-perfil-02",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Abismo Estelar",
+  "nombre": "Reloj del Alquimista",
   "archivo": "images/marcos/epico/perfil-02.svg",
   "animado": true
  },
@@ -403,7 +403,7 @@
   "id": "epico-perfil-03",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Corona de Amatista",
+  "nombre": "Plumas del Chamán",
   "archivo": "images/marcos/epico/perfil-03.svg",
   "animado": true
  },
@@ -411,7 +411,7 @@
   "id": "epico-perfil-04",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Alas de la Noche",
+  "nombre": "Tormenta en Botella",
   "archivo": "images/marcos/epico/perfil-04.svg",
   "animado": true
  },
@@ -419,7 +419,7 @@
   "id": "epico-perfil-05",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Grimorio Arcano",
+  "nombre": "Mariposas Lunares",
   "archivo": "images/marcos/epico/perfil-05.svg",
   "animado": true
  },
@@ -427,7 +427,7 @@
   "id": "epico-perfil-06",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Kraken del Vacío",
+  "nombre": "Geoda de Amatista",
   "archivo": "images/marcos/epico/perfil-06.svg",
   "animado": true
  },
@@ -435,7 +435,7 @@
   "id": "epico-perfil-07",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Espinas del Vacío",
+  "nombre": "Velas del Réquiem",
   "archivo": "images/marcos/epico/perfil-07.svg",
   "animado": true
  },
@@ -443,7 +443,7 @@
   "id": "epico-perfil-08",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Luna Arcana",
+  "nombre": "Marea de Medianoche",
   "archivo": "images/marcos/epico/perfil-08.svg",
   "animado": true
  },
@@ -451,7 +451,7 @@
   "id": "epico-perfil-09",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Ojo Vigilante",
+  "nombre": "Bestiario del Bardo",
   "archivo": "images/marcos/epico/perfil-09.svg",
   "animado": true
  },
@@ -459,7 +459,7 @@
   "id": "epico-perfil-10",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Nigromante",
+  "nombre": "Huerto de las Hadas",
   "archivo": "images/marcos/epico/perfil-10.svg",
   "animado": true
  },
@@ -467,7 +467,7 @@
   "id": "epico-perfil-11",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Prisma Arcano",
+  "nombre": "Sello del Archivero",
   "archivo": "images/marcos/epico/perfil-11.svg",
   "animado": true
  },
@@ -475,7 +475,7 @@
   "id": "epico-perfil-12",
   "rareza": "epico",
   "tipo": "perfil",
-  "nombre": "Serpiente del Vacío",
+  "nombre": "Fuego Fatuo del Pantano",
   "archivo": "images/marcos/epico/perfil-12.svg",
   "animado": true
  },
@@ -483,7 +483,7 @@
   "id": "epico-personaje-01",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Ojo del Abismo",
+  "nombre": "Círculo del Invocador",
   "archivo": "images/marcos/epico/personaje-01.svg",
   "animado": true
  },
@@ -491,7 +491,7 @@
   "id": "epico-personaje-02",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Abismo Estelar",
+  "nombre": "Reloj del Alquimista",
   "archivo": "images/marcos/epico/personaje-02.svg",
   "animado": true
  },
@@ -499,7 +499,7 @@
   "id": "epico-personaje-03",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Corona de Amatista",
+  "nombre": "Plumas del Chamán",
   "archivo": "images/marcos/epico/personaje-03.svg",
   "animado": true
  },
@@ -507,7 +507,7 @@
   "id": "epico-personaje-04",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Alas de la Noche",
+  "nombre": "Tormenta en Botella",
   "archivo": "images/marcos/epico/personaje-04.svg",
   "animado": true
  },
@@ -515,7 +515,7 @@
   "id": "epico-personaje-05",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Grimorio Arcano",
+  "nombre": "Mariposas Lunares",
   "archivo": "images/marcos/epico/personaje-05.svg",
   "animado": true
  },
@@ -523,7 +523,7 @@
   "id": "epico-personaje-06",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Kraken del Vacío",
+  "nombre": "Geoda de Amatista",
   "archivo": "images/marcos/epico/personaje-06.svg",
   "animado": true
  },
@@ -531,7 +531,7 @@
   "id": "epico-personaje-07",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Espinas del Vacío",
+  "nombre": "Velas del Réquiem",
   "archivo": "images/marcos/epico/personaje-07.svg",
   "animado": true
  },
@@ -539,7 +539,7 @@
   "id": "epico-personaje-08",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Luna Arcana",
+  "nombre": "Marea de Medianoche",
   "archivo": "images/marcos/epico/personaje-08.svg",
   "animado": true
  },
@@ -547,7 +547,7 @@
   "id": "epico-personaje-09",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Ojo Vigilante",
+  "nombre": "Bestiario del Bardo",
   "archivo": "images/marcos/epico/personaje-09.svg",
   "animado": true
  },
@@ -555,7 +555,7 @@
   "id": "epico-personaje-10",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Nigromante",
+  "nombre": "Huerto de las Hadas",
   "archivo": "images/marcos/epico/personaje-10.svg",
   "animado": true
  },
@@ -563,7 +563,7 @@
   "id": "epico-personaje-11",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Prisma Arcano",
+  "nombre": "Sello del Archivero",
   "archivo": "images/marcos/epico/personaje-11.svg",
   "animado": true
  },
@@ -571,7 +571,7 @@
   "id": "epico-personaje-12",
   "rareza": "epico",
   "tipo": "personaje",
-  "nombre": "Serpiente del Vacío",
+  "nombre": "Fuego Fatuo del Pantano",
   "archivo": "images/marcos/epico/personaje-12.svg",
   "animado": true
  },
@@ -579,7 +579,7 @@
   "id": "legendario-perfil-01",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Dragón del Tesoro",
+  "nombre": "Dragón de Jade",
   "archivo": "images/marcos/legendario/perfil-01.svg",
   "animado": true
  },
@@ -587,7 +587,7 @@
   "id": "legendario-perfil-02",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Sol Imperial",
+  "nombre": "Halo del Serafín",
   "archivo": "images/marcos/legendario/perfil-02.svg",
   "animado": true
  },
@@ -595,7 +595,7 @@
   "id": "legendario-perfil-03",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Dragón Esmeralda",
+  "nombre": "Corona del Rey Enano",
   "archivo": "images/marcos/legendario/perfil-03.svg",
   "animado": true
  },
@@ -603,7 +603,7 @@
   "id": "legendario-perfil-04",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Grifo Real",
+  "nombre": "Trono de Escarcha",
   "archivo": "images/marcos/legendario/perfil-04.svg",
   "animado": true
  },
@@ -611,7 +611,7 @@
   "id": "legendario-perfil-05",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Tesoro del Rey",
+  "nombre": "Sol Invicto",
   "archivo": "images/marcos/legendario/perfil-05.svg",
   "animado": true
  },
@@ -619,7 +619,7 @@
   "id": "legendario-perfil-06",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Laurel Olímpico",
+  "nombre": "Nautilus Abisal",
   "archivo": "images/marcos/legendario/perfil-06.svg",
   "animado": true
  },
@@ -627,7 +627,7 @@
   "id": "legendario-perfil-07",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Corona Celeste",
+  "nombre": "Bóveda Celeste",
   "archivo": "images/marcos/legendario/perfil-07.svg",
   "animado": true
  },
@@ -635,7 +635,7 @@
   "id": "legendario-perfil-08",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Escamas del Wyrm",
+  "nombre": "Árbol del Mundo",
   "archivo": "images/marcos/legendario/perfil-08.svg",
   "animado": true
  },
@@ -643,7 +643,7 @@
   "id": "legendario-perfil-09",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Santuario Dorado",
+  "nombre": "Grifo Imperial",
   "archivo": "images/marcos/legendario/perfil-09.svg",
   "animado": true
  },
@@ -651,7 +651,7 @@
   "id": "legendario-perfil-10",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Alas del Paladín",
+  "nombre": "Escarabajo del Desierto",
   "archivo": "images/marcos/legendario/perfil-10.svg",
   "animado": true
  },
@@ -659,7 +659,7 @@
   "id": "legendario-perfil-11",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Cáliz Sagrado",
+  "nombre": "Mesa del Tahúr",
   "archivo": "images/marcos/legendario/perfil-11.svg",
   "animado": true
  },
@@ -667,7 +667,7 @@
   "id": "legendario-perfil-12",
   "rareza": "legendario",
   "tipo": "perfil",
-  "nombre": "Dados del Destino",
+  "nombre": "Jardín de Cerezos",
   "archivo": "images/marcos/legendario/perfil-12.svg",
   "animado": true
  },
@@ -675,7 +675,7 @@
   "id": "legendario-personaje-01",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Dragón del Tesoro",
+  "nombre": "Dragón de Jade",
   "archivo": "images/marcos/legendario/personaje-01.svg",
   "animado": true
  },
@@ -683,7 +683,7 @@
   "id": "legendario-personaje-02",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Sol Imperial",
+  "nombre": "Halo del Serafín",
   "archivo": "images/marcos/legendario/personaje-02.svg",
   "animado": true
  },
@@ -691,7 +691,7 @@
   "id": "legendario-personaje-03",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Dragón Esmeralda",
+  "nombre": "Corona del Rey Enano",
   "archivo": "images/marcos/legendario/personaje-03.svg",
   "animado": true
  },
@@ -699,7 +699,7 @@
   "id": "legendario-personaje-04",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Grifo Real",
+  "nombre": "Trono de Escarcha",
   "archivo": "images/marcos/legendario/personaje-04.svg",
   "animado": true
  },
@@ -707,7 +707,7 @@
   "id": "legendario-personaje-05",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Tesoro del Rey",
+  "nombre": "Sol Invicto",
   "archivo": "images/marcos/legendario/personaje-05.svg",
   "animado": true
  },
@@ -715,7 +715,7 @@
   "id": "legendario-personaje-06",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Laurel Olímpico",
+  "nombre": "Nautilus Abisal",
   "archivo": "images/marcos/legendario/personaje-06.svg",
   "animado": true
  },
@@ -723,7 +723,7 @@
   "id": "legendario-personaje-07",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Corona Celeste",
+  "nombre": "Bóveda Celeste",
   "archivo": "images/marcos/legendario/personaje-07.svg",
   "animado": true
  },
@@ -731,7 +731,7 @@
   "id": "legendario-personaje-08",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Escamas del Wyrm",
+  "nombre": "Árbol del Mundo",
   "archivo": "images/marcos/legendario/personaje-08.svg",
   "animado": true
  },
@@ -739,7 +739,7 @@
   "id": "legendario-personaje-09",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Santuario Dorado",
+  "nombre": "Grifo Imperial",
   "archivo": "images/marcos/legendario/personaje-09.svg",
   "animado": true
  },
@@ -747,7 +747,7 @@
   "id": "legendario-personaje-10",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Alas del Paladín",
+  "nombre": "Escarabajo del Desierto",
   "archivo": "images/marcos/legendario/personaje-10.svg",
   "animado": true
  },
@@ -755,7 +755,7 @@
   "id": "legendario-personaje-11",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Cáliz Sagrado",
+  "nombre": "Mesa del Tahúr",
   "archivo": "images/marcos/legendario/personaje-11.svg",
   "animado": true
  },
@@ -763,7 +763,7 @@
   "id": "legendario-personaje-12",
   "rareza": "legendario",
   "tipo": "personaje",
-  "nombre": "Dados del Destino",
+  "nombre": "Jardín de Cerezos",
   "archivo": "images/marcos/legendario/personaje-12.svg",
   "animado": true
  },
@@ -771,7 +771,7 @@
   "id": "ultrararo-perfil-01",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Fénix Infernal",
+  "nombre": "Fénix Renacido",
   "archivo": "images/marcos/ultrararo/perfil-01.svg",
   "animado": true
  },
@@ -779,7 +779,7 @@
   "id": "ultrararo-perfil-02",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Infierno Rúnico",
+  "nombre": "Señor de la Tormenta",
   "archivo": "images/marcos/ultrararo/perfil-02.svg",
   "animado": true
  },
@@ -787,7 +787,7 @@
   "id": "ultrararo-perfil-03",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Dragón Carmesí",
+  "nombre": "Ojo del Vacío",
   "archivo": "images/marcos/ultrararo/perfil-03.svg",
   "animado": true
  },
@@ -795,7 +795,7 @@
   "id": "ultrararo-perfil-04",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Señor Demonio",
+  "nombre": "Corazón de Volcán",
   "archivo": "images/marcos/ultrararo/perfil-04.svg",
   "animado": true
  },
@@ -803,7 +803,7 @@
   "id": "ultrararo-perfil-05",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Fénix Renacido",
+  "nombre": "Aurora Boreal",
   "archivo": "images/marcos/ultrararo/perfil-05.svg",
   "animado": true
  },
@@ -811,7 +811,7 @@
   "id": "ultrararo-perfil-06",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Sangre de Vampiro",
+  "nombre": "Liche Eterno",
   "archivo": "images/marcos/ultrararo/perfil-06.svg",
   "animado": true
  },
@@ -819,7 +819,7 @@
   "id": "ultrararo-perfil-07",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Ojo Infernal",
+  "nombre": "Leviatán de las Profundidades",
   "archivo": "images/marcos/ultrararo/perfil-07.svg",
   "animado": true
  },
@@ -827,7 +827,7 @@
   "id": "ultrararo-perfil-08",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Kraken de Magma",
+  "nombre": "Nebulosa Estelar",
   "archivo": "images/marcos/ultrararo/perfil-08.svg",
   "animado": true
  },
@@ -835,7 +835,7 @@
   "id": "ultrararo-perfil-09",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Rey de las Llamas",
+  "nombre": "Espíritu del Bosque",
   "archivo": "images/marcos/ultrararo/perfil-09.svg",
   "animado": true
  },
@@ -843,7 +843,7 @@
   "id": "ultrararo-perfil-10",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Estrella Roja",
+  "nombre": "Reloj del Fin de los Tiempos",
   "archivo": "images/marcos/ultrararo/perfil-10.svg",
   "animado": true
  },
@@ -851,7 +851,7 @@
   "id": "ultrararo-perfil-11",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Calavera Ardiente",
+  "nombre": "Prisma Arcoíris",
   "archivo": "images/marcos/ultrararo/perfil-11.svg",
   "animado": true
  },
@@ -859,7 +859,7 @@
   "id": "ultrararo-perfil-12",
   "rareza": "ultrararo",
   "tipo": "perfil",
-  "nombre": "Dados Malditos",
+  "nombre": "Sangre de Vampiro",
   "archivo": "images/marcos/ultrararo/perfil-12.svg",
   "animado": true
  },
@@ -867,7 +867,7 @@
   "id": "ultrararo-personaje-01",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Fénix Infernal",
+  "nombre": "Fénix Renacido",
   "archivo": "images/marcos/ultrararo/personaje-01.svg",
   "animado": true
  },
@@ -875,7 +875,7 @@
   "id": "ultrararo-personaje-02",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Infierno Rúnico",
+  "nombre": "Señor de la Tormenta",
   "archivo": "images/marcos/ultrararo/personaje-02.svg",
   "animado": true
  },
@@ -883,7 +883,7 @@
   "id": "ultrararo-personaje-03",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Dragón Carmesí",
+  "nombre": "Ojo del Vacío",
   "archivo": "images/marcos/ultrararo/personaje-03.svg",
   "animado": true
  },
@@ -891,7 +891,7 @@
   "id": "ultrararo-personaje-04",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Señor Demonio",
+  "nombre": "Corazón de Volcán",
   "archivo": "images/marcos/ultrararo/personaje-04.svg",
   "animado": true
  },
@@ -899,7 +899,7 @@
   "id": "ultrararo-personaje-05",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Fénix Renacido",
+  "nombre": "Aurora Boreal",
   "archivo": "images/marcos/ultrararo/personaje-05.svg",
   "animado": true
  },
@@ -907,7 +907,7 @@
   "id": "ultrararo-personaje-06",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Sangre de Vampiro",
+  "nombre": "Liche Eterno",
   "archivo": "images/marcos/ultrararo/personaje-06.svg",
   "animado": true
  },
@@ -915,7 +915,7 @@
   "id": "ultrararo-personaje-07",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Ojo Infernal",
+  "nombre": "Leviatán de las Profundidades",
   "archivo": "images/marcos/ultrararo/personaje-07.svg",
   "animado": true
  },
@@ -923,7 +923,7 @@
   "id": "ultrararo-personaje-08",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Kraken de Magma",
+  "nombre": "Nebulosa Estelar",
   "archivo": "images/marcos/ultrararo/personaje-08.svg",
   "animado": true
  },
@@ -931,7 +931,7 @@
   "id": "ultrararo-personaje-09",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Rey de las Llamas",
+  "nombre": "Espíritu del Bosque",
   "archivo": "images/marcos/ultrararo/personaje-09.svg",
   "animado": true
  },
@@ -939,7 +939,7 @@
   "id": "ultrararo-personaje-10",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Estrella Roja",
+  "nombre": "Reloj del Fin de los Tiempos",
   "archivo": "images/marcos/ultrararo/personaje-10.svg",
   "animado": true
  },
@@ -947,7 +947,7 @@
   "id": "ultrararo-personaje-11",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Calavera Ardiente",
+  "nombre": "Prisma Arcoíris",
   "archivo": "images/marcos/ultrararo/personaje-11.svg",
   "animado": true
  },
@@ -955,7 +955,7 @@
   "id": "ultrararo-personaje-12",
   "rareza": "ultrararo",
   "tipo": "personaje",
-  "nombre": "Dados Malditos",
+  "nombre": "Sangre de Vampiro",
   "archivo": "images/marcos/ultrararo/personaje-12.svg",
   "animado": true
  }

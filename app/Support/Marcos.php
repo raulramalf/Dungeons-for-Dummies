@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Catálogo de marcos de la lotería, leído de public/images/marcos/marcos.json
- * (lo genera scripts/marcos/generar_marcos.py).
+ * (lo genera scripts/marcos/generar.py).
  */
 class Marcos
 {
