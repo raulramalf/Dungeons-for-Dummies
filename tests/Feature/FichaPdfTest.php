@@ -76,6 +76,8 @@ class FichaPdfTest extends TestCase
             $this->assertStringContainsString('También se ve.', $html);
             $this->assertStringContainsString('Visión en la oscuridad', $html);
             $this->assertStringNotContainsString('Rasgo nivel nueve', $html);
+            // Un rasgo de subclase sin nivel propio no hereda el nivel de la subclase (era un dato inventado)
+            $this->assertStringNotContainsString('<span class="f-item-m">Nivel 3', $html);
         }
 
         // Y ya no hay un bloque de «Rasgos homebrew» en la vista del personaje

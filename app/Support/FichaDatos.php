@@ -71,7 +71,7 @@ class FichaDatos
         $rasgosClase = collect($p->clase?->rasgos ?? [])->map(fn ($r) => self::rasgo($r, $p->clase->nombre ?? 'Clase'))
             ->merge(
                 ($p->subclase && $p->nivel >= ($p->subclase->nivel_disponible ?? 1))
-                    ? collect($p->subclase->rasgos ?? [])->map(fn ($r) => self::rasgo($r, $p->subclase->nombre, $p->subclase->nivel_disponible))
+                    ? collect($p->subclase->rasgos ?? [])->map(fn ($r) => self::rasgo($r, $p->subclase->nombre))
                     : []
             )
             ->filter(fn ($r) => $r['nombre'] !== '' && ($r['nivel'] ?? 1) <= $p->nivel)
@@ -116,13 +116,13 @@ class FichaDatos
      *
      * @return array{nombre: string, descripcion: string, nivel: int|null, origen: string}
      */
-    private static function rasgo(mixed $r, string $origen, ?int $nivelPorDefecto = null): array
+    private static function rasgo(mixed $r, string $origen): array
     {
         if (is_array($r)) {
             return [
                 'nombre' => trim((string) ($r['nombre'] ?? '')),
                 'descripcion' => trim((string) ($r['descripcion'] ?? '')),
-                'nivel' => isset($r['nivel']) ? (int) $r['nivel'] : $nivelPorDefecto,
+                'nivel' => isset($r['nivel']) ? (int) $r['nivel'] : null, // las subclases oficiales no traen nivel por rasgo: no se inventa
                 'origen' => $origen,
             ];
         }

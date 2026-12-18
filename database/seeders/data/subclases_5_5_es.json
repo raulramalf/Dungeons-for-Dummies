@@ -7,19 +7,23 @@
         "rasgos": [
             {
                 "nombre": "Frenesí",
-                "descripcion": "Si usas Ataque Temerario mientras tu Rabia está activa, infliges daño extra al primer objetivo que impactas en tu turno con un ataque basado en Fuerza."
-            },
-            {
-                "nombre": "Presencia Intimidante",
-                "descripcion": "Como acción adicional, infundes terror en otros gracias a tu presencia amenazante y poder primigenio, obligando a las criaturas cercanas a tirar salvación de Sabiduría o quedar Asustadas."
+                "descripcion": "Si usas Ataque Temerario mientras tu Rabia está activa, infliges daño extra al primer objetivo que impactas en tu turno con un ataque basado en Fuerza.",
+                "nivel": 3
             },
             {
                 "nombre": "Furia Irracional",
-                "descripcion": "Tienes inmunidad a las condiciones Hechizado y Asustado mientras tu Rabia está activa. Si ya estabas Hechizado o Asustado al entrar en Rabia, la condición queda suspendida durante la Rabia."
+                "descripcion": "Tienes inmunidad a las condiciones Hechizado y Asustado mientras tu Rabia está activa. Si ya estabas Hechizado o Asustado al entrar en Rabia, la condición queda suspendida durante la Rabia.",
+                "nivel": 6
             },
             {
                 "nombre": "Represalia",
-                "descripcion": "Cuando recibes daño de una criatura a 1,5 metros o menos, puedes usar tu reacción para hacer un ataque cuerpo a cuerpo contra esa criatura."
+                "descripcion": "Cuando recibes daño de una criatura a 1,5 metros o menos, puedes usar tu reacción para hacer un ataque cuerpo a cuerpo contra esa criatura.",
+                "nivel": 10
+            },
+            {
+                "nombre": "Presencia Intimidante",
+                "descripcion": "Como acción adicional, infundes terror en otros gracias a tu presencia amenazante y poder primigenio, obligando a las criaturas cercanas a tirar salvación de Sabiduría o quedar Asustadas.",
+                "nivel": 14
             }
         ]
     },
@@ -31,19 +35,23 @@
         "rasgos": [
             {
                 "nombre": "Vitalidad del Árbol",
-                "descripcion": "Al entrar en Rabia, ganas puntos de golpe temporales igual a tu nivel de bárbaro. Al inicio de cada turno, puedes otorgar puntos de golpe temporales a un aliado cercano."
+                "descripcion": "Al entrar en Rabia, ganas puntos de golpe temporales igual a tu nivel de bárbaro. Al inicio de cada turno, puedes otorgar puntos de golpe temporales a un aliado cercano.",
+                "nivel": 3
             },
             {
                 "nombre": "Ramas del Árbol",
-                "descripcion": "Puedes usar tu reacción para teletransportar a una criatura que empiece su turno a 9 metros de ti hacia ti, reduciendo su velocidad a 0."
+                "descripcion": "Puedes usar tu reacción para teletransportar a una criatura que empiece su turno a 9 metros de ti hacia ti, reduciendo su velocidad a 0.",
+                "nivel": 6
             },
             {
                 "nombre": "Raíces Apaleadoras",
-                "descripcion": "Tu alcance con armas pesadas o versátiles aumenta en 3 metros, y puedes aplicar dos propiedades de maestría al impactar."
+                "descripcion": "Tu alcance con armas pesadas o versátiles aumenta en 3 metros, y puedes aplicar dos propiedades de maestría al impactar.",
+                "nivel": 10
             },
             {
                 "nombre": "Viajar por el Árbol",
-                "descripcion": "Puedes teletransportarte hasta 18 metros (o 45 con un aliado) al entrar en Rabia o como acción adicional mientras estés enfurecido."
+                "descripcion": "Puedes teletransportarte hasta 18 metros (o 45 con un aliado) al entrar en Rabia o como acción adicional mientras estés enfurecido.",
+                "nivel": 14
             }
         ]
     },
@@ -54,20 +62,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Furia Salvaje",
-                "descripcion": "Al entrar en Rabia, eliges una de las opciones: Águila (destrabarse y correr), Lobo (aliados tienen ventaja contra enemigos cercanos), Oso (resistencia a todo daño excepto fuerza, necrótico, psíquico y radiante)."
+                "nombre": "Furia de lo salvaje",
+                "descripcion": "",
+                "nivel": 3
             },
             {
                 "nombre": "Portavoz de los Animales",
-                "descripcion": "Puedes lanzar Hablar con Animales y Sentidos de la Bestia como rituales."
+                "descripcion": "Puedes lanzar Hablar con Animales y Sentidos de la Bestia como rituales.",
+                "nivel": 3
             },
             {
-                "nombre": "Aspecto Salvaje",
-                "descripcion": "Eliges una opción (Búho: visión en oscuridad; Pantera: velocidad trepando; Salmón: velocidad nadando) que puedes cambiar tras descanso largo."
+                "nombre": "Aspecto de lo salvaje",
+                "descripcion": "",
+                "nivel": 6
             },
             {
-                "nombre": "Poder Salvaje",
-                "descripcion": "Al entrar en Rabia, eliges una opción (Carnero: derribar; Halcón: vuelo; León: enemigos cercanos tienen desventaja)."
+                "nombre": "Hablante de la naturaleza",
+                "descripcion": "",
+                "nivel": 10
+            },
+            {
+                "nombre": "Poder de lo salvaje",
+                "descripcion": "",
+                "nivel": 14
             }
         ]
     },
@@ -79,19 +96,28 @@
         "rasgos": [
             {
                 "nombre": "Furia Divina",
-                "descripcion": "Una vez por turno, tu primer ataque con arma o desarmado inflige daño necrótico o radiante adicional (1d6 + mitad de nivel)."
+                "descripcion": "Una vez por turno, tu primer ataque con arma o desarmado inflige daño necrótico o radiante adicional (1d6 + mitad de nivel).",
+                "nivel": 3
             },
             {
                 "nombre": "Guerrero de los Dioses",
-                "descripcion": "Tienes una reserva de d12 para curarte como acción adicional; recuperas todos los dados tras descanso largo."
+                "descripcion": "Tienes una reserva de d12 para curarte como acción adicional; recuperas todos los dados tras descanso largo.",
+                "nivel": 3
             },
             {
                 "nombre": "Foco Fanático",
-                "descripcion": "Una vez por furia, puedes repetir una tirada de salvación fallida con un bonificador igual a tu daño de furia."
+                "descripcion": "Una vez por furia, puedes repetir una tirada de salvación fallida con un bonificador igual a tu daño de furia.",
+                "nivel": 6
+            },
+            {
+                "nombre": "Presencia ferviente",
+                "descripcion": "",
+                "nivel": 10
             },
             {
                 "nombre": "Furia de los Dioses",
-                "descripcion": "Al entrar en Rabia, adoptas una forma divina durante 1 minuto, ganando resistencia a daño necrótico, psíquico y radiante, y velocidad de vuelo."
+                "descripcion": "Al entrar en Rabia, adoptas una forma divina durante 1 minuto, ganando resistencia a daño necrótico, psíquico y radiante, y velocidad de vuelo.",
+                "nivel": 14
             }
         ]
     },
@@ -103,19 +129,23 @@
         "rasgos": [
             {
                 "nombre": "Competencias Adicionales",
-                "descripcion": "Ganas competencia en tres habilidades a tu elección."
+                "descripcion": "Ganas competencia en tres habilidades a tu elección.",
+                "nivel": 3
             },
             {
                 "nombre": "Palabras Cortantes",
-                "descripcion": "Cuando una criatura que puedes ver hace una tirada de ataque, prueba de característica o tirada de daño, puedes gastar un uso de Inspiración Bárdica para restar el resultado del dado a esa tirada."
+                "descripcion": "Cuando una criatura que puedes ver hace una tirada de ataque, prueba de característica o tirada de daño, puedes gastar un uso de Inspiración Bárdica para restar el resultado del dado a esa tirada.",
+                "nivel": 3
             },
             {
                 "nombre": "Descubrimientos Mágicos",
-                "descripcion": "Aprendes dos conjuros a elección de las listas de Clérigo, Druida o Mago, en cualquier combinación."
+                "descripcion": "Aprendes dos conjuros a elección de las listas de Clérigo, Druida o Mago, en cualquier combinación.",
+                "nivel": 6
             },
             {
-                "nombre": "Habilidad Sin Par",
-                "descripcion": "Cuando fallas una prueba de característica o tirada de ataque, puedes gastar un uso de Inspiración Bárdica y sumar el resultado del dado a esa tirada, pudiendo convertir el fallo en éxito."
+                "nombre": "Habilidad sin parangón",
+                "descripcion": "",
+                "nivel": 14
             }
         ]
     },
@@ -127,19 +157,23 @@
         "rasgos": [
             {
                 "nombre": "Juego de Pies Deslumbrante",
-                "descripcion": "Mientras no lleves armadura ni escudo, obtienes Defensa sin Armadura (10 + Destreza + Carisma), y puedes hacer un ataque desarmado como parte de cualquier acción que gaste Inspiración Bárdica."
+                "descripcion": "Mientras no lleves armadura ni escudo, obtienes Defensa sin Armadura (10 + Destreza + Carisma), y puedes hacer un ataque desarmado como parte de cualquier acción que gaste Inspiración Bárdica.",
+                "nivel": 3
             },
             {
                 "nombre": "Juego de Pies Conjunto",
-                "descripcion": "Al tirar iniciativa, puedes gastar Inspiración Bárdica para dar un bonificador a la iniciativa a ti y a aliados cercanos."
+                "descripcion": "Al tirar iniciativa, puedes gastar Inspiración Bárdica para dar un bonificador a la iniciativa a ti y a aliados cercanos.",
+                "nivel": 6
             },
             {
                 "nombre": "Movimiento Inspirador",
-                "descripcion": "Cuando un enemigo termina su turno a 1,5 metros de ti, puedes moverte y permitir que un aliado se mueva sin provocar ataques de oportunidad."
+                "descripcion": "Cuando un enemigo termina su turno a 1,5 metros de ti, puedes moverte y permitir que un aliado se mueva sin provocar ataques de oportunidad.",
+                "nivel": 6
             },
             {
                 "nombre": "Evasión Dirigida",
-                "descripcion": "Cuando superas una salvación de Destreza, no recibes daño; si fallas, recibes la mitad. Puedes compartir este beneficio con aliados a 1,5 metros."
+                "descripcion": "Cuando superas una salvación de Destreza, no recibes daño; si fallas, recibes la mitad. Puedes compartir este beneficio con aliados a 1,5 metros.",
+                "nivel": 14
             }
         ]
     },
@@ -151,19 +185,23 @@
         "rasgos": [
             {
                 "nombre": "Magia Cautivadora",
-                "descripcion": "Siempre tienes preparados Hechizar Persona e Imagen Múltiple. Después de lanzar un conjuro de encantamiento o ilusionismo, puedes asustar o hechizar a una criatura (recarga larga o gastando Inspiración)."
+                "descripcion": "Siempre tienes preparados Hechizar Persona e Imagen Múltiple. Después de lanzar un conjuro de encantamiento o ilusionismo, puedes asustar o hechizar a una criatura (recarga larga o gastando Inspiración).",
+                "nivel": 3
             },
             {
                 "nombre": "Manto de Inspiración",
-                "descripcion": "Como acción adicional, gastas Inspiración para dar puntos de golpe temporales (2d6) a aliados y permitirles moverse sin ataques de oportunidad."
+                "descripcion": "Como acción adicional, gastas Inspiración para dar puntos de golpe temporales (2d6) a aliados y permitirles moverse sin ataques de oportunidad.",
+                "nivel": 3
             },
             {
                 "nombre": "Manto de Majestad",
-                "descripcion": "Puedes lanzar Orden Imperiosa sin gastar espacio y adoptar una apariencia sobrenatural; las criaturas hechizadas fallan automáticamente la salvación."
+                "descripcion": "Puedes lanzar Orden Imperiosa sin gastar espacio y adoptar una apariencia sobrenatural; las criaturas hechizadas fallan automáticamente la salvación.",
+                "nivel": 6
             },
             {
                 "nombre": "Majestad Inquebrantable",
-                "descripcion": "Como acción adicional, adoptas un aspecto majestuoso que hace fallar automáticamente el primer ataque que te impacte cada turno."
+                "descripcion": "Como acción adicional, adoptas un aspecto majestuoso que hace fallar automáticamente el primer ataque que te impacte cada turno.",
+                "nivel": 14
             }
         ]
     },
@@ -175,19 +213,23 @@
         "rasgos": [
             {
                 "nombre": "Entrenamiento Marcial",
-                "descripcion": "Ganas competencia con armas marciales, armaduras medias y escudos."
+                "descripcion": "Ganas competencia con armas marciales, armaduras medias y escudos.",
+                "nivel": 3
             },
             {
                 "nombre": "Inspiración en Combate",
-                "descripcion": "Un aliado con tu dado de Inspiración puede usarlo para sumar a su CA contra un ataque o para añadir al daño de un ataque."
+                "descripcion": "Un aliado con tu dado de Inspiración puede usarlo para sumar a su CA contra un ataque o para añadir al daño de un ataque.",
+                "nivel": 3
             },
             {
                 "nombre": "Ataque Adicional",
-                "descripcion": "Cuando usas la acción de Atacar, puedes hacer dos ataques en lugar de uno, y puedes sustituir uno por un truco."
+                "descripcion": "Cuando usas la acción de Atacar, puedes hacer dos ataques en lugar de uno, y puedes sustituir uno por un truco.",
+                "nivel": 6
             },
             {
                 "nombre": "Magia de Batalla",
-                "descripcion": "Después de lanzar un conjuro de acción, puedes hacer un ataque con arma como acción adicional."
+                "descripcion": "Después de lanzar un conjuro de acción, puedes hacer un ataque con arma como acción adicional.",
+                "nivel": 14
             }
         ]
     },
@@ -199,19 +241,28 @@
         "rasgos": [
             {
                 "nombre": "Conjuros del Celestial",
-                "descripcion": "Siempre tienes preparados conjuros como Auxilio, Curar Heridas, y otros de sanación."
+                "descripcion": "Siempre tienes preparados conjuros como Auxilio, Curar Heridas, y otros de sanación.",
+                "nivel": 3
             },
             {
                 "nombre": "Luz Sanadora",
-                "descripcion": "Tienes una reserva de d6 (1 + nivel de brujo) para curar a distancia como acción adicional."
+                "descripcion": "Tienes una reserva de d6 (1 + nivel de brujo) para curar a distancia como acción adicional.",
+                "nivel": 3
             },
             {
                 "nombre": "Alma Radiante",
-                "descripcion": "Tienes resistencia a daño radiante y puedes añadir Carisma al daño radiante o de fuego de tus conjuros."
+                "descripcion": "Tienes resistencia a daño radiante y puedes añadir Carisma al daño radiante o de fuego de tus conjuros.",
+                "nivel": 6
+            },
+            {
+                "nombre": "Resiliencia celestial",
+                "descripcion": "",
+                "nivel": 10
             },
             {
                 "nombre": "Venganza Ardiente",
-                "descripcion": "Cuando tú o un aliado cercano estáis a punto de morir, puedes hacer que ese aliado recupere la mitad de sus pg y causar daño radiante a los enemigos cercanos."
+                "descripcion": "Cuando tú o un aliado cercano estáis a punto de morir, puedes hacer que ese aliado recupere la mitad de sus pg y causar daño radiante a los enemigos cercanos.",
+                "nivel": 14
             }
         ]
     },
@@ -223,19 +274,28 @@
         "rasgos": [
             {
                 "nombre": "Conjuros del Señor Feérico",
-                "descripcion": "Siempre tienes preparados conjuntos como Dormir, Paso Brumoso, y otros de encantamiento."
+                "descripcion": "Siempre tienes preparados conjuntos como Dormir, Paso Brumoso, y otros de encantamiento.",
+                "nivel": 3
             },
             {
                 "nombre": "Pasos Feéricos",
-                "descripcion": "Puedes lanzar Paso Brumoso sin gastar espacio un número de veces igual a Carisma, con efectos adicionales (burlón o refrescante)."
+                "descripcion": "Puedes lanzar Paso Brumoso sin gastar espacio un número de veces igual a Carisma, con efectos adicionales (burlón o refrescante).",
+                "nivel": 3
             },
             {
                 "nombre": "Escape Brumoso",
-                "descripcion": "Puedes lanzar Paso Brumoso como reacción al recibir daño, con opciones aterradoras o desvanecedoras."
+                "descripcion": "Puedes lanzar Paso Brumoso como reacción al recibir daño, con opciones aterradoras o desvanecedoras.",
+                "nivel": 6
+            },
+            {
+                "nombre": "Defensas seductoras",
+                "descripcion": "",
+                "nivel": 10
             },
             {
                 "nombre": "Magia Embrujadora",
-                "descripcion": "Después de lanzar un conjuro de encantamiento o ilusionismo, puedes lanzar Paso Brumoso como parte de la misma acción."
+                "descripcion": "Después de lanzar un conjuro de encantamiento o ilusionismo, puedes lanzar Paso Brumoso como parte de la misma acción.",
+                "nivel": 14
             }
         ]
     },
@@ -246,20 +306,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Conjuros del Infernal",
-                "descripcion": "Siempre tienes preparados conjuros como Manos Ardientes, Bola de Fuego, y otros de evocación."
+                "nombre": "Bendición del Oscuro",
+                "descripcion": "Cuando reduces a un enemigo a 0 pg, ganas puntos de golpe temporales igual a Carisma + nivel de brujo.",
+                "nivel": 3
             },
             {
-                "nombre": "Bendición del Oscuro",
-                "descripcion": "Cuando reduces a un enemigo a 0 pg, ganas puntos de golpe temporales igual a Carisma + nivel de brujo."
+                "nombre": "Conjuros del Infernal",
+                "descripcion": "Siempre tienes preparados conjuros como Manos Ardientes, Bola de Fuego, y otros de evocación.",
+                "nivel": 3
             },
             {
                 "nombre": "La Suerte del Oscuro",
-                "descripcion": "Puedes añadir 1d10 a una prueba o salvación (usos = Carisma, recarga larga)."
+                "descripcion": "Puedes añadir 1d10 a una prueba o salvación (usos = Carisma, recarga larga).",
+                "nivel": 6
+            },
+            {
+                "nombre": "Resistencia infernal",
+                "descripcion": "",
+                "nivel": 10
             },
             {
                 "nombre": "Arrastrar por el Infierno",
-                "descripcion": "Una vez por turno, al impactar, puedes enviar a un objetivo a los Planos Inferiores, infligiéndole 8d10 de daño psíquico y dejándolo incapacitado."
+                "descripcion": "Una vez por turno, al impactar, puedes enviar a un objetivo a los Planos Inferiores, infligiéndole 8d10 de daño psíquico y dejándolo incapacitado.",
+                "nivel": 14
             }
         ]
     },
@@ -271,19 +340,38 @@
         "rasgos": [
             {
                 "nombre": "Conjuros del Primigenio",
-                "descripcion": "Siempre tienes preparados conjuros como Detectar Pensamientos, Hambre de Hadar, y otros de adivinación y conjuración."
-            },
-            {
-                "nombre": "Mente Iluminada",
-                "descripcion": "Puedes establecer comunicación telepática con una criatura a distancia; y al hacerlo, puedes obligarla a tener desventaja contra ti."
+                "descripcion": "Siempre tienes preparados conjuros como Detectar Pensamientos, Hambre de Hadar, y otros de adivinación y conjuración.",
+                "nivel": 3
             },
             {
                 "nombre": "Conjuros Psíquicos",
-                "descripcion": "Puedes cambiar el tipo de daño de tus conjuros a psíquico, y lanzar conjuros de encantamiento/ilusionismo sin componentes verbales o somáticos."
+                "descripcion": "Puedes cambiar el tipo de daño de tus conjuros a psíquico, y lanzar conjuros de encantamiento/ilusionismo sin componentes verbales o somáticos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mente Iluminada",
+                "descripcion": "Puedes establecer comunicación telepática con una criatura a distancia; y al hacerlo, puedes obligarla a tener desventaja contra ti.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Combatiente clarividente",
+                "descripcion": "",
+                "nivel": 6
+            },
+            {
+                "nombre": "Escudo mental",
+                "descripcion": "",
+                "nivel": 10
+            },
+            {
+                "nombre": "Maleficio sobrenatural",
+                "descripcion": "",
+                "nivel": 10
             },
             {
                 "nombre": "Crear Siervo",
-                "descripcion": "Cuando lanzas Invocar Aberración, puedes hacer que no requiera concentración (duración 1 minuto) y la aberración gana puntos de golpe temporales."
+                "descripcion": "Cuando lanzas Invocar Aberración, puedes hacer que no requiera concentración (duración 1 minuto) y la aberración gana puntos de golpe temporales.",
+                "nivel": 14
             }
         ]
     },
@@ -295,23 +383,28 @@
         "rasgos": [
             {
                 "nombre": "Conjuros del Dominio de la Vida",
-                "descripcion": "Tu conexión con este dominio divino asegura que siempre tengas ciertos conjuros de curación preparados, sin que cuenten para tu límite de conjuros preparados."
-            },
-            {
-                "nombre": "Preservar la Vida",
-                "descripcion": "Como acción de Magia, presentas tu símbolo sagrado y gastas un uso de Canalizar Divinidad para evocar energía curativa que restaura una cantidad de puntos de golpe repartidos entre las criaturas que elijas cerca."
+                "descripcion": "Tu conexión con este dominio divino asegura que siempre tengas ciertos conjuros de curación preparados, sin que cuenten para tu límite de conjuros preparados.",
+                "nivel": 3
             },
             {
                 "nombre": "Discípulo de la Vida",
-                "descripcion": "Cuando un conjuro que lanzas con un espacio de conjuro restaura puntos de golpe a una criatura, esa criatura recupera puntos de golpe adicionales en el turno en que lanzas el conjuro."
+                "descripcion": "Cuando un conjuro que lanzas con un espacio de conjuro restaura puntos de golpe a una criatura, esa criatura recupera puntos de golpe adicionales en el turno en que lanzas el conjuro.",
+                "nivel": 3
             },
             {
-                "nombre": "Sanador Bendecido",
-                "descripcion": "Los conjuros de curación que lanzas sobre otros también te curan a ti. Justo después de lanzar un conjuro con un espacio que restaura puntos de golpe a una o más criaturas, recuperas puntos de golpe."
+                "nombre": "Preservar vida",
+                "descripcion": "",
+                "nivel": 3
             },
             {
-                "nombre": "Curación Suprema",
-                "descripcion": "Cuando normalmente tirarías uno o más dados para restaurar puntos de golpe con un conjuro o Canalizar Divinidad, en su lugar usas el máximo posible en cada dado."
+                "nombre": "Sanador bendito",
+                "descripcion": "",
+                "nivel": 6
+            },
+            {
+                "nombre": "Sanación suprema",
+                "descripcion": "",
+                "nivel": 17
             }
         ]
     },
@@ -323,19 +416,28 @@
         "rasgos": [
             {
                 "nombre": "Conjuros del Dominio de la Guerra",
-                "descripcion": "Siempre tienes preparados conjuntos como Arma Espiritual, Escudo de Fe, y otros de combate."
+                "descripcion": "Siempre tienes preparados conjuntos como Arma Espiritual, Escudo de Fe, y otros de combate.",
+                "nivel": 3
             },
             {
-                "nombre": "Arma Bendita",
-                "descripcion": "Cuando realizas la acción de Atacar, puedes gastar Canalizar Divinidad para imbuir un arma con poder divino, sumando Carisma al ataque y haciendo daño radiante."
+                "nombre": "Golpe guiado",
+                "descripcion": "",
+                "nivel": 3
+            },
+            {
+                "nombre": "Sacerdote guerrero",
+                "descripcion": "",
+                "nivel": 3
             },
             {
                 "nombre": "Bendición del Dios de la Guerra",
-                "descripcion": "Puedes gastar Canalizar Divinidad para lanzar Arma Espiritual o Escudo de Fe sin concentración, con duración de 1 minuto."
+                "descripcion": "Puedes gastar Canalizar Divinidad para lanzar Arma Espiritual o Escudo de Fe sin concentración, con duración de 1 minuto.",
+                "nivel": 6
             },
             {
                 "nombre": "Avatar de la Batalla",
-                "descripcion": "Ganas resistencia a daño contundente, cortante y perforante."
+                "descripcion": "Ganas resistencia a daño contundente, cortante y perforante.",
+                "nivel": 17
             }
         ]
     },
@@ -347,19 +449,28 @@
         "rasgos": [
             {
                 "nombre": "Conjuros del Dominio de la Luz",
-                "descripcion": "Siempre tienes preparados conjuntos como Fuego Feérico, Manos Ardientes, y otros de fuego y luz."
+                "descripcion": "Siempre tienes preparados conjuntos como Fuego Feérico, Manos Ardientes, y otros de fuego y luz.",
+                "nivel": 3
             },
             {
                 "nombre": "Fulgor Protector",
-                "descripcion": "Puedes usar tu reacción para imponer Desventaja a un ataque contra ti o un aliado cercano; usos = Sabiduría."
+                "descripcion": "Puedes usar tu reacción para imponer Desventaja a un ataque contra ti o un aliado cercano; usos = Sabiduría.",
+                "nivel": 3
             },
             {
-                "nombre": "Esplendor del Alba",
-                "descripcion": "Puedes usar Canalizar Divinidad para crear una explosión de luz que daña a los enemigos y ciega a los muertos vivientes."
+                "nombre": "Resplandor del amanecer",
+                "descripcion": "",
+                "nivel": 3
             },
             {
-                "nombre": "Corona de Luz",
-                "descripcion": "Ganas resistencia a daño radiante y puedes lanzar Luz del Día sin gastar espacio."
+                "nombre": "Fulgor protector mejorado",
+                "descripcion": "",
+                "nivel": 6
+            },
+            {
+                "nombre": "Halo de luz",
+                "descripcion": "",
+                "nivel": 17
             }
         ]
     },
@@ -370,20 +481,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Conjuros del Dominio del Engaño",
-                "descripcion": "Siempre tienes preparados conjuntos como Disfrazarse, Invisibilidad, y otros de ilusión y encantamiento."
+                "nombre": "Bendición del Embaucador",
+                "descripcion": "Puedes conceder Ventaja en Sigilo a ti mismo o a un aliado.",
+                "nivel": 3
             },
             {
-                "nombre": "Bendición del Embaucador",
-                "descripcion": "Puedes conceder Ventaja en Sigilo a ti mismo o a un aliado."
+                "nombre": "Conjuros del Dominio del Engaño",
+                "descripcion": "Siempre tienes preparados conjuntos como Disfrazarse, Invisibilidad, y otros de ilusión y encantamiento.",
+                "nivel": 3
             },
             {
                 "nombre": "Invocar Duplicidad",
-                "descripcion": "Como acción adicional, gastas Canalizar Divinidad para crear un duplicado ilusorio que te permite atacar con ventaja y lanzar conjuros desde su posición."
+                "descripcion": "Como acción adicional, gastas Canalizar Divinidad para crear un duplicado ilusorio que te permite atacar con ventaja y lanzar conjuros desde su posición.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Transposición del embaucador",
+                "descripcion": "",
+                "nivel": 6
             },
             {
                 "nombre": "Duplicidad Mejorada",
-                "descripcion": "Tu duplicado puede curar aliados al desaparecer y tus aliados tienen ventaja en ataques contra enemigos junto a él."
+                "descripcion": "Tu duplicado puede curar aliados al desaparecer y tus aliados tienen ventaja en ataques contra enemigos junto a él.",
+                "nivel": 17
             }
         ]
     },
@@ -394,24 +514,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
+                "nombre": "Ayuda de la tierra",
+                "descripcion": "",
+                "nivel": 3
+            },
+            {
                 "nombre": "Conjuros del Círculo de la Tierra",
-                "descripcion": "Al completar un descanso largo, eliges un tipo de terreno (árido, polar, templado o tropical) que determina una lista de conjuros que siempre tienes preparados, sin que cuenten para tu límite."
+                "descripcion": "Al completar un descanso largo, eliges un tipo de terreno (árido, polar, templado o tropical) que determina una lista de conjuros que siempre tienes preparados, sin que cuenten para tu límite.",
+                "nivel": 3
             },
             {
                 "nombre": "Recuperación Natural",
-                "descripcion": "Puedes lanzar uno de los conjuros de nivel 1 o superior que tengas preparados de tus Conjuros de Círculo sin gastar un espacio de conjuro; debes completar un descanso largo para volver a usar este beneficio."
+                "descripcion": "Puedes lanzar uno de los conjuros de nivel 1 o superior que tengas preparados de tus Conjuros de Círculo sin gastar un espacio de conjuro; debes completar un descanso largo para volver a usar este beneficio.",
+                "nivel": 6
             },
             {
-                "nombre": "Auxilio de la Tierra",
-                "descripcion": "Como acción de Magia, puedes gastar un uso de Forma Salvaje y elegir un punto cercano; brotan flores vivificantes o zarcillos drenadores de vida que curan a tus aliados o dañan a tus enemigos en la zona."
+                "nombre": "Protección de la naturaleza",
+                "descripcion": "",
+                "nivel": 10
             },
             {
                 "nombre": "Santuario de la Naturaleza",
-                "descripcion": "Amplía el beneficio de Recuperación Natural, permitiéndote usarlo un número mayor de veces entre descansos largos."
-            },
-            {
-                "nombre": "Guardia de la Naturaleza",
-                "descripcion": "Como acción de Magia, puedes gastar un uso de Forma Salvaje para hacer aparecer árboles y enredaderas espectrales en una zona cercana que dificultan el movimiento y dañan a tus enemigos."
+                "descripcion": "Amplía el beneficio de Recuperación Natural, permitiéndote usarlo un número mayor de veces entre descansos largos.",
+                "nivel": 14
             }
         ]
     },
@@ -422,20 +547,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Forma Salvaje Mejorada",
-                "descripcion": "Puedes adoptar formas de bestias con un valor de desafío mayor; obtienes puntos de golpe temporales extra y puedes usar tus habilidades de clase mientras estás transformado."
+                "nombre": "Conjuros del círculo de la luna",
+                "descripcion": "",
+                "nivel": 3
             },
             {
-                "nombre": "Ataque Primigenio",
-                "descripcion": "Tus ataques en forma de bestia cuentan como mágicos y puedes añadir daño elemental a tus golpes."
+                "nombre": "Formas del círculo",
+                "descripcion": "",
+                "nivel": 3
             },
             {
-                "nombre": "Forma Elemental",
-                "descripcion": "Puedes gastar dos usos de Forma Salvaje para adoptar la forma de un elemental."
+                "nombre": "Formas del círculo mejoradas",
+                "descripcion": "",
+                "nivel": 6
             },
             {
-                "nombre": "Resplandor Lunar",
-                "descripcion": "Mientras estás en Forma Salvaje, puedes curarte a ti mismo o a un aliado al final de tu turno."
+                "nombre": "Paso de la luz lunar",
+                "descripcion": "",
+                "nivel": 10
+            },
+            {
+                "nombre": "Forma lunar",
+                "descripcion": "",
+                "nivel": 14
             }
         ]
     },
@@ -446,20 +580,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Mapa Estelar",
-                "descripcion": "Tienes un mapa estelar que te permite lanzar Guía y Saeta Guía sin gastar espacio; además, puedes lanzar Saeta Guía un número de veces igual a Sabiduría (recarga larga)."
+                "nombre": "Forma Estelar",
+                "descripcion": "Puedes gastar un uso de Forma Salvaje para adoptar una forma estelar (Arquero, Cáliz o Dragón) que te otorga ataques a distancia, curación adicional o concentración mejorada.",
+                "nivel": 3
             },
             {
-                "nombre": "Forma Estelar",
-                "descripcion": "Puedes gastar un uso de Forma Salvaje para adoptar una forma estelar (Arquero, Cáliz o Dragón) que te otorga ataques a distancia, curación adicional o concentración mejorada."
+                "nombre": "Mapa Estelar",
+                "descripcion": "Tienes un mapa estelar que te permite lanzar Guía y Saeta Guía sin gastar espacio; además, puedes lanzar Saeta Guía un número de veces igual a Sabiduría (recarga larga).",
+                "nivel": 3
             },
             {
                 "nombre": "Presagio Cósmico",
-                "descripcion": "Tras un descanso largo, tiras un dado y obtienes una reacción especial (sumar o restar 1d6 a una tirada) que puedes usar varias veces igual a Sabiduría."
+                "descripcion": "Tras un descanso largo, tiras un dado y obtienes una reacción especial (sumar o restar 1d6 a una tirada) que puedes usar varias veces igual a Sabiduría.",
+                "nivel": 6
             },
             {
                 "nombre": "Constelaciones Centelleantes",
-                "descripcion": "Los dados de tu forma estelar mejoran (1d8 a 2d8) y puedes cambiar de constelación al principio de cada turno."
+                "descripcion": "Los dados de tu forma estelar mejoran (1d8 a 2d8) y puedes cambiar de constelación al principio de cada turno.",
+                "nivel": 10
+            },
+            {
+                "nombre": "Colmado de luz estelar",
+                "descripcion": "",
+                "nivel": 14
             }
         ]
     },
@@ -470,20 +613,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
+                "nombre": "Conjuros del círculo del mar",
+                "descripcion": "",
+                "nivel": 3
+            },
+            {
                 "nombre": "Ira de los Mares",
-                "descripcion": "Como acción adicional, gastas un uso de Forma Salvaje para crear una emanación de espuma que daña y empuja a los enemigos (daño de frío igual a tu Sabiduría)."
+                "descripcion": "Como acción adicional, gastas un uso de Forma Salvaje para crear una emanación de espuma que daña y empuja a los enemigos (daño de frío igual a tu Sabiduría).",
+                "nivel": 3
             },
             {
                 "nombre": "Afinidad Acuática",
-                "descripcion": "El tamaño de tu emanación aumenta a 3 metros y obtienes velocidad nadando igual a tu velocidad."
+                "descripcion": "El tamaño de tu emanación aumenta a 3 metros y obtienes velocidad nadando igual a tu velocidad.",
+                "nivel": 6
             },
             {
                 "nombre": "Nacido de la Tempestad",
-                "descripcion": "Mientras tu Ira de los Mares está activa, ganas resistencia a daño de frío, rayo y trueno, y velocidad de vuelo igual a tu velocidad."
+                "descripcion": "Mientras tu Ira de los Mares está activa, ganas resistencia a daño de frío, rayo y trueno, y velocidad de vuelo igual a tu velocidad.",
+                "nivel": 10
             },
             {
                 "nombre": "Obsequio Oceánico",
-                "descripcion": "Puedes colocar tu emanación en un aliado, y si gastas dos usos de Forma Salvaje, puedes tenerla en ti y en otro aliado a la vez."
+                "descripcion": "Puedes colocar tu emanación en un aliado, y si gastas dos usos de Forma Salvaje, puedes tenerla en ti y en otro aliado a la vez.",
+                "nivel": 14
             }
         ]
     },
@@ -494,24 +646,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Presa del Cazador",
-                "descripcion": "Eliges una de varias opciones de rasgo (Azote de Colosos, Destructor de Hordas) que mejoran tu daño; puedes cambiarla tras un descanso."
+                "nombre": "El cazador y la presa",
+                "descripcion": "",
+                "nivel": 3
+            },
+            {
+                "nombre": "Sabiduría del cazador",
+                "descripcion": "",
+                "nivel": 3
             },
             {
                 "nombre": "Tácticas Defensivas",
-                "descripcion": "Eliges una opción defensiva (Defensa contra ataques múltiples, Escapar de la horda) que mejora tu supervivencia; cambiable tras un descanso."
+                "descripcion": "Eliges una opción defensiva (Defensa contra ataques múltiples, Escapar de la horda) que mejora tu supervivencia; cambiable tras un descanso.",
+                "nivel": 7
             },
             {
-                "nombre": "Saber del Cazador",
-                "descripcion": "Mientras una criatura está marcada por tu Marca del Cazador, puedes invocar a las fuerzas de la naturaleza para revelar sus fortalezas y debilidades."
+                "nombre": "El cazador experto y la presa",
+                "descripcion": "",
+                "nivel": 11
             },
             {
-                "nombre": "Presa Superior del Cazador",
-                "descripcion": "Una vez por turno, cuando infliges daño a una criatura marcada por tu Marca del Cazador, también puedes infligir ese daño extra a otra criatura cercana."
-            },
-            {
-                "nombre": "Defensa Superior del Cazador",
-                "descripcion": "Cuando recibes daño, puedes usar tu reacción para ganar Resistencia a ese tipo de daño hasta el final del turno actual."
+                "nombre": "Defensa de cazador experto",
+                "descripcion": "",
+                "nivel": 15
             }
         ]
     },
@@ -522,20 +679,34 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
+                "nombre": "Conjuros de acechador en la penumbra",
+                "descripcion": "",
+                "nivel": 3
+            },
+            {
                 "nombre": "Emboscador Pavoroso",
-                "descripcion": "En el primer asalto de combate, ganas Ventaja en Iniciativa, y tus ataques contra criaturas que aún no han actuado hacen daño psíquico extra."
+                "descripcion": "En el primer asalto de combate, ganas Ventaja en Iniciativa, y tus ataques contra criaturas que aún no han actuado hacen daño psíquico extra.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Visión en la umbra",
+                "descripcion": "",
+                "nivel": 3
             },
             {
                 "nombre": "Mente de Hierro",
-                "descripcion": "Ganas competencia en salvaciones de Sabiduría, y puedes usar tu reacción para tener Ventaja en una salvación mental."
+                "descripcion": "Ganas competencia en salvaciones de Sabiduría, y puedes usar tu reacción para tener Ventaja en una salvación mental.",
+                "nivel": 7
             },
             {
                 "nombre": "Oleada del Acechador",
-                "descripcion": "El daño psíquico de tu Emboscador Pavoroso aumenta a 2d8, y puedes añadir efectos adicionales (ataque súbito o terror masivo)."
+                "descripcion": "El daño psíquico de tu Emboscador Pavoroso aumenta a 2d8, y puedes añadir efectos adicionales (ataque súbito o terror masivo).",
+                "nivel": 11
             },
             {
                 "nombre": "Esquiva de las Sombras",
-                "descripcion": "Como reacción al ser atacado, puedes imponer Desventaja al ataque y teletransportarte hasta 9 metros."
+                "descripcion": "Como reacción al ser atacado, puedes imponer Desventaja al ataque y teletransportarte hasta 9 metros.",
+                "nivel": 15
             }
         ]
     },
@@ -547,19 +718,33 @@
         "rasgos": [
             {
                 "nombre": "Conjuros de Errante Feérico",
-                "descripcion": "Siempre tienes preparados conjuntos como Hechizar Persona, Paso Brumoso, y otros de encantamiento y teletransporte."
+                "descripcion": "Siempre tienes preparados conjuntos como Hechizar Persona, Paso Brumoso, y otros de encantamiento y teletransporte.",
+                "nivel": 3
             },
             {
                 "nombre": "Glamur Sobrenatural",
-                "descripcion": "Ganas un bonificador a las pruebas de Carisma igual a tu Sabiduría, y una competencia adicional en Engaño, Interpretación o Persuasión."
+                "descripcion": "Ganas un bonificador a las pruebas de Carisma igual a tu Sabiduría, y una competencia adicional en Engaño, Interpretación o Persuasión.",
+                "nivel": 3
             },
             {
                 "nombre": "Golpes Pavorosos",
-                "descripcion": "Cuando impactas con un arma, puedes infligir 1d4 de daño psíquico adicional (aumenta a 1d6 a nivel 11)."
+                "descripcion": "Cuando impactas con un arma, puedes infligir 1d4 de daño psíquico adicional (aumenta a 1d6 a nivel 11).",
+                "nivel": 3
             },
             {
-                "nombre": "Giros Seductores",
-                "descripcion": "Tienes Ventaja en salvaciones contra Asustado y Hechizado, y puedes usar tu reacción para asustar o hechizar a un enemigo cuando tú o un aliado superéis una salvación similar."
+                "nombre": "Giro seductor",
+                "descripcion": "",
+                "nivel": 7
+            },
+            {
+                "nombre": "Refuerzos feéricos",
+                "descripcion": "",
+                "nivel": 11
+            },
+            {
+                "nombre": "Errante brumoso",
+                "descripcion": "",
+                "nivel": 15
             }
         ]
     },
@@ -571,19 +756,23 @@
         "rasgos": [
             {
                 "nombre": "Compañero Primigenio",
-                "descripcion": "Invocas una bestia primigenia (Bestia de los Mares, Tierra Firme o Cielo) que actúa en tu turno y obedece tus órdenes."
+                "descripcion": "Invocas una bestia primigenia (Bestia de los Mares, Tierra Firme o Cielo) que actúa en tu turno y obedece tus órdenes.",
+                "nivel": 3
             },
             {
                 "nombre": "Entrenamiento Excepcional",
-                "descripcion": "Tu bestia puede usar acciones adicionales como Ayudar, Correr, Destrabarse o Esquivar, y sus ataques pueden hacer daño de Fuerza."
+                "descripcion": "Tu bestia puede usar acciones adicionales como Ayudar, Correr, Destrabarse o Esquivar, y sus ataques pueden hacer daño de Fuerza.",
+                "nivel": 7
             },
             {
                 "nombre": "Furia Bestial",
-                "descripcion": "Cuando ordenas a tu bestia atacar, puede hacer dos ataques; y si el objetivo está marcado con tu Marca del Cazador, la bestia inflige daño de Fuerza adicional."
+                "descripcion": "Cuando ordenas a tu bestia atacar, puede hacer dos ataques; y si el objetivo está marcado con tu Marca del Cazador, la bestia inflige daño de Fuerza adicional.",
+                "nivel": 11
             },
             {
                 "nombre": "Compartir Conjuros",
-                "descripcion": "Cuando lanzas un conjuro sobre ti mismo, también puede afectar a tu bestia si está a 9 metros."
+                "descripcion": "Cuando lanzas un conjuro sobre ti mismo, también puede afectar a tu bestia si está a 9 metros.",
+                "nivel": 15
             }
         ]
     },
@@ -594,28 +783,34 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Crítico Mejorado",
-                "descripcion": "Tus tiradas de ataque con armas y Ataques Desarmados pueden lograr un Golpe Crítico con un 19 o 20 en el d20."
+                "nombre": "Atleta sobresaliente",
+                "descripcion": "",
+                "nivel": 3
             },
             {
-                "nombre": "Atleta Excepcional",
-                "descripcion": "Gracias a tu atletismo, tienes Ventaja en tiradas de Iniciativa y en pruebas de Fuerza (Atletismo)."
+                "nombre": "Crítico Mejorado",
+                "descripcion": "Tus tiradas de ataque con armas y Ataques Desarmados pueden lograr un Golpe Crítico con un 19 o 20 en el d20.",
+                "nivel": 3
             },
             {
                 "nombre": "Estilo de Combate Adicional",
-                "descripcion": "Ganas otra dote de Estilo de Combate a tu elección."
+                "descripcion": "Ganas otra dote de Estilo de Combate a tu elección.",
+                "nivel": 7
             },
             {
                 "nombre": "Guerrero Heroico",
-                "descripcion": "La emoción de la batalla te impulsa hacia la victoria: puedes darte Inspiración Heroica cada vez que empiezas tu turno sin tenerla."
+                "descripcion": "La emoción de la batalla te impulsa hacia la victoria: puedes darte Inspiración Heroica cada vez que empiezas tu turno sin tenerla.",
+                "nivel": 10
             },
             {
                 "nombre": "Crítico Superior",
-                "descripcion": "Tus tiradas de ataque con armas y Ataques Desarmados pueden lograr un Golpe Crítico con un 18, 19 o 20 en el d20."
+                "descripcion": "Tus tiradas de ataque con armas y Ataques Desarmados pueden lograr un Golpe Crítico con un 18, 19 o 20 en el d20.",
+                "nivel": 15
             },
             {
                 "nombre": "Superviviente",
-                "descripcion": "Alcanzas el pináculo de la resiliencia en batalla: tienes Ventaja en tiradas de salvación contra la muerte y, al inicio de tu turno, recuperas puntos de golpe si estás mal herido."
+                "descripcion": "Alcanzas el pináculo de la resiliencia en batalla: tienes Ventaja en tiradas de salvación contra la muerte y, al inicio de tu turno, recuperas puntos de golpe si estás mal herido.",
+                "nivel": 18
             }
         ]
     },
@@ -627,27 +822,33 @@
         "rasgos": [
             {
                 "nombre": "Lanzamiento de Conjuros",
-                "descripcion": "Aprendes trucos y conjuros de la lista de Mago (Inteligencia como aptitud), con espacios de conjuro limitados."
+                "descripcion": "Aprendes trucos y conjuros de la lista de Mago (Inteligencia como aptitud), con espacios de conjuro limitados.",
+                "nivel": 3
             },
             {
                 "nombre": "Vínculo de Guerra",
-                "descripcion": "Puedes vincular un arma para que no te desarmen y puedas invocarla como acción adicional."
+                "descripcion": "Puedes vincular un arma para que no te desarmen y puedas invocarla como acción adicional.",
+                "nivel": 3
             },
             {
                 "nombre": "Magia de Guerra",
-                "descripcion": "Cuando usas la acción de Atacar, puedes sustituir un ataque por un truco."
+                "descripcion": "Cuando usas la acción de Atacar, puedes sustituir un ataque por un truco.",
+                "nivel": 7
             },
             {
                 "nombre": "Golpe Sobrenatural",
-                "descripcion": "Cuando impactas con un arma, el objetivo tiene Desventaja en la siguiente salvación contra un conjuro que lances antes de tu siguiente turno."
+                "descripcion": "Cuando impactas con un arma, el objetivo tiene Desventaja en la siguiente salvación contra un conjuro que lances antes de tu siguiente turno.",
+                "nivel": 10
             },
             {
                 "nombre": "Carga Arcana",
-                "descripcion": "Cuando usas Acción Súbita, puedes teletransportarte hasta 9 metros."
+                "descripcion": "Cuando usas Acción Súbita, puedes teletransportarte hasta 9 metros.",
+                "nivel": 15
             },
             {
                 "nombre": "Magia de Guerra Mejorada",
-                "descripcion": "Puedes sustituir dos ataques por un conjuro de nivel 1 o 2."
+                "descripcion": "Puedes sustituir dos ataques por un conjuro de nivel 1 o 2.",
+                "nivel": 18
             }
         ]
     },
@@ -658,28 +859,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Dados de Energía Psiónica",
-                "descripcion": "Tienes una reserva de dados (d6) que aumentan con el nivel, los cuales usas para alimentar tus poderes psiónicos."
+                "nombre": "Poder psiónico",
+                "descripcion": "",
+                "nivel": 3
             },
             {
-                "nombre": "Campo Protector",
-                "descripcion": "Puedes gastar un dado psiónico para reducir el daño que recibes tú o un aliado."
+                "nombre": "Adepto telequinético",
+                "descripcion": "",
+                "nivel": 7
             },
             {
-                "nombre": "Golpe Psiónico",
-                "descripcion": "Puedes gastar un dado para añadir daño de Fuerza a un ataque con arma."
-            },
-            {
-                "nombre": "Movimiento Telequinético",
-                "descripcion": "Puedes mover objetos o criaturas con la mente (gastando un dado o recarga)."
+                "nombre": "Mente robusta",
+                "descripcion": "",
+                "nivel": 10
             },
             {
                 "nombre": "Bastión de Fuerza",
-                "descripcion": "Puedes conceder Media Cobertura a varios aliados (usos = Inteligencia, recarga larga o gastando dado)."
+                "descripcion": "Puedes conceder Media Cobertura a varios aliados (usos = Inteligencia, recarga larga o gastando dado).",
+                "nivel": 15
             },
             {
                 "nombre": "Maestro Telequinético",
-                "descripcion": "Puedes lanzar Telequinesis sin gastar espacio, y realizar un ataque con arma como acción adicional mientras la mantienes."
+                "descripcion": "Puedes lanzar Telequinesis sin gastar espacio, y realizar un ataque con arma como acción adicional mientras la mantienes.",
+                "nivel": 18
             }
         ]
     },
@@ -691,27 +893,33 @@
         "rasgos": [
             {
                 "nombre": "Estudioso de la Guerra",
-                "descripcion": "Aprendes tres maniobras y ganas cuatro dados de supremacía (d8) que se recuperan en descanso corto."
+                "descripcion": "Aprendes tres maniobras y ganas cuatro dados de supremacía (d8) que se recuperan en descanso corto.",
+                "nivel": 3
             },
             {
-                "nombre": "Maniobras",
-                "descripcion": "Tienes acceso a técnicas como Ataque Preciso, Ataque y Derribo, Arremetida, Parada, etc. Cada una gasta un dado y añade efectos a tus ataques."
+                "nombre": "Supremacía en combate",
+                "descripcion": "",
+                "nivel": 3
             },
             {
                 "nombre": "Conoce a tu Enemigo",
-                "descripcion": "Como acción adicional, puedes conocer las resistencias, inmunidades y vulnerabilidades de una criatura."
+                "descripcion": "Como acción adicional, puedes conocer las resistencias, inmunidades y vulnerabilidades de una criatura.",
+                "nivel": 7
             },
             {
                 "nombre": "Supremacía en Combate Mejorada",
-                "descripcion": "Tu dado de supremacía se convierte en d10."
+                "descripcion": "Tu dado de supremacía se convierte en d10.",
+                "nivel": 10
             },
             {
                 "nombre": "Incansable",
-                "descripcion": "Una vez por turno, cuando usas una maniobra, puedes tirar 1d8 y usarlo sin gastar dado."
+                "descripcion": "Una vez por turno, cuando usas una maniobra, puedes tirar 1d8 y usarlo sin gastar dado.",
+                "nivel": 15
             },
             {
-                "nombre": "Supremacía Definitiva",
-                "descripcion": "Tu dado de supremacía se convierte en d12."
+                "nombre": "Supremacía en combate definitiva",
+                "descripcion": "",
+                "nivel": 18
             }
         ]
     },
@@ -722,24 +930,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Resiliencia Dracónica",
-                "descripcion": "La magia en tu cuerpo manifiesta rasgos físicos de tu don dracónico: tu máximo de puntos de golpe aumenta en 3, y sigue aumentando con cada nivel de hechicero que ganes."
+                "nombre": "Conjuros Dracónicos",
+                "descripcion": "Siempre tienes preparados ciertos conjuros asociados a tu linaje dracónico, sin que cuenten para tu límite de conjuros preparados.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Resistencia dracónica",
+                "descripcion": "",
+                "nivel": 3
             },
             {
                 "nombre": "Afinidad Elemental",
-                "descripcion": "Tu magia dracónica tiene afinidad con un tipo de daño asociado a los dragones (ácido, frío, fuego, rayo o veneno); ganas resistencia a ese daño y puedes añadirlo a tus conjuros."
-            },
-            {
-                "nombre": "Conjuros Dracónicos",
-                "descripcion": "Siempre tienes preparados ciertos conjuros asociados a tu linaje dracónico, sin que cuenten para tu límite de conjuros preparados."
+                "descripcion": "Tu magia dracónica tiene afinidad con un tipo de daño asociado a los dragones (ácido, frío, fuego, rayo o veneno); ganas resistencia a ese daño y puedes añadirlo a tus conjuros.",
+                "nivel": 6
             },
             {
                 "nombre": "Alas de Dragón",
-                "descripcion": "Como acción adicional, haces aparecer alas dracónicas en tu espalda que te otorgan Velocidad de Vuelo igual a tu Velocidad durante 1 hora."
+                "descripcion": "Como acción adicional, haces aparecer alas dracónicas en tu espalda que te otorgan Velocidad de Vuelo igual a tu Velocidad durante 1 hora.",
+                "nivel": 14
             },
             {
                 "nombre": "Compañero Dragón",
-                "descripcion": "Puedes lanzar Convocar Dragón sin componente material, y una vez sin gastar espacio de conjuro, recuperando esta capacidad tras un descanso largo."
+                "descripcion": "Puedes lanzar Convocar Dragón sin componente material, y una vez sin gastar espacio de conjuro, recuperando esta capacidad tras un descanso largo.",
+                "nivel": 18
             }
         ]
     },
@@ -751,19 +964,33 @@
         "rasgos": [
             {
                 "nombre": "Conjuros Psiónicos",
-                "descripcion": "Siempre tienes preparados conjuros como Brazos de Hadar, Detectar Pensamientos, y otros de origen alienígena."
+                "descripcion": "Siempre tienes preparados conjuros como Brazos de Hadar, Detectar Pensamientos, y otros de origen alienígena.",
+                "nivel": 3
             },
             {
                 "nombre": "Habla Telepática",
-                "descripcion": "Puedes establecer comunicación telepática con una criatura a distancia (alcance 1,5 km por nivel)."
+                "descripcion": "Puedes establecer comunicación telepática con una criatura a distancia (alcance 1,5 km por nivel).",
+                "nivel": 3
             },
             {
-                "nombre": "Mente Aberrante",
-                "descripcion": "Puedes gastar puntos de hechicería para obtener ventaja en pruebas de Carisma o para añadir daño psíquico a tus conjuros."
+                "nombre": "Defensas psíquicas",
+                "descripcion": "",
+                "nivel": 6
             },
             {
-                "nombre": "Revelación Psíquica",
-                "descripcion": "Puedes usar tu acción para revelar la mente de una criatura, causándole daño psíquico y haciéndola vulnerable a tus ataques."
+                "nombre": "Hechicería psiónica",
+                "descripcion": "",
+                "nivel": 6
+            },
+            {
+                "nombre": "Revelación en carne",
+                "descripcion": "",
+                "nivel": 14
+            },
+            {
+                "nombre": "Implosión deformadora",
+                "descripcion": "",
+                "nivel": 18
             }
         ]
     },
@@ -774,20 +1001,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Magia Salvaje",
-                "descripcion": "Cuando lanzas un conjuro de nivel 1 o superior, puedes hacer que ocurra un efecto aleatorio de la tabla de Magia Salvaje."
+                "nombre": "Mareas del caos",
+                "descripcion": "",
+                "nivel": 3
             },
             {
-                "nombre": "Oleada de Magia Salvaje",
-                "descripcion": "Cuando fallas una tirada de ataque o salvación, puedes forzar una oleada de magia salvaje para obtener ventaja en la siguiente tirada."
+                "nombre": "Sobrecarga de magia salvaje",
+                "descripcion": "",
+                "nivel": 3
             },
             {
-                "nombre": "Control del Caos",
-                "descripcion": "Puedes gastar puntos de hechicería para anular un efecto de magia salvaje o para provocar uno adicional."
+                "nombre": "Doblegar la suerte",
+                "descripcion": "",
+                "nivel": 6
             },
             {
-                "nombre": "Explosión de Caos",
-                "descripcion": "Cuando lanzas un conjuro, puedes gastar puntos de hechicería para que el daño sea máximo o para que el objetivo tenga desventaja en la salvación."
+                "nombre": "Caos controlado",
+                "descripcion": "",
+                "nivel": 14
+            },
+            {
+                "nombre": "Sobrecarga domada",
+                "descripcion": "",
+                "nivel": 18
             }
         ]
     },
@@ -799,19 +1035,28 @@
         "rasgos": [
             {
                 "nombre": "Conjuros Mecánicos",
-                "descripcion": "Siempre tienes preparados conjuros como Alarma, Auxilio, y otros de abjuración y orden."
+                "descripcion": "Siempre tienes preparados conjuros como Alarma, Auxilio, y otros de abjuración y orden.",
+                "nivel": 3
             },
             {
                 "nombre": "Restablecer Equilibrio",
-                "descripcion": "Puedes usar tu reacción para anular ventaja o desventaja en una tirada (usos = Carisma)."
+                "descripcion": "Puedes usar tu reacción para anular ventaja o desventaja en una tirada (usos = Carisma).",
+                "nivel": 3
             },
             {
                 "nombre": "Bastión de la Ley",
-                "descripcion": "Puedes gastar puntos de hechicería para crear una protección que reduce el daño recibido."
+                "descripcion": "Puedes gastar puntos de hechicería para crear una protección que reduce el daño recibido.",
+                "nivel": 6
             },
             {
                 "nombre": "Trance de Orden",
-                "descripcion": "Como acción adicional, entras en un estado de orden que te permite sustituir tiradas de 9 o menos por 10, y los ataques contra ti no tienen ventaja."
+                "descripcion": "Como acción adicional, entras en un estado de orden que te permite sustituir tiradas de 9 o menos por 10, y los ataques contra ti no tienen ventaja.",
+                "nivel": 14
+            },
+            {
+                "nombre": "Cabalgata mecánica",
+                "descripcion": "",
+                "nivel": 18
             }
         ]
     },
@@ -823,19 +1068,28 @@
         "rasgos": [
             {
                 "nombre": "Experto en Abjuración",
-                "descripcion": "Añades conjuros de abjuración a tu libro de conjuros con coste reducido y siempre tienes algunos preparados."
+                "descripcion": "Añades conjuros de abjuración a tu libro de conjuros con coste reducido y siempre tienes algunos preparados.",
+                "nivel": 3
             },
             {
                 "nombre": "Salvaguarda Arcana",
-                "descripcion": "Cuando lanzas un conjuro de abjuración, creas una salvaguarda que absorbe daño igual a 2 x nivel + Inteligencia."
+                "descripcion": "Cuando lanzas un conjuro de abjuración, creas una salvaguarda que absorbe daño igual a 2 x nivel + Inteligencia.",
+                "nivel": 3
             },
             {
                 "nombre": "Salvaguarda Proyectada",
-                "descripcion": "Puedes usar tu reacción para que tu salvaguarda absorba daño que recibe un aliado."
+                "descripcion": "Puedes usar tu reacción para que tu salvaguarda absorba daño que recibe un aliado.",
+                "nivel": 6
             },
             {
                 "nombre": "Rompeconjuros",
-                "descripcion": "Tienes Ventaja en tiradas de salvación contra conjuros y resistencia a daño de conjuros."
+                "descripcion": "Tienes Ventaja en tiradas de salvación contra conjuros y resistencia a daño de conjuros.",
+                "nivel": 10
+            },
+            {
+                "nombre": "Resistencia a conjuros",
+                "descripcion": "",
+                "nivel": 14
             }
         ]
     },
@@ -847,19 +1101,28 @@
         "rasgos": [
             {
                 "nombre": "Experto en Adivinación",
-                "descripcion": "Añades conjuros de adivinación a tu libro de conjuros con coste reducido y siempre tienes algunos preparados."
+                "descripcion": "Añades conjuros de adivinación a tu libro de conjuros con coste reducido y siempre tienes algunos preparados.",
+                "nivel": 3
             },
             {
                 "nombre": "Presagio",
-                "descripcion": "Al finalizar un descanso largo, tiras 2d20 y guardas los resultados; puedes usarlos para sustituir cualquier tirada antes de que se realice."
+                "descripcion": "Al finalizar un descanso largo, tiras 2d20 y guardas los resultados; puedes usarlos para sustituir cualquier tirada antes de que se realice.",
+                "nivel": 3
             },
             {
                 "nombre": "Adivino Avezado",
-                "descripcion": "Cuando lanzas un conjuro de adivinación de nivel 2 o superior, recuperas un espacio de conjuro de nivel inferior."
+                "descripcion": "Cuando lanzas un conjuro de adivinación de nivel 2 o superior, recuperas un espacio de conjuro de nivel inferior.",
+                "nivel": 6
+            },
+            {
+                "nombre": "El tercer ojo",
+                "descripcion": "",
+                "nivel": 10
             },
             {
                 "nombre": "Presagio Mayor",
-                "descripcion": "Tiras 3d20 para tu Presagio en lugar de 2."
+                "descripcion": "Tiras 3d20 para tu Presagio en lugar de 2.",
+                "nivel": 14
             }
         ]
     },
@@ -871,19 +1134,28 @@
         "rasgos": [
             {
                 "nombre": "Experto en Evocación",
-                "descripcion": "Añades conjuros de evocación a tu libro de conjuros con coste reducido y siempre tienes algunos preparados."
+                "descripcion": "Añades conjuros de evocación a tu libro de conjuros con coste reducido y siempre tienes algunos preparados.",
+                "nivel": 3
             },
             {
                 "nombre": "Truco Potente",
-                "descripcion": "Cuando fallas un truco de daño, el objetivo recibe la mitad del daño de todos modos."
+                "descripcion": "Cuando fallas un truco de daño, el objetivo recibe la mitad del daño de todos modos.",
+                "nivel": 3
             },
             {
                 "nombre": "Esculpir Conjuros",
-                "descripcion": "Puedes elegir criaturas que automaticen su salvación contra tus conjuros de evocación."
+                "descripcion": "Puedes elegir criaturas que automaticen su salvación contra tus conjuros de evocación.",
+                "nivel": 6
             },
             {
-                "nombre": "Sobrecarga",
-                "descripcion": "Puedes lanzar un conjuro de evocación al máximo daño, sufriendo daño necrótico si lo repites entre descansos."
+                "nombre": "Evocación potenciada",
+                "descripcion": "",
+                "nivel": 10
+            },
+            {
+                "nombre": "Sobrecanalizar",
+                "descripcion": "",
+                "nivel": 14
             }
         ]
     },
@@ -895,19 +1167,28 @@
         "rasgos": [
             {
                 "nombre": "Experto en Ilusionismo",
-                "descripcion": "Añades conjuros de ilusionismo a tu libro de conjuros con coste reducido y siempre tienes algunos preparados."
+                "descripcion": "Añades conjuros de ilusionismo a tu libro de conjuros con coste reducido y siempre tienes algunos preparados.",
+                "nivel": 3
             },
             {
                 "nombre": "Ilusiones Mejoradas",
-                "descripcion": "Tus ilusiones pueden tener efectos sensoriales adicionales (sonido, olor, temperatura)."
+                "descripcion": "Tus ilusiones pueden tener efectos sensoriales adicionales (sonido, olor, temperatura).",
+                "nivel": 3
+            },
+            {
+                "nombre": "Criaturas fantasmales",
+                "descripcion": "",
+                "nivel": 6
             },
             {
                 "nombre": "Yo Ilusorio",
-                "descripcion": "Cuando te impacta un ataque, puedes usar tu reacción para crear una ilusión de ti que recibe el golpe, cancelando el ataque."
+                "descripcion": "Cuando te impacta un ataque, puedes usar tu reacción para crear una ilusión de ti que recibe el golpe, cancelando el ataque.",
+                "nivel": 10
             },
             {
                 "nombre": "Realidad Ilusoria",
-                "descripcion": "Una vez al día, puedes hacer que parte de una ilusión se vuelva real durante 1 minuto."
+                "descripcion": "Una vez al día, puedes hacer que parte de una ilusión se vuelva real durante 1 minuto.",
+                "nivel": 14
             }
         ]
     },
@@ -919,19 +1200,23 @@
         "rasgos": [
             {
                 "nombre": "Técnica de la Mano Abierta",
-                "descripcion": "Cuando impactas a una criatura con un ataque otorgado por tu Torrente de Golpes, puedes imponerle uno de varios efectos a elegir: derribarla, empujarla o impedir sus reacciones."
-            },
-            {
-                "nombre": "Paso Ágil",
-                "descripcion": "Cuando realizas una acción adicional distinta de Paso del Viento, puedes usar Paso del Viento inmediatamente después de esa acción adicional."
+                "descripcion": "Cuando impactas a una criatura con un ataque otorgado por tu Torrente de Golpes, puedes imponerle uno de varios efectos a elegir: derribarla, empujarla o impedir sus reacciones.",
+                "nivel": 3
             },
             {
                 "nombre": "Plenitud del Cuerpo",
-                "descripcion": "Como acción adicional, tiras tu dado de Artes Marciales y recuperas puntos de golpe iguales al resultado más tu nivel de monje."
+                "descripcion": "Como acción adicional, tiras tu dado de Artes Marciales y recuperas puntos de golpe iguales al resultado más tu nivel de monje.",
+                "nivel": 6
             },
             {
-                "nombre": "Palma Trémula",
-                "descripcion": "Cuando impactas a una criatura con un Ataque Desarmado, puedes gastar 4 Puntos de Enfoque para provocar vibraciones letales en su cuerpo, que pueden manifestarse tiempo después con efecto mortal."
+                "nombre": "Paso Ágil",
+                "descripcion": "Cuando realizas una acción adicional distinta de Paso del Viento, puedes usar Paso del Viento inmediatamente después de esa acción adicional.",
+                "nivel": 11
+            },
+            {
+                "nombre": "Palma estremecedora",
+                "descripcion": "",
+                "nivel": 17
             }
         ]
     },
@@ -942,20 +1227,34 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Mano de Curación",
-                "descripcion": "Puedes gastar 1 punto de ki para curar a una criatura (1d6 + Sabiduría)."
+                "nombre": "Instrumentos de misericordia",
+                "descripcion": "",
+                "nivel": 3
             },
             {
                 "nombre": "Mano de Aflicción",
-                "descripcion": "Cuando impactas con un ataque desarmado, puedes gastar 1 punto de ki para infligir daño necrótico adicional."
+                "descripcion": "Cuando impactas con un ataque desarmado, puedes gastar 1 punto de ki para infligir daño necrótico adicional.",
+                "nivel": 3
             },
             {
-                "nombre": "Toque Sanador",
-                "descripcion": "Puedes usar tu acción para curar a una criatura o para poner fin a una condición (cegado, ensordecido, envenenado o paralizado)."
+                "nombre": "Mano de Curación",
+                "descripcion": "Puedes gastar 1 punto de ki para curar a una criatura (1d6 + Sabiduría).",
+                "nivel": 3
+            },
+            {
+                "nombre": "Toque de galeno",
+                "descripcion": "",
+                "nivel": 6
+            },
+            {
+                "nombre": "Ráfaga de curación y aflicción",
+                "descripcion": "",
+                "nivel": 11
             },
             {
                 "nombre": "Mano de Misericordia Suprema",
-                "descripcion": "Puedes gastar 5 puntos de ki para devolver a la vida a una criatura que haya muerto en las últimas 24 horas."
+                "descripcion": "Puedes gastar 5 puntos de ki para devolver a la vida a una criatura que haya muerto en las últimas 24 horas.",
+                "nivel": 17
             }
         ]
     },
@@ -967,19 +1266,23 @@
         "rasgos": [
             {
                 "nombre": "Artes Sombrías",
-                "descripcion": "Aprendes ilusión menor, y puedes gastar 1 punto de ki para lanzar Oscuridad sin componentes."
+                "descripcion": "Aprendes ilusión menor, y puedes gastar 1 punto de ki para lanzar Oscuridad sin componentes.",
+                "nivel": 3
             },
             {
                 "nombre": "Paso entre Sombras",
-                "descripcion": "Puedes teletransportarte entre zonas de penumbra u oscuridad hasta 18 metros como acción adicional."
+                "descripcion": "Puedes teletransportarte entre zonas de penumbra u oscuridad hasta 18 metros como acción adicional.",
+                "nivel": 6
             },
             {
                 "nombre": "Paso entre Sombras Mejorado",
-                "descripcion": "Puedes teletransportarte sin necesidad de penumbra u oscuridad gastando 1 punto de ki."
+                "descripcion": "Puedes teletransportarte sin necesidad de penumbra u oscuridad gastando 1 punto de ki.",
+                "nivel": 11
             },
             {
                 "nombre": "Capa de Sombras",
-                "descripcion": "Puedes gastar 3 puntos de ki para volverte parcialmente incorpóreo e invisible en la oscuridad."
+                "descripcion": "Puedes gastar 3 puntos de ki para volverte parcialmente incorpóreo e invisible en la oscuridad.",
+                "nivel": 17
             }
         ]
     },
@@ -991,19 +1294,28 @@
         "rasgos": [
             {
                 "nombre": "Armonía con los Elementos",
-                "descripcion": "Puedes gastar 1 punto de ki para imbuir tus ataques desarmados con daño elemental (ácido, frío, fuego, rayo o trueno)."
+                "descripcion": "Puedes gastar 1 punto de ki para imbuir tus ataques desarmados con daño elemental (ácido, frío, fuego, rayo o trueno).",
+                "nivel": 3
+            },
+            {
+                "nombre": "Manipular los elementos",
+                "descripcion": "",
+                "nivel": 3
             },
             {
                 "nombre": "Explosión Elemental",
-                "descripcion": "Puedes gastar 2 puntos de ki para crear una explosión elemental en un área de 6 metros."
+                "descripcion": "Puedes gastar 2 puntos de ki para crear una explosión elemental en un área de 6 metros.",
+                "nivel": 6
             },
             {
                 "nombre": "Paso de los Elementos",
-                "descripcion": "Mientras tu Armonía con los Elementos está activa, obtienes velocidad de vuelo y de nado igual a tu velocidad."
+                "descripcion": "Mientras tu Armonía con los Elementos está activa, obtienes velocidad de vuelo y de nado igual a tu velocidad.",
+                "nivel": 11
             },
             {
                 "nombre": "Paradigma Elemental",
-                "descripcion": "Mientras tu Armonía con los Elementos está activa, tus ataques hacen daño adicional y ganas resistencia a un tipo elemental."
+                "descripcion": "Mientras tu Armonía con los Elementos está activa, tus ataques hacen daño adicional y ganas resistencia a un tipo elemental.",
+                "nivel": 17
             }
         ]
     },
@@ -1014,24 +1326,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Conjuros del Juramento de Devoción",
-                "descripcion": "La magia de tu juramento asegura que siempre tengas ciertos conjuros preparados, sin que cuenten para tu límite de conjuros preparados."
-            },
-            {
                 "nombre": "Arma Sagrada",
-                "descripcion": "Cuando realizas la acción de Atacar, puedes gastar un uso de Canalizar Divinidad para imbuir un arma cuerpo a cuerpo con energía positiva, ganando un bonificador a las tiradas de ataque y emitiendo luz."
+                "descripcion": "Cuando realizas la acción de Atacar, puedes gastar un uso de Canalizar Divinidad para imbuir un arma cuerpo a cuerpo con energía positiva, ganando un bonificador a las tiradas de ataque y emitiendo luz.",
+                "nivel": 3
             },
             {
-                "nombre": "Aura de Devoción",
-                "descripcion": "Tú y tus aliados tenéis Inmunidad a la condición Hechizado mientras estéis dentro de tu Aura de Protección."
+                "nombre": "Conjuros del juramento de entrega",
+                "descripcion": "",
+                "nivel": 3
             },
             {
-                "nombre": "Castigo de Protección",
-                "descripcion": "Tu castigo divino ahora irradia energía protectora: siempre que lanzas Castigo Divino, tú y tus aliados tenéis Media Cobertura mientras estéis dentro de tu Aura de Protección."
+                "nombre": "Aura de entrega",
+                "descripcion": "",
+                "nivel": 7
             },
             {
-                "nombre": "Nimbo Sagrado",
-                "descripcion": "Como acción adicional, imbuyes tu Aura de Protección con poder sagrado durante 10 minutos, otorgando beneficios como daño radiante extra en tus ataques y luz que ciega a tus enemigos."
+                "nombre": "Castigo protector",
+                "descripcion": "",
+                "nivel": 15
+            },
+            {
+                "nombre": "Halo sagrado",
+                "descripcion": "",
+                "nivel": 20
             }
         ]
     },
@@ -1042,20 +1359,34 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
+                "nombre": "Atleta sin parangón",
+                "descripcion": "",
+                "nivel": 3
+            },
+            {
+                "nombre": "Castigo inspirador",
+                "descripcion": "",
+                "nivel": 3
+            },
+            {
                 "nombre": "Conjuros del Juramento de Gloria",
-                "descripcion": "Siempre tienes preparados conjuros como Heroísmo, Paso Brumoso, y otros de movimiento y protección."
+                "descripcion": "Siempre tienes preparados conjuros como Heroísmo, Paso Brumoso, y otros de movimiento y protección.",
+                "nivel": 3
             },
             {
-                "nombre": "Aura de Salvaguarda",
-                "descripcion": "Tú y tus aliados tenéis Resistencia a daño necrótico, psíquico y radiante dentro de tu Aura de Protección."
+                "nombre": "Aura de celeridad",
+                "descripcion": "",
+                "nivel": 7
             },
             {
-                "nombre": "Centinela Imperecedero",
-                "descripcion": "Cuando tus puntos de golpe se reducen a 0, puedes quedarte con 1 y recuperar tres veces tu nivel de paladín. No envejeces mágicamente."
+                "nombre": "Defensa gloriosa",
+                "descripcion": "",
+                "nivel": 15
             },
             {
-                "nombre": "Campeón Ancestral",
-                "descripcion": "Como acción adicional, imbuyes tu Aura de Protección con poder primordial, permitiendo lanzar conjuros como acción adicional y regenerando puntos de golpe."
+                "nombre": "Leyenda viviente",
+                "descripcion": "",
+                "nivel": 20
             }
         ]
     },
@@ -1067,19 +1398,28 @@
         "rasgos": [
             {
                 "nombre": "Conjuros del Juramento de los Antiguos",
-                "descripcion": "Siempre tienes preparados conjuros como Dormir, Paso Brumoso, y otros de naturaleza y encantamiento."
+                "descripcion": "Siempre tienes preparados conjuros como Dormir, Paso Brumoso, y otros de naturaleza y encantamiento.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Ira de la naturaleza",
+                "descripcion": "",
+                "nivel": 3
             },
             {
                 "nombre": "Aura de Salvaguarda",
-                "descripcion": "Tú y tus aliados tenéis Resistencia a daño necrótico, psíquico y radiante dentro de tu Aura de Protección."
+                "descripcion": "Tú y tus aliados tenéis Resistencia a daño necrótico, psíquico y radiante dentro de tu Aura de Protección.",
+                "nivel": 7
             },
             {
                 "nombre": "Centinela Imperecedero",
-                "descripcion": "Cuando tus puntos de golpe se reducen a 0, puedes quedarte con 1 y recuperar tres veces tu nivel de paladín. No envejeces mágicamente."
+                "descripcion": "Cuando tus puntos de golpe se reducen a 0, puedes quedarte con 1 y recuperar tres veces tu nivel de paladín. No envejeces mágicamente.",
+                "nivel": 15
             },
             {
                 "nombre": "Campeón Ancestral",
-                "descripcion": "Como acción adicional, imbuyes tu Aura de Protección con poder primordial, permitiendo lanzar conjuros como acción adicional y regenerando puntos de golpe."
+                "descripcion": "Como acción adicional, imbuyes tu Aura de Protección con poder primordial, permitiendo lanzar conjuros como acción adicional y regenerando puntos de golpe.",
+                "nivel": 20
             }
         ]
     },
@@ -1091,19 +1431,28 @@
         "rasgos": [
             {
                 "nombre": "Conjuros del Juramento de Venganza",
-                "descripcion": "Siempre tienes preparados conjuros como Marca del Cazador, Paso Brumoso, y otros de persecución y castigo."
+                "descripcion": "Siempre tienes preparados conjuros como Marca del Cazador, Paso Brumoso, y otros de persecución y castigo.",
+                "nivel": 3
             },
             {
                 "nombre": "Voto de Enemistad",
-                "descripcion": "Como acción adicional, puedes jurar enemistad a una criatura, ganando Ventaja en ataques contra ella durante 1 minuto."
+                "descripcion": "Como acción adicional, puedes jurar enemistad a una criatura, ganando Ventaja en ataques contra ella durante 1 minuto.",
+                "nivel": 3
             },
             {
                 "nombre": "Vengador Implacable",
-                "descripcion": "Cuando impactas a un enemigo con un ataque de oportunidad, su velocidad se reduce a 0 y puedes moverte hasta la mitad de tu velocidad."
+                "descripcion": "Cuando impactas a un enemigo con un ataque de oportunidad, su velocidad se reduce a 0 y puedes moverte hasta la mitad de tu velocidad.",
+                "nivel": 7
+            },
+            {
+                "nombre": "Espíritu vengativo",
+                "descripcion": "",
+                "nivel": 15
             },
             {
                 "nombre": "Ángel Vengador",
-                "descripcion": "Como acción adicional, obtienes beneficios durante 10 minutos: vuelo, aura aterradora y tus ataques hacen daño extra."
+                "descripcion": "Como acción adicional, obtienes beneficios durante 10 minutos: vuelo, aura aterradora y tus ataques hacen daño extra.",
+                "nivel": 20
             }
         ]
     },
@@ -1114,24 +1463,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
+                "nombre": "Balconero",
+                "descripcion": "",
+                "nivel": 3
+            },
+            {
                 "nombre": "Manos Rápidas",
-                "descripcion": "Como acción adicional, puedes hacer una prueba de Destreza (Juego de Manos) para forzar una cerradura o desactivar una trampa, robar un objeto, o usar herramientas de ladrón para sabotear un dispositivo."
-            },
-            {
-                "nombre": "Trabajo de Fachada",
-                "descripcion": "Ganas Velocidad de Escalada igual a tu Velocidad, y puedes hacer una carrera larga sin desventaja al saltar."
-            },
-            {
-                "nombre": "Reflejos de Ladrón",
-                "descripcion": "Puedes tomar dos turnos durante la primera ronda de cualquier combate: el primero con tu iniciativa normal, el segundo con iniciativa 10 menos."
+                "descripcion": "Como acción adicional, puedes hacer una prueba de Destreza (Juego de Manos) para forzar una cerradura o desactivar una trampa, robar un objeto, o usar herramientas de ladrón para sabotear un dispositivo.",
+                "nivel": 3
             },
             {
                 "nombre": "Sigilo Supremo",
-                "descripcion": "Ganas la opción de Golpe Astuto de Ataque Sigiloso: si tienes la condición Invisible por la acción de Esconderte, este ataque no la termina."
+                "descripcion": "Ganas la opción de Golpe Astuto de Ataque Sigiloso: si tienes la condición Invisible por la acción de Esconderte, este ataque no la termina.",
+                "nivel": 9
             },
             {
-                "nombre": "Uso de Objetos Mágicos",
-                "descripcion": "Puedes sintonizarte con hasta cuatro objetos mágicos a la vez, e ignoras las clases, especies o niveles requeridos para usar un objeto mágico."
+                "nombre": "Usar objetos mágicos",
+                "descripcion": "",
+                "nivel": 13
+            },
+            {
+                "nombre": "Reflejos de Ladrón",
+                "descripcion": "Puedes tomar dos turnos durante la primera ronda de cualquier combate: el primero con tu iniciativa normal, el segundo con iniciativa 10 menos.",
+                "nivel": 17
             }
         ]
     },
@@ -1143,19 +1497,28 @@
         "rasgos": [
             {
                 "nombre": "Asesinar",
-                "descripcion": "Tienes Ventaja en ataques contra criaturas que no han actuado en el combate; si impactas, el daño se duplica contra objetivos sorprendidos."
+                "descripcion": "Tienes Ventaja en ataques contra criaturas que no han actuado en el combate; si impactas, el daño se duplica contra objetivos sorprendidos.",
+                "nivel": 3
             },
             {
                 "nombre": "Herramientas de Asesino",
-                "descripcion": "Ganas competencia con herramientas de envenenador y kits de disfraz."
+                "descripcion": "Ganas competencia con herramientas de envenenador y kits de disfraz.",
+                "nivel": 3
             },
             {
                 "nombre": "Pericia en Infiltrarse",
-                "descripcion": "Puedes imitar la caligrafía y el habla de otros, y no sufres penalización al moverte sigilosamente."
+                "descripcion": "Puedes imitar la caligrafía y el habla de otros, y no sufres penalización al moverte sigilosamente.",
+                "nivel": 9
             },
             {
-                "nombre": "Veneno Letal",
-                "descripcion": "Cuando usas la opción de Veneno de tu Golpe Astuto, el objetivo sufre 2d6 de daño de veneno extra si falla la salvación."
+                "nombre": "Envenenar armas",
+                "descripcion": "",
+                "nivel": 13
+            },
+            {
+                "nombre": "Golpe mortal",
+                "descripcion": "",
+                "nivel": 17
             }
         ]
     },
@@ -1167,19 +1530,28 @@
         "rasgos": [
             {
                 "nombre": "Lanzamiento de Conjuros",
-                "descripcion": "Aprendes trucos y conjuros de la lista de Mago (Inteligencia como aptitud), con espacios de conjuro limitados."
+                "descripcion": "Aprendes trucos y conjuros de la lista de Mago (Inteligencia como aptitud), con espacios de conjuro limitados.",
+                "nivel": 3
             },
             {
-                "nombre": "Mano de Mago Versátil",
-                "descripcion": "Puedes usar Mano de Mago como acción adicional y hacerla invisible; puedes usarla para hacer pruebas de Juego de Manos."
+                "nombre": "Destreza con mano de mago",
+                "descripcion": "",
+                "nivel": 3
             },
             {
                 "nombre": "Emboscada Mágica",
-                "descripcion": "Cuando estás invisible y lanzas un conjuro, el objetivo tiene Desventaja en la salvación."
+                "descripcion": "Cuando estás invisible y lanzas un conjuro, el objetivo tiene Desventaja en la salvación.",
+                "nivel": 9
+            },
+            {
+                "nombre": "Embaucador versátil",
+                "descripcion": "",
+                "nivel": 13
             },
             {
                 "nombre": "Ladrón de Conjuros",
-                "descripcion": "Cuando una criatura lanza un conjuro contra ti, puedes usar tu reacción para robarlo y lanzarlo tú mismo durante las siguientes 8 horas."
+                "descripcion": "Cuando una criatura lanza un conjuro contra ti, puedes usar tu reacción para robarlo y lanzarlo tú mismo durante las siguientes 8 horas.",
+                "nivel": 17
             }
         ]
     },
@@ -1190,20 +1562,29 @@
         "nivel_disponible": 3,
         "rasgos": [
             {
-                "nombre": "Cuchillas Psiónicas",
-                "descripcion": "Puedes manifestar cuchillas psiónicas que hacen daño psíquico; puedes atacar a distancia con ellas."
+                "nombre": "Cuchillas psíquicas",
+                "descripcion": "",
+                "nivel": 3
             },
             {
-                "nombre": "Dados de Energía Psiónica",
-                "descripcion": "Tienes una reserva de dados (d6) que usas para potenciar tus habilidades psiónicas."
+                "nombre": "Poder psiónico",
+                "descripcion": "",
+                "nivel": 3
+            },
+            {
+                "nombre": "Cuchillas del alma",
+                "descripcion": "",
+                "nivel": 9
             },
             {
                 "nombre": "Velo Psíquico",
-                "descripcion": "Puedes volverte invisible hasta 1 hora; la invisibilidad termina si dañas a alguien o forzas una salvación."
+                "descripcion": "Puedes volverte invisible hasta 1 hora; la invisibilidad termina si dañas a alguien o forzas una salvación.",
+                "nivel": 13
             },
             {
                 "nombre": "Desgarro Mental",
-                "descripcion": "Cuando usas tus cuchillas psiónicas para un Ataque Furtivo, puedes aturdir al objetivo (salvación de Sabiduría)."
+                "descripcion": "Cuando usas tus cuchillas psiónicas para un Ataque Furtivo, puedes aturdir al objetivo (salvación de Sabiduría).",
+                "nivel": 17
             }
         ]
     }
