@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             TraduccionRazasSeeder::class,
             SubclasesSeeder::class,
             SubclasesEdicion55Seeder::class,
+            ClasesRasgosEdicion55Seeder::class,
             TrasfondosSeeder::class,
             TrasfondosEdicion55Seeder::class,
             DotesSeeder::class,

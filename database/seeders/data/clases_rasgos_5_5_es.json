@@ -1,0 +1,927 @@
+[
+    {
+        "clase": "Bárbaro",
+        "rasgos": [
+            {
+                "nombre": "Furia",
+                "descripcion": "Bonificación al daño cuerpo a cuerpo con Fuerza, resistencia a daño contundente, cortante y perforante y ventaja en pruebas de Fuerza; usos limitados por descanso largo.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Defensa sin armadura",
+                "descripcion": "Sin armadura, tu CA es 10 + Destreza + Constitución (puedes usar escudo).",
+                "nivel": 1
+            },
+            {
+                "nombre": "Maestría con armas",
+                "descripcion": "Dominas las propiedades de maestría de dos tipos de armas.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Ataque temerario",
+                "descripcion": "Ventaja en tus ataques con Fuerza este turno, pero los enemigos tienen ventaja contra ti.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Sentir el peligro",
+                "descripcion": "Ventaja en salvaciones de Destreza contra efectos que puedas ver.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Conocimiento primigenio",
+                "descripcion": "Usas una habilidad de la clase con Fuerza mientras estás en Furia.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Subclase de bárbaro",
+                "descripcion": "Eliges una subclase de Bárbaro y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Ataque adicional",
+                "descripcion": "Atacas dos veces con la acción de Atacar.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Movimiento rápido",
+                "descripcion": "Tu velocidad aumenta 3 m sin armadura pesada.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Instinto salvaje",
+                "descripcion": "Ventaja en iniciativa y al empezar el combate puedes entrar en Furia.",
+                "nivel": 7
+            },
+            {
+                "nombre": "Salto instintivo",
+                "descripcion": "Al entrar en Furia puedes moverte la mitad de tu velocidad.",
+                "nivel": 7
+            },
+            {
+                "nombre": "Golpe brutal",
+                "descripcion": "Sacrificas ventaja para infligir 1d10 de daño adicional y un efecto de maniobra.",
+                "nivel": 9
+            },
+            {
+                "nombre": "Furia implacable",
+                "descripcion": "Si caes a 0 PG en Furia, una salvación de Constitución te deja con PG en vez de caer.",
+                "nivel": 11
+            },
+            {
+                "nombre": "Golpe brutal mejorado",
+                "descripcion": "Golpe brutal puede aplicar dos efectos.",
+                "nivel": 13
+            },
+            {
+                "nombre": "Furia persistente",
+                "descripcion": "Recuperas todos los usos de Furia al tirar iniciativa, a cambio de PG máximos.",
+                "nivel": 15
+            },
+            {
+                "nombre": "Golpe brutal mejorado",
+                "descripcion": "Golpe brutal inflige más daño y aplica efectos adicionales.",
+                "nivel": 17
+            },
+            {
+                "nombre": "Poderío indomable",
+                "descripcion": "Tu puntuación de Fuerza nunca es inferior al resultado de la prueba.",
+                "nivel": 18
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            },
+            {
+                "nombre": "Campeón primordial",
+                "descripcion": "Fuerza y Constitución aumentan en 4 (máximo 25).",
+                "nivel": 20
+            }
+        ]
+    },
+    {
+        "clase": "Bardo",
+        "rasgos": [
+            {
+                "nombre": "Inspiración bárdica",
+                "descripcion": "Concedes un dado de inspiración a un aliado para sumarlo a una tirada.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Lanzamiento de conjuros",
+                "descripcion": "Lanzas conjuros de bardo con Carisma.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Aprendiz de mucho",
+                "descripcion": "Sumas la mitad de tu competencia a pruebas sin competencia.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Pericia",
+                "descripcion": "Doblas tu competencia en dos habilidades.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Subclase de bardo",
+                "descripcion": "Eliges un Colegio de bardo y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Fuente de inspiración",
+                "descripcion": "Recuperas Inspiración bárdica con descansos cortos.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Contraencantamiento",
+                "descripcion": "Reaccionas para dar ventaja a un aliado contra efectos de miedo o encantamiento.",
+                "nivel": 7
+            },
+            {
+                "nombre": "Secretos mágicos",
+                "descripcion": "Aprendes conjuros de cualquier clase.",
+                "nivel": 10
+            },
+            {
+                "nombre": "Inspiración superior",
+                "descripcion": "Recuperas dados de Inspiración al tirar iniciativa.",
+                "nivel": 18
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            },
+            {
+                "nombre": "Palabras de creación",
+                "descripcion": "Aprendes Palabra de poder: curar y Palabra de poder: matar.",
+                "nivel": 20
+            }
+        ]
+    },
+    {
+        "clase": "Brujo",
+        "rasgos": [
+            {
+                "nombre": "Magia del pacto",
+                "descripcion": "Lanzas conjuros de brujo con Carisma; los espacios se recuperan en descansos cortos.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Invocaciones sobrenaturales",
+                "descripcion": "Aprendes invocaciones que otorgan poderes permanentes.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Astucia mágica",
+                "descripcion": "Recuperas espacios de conjuro de Magia del pacto con un ritual de un minuto.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Subclase de brujo",
+                "descripcion": "Eliges un Patrón y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Contactar patrón",
+                "descripcion": "Lanzas Contactar con otro plano sin espacio una vez por descanso largo.",
+                "nivel": 9
+            },
+            {
+                "nombre": "Arcanum místico",
+                "descripcion": "Obtienes un conjuro de nivel 6 que lanzas una vez por descanso largo (más niveles después).",
+                "nivel": 11
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            },
+            {
+                "nombre": "Maestro sobrenatural",
+                "descripcion": "Recuperas todos los espacios de Magia del pacto con una acción mágica.",
+                "nivel": 20
+            }
+        ]
+    },
+    {
+        "clase": "Clérigo",
+        "rasgos": [
+            {
+                "nombre": "Lanzamiento de conjuros",
+                "descripcion": "Lanzas conjuros de clérigo con Sabiduría.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Orden divina",
+                "descripcion": "Eliges ser Protector (armas marciales y armadura pesada) o Taumaturgo (truco extra).",
+                "nivel": 1
+            },
+            {
+                "nombre": "Canalizar divinidad",
+                "descripcion": "Usas poder divino para Expulsar muertos vivientes o Chispa divina.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Subclase de clérigo",
+                "descripcion": "Eliges un Dominio divino y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Abrasar muertos vivientes",
+                "descripcion": "Expulsar muertos vivientes inflige daño radiante.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Golpes benditos",
+                "descripcion": "Añades daño radiante o psíquico a tus ataques con arma o trucos.",
+                "nivel": 7
+            },
+            {
+                "nombre": "Intercesión divina",
+                "descripcion": "Pides ayuda directa a tu deidad, lanzando un conjuro de clérigo sin gastar espacio.",
+                "nivel": 10
+            },
+            {
+                "nombre": "Golpes benditos mejorados",
+                "descripcion": "Aumenta el daño de Golpes benditos.",
+                "nivel": 14
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            },
+            {
+                "nombre": "Intercesión divina mayor",
+                "descripcion": "Puedes pedir un deseo a tu deidad una vez por descanso largo.",
+                "nivel": 20
+            }
+        ]
+    },
+    {
+        "clase": "Druida",
+        "rasgos": [
+            {
+                "nombre": "Lanzamiento de conjuros",
+                "descripcion": "Lanzas conjuros de druida con Sabiduría.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Druídico",
+                "descripcion": "Conoces el idioma secreto de los druidas.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Orden primigenia",
+                "descripcion": "Eliges ser Guardián (armadura media y armas marciales) o Chamán (truco extra).",
+                "nivel": 1
+            },
+            {
+                "nombre": "Compañero salvaje",
+                "descripcion": "Gastas Forma salvaje para invocar a un familiar espíritu.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Forma salvaje",
+                "descripcion": "Te transformas en bestias que conoces.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Subclase de druida",
+                "descripcion": "Eliges un Círculo druídico y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Resurgimiento salvaje",
+                "descripcion": "Cambias espacios de conjuro por usos de Forma salvaje y al revés.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Furia elemental",
+                "descripcion": "Infliges daño elemental adicional o refuerzas tu cuerpo con la naturaleza.",
+                "nivel": 7
+            },
+            {
+                "nombre": "Furia elemental mejorada",
+                "descripcion": "Aumenta el daño y las opciones de Furia elemental.",
+                "nivel": 15
+            },
+            {
+                "nombre": "Conjurar como bestia",
+                "descripcion": "Lanzas conjuros mientras estás en Forma salvaje.",
+                "nivel": 18
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            },
+            {
+                "nombre": "Archidruida",
+                "descripcion": "Recuperas usos de Forma salvaje al tirar iniciativa y no envejeces con rapidez.",
+                "nivel": 20
+            }
+        ]
+    },
+    {
+        "clase": "Explorador",
+        "rasgos": [
+            {
+                "nombre": "Lanzamiento de conjuros",
+                "descripcion": "Lanzas conjuros de explorador con Sabiduría.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Enemigo predilecto",
+                "descripcion": "Conoces Marca del cazador, que lanzas gratis varias veces.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Maestría con armas",
+                "descripcion": "Dominas las propiedades de maestría de dos tipos de armas.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Estilo de combate",
+                "descripcion": "Adoptas una dote de Estilo de combate.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Explorador hábil",
+                "descripcion": "Ganas pericia en una habilidad y dos idiomas.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Subclase de explorador",
+                "descripcion": "Eliges una subclase de Explorador y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Ataque adicional",
+                "descripcion": "Atacas dos veces con la acción de Atacar.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Errante",
+                "descripcion": "Tu velocidad aumenta y ganas velocidad de trepar y nadar.",
+                "nivel": 6
+            },
+            {
+                "nombre": "Pericia",
+                "descripcion": "Doblas tu competencia en dos habilidades.",
+                "nivel": 9
+            },
+            {
+                "nombre": "Infatigable",
+                "descripcion": "Obtienes PG temporales y reduces el agotamiento.",
+                "nivel": 10
+            },
+            {
+                "nombre": "Cazador persistente",
+                "descripcion": "Marca del cazador es más dañina y persiste.",
+                "nivel": 13
+            },
+            {
+                "nombre": "Velo de la naturaleza",
+                "descripcion": "Te vuelves invisible brevemente.",
+                "nivel": 14
+            },
+            {
+                "nombre": "Cazador preciso",
+                "descripcion": "Ventaja contra tu presa marcada.",
+                "nivel": 17
+            },
+            {
+                "nombre": "Sentidos salvajes",
+                "descripcion": "Visión ciega en un radio corto.",
+                "nivel": 18
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            },
+            {
+                "nombre": "Azote de enemigos",
+                "descripcion": "Marca del cazador inflige daño mayor.",
+                "nivel": 20
+            }
+        ]
+    },
+    {
+        "clase": "Guerrero",
+        "rasgos": [
+            {
+                "nombre": "Estilo de combate",
+                "descripcion": "Adoptas una dote de Estilo de combate.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Tomar aliento",
+                "descripcion": "Te curas con una acción adicional unas pocas veces por descanso.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Maestría con armas",
+                "descripcion": "Dominas las propiedades de maestría de tres tipos de armas.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Acción súbita",
+                "descripcion": "Realizas una acción adicional en tu turno.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Mente táctica",
+                "descripcion": "Gastas Tomar aliento para sumar un bono a una prueba fallida.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Subclase de guerrero",
+                "descripcion": "Eliges una subclase de Guerrero y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Ataque adicional",
+                "descripcion": "Atacas dos veces con la acción de Atacar.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Desplazamiento táctico",
+                "descripcion": "Te mueves tras usar Tomar aliento sin provocar ataques.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Indómito",
+                "descripcion": "Repites una salvación fallida.",
+                "nivel": 9
+            },
+            {
+                "nombre": "Maestro táctico",
+                "descripcion": "Cambias la maestría de un arma por otra al atacar.",
+                "nivel": 9
+            },
+            {
+                "nombre": "Dos ataques adicionales",
+                "descripcion": "Atacas tres veces con la acción de Atacar.",
+                "nivel": 11
+            },
+            {
+                "nombre": "Ataques estudiados",
+                "descripcion": "Tras fallar contra un enemigo, tienes ventaja en el siguiente ataque contra él.",
+                "nivel": 13
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            },
+            {
+                "nombre": "Tres ataques adicionales",
+                "descripcion": "Atacas cuatro veces con la acción de Atacar.",
+                "nivel": 20
+            }
+        ]
+    },
+    {
+        "clase": "Hechicero",
+        "rasgos": [
+            {
+                "nombre": "Lanzamiento de conjuros",
+                "descripcion": "Lanzas conjuros de hechicero con Carisma.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Hechicería innata",
+                "descripcion": "Activas un estado que mejora tus conjuros durante un tiempo.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Fuente de magia",
+                "descripcion": "Conviertes puntos de hechicería en espacios de conjuro y viceversa.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Metamagia",
+                "descripcion": "Modificas tus conjuros con opciones de metamagia.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Subclase de hechicero",
+                "descripcion": "Eliges una subclase de Hechicero y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Recuperación mágica",
+                "descripcion": "Recuperas puntos de hechicería con un descanso corto.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Encarnación mágica",
+                "descripcion": "Gastas puntos de hechicería para potenciar tu Hechicería innata.",
+                "nivel": 7
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            },
+            {
+                "nombre": "Apoteosis arcana",
+                "descripcion": "Usas metamagia sin coste mientras Hechicería innata esté activa.",
+                "nivel": 20
+            }
+        ]
+    },
+    {
+        "clase": "Mago",
+        "rasgos": [
+            {
+                "nombre": "Lanzamiento de conjuros",
+                "descripcion": "Lanzas conjuros de mago con Inteligencia desde tu libro de conjuros.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Rituales",
+                "descripcion": "Lanzas como ritual los conjuros de tu libro.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Recuperación arcana",
+                "descripcion": "Recuperas espacios de conjuro en un descanso corto.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Académico",
+                "descripcion": "Ganas pericia en una habilidad de conocimiento.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Subclase de mago",
+                "descripcion": "Eliges una Tradición arcana y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Memorizar conjuro",
+                "descripcion": "Cambias un conjuro preparado tras un descanso corto.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Maestría sobre conjuro",
+                "descripcion": "Lanzas un conjuro de nivel 1 y otro de nivel 2 sin gastar espacio.",
+                "nivel": 18
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            },
+            {
+                "nombre": "Conjuros característicos",
+                "descripcion": "Tienes dos conjuros de nivel 3 siempre preparados que lanzas gratis una vez por descanso.",
+                "nivel": 20
+            }
+        ]
+    },
+    {
+        "clase": "Monje",
+        "rasgos": [
+            {
+                "nombre": "Artes marciales",
+                "descripcion": "Usas Destreza y dados de artes marciales en ataques sin armas y armas de monje.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Concentración de monje",
+                "descripcion": "Gastas puntos de concentración para Ráfaga de golpes, Defensa paciente y Paso del viento.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Metabolismo asombroso",
+                "descripcion": "Recuperas puntos de concentración al tirar iniciativa.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Movimiento sin armadura",
+                "descripcion": "Tu velocidad aumenta sin armadura ni escudo.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Desviar ataques",
+                "descripcion": "Reduces el daño de un ataque a distancia o cuerpo a cuerpo.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Subclase de monje",
+                "descripcion": "Eliges una Tradición de monje y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Caída lenta",
+                "descripcion": "Reduces el daño de una caída.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Ataque adicional",
+                "descripcion": "Atacas dos veces con la acción de Atacar.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Golpe aturdidor",
+                "descripcion": "Gastas concentración para aturdir a un objetivo.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Golpes potenciados",
+                "descripcion": "Tus golpes sin armas cuentan como mágicos y pueden cambiar de tipo de daño.",
+                "nivel": 6
+            },
+            {
+                "nombre": "Evasión",
+                "descripcion": "Esquivas efectos de área con salvación de Destreza.",
+                "nivel": 7
+            },
+            {
+                "nombre": "Movimiento acrobático",
+                "descripcion": "Caminas por superficies verticales y sobre líquidos.",
+                "nivel": 9
+            },
+            {
+                "nombre": "Autorrestablecimiento",
+                "descripcion": "Terminas estados con una acción adicional.",
+                "nivel": 10
+            },
+            {
+                "nombre": "Concentración agudizada",
+                "descripcion": "Mejoras Ráfaga de golpes, Defensa paciente y Paso del viento.",
+                "nivel": 10
+            },
+            {
+                "nombre": "Desviar energía",
+                "descripcion": "Desvías también daño de energía.",
+                "nivel": 13
+            },
+            {
+                "nombre": "Superviviente disciplinado",
+                "descripcion": "Competencia en todas las salvaciones y puedes repetirlas.",
+                "nivel": 14
+            },
+            {
+                "nombre": "Concentración perfecta",
+                "descripcion": "Recuperas concentración al tirar iniciativa si estás casi sin ella.",
+                "nivel": 15
+            },
+            {
+                "nombre": "Defensa superior",
+                "descripcion": "Gastas concentración para obtener resistencia a casi todos los daños.",
+                "nivel": 18
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            },
+            {
+                "nombre": "Cuerpo y mente",
+                "descripcion": "Destreza y Sabiduría aumentan en 4 (máximo 25).",
+                "nivel": 20
+            }
+        ]
+    },
+    {
+        "clase": "Paladín",
+        "rasgos": [
+            {
+                "nombre": "Imposición de manos",
+                "descripcion": "Una reserva de curación que repartes tocando a criaturas.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Lanzamiento de conjuros",
+                "descripcion": "Lanzas conjuros de paladín con Carisma.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Maestría con armas",
+                "descripcion": "Dominas las propiedades de maestría de dos tipos de armas.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Castigo de paladín",
+                "descripcion": "Siempre tienes Castigo divino preparado y lo lanzas gratis una vez por descanso.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Estilo de combate",
+                "descripcion": "Adoptas una dote de Estilo de combate.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Canalizar divinidad",
+                "descripcion": "Usas poder divino para Sentido divino o rasgos de subclase.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Subclase de paladín",
+                "descripcion": "Eliges un Juramento sagrado y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Ataque adicional",
+                "descripcion": "Atacas dos veces con la acción de Atacar.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Corcel fiel",
+                "descripcion": "Siempre tienes Encontrar corcel preparado.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Aura de protección",
+                "descripcion": "Tú y tus aliados cercanos sumáis tu Carisma a las salvaciones.",
+                "nivel": 6
+            },
+            {
+                "nombre": "Abjurar de los enemigos",
+                "descripcion": "Asustas a enemigos con Canalizar divinidad.",
+                "nivel": 9
+            },
+            {
+                "nombre": "Aura de coraje",
+                "descripcion": "Tú y tus aliados cercanos sois inmunes al miedo.",
+                "nivel": 10
+            },
+            {
+                "nombre": "Golpes radiantes",
+                "descripcion": "Tus ataques infligen daño radiante adicional.",
+                "nivel": 11
+            },
+            {
+                "nombre": "Toque reparador",
+                "descripcion": "Eliminas un estado con Imposición de manos.",
+                "nivel": 14
+            },
+            {
+                "nombre": "Expansión de aura",
+                "descripcion": "Tus auras alcanzan un radio mayor.",
+                "nivel": 18
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            }
+        ]
+    },
+    {
+        "clase": "Pícaro",
+        "rasgos": [
+            {
+                "nombre": "Ataque furtivo",
+                "descripcion": "Daño adicional una vez por turno con ventaja o aliado cerca del objetivo.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Jerga de ladrones",
+                "descripcion": "Conoces el código secreto de los ladrones.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Maestría con armas",
+                "descripcion": "Dominas las propiedades de maestría de dos tipos de armas.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Pericia",
+                "descripcion": "Doblas tu competencia en dos habilidades.",
+                "nivel": 1
+            },
+            {
+                "nombre": "Acción astuta",
+                "descripcion": "Usas Correr, Destrabarse u Ocultarse con una acción adicional.",
+                "nivel": 2
+            },
+            {
+                "nombre": "Puntería certera",
+                "descripcion": "Das ventaja a un ataque fallido sacrificando movimiento.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Subclase de pícaro",
+                "descripcion": "Eliges una subclase de Pícaro y ganas sus rasgos.",
+                "nivel": 3
+            },
+            {
+                "nombre": "Mejora de característica",
+                "descripcion": "Aumentas una característica en 2 o dos en 1 (o eliges una dote). Se repite en los niveles 8, 12 y 16.",
+                "nivel": 4
+            },
+            {
+                "nombre": "Esquiva asombrosa",
+                "descripcion": "Reduces a la mitad el daño de un ataque con reacción.",
+                "nivel": 5
+            },
+            {
+                "nombre": "Golpe astuto",
+                "descripcion": "Aplicas efectos con tu Ataque furtivo (Envenenar, Tropezar, Retirarse).",
+                "nivel": 5
+            },
+            {
+                "nombre": "Evasión",
+                "descripcion": "Esquivas efectos de área con salvación de Destreza.",
+                "nivel": 7
+            },
+            {
+                "nombre": "Talentos fiables",
+                "descripcion": "Tus pruebas con competencia nunca bajan de 10 en el dado.",
+                "nivel": 7
+            },
+            {
+                "nombre": "Golpe astuto mejorado",
+                "descripcion": "Aplicas dos efectos de Golpe astuto.",
+                "nivel": 11
+            },
+            {
+                "nombre": "Golpes taimados",
+                "descripcion": "Aplicas efectos más fuertes con Ataque furtivo.",
+                "nivel": 14
+            },
+            {
+                "nombre": "Mente escurridiza",
+                "descripcion": "Competencia en salvaciones de Sabiduría.",
+                "nivel": 15
+            },
+            {
+                "nombre": "Elusivo",
+                "descripcion": "Ningún ataque tiene ventaja contra ti.",
+                "nivel": 18
+            },
+            {
+                "nombre": "Don épico",
+                "descripcion": "Ganas una dote de Don épico (por ejemplo, Don del destino).",
+                "nivel": 19
+            },
+            {
+                "nombre": "Golpe de suerte",
+                "descripcion": "Conviertes un fallo en acierto o una prueba en un 20.",
+                "nivel": 20
+            }
+        ]
+    }
+]
