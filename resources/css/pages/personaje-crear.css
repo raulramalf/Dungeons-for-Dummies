@@ -116,3 +116,15 @@
 .pc-borrador[hidden] { display: none; }
 .pc-borrador::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c-oro); flex: none; }
 .pc-borrador-descartar { background: none; border: 0; padding: 0; color: var(--c-oro-claro); font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* Descripciones con formato (tablas, títulos, listas) */
+.pc-info-desc { line-height: 1.6; overflow-wrap: anywhere; }
+.pc-info-desc p { margin: 0 0 0.6rem; }
+.pc-info-desc h2, .pc-info-desc h3, .pc-info-desc h4 { margin: 0.8rem 0 0.4rem; font-size: 1rem; color: var(--c-oro-claro); }
+.pc-info-desc ul { list-style: disc; padding-left: 1.3rem; margin: 0 0 0.6rem; }
+.pc-info-desc ol { list-style: decimal; padding-left: 1.3rem; margin: 0 0 0.6rem; }
+.pc-info-desc blockquote { margin: 0 0 0.6rem; padding-left: 0.8rem; border-left: 3px solid var(--c-oro); }
+.pc-info-desc table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 0.8rem; font-size: 0.85rem; }
+.pc-info-desc th, .pc-info-desc td { border: 1px solid var(--b-medio); padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+.pc-info-desc th { background: rgba(255, 255, 255, 0.06); }
+.pc-info-desc td p, .pc-info-desc th p { margin: 0; }

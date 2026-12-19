@@ -7,8 +7,9 @@
    Mejora progresiva: sin JS el formulario completo se ve de una vez y se envía igual
    (el servidor valida todo y calcula PG/CA/velocidad).
 
-   SEGURIDAD: el catálogo viene de la base de datos, pero todo texto se inserta con
-   textContent (nunca innerHTML).
+   SEGURIDAD: el catálogo viene de la base de datos y todo texto se inserta con
+   textContent. La única excepción son las descripciones, que traen formato (tablas,
+   títulos): el servidor las limpia con HtmlSeguro (solo etiquetas de formato, sin atributos).
    ============================================================================ */
 
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
@@ -143,6 +144,13 @@ function iniciar() {
         return f;
     }
 
+    /* Descripción con formato: el HTML ya viene limpio del servidor. */
+    function descripcion(html) {
+        const d = el("div", "pc-info-desc");
+        d.innerHTML = html;
+        return d;
+    }
+
     function pintarInfo(lista) {
         const caja = $(`[data-info="${lista}"]`, raiz);
         caja.replaceChildren();
@@ -150,7 +158,7 @@ function iniciar() {
         if (!it) return caja.append(el("p", "pc-info-vacio", "Selecciona una opción para ver sus detalles."));
 
         caja.append(el("h4", null, it.nombre));
-        if (it.descripcion) caja.append(el("p", "pc-info-desc", it.descripcion));
+        if (it.descripcion) caja.append(descripcion(it.descripcion));
         const dl = el("dl", "pc-info-lista");
 
         if (lista === "razas") {
@@ -199,7 +207,7 @@ function iniciar() {
         const s = estado.subclase;
         if (!s) return;
         caja.append(el("h4", null, s.nombre));
-        if (s.descripcion) caja.append(el("p", "pc-info-desc", s.descripcion));
+        if (s.descripcion) caja.append(descripcion(s.descripcion));
         const dl = el("dl", "pc-info-lista");
         dl.append(...[fila("Disponible a nivel", s.nivel), fila("Rasgos", s.rasgos)].filter(Boolean));
         if (dl.children.length) caja.append(dl);

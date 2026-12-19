@@ -30,7 +30,7 @@
                         @if ($clase->personalizada || $clase->estado === 'global')<span class="ac-badge">Comunidad</span>@endif
                     </h3>
                     <p class="ac-meta">{{ $clase->dado_golpe }} · Característica principal: {{ $clase->habilidad_principal ?? '—' }} · {{ $clase->personajes_count }} {{ $clase->personajes_count === 1 ? 'personaje' : 'personajes' }}</p>
-                    @if ($clase->descripcion)<p class="ac-desc">{{ Str::limit($clase->descripcion, 140) }}</p>@endif
+                    @if ($clase->descripcion)<p class="ac-desc">{{ \App\Support\HtmlSeguro::texto($clase->descripcion, 140) }}</p>@endif
                 </div>
                 @if ($clase->estado === 'global')
                     <div class="ac-acciones">
