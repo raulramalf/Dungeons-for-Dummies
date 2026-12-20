@@ -33,9 +33,17 @@ class PasswordResetLinkController extends Controller
         // We will send the password reset link to this user. Once we have attempted
         // to send the link, we will examine the response then see the message we
         // need to show to the user. Finally, we'll send out a proper response.
-        $status = Password::sendResetLink(
-            $request->only('email')
-        );
+        try {
+            $status = Password::sendResetLink(
+                $request->only('email')
+            );
+        } catch (\Throwable $e) {
+            // El servidor de correo falló (SMTP mal configurado, caído...): se registra y se avisa sin error 500.
+            report($e);
+
+            return back()->withInput($request->only('email'))
+                ->withErrors(['email' => 'Ahora mismo no podemos enviar el correo. Inténtalo de nuevo en unos minutos.']);
+        }
 
         // Misma respuesta exista o no el correo (y aunque esté en espera por "throttled"): así no se puede
         // averiguar qué correos tienen cuenta. Si el envío falla, queda en el log.
